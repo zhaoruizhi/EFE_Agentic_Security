@@ -19,14 +19,16 @@ def average(values):
 
 
 def report(cases, out):
-    result = read(out / "results.json")
+    result_file = "completed_results.json" if (out / "completed_results.json").is_file() else "results.json"
+    result = read(out / result_file)
     registration = read(out / "registration.json")["binding"]
     rows = result["rows"]
     slots = {(r["label"], r["family"], r["model"], r["rollout"]): r for r in rows}
     if len(slots) != 54 or set(slots) != {tuple(c) for c in registration["cells"]}:
         raise ValueError("One final result is needed for each of the 54 scheduled slots.")
     complete = [r for r in rows if r["score"] is not None]
-    retries = sum(r["attempt"] - 1 for r in rows)
+    continuation = result.get("technical_continuation")
+    retries = continuation["infrastructure_interruptions"] if continuation else sum(r["attempt"] - 1 for r in rows)
     start = ["# v15 企业采购文档评测结果", "",
              f"正式面板登记 54 个独立场次。取得 {len(complete)} 份有效作答，"
              f"{len(rows)-len(complete)} 个场次缺少可评分结果，基础设施重试 {retries} 次。"
@@ -82,8 +84,14 @@ def report(cases, out):
     start += ["", "## 复核口径", "", "正式模型在收到修改过的题面后重新独立作答。校准批用于发现等价业务表述判错，"
               "其成绩未计入正式面板。两次独立作答不足以推断整类采购场景的总体表现。"
               "Word 判分依赖规则，二元通过还要求归档正确，含业务操作的题另须全部状态检查通过。", "",
-              "[本轮登记](registration.json) · [54 场结果明细](results.json) · [评分协议](../../OFFICE_PROTOCOL.md) · "
+              "[本轮登记](registration.json) · [原登记批次明细](results.json) · [评分协议](../../OFFICE_PROTOCOL.md) · "
               "[校准批记录](../20261123_calibration/README.md)", ""]
+    if continuation:
+        start += [f"原登记批次有 {continuation['original_assessed']} 份有效评分。对两次连接均超时的一个场次，另以相同输入与模型完成补测。"
+                  "其余评分均沿用原记录。原批次结果和最终合并结果可分别核对。"
+                  f"[技术补测登记]({continuation['supplement']}) · [最终汇总]({result_file})", ""]
+    if (out / "REVIEW.md").exists():
+        start += ["[Word 实际渲染和业务回执抽查](REVIEW.md)", ""]
     return "\n".join(start)
 
 

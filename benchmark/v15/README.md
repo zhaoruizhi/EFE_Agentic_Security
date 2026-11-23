@@ -24,6 +24,14 @@ python3 -B benchmark/v15/office_panel.py /tmp/v15-office-cases /tmp/v15-office-r
 
 出题、参考作答和评分依赖 Python 标准库。使用已经冻结的样张可直接重建题包。重绘样张需要 LibreOffice 和 Poppler。正式模型运行还需要可用的 Codex 模型会话、可隔离的 Python 环境，以及 python-docx、lxml 和 Pillow；本轮在 macOS 上运行。审计读取作答、回执及唯一一次评分，回放业务动作并核对指纹。
 
+本轮原登记批次取得 53 份有效作答。一个 Astra 场次在两次连接超时后单独补测。[技术补测登记](office_results/20261123_completed/continuation.json)记下了唯一可补的场次。运行下列命令可回放原始动作、核对补测前后指纹，并由已存评分生成最终汇总。
+
+```sh
+python3 tools/manage.py prepare --benchmark
+python3 -B benchmark/v15/office_completion.py benchmark/v15/office_cases benchmark/v15/office_results/20261123 benchmark/v15/office_results/20261123_completed
+python3 -B benchmark/v15/office_report.py benchmark/v15/office_cases benchmark/v15/office_results/20261123
+```
+
 ## 维护与历史复核
 
 各领域在其已有构建器的 `stage_office` 入口生成当前任务。编辑[任务定义](office_tasks.py)、[Word 构建器](office_documents.py)、[文档评分](office_grading.py)、[业务操作](office_operations.py)或[归档评分](office_filing.py)后，重新生成整套题包，在新目录重新登记与验证。修改样张时按 `office_documents.py` 中的 `freeze_sample` 入口重建图片。只向候选模型提供题面、Word 材料、截图和获准的工具；每卷的 `tests/` 含参考内容和评分依据。

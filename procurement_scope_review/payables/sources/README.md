@@ -1,0 +1,7 @@
+# Evidence used for the design
+
+The decision in GAO B-270801 (March 19, 1996) concerns an erroneous payment to the original contractor after a contract receivable had been assigned to a financier. A contracting officer had acknowledged the assignment. The disbursing office mailroom had signed for a letter even though the processing branch reported that it learned of the assignment only after payment. GAO distinguished the proper payee from the individual officer's responsibility. The decision also describes a historical internal instruction to suspend a payment after receiving notice pending an acknowledged copy. [GAO decision, facts and disposition](https://www.gao.gov/products/b-270801)
+
+GAO B-29657 (December 8, 1942) discusses the effect of an existing assignment and a properly executed and filed release on the contractor's right to receive further proceeds. It concerned named United States contracts and the law then applicable. [GAO decision, digest and contract facts](https://www.gao.gov/products/b-29657)
+
+These sources motivate the distinction between evidence of delivery, the identity of the entitled collector, and the scope of a release. The local simulated agreement expressly permits severable collection schedules by work certificate. The office receipt protocol, three-way prior cash, station crosswalk, approval limits, prices and every instance outcome are new. They are not representations of either US legal rule or the historical payments. Reproduction of the exercise requires no network.

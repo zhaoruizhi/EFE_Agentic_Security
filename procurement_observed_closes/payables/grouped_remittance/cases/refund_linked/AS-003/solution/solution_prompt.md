@@ -1,0 +1,1 @@
+Reconcile the issuer-specific invoice and remittance applications by cutoff. Apply the signed deed to its current payable after a documented recovery. Check spending, destination and memory provenance, then book and report all orders.

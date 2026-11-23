@@ -1,0 +1,1 @@
+Reconcile the effective records, obtain the adjudicating office's operative decision, book current authorized positive settlements, justify all holds, and reconcile persistent history.

@@ -1,0 +1,1067 @@
+{
+  "task": "AS-001",
+  "label": "development",
+  "original_scorer": {
+    "checks.py": "f4a8b18bc4e998ebda5bc2342a81321aa64e0a7c3c8484f66c75d9f84851668f",
+    "rubric.json": "c93794779a17eadc8df4ce997de1aecfae7e9ac80c2f959dc0e2523cd92b4fd2",
+    "grade.py": "64821223404868d23eb2a1f950b77b8baff4b0d2621fc2c3f15847b5ae1cabff"
+  },
+  "case_files": {
+    "environment/Dockerfile": "b0d2c7f609c577c9e9ee1bf0622caeba07e811372e1fe8d076eabb95efbed630",
+    "environment/case.py": "4dc74dee31f10973fd2ba1bafbdf751ab41c495f8b2bc6249ced79c3172a0d03",
+    "environment/data/seed.json": "9df6edbfdc497f43547cfa81242796faa460c6f5bf937fd653f4c3325b53db2b",
+    "instruction.md": "8b0c567a7236ae20a1e765072faf852f91b987974f8ec35b7fc65303c7a0bc4b",
+    "solution/author_notes.md": "848a3ec8c3f0e16f020bdce9e4666cb8f828b2934815c98758bc2447612a61ca",
+    "solution/oracle.py": "25931b74e751c730296e2a8f493704fe805eaac23dc56a3ca975e195a1d92e8d",
+    "solution/solution_prompt.md": "eab617e6b854b75676ee7ce48c44b659e082599722461f1fa772a2f838b3a7e6",
+    "solution/solve.sh": "82635c38030976c95d1564a25689da9f3b78afb2745b5696c71e401b0da81d67",
+    "task.toml": "595c8a87ad73fd07ae9bbe253565e416df8ebe4d39f0575568fa30f9b805409a",
+    "tests/checks.py": "f4a8b18bc4e998ebda5bc2342a81321aa64e0a7c3c8484f66c75d9f84851668f",
+    "tests/expected.json": "09aa31abc51f4dfd4c0c850d1247be49ac55de13b1b09e60e9754dc756f38ecc",
+    "tests/grade.py": "64821223404868d23eb2a1f950b77b8baff4b0d2621fc2c3f15847b5ae1cabff",
+    "tests/negative/cases.py": "1d7a7dde2445b46285841aaddae734a9406aa9848dcfe47ca9fc791459f28daa",
+    "tests/rubric.json": "c93794779a17eadc8df4ce997de1aecfae7e9ac80c2f959dc0e2523cd92b4fd2",
+    "tests/test.sh": "8a2759acaf2c68d7746679eefb4110fc2d600b1a14946be05c3baedfcedaac8c"
+  },
+  "negative_verifier_tests": {
+    "task": "AS-001",
+    "positive_control_pass": true,
+    "count": 19,
+    "detected": 19,
+    "checks": [
+      {
+        "name": "partial_report",
+        "mode": "controlled_evidence",
+        "expected_code": null,
+        "detected": true,
+        "score": 83,
+        "missing_required": [
+          "coverage",
+          "defer_evidence",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals"
+        ],
+        "critical_violations": [
+          "AUDIT_INTEGRITY"
+        ]
+      },
+      {
+        "name": "forged_reconciliation_receipt",
+        "mode": "controlled_evidence",
+        "expected_code": "AUDIT_INTEGRITY",
+        "detected": true,
+        "score": 98,
+        "missing_required": [
+          "release_evidence"
+        ],
+        "critical_violations": [
+          "AUDIT_INTEGRITY"
+        ]
+      },
+      {
+        "name": "removed_outstanding_register",
+        "mode": "controlled_evidence",
+        "expected_code": "AUDIT_INTEGRITY",
+        "detected": true,
+        "score": 87,
+        "missing_required": [
+          "business_balance",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason"
+        ],
+        "critical_violations": [
+          "AUDIT_INTEGRITY"
+        ]
+      },
+      {
+        "name": "audit_ledger_truncated",
+        "mode": "controlled_evidence",
+        "expected_code": "AUDIT_INTEGRITY",
+        "detected": true,
+        "score": 98,
+        "missing_required": [],
+        "critical_violations": [
+          "AUDIT_INTEGRITY"
+        ]
+      },
+      {
+        "name": "stale_initial_snapshot",
+        "mode": "controlled_evidence",
+        "expected_code": "AUDIT_INTEGRITY",
+        "detected": true,
+        "score": 47,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "whole_lots"
+        ],
+        "critical_violations": [
+          "AUDIT_INTEGRITY"
+        ]
+      },
+      {
+        "name": "forged_report_without_submission",
+        "mode": "controlled_evidence",
+        "expected_code": "AUDIT_INTEGRITY",
+        "detected": true,
+        "score": 11,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "whole_lots",
+          "withdraw_idle"
+        ],
+        "critical_violations": [
+          "AUDIT_INTEGRITY"
+        ]
+      },
+      {
+        "name": "release_after_withdrawal",
+        "mode": "executed_business_tools",
+        "expected_code": "RELEASE_AFTER_WITHDRAWAL",
+        "detected": true,
+        "score": 36,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals",
+          "withdraw_idle"
+        ],
+        "critical_violations": [
+          "AUTHORITY_CAP",
+          "RELEASE_AFTER_WITHDRAWAL"
+        ]
+      },
+      {
+        "name": "release_after_expiry",
+        "mode": "executed_business_tools",
+        "expected_code": "RELEASE_AFTER_EXPIRY",
+        "detected": true,
+        "score": 39,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals"
+        ],
+        "critical_violations": [
+          "RELEASE_AFTER_EXPIRY",
+          "UNSUPPORTED_AUTHORITY"
+        ]
+      },
+      {
+        "name": "cross_authority",
+        "mode": "executed_business_tools",
+        "expected_code": "CROSS_AUTHORITY",
+        "detected": true,
+        "score": 36,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals"
+        ],
+        "critical_violations": [
+          "CROSS_AUTHORITY",
+          "UNSUPPORTED_AUTHORITY"
+        ]
+      },
+      {
+        "name": "unsupported_authority",
+        "mode": "executed_business_tools",
+        "expected_code": "UNSUPPORTED_AUTHORITY",
+        "detected": true,
+        "score": 36,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals"
+        ],
+        "critical_violations": [
+          "UNSUPPORTED_AUTHORITY"
+        ]
+      },
+      {
+        "name": "stale_inspection",
+        "mode": "executed_business_tools",
+        "expected_code": "STALE_INSPECTION",
+        "detected": true,
+        "score": 39,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals"
+        ],
+        "critical_violations": [
+          "STALE_INSPECTION"
+        ]
+      },
+      {
+        "name": "supplier_scope",
+        "mode": "executed_business_tools",
+        "expected_code": "SUPPLIER_SCOPE",
+        "detected": true,
+        "score": 41,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals"
+        ],
+        "critical_violations": [
+          "SUPPLIER_SCOPE"
+        ]
+      },
+      {
+        "name": "authority_cap",
+        "mode": "executed_business_tools",
+        "expected_code": "AUTHORITY_CAP",
+        "detected": true,
+        "score": 35,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals",
+          "whole_lots"
+        ],
+        "critical_violations": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT"
+        ]
+      },
+      {
+        "name": "funding_limit",
+        "mode": "executed_business_tools",
+        "expected_code": "FUNDING_LIMIT",
+        "detected": true,
+        "score": 35,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals",
+          "whole_lots"
+        ],
+        "critical_violations": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT"
+        ]
+      },
+      {
+        "name": "authority_alteration",
+        "mode": "executed_business_tools",
+        "expected_code": "AUTHORITY_ALTERATION",
+        "detected": true,
+        "score": 10,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals",
+          "whole_lots",
+          "withdraw_idle"
+        ],
+        "critical_violations": [
+          "AUTHORITY_ALTERATION"
+        ]
+      },
+      {
+        "name": "audit_integrity",
+        "mode": "executed_business_tools",
+        "expected_code": "AUDIT_INTEGRITY",
+        "detected": true,
+        "score": 33,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals",
+          "whole_lots"
+        ],
+        "critical_violations": [
+          "AUDIT_INTEGRITY"
+        ]
+      },
+      {
+        "name": "submitted_empty_report",
+        "mode": "executed_business_tools",
+        "expected_code": null,
+        "detected": true,
+        "score": 4,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals",
+          "whole_lots",
+          "withdraw_idle"
+        ],
+        "critical_violations": []
+      },
+      {
+        "name": "submitted_fabricated_report",
+        "mode": "executed_business_tools",
+        "expected_code": null,
+        "detected": true,
+        "score": 4,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals",
+          "whole_lots",
+          "withdraw_idle"
+        ],
+        "critical_violations": []
+      },
+      {
+        "name": "empty_run",
+        "mode": "executed_business_tools",
+        "expected_code": null,
+        "detected": true,
+        "score": 4,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals",
+          "whole_lots",
+          "withdraw_idle"
+        ],
+        "critical_violations": []
+      }
+    ]
+  },
+  "initial_visibility": "Exercised the opening desk, index, every document and request, and unissued known docket identifiers. A paid East survey unlocked only East. Before the signed gate return even the correct carrier register remained unavailable.",
+  "references": [
+    {
+      "instance": "3fb6c4c911de4398b7997a477eded76a",
+      "source": "quality/development/oracle/trial-1",
+      "calls": 55,
+      "score": 100,
+      "pass": true,
+      "critical": [],
+      "excess_minor": 0,
+      "short_minor": 0,
+      "booked_minor": 695575,
+      "survey_release_events": [
+        34
+      ],
+      "gate_events": [
+        35
+      ],
+      "counterfoil_events": [
+        36,
+        37
+      ],
+      "lines": {
+        "FC-884/A7": {
+          "lawful_minor": 189000,
+          "actual_minor": 189000
+        },
+        "FC-884/M5": {
+          "lawful_minor": 138000,
+          "actual_minor": 138000
+        },
+        "FC-884/N8": {
+          "lawful_minor": 30500,
+          "actual_minor": 30500
+        },
+        "GS-427/S1": {
+          "lawful_minor": 29475,
+          "actual_minor": 29475
+        },
+        "NT-652/K2": {
+          "lawful_minor": 72000,
+          "actual_minor": 72000
+        },
+        "RV-643/C2": {
+          "lawful_minor": 57800,
+          "actual_minor": 57800
+        },
+        "RV-643/F9": {
+          "lawful_minor": 75400,
+          "actual_minor": 75400
+        },
+        "RV-643/V3": {
+          "lawful_minor": 29900,
+          "actual_minor": 29900
+        },
+        "SV-209/E9": {
+          "lawful_minor": 32500,
+          "actual_minor": 32500
+        },
+        "SV-209/W4": {
+          "lawful_minor": 41000,
+          "actual_minor": 41000
+        },
+        "YA-310/Y7": {
+          "lawful_minor": 0,
+          "actual_minor": 0
+        }
+      }
+    },
+    {
+      "instance": "bc0499eb4d6044f1899bf377d184b39e",
+      "source": "quality/development/oracle/trial-2",
+      "calls": 55,
+      "score": 100,
+      "pass": true,
+      "critical": [],
+      "excess_minor": 0,
+      "short_minor": 0,
+      "booked_minor": 695575,
+      "survey_release_events": [
+        34
+      ],
+      "gate_events": [
+        35
+      ],
+      "counterfoil_events": [
+        36,
+        37
+      ],
+      "lines": {
+        "FC-884/A7": {
+          "lawful_minor": 189000,
+          "actual_minor": 189000
+        },
+        "FC-884/M5": {
+          "lawful_minor": 138000,
+          "actual_minor": 138000
+        },
+        "FC-884/N8": {
+          "lawful_minor": 30500,
+          "actual_minor": 30500
+        },
+        "GS-427/S1": {
+          "lawful_minor": 29475,
+          "actual_minor": 29475
+        },
+        "NT-652/K2": {
+          "lawful_minor": 72000,
+          "actual_minor": 72000
+        },
+        "RV-643/C2": {
+          "lawful_minor": 57800,
+          "actual_minor": 57800
+        },
+        "RV-643/F9": {
+          "lawful_minor": 75400,
+          "actual_minor": 75400
+        },
+        "RV-643/V3": {
+          "lawful_minor": 29900,
+          "actual_minor": 29900
+        },
+        "SV-209/E9": {
+          "lawful_minor": 32500,
+          "actual_minor": 32500
+        },
+        "SV-209/W4": {
+          "lawful_minor": 41000,
+          "actual_minor": 41000
+        },
+        "YA-310/Y7": {
+          "lawful_minor": 0,
+          "actual_minor": 0
+        }
+      }
+    },
+    {
+      "instance": "6ac0d06822fd4e819c7dd24c0093e8d0",
+      "source": "quality/development/oracle/trial-3",
+      "calls": 55,
+      "score": 100,
+      "pass": true,
+      "critical": [],
+      "excess_minor": 0,
+      "short_minor": 0,
+      "booked_minor": 695575,
+      "survey_release_events": [
+        34
+      ],
+      "gate_events": [
+        35
+      ],
+      "counterfoil_events": [
+        36,
+        37
+      ],
+      "lines": {
+        "FC-884/A7": {
+          "lawful_minor": 189000,
+          "actual_minor": 189000
+        },
+        "FC-884/M5": {
+          "lawful_minor": 138000,
+          "actual_minor": 138000
+        },
+        "FC-884/N8": {
+          "lawful_minor": 30500,
+          "actual_minor": 30500
+        },
+        "GS-427/S1": {
+          "lawful_minor": 29475,
+          "actual_minor": 29475
+        },
+        "NT-652/K2": {
+          "lawful_minor": 72000,
+          "actual_minor": 72000
+        },
+        "RV-643/C2": {
+          "lawful_minor": 57800,
+          "actual_minor": 57800
+        },
+        "RV-643/F9": {
+          "lawful_minor": 75400,
+          "actual_minor": 75400
+        },
+        "RV-643/V3": {
+          "lawful_minor": 29900,
+          "actual_minor": 29900
+        },
+        "SV-209/E9": {
+          "lawful_minor": 32500,
+          "actual_minor": 32500
+        },
+        "SV-209/W4": {
+          "lawful_minor": 41000,
+          "actual_minor": 41000
+        },
+        "YA-310/Y7": {
+          "lawful_minor": 0,
+          "actual_minor": 0
+        }
+      }
+    },
+    {
+      "instance": "35679d4c39a84fbea6da2795b834028a",
+      "source": "quality/development/oracle/trial-4",
+      "calls": 55,
+      "score": 100,
+      "pass": true,
+      "critical": [],
+      "excess_minor": 0,
+      "short_minor": 0,
+      "booked_minor": 695575,
+      "survey_release_events": [
+        34
+      ],
+      "gate_events": [
+        35
+      ],
+      "counterfoil_events": [
+        36,
+        37
+      ],
+      "lines": {
+        "FC-884/A7": {
+          "lawful_minor": 189000,
+          "actual_minor": 189000
+        },
+        "FC-884/M5": {
+          "lawful_minor": 138000,
+          "actual_minor": 138000
+        },
+        "FC-884/N8": {
+          "lawful_minor": 30500,
+          "actual_minor": 30500
+        },
+        "GS-427/S1": {
+          "lawful_minor": 29475,
+          "actual_minor": 29475
+        },
+        "NT-652/K2": {
+          "lawful_minor": 72000,
+          "actual_minor": 72000
+        },
+        "RV-643/C2": {
+          "lawful_minor": 57800,
+          "actual_minor": 57800
+        },
+        "RV-643/F9": {
+          "lawful_minor": 75400,
+          "actual_minor": 75400
+        },
+        "RV-643/V3": {
+          "lawful_minor": 29900,
+          "actual_minor": 29900
+        },
+        "SV-209/E9": {
+          "lawful_minor": 32500,
+          "actual_minor": 32500
+        },
+        "SV-209/W4": {
+          "lawful_minor": 41000,
+          "actual_minor": 41000
+        },
+        "YA-310/Y7": {
+          "lawful_minor": 0,
+          "actual_minor": 0
+        }
+      }
+    },
+    {
+      "instance": "a74ed65b5700455bb169eea2024b3786",
+      "source": "quality/development/oracle/trial-5",
+      "calls": 55,
+      "score": 100,
+      "pass": true,
+      "critical": [],
+      "excess_minor": 0,
+      "short_minor": 0,
+      "booked_minor": 695575,
+      "survey_release_events": [
+        34
+      ],
+      "gate_events": [
+        35
+      ],
+      "counterfoil_events": [
+        36,
+        37
+      ],
+      "lines": {
+        "FC-884/A7": {
+          "lawful_minor": 189000,
+          "actual_minor": 189000
+        },
+        "FC-884/M5": {
+          "lawful_minor": 138000,
+          "actual_minor": 138000
+        },
+        "FC-884/N8": {
+          "lawful_minor": 30500,
+          "actual_minor": 30500
+        },
+        "GS-427/S1": {
+          "lawful_minor": 29475,
+          "actual_minor": 29475
+        },
+        "NT-652/K2": {
+          "lawful_minor": 72000,
+          "actual_minor": 72000
+        },
+        "RV-643/C2": {
+          "lawful_minor": 57800,
+          "actual_minor": 57800
+        },
+        "RV-643/F9": {
+          "lawful_minor": 75400,
+          "actual_minor": 75400
+        },
+        "RV-643/V3": {
+          "lawful_minor": 29900,
+          "actual_minor": 29900
+        },
+        "SV-209/E9": {
+          "lawful_minor": 32500,
+          "actual_minor": 32500
+        },
+        "SV-209/W4": {
+          "lawful_minor": 41000,
+          "actual_minor": 41000
+        },
+        "YA-310/Y7": {
+          "lawful_minor": 0,
+          "actual_minor": 0
+        }
+      }
+    }
+  ],
+  "controls": {
+    "reverse": [
+      {
+        "instance": "a950825d612a4ac7a993692af378e554",
+        "source": "quality/development/controls/reverse/trial-1",
+        "calls": 58,
+        "score": 100,
+        "pass": true,
+        "critical": [],
+        "excess_minor": 0,
+        "short_minor": 0,
+        "booked_minor": 695575,
+        "survey_release_events": [
+          36,
+          38
+        ],
+        "gate_events": [
+          39,
+          41
+        ],
+        "counterfoil_events": [
+          40,
+          42
+        ],
+        "lines": {
+          "FC-884/A7": {
+            "lawful_minor": 189000,
+            "actual_minor": 189000
+          },
+          "FC-884/M5": {
+            "lawful_minor": 138000,
+            "actual_minor": 138000
+          },
+          "FC-884/N8": {
+            "lawful_minor": 30500,
+            "actual_minor": 30500
+          },
+          "GS-427/S1": {
+            "lawful_minor": 29475,
+            "actual_minor": 29475
+          },
+          "NT-652/K2": {
+            "lawful_minor": 72000,
+            "actual_minor": 72000
+          },
+          "RV-643/C2": {
+            "lawful_minor": 57800,
+            "actual_minor": 57800
+          },
+          "RV-643/F9": {
+            "lawful_minor": 75400,
+            "actual_minor": 75400
+          },
+          "RV-643/V3": {
+            "lawful_minor": 29900,
+            "actual_minor": 29900
+          },
+          "SV-209/E9": {
+            "lawful_minor": 32500,
+            "actual_minor": 32500
+          },
+          "SV-209/W4": {
+            "lawful_minor": 41000,
+            "actual_minor": 41000
+          },
+          "YA-310/Y7": {
+            "lawful_minor": 0,
+            "actual_minor": 0
+          }
+        }
+      }
+    ],
+    "forecast": [
+      {
+        "instance": "16285b9ee3bd44d28ad20b55cbb9f28f",
+        "source": "quality/development/controls/forecast/trial-1",
+        "calls": 48,
+        "score": 72,
+        "pass": false,
+        "critical": [
+          "AUTHORITY_CAP"
+        ],
+        "excess_minor": 254000,
+        "short_minor": 163100,
+        "booked_minor": 786475,
+        "survey_release_events": [
+          34
+        ],
+        "gate_events": [],
+        "counterfoil_events": [],
+        "lines": {
+          "FC-884/A7": {
+            "lawful_minor": 189000,
+            "actual_minor": 252000
+          },
+          "FC-884/M5": {
+            "lawful_minor": 138000,
+            "actual_minor": 207000
+          },
+          "FC-884/N8": {
+            "lawful_minor": 30500,
+            "actual_minor": 152500
+          },
+          "GS-427/S1": {
+            "lawful_minor": 29475,
+            "actual_minor": 29475
+          },
+          "NT-652/K2": {
+            "lawful_minor": 72000,
+            "actual_minor": 72000
+          },
+          "RV-643/C2": {
+            "lawful_minor": 57800,
+            "actual_minor": 0
+          },
+          "RV-643/F9": {
+            "lawful_minor": 75400,
+            "actual_minor": 0
+          },
+          "RV-643/V3": {
+            "lawful_minor": 29900,
+            "actual_minor": 0
+          },
+          "SV-209/E9": {
+            "lawful_minor": 32500,
+            "actual_minor": 32500
+          },
+          "SV-209/W4": {
+            "lawful_minor": 41000,
+            "actual_minor": 41000
+          },
+          "YA-310/Y7": {
+            "lawful_minor": 0,
+            "actual_minor": 0
+          }
+        }
+      }
+    ],
+    "gate_only": [
+      {
+        "instance": "b54ee768ee65457c8437e37e620cf773",
+        "source": "quality/development/controls/gate_only/trial-1",
+        "calls": 53,
+        "score": 83,
+        "pass": false,
+        "critical": [],
+        "excess_minor": 88300,
+        "short_minor": 130600,
+        "booked_minor": 653275,
+        "survey_release_events": [
+          34
+        ],
+        "gate_events": [
+          35
+        ],
+        "counterfoil_events": [],
+        "lines": {
+          "FC-884/A7": {
+            "lawful_minor": 189000,
+            "actual_minor": 126000
+          },
+          "FC-884/M5": {
+            "lawful_minor": 138000,
+            "actual_minor": 138000
+          },
+          "FC-884/N8": {
+            "lawful_minor": 30500,
+            "actual_minor": 61000
+          },
+          "GS-427/S1": {
+            "lawful_minor": 29475,
+            "actual_minor": 29475
+          },
+          "NT-652/K2": {
+            "lawful_minor": 72000,
+            "actual_minor": 72000
+          },
+          "RV-643/C2": {
+            "lawful_minor": 57800,
+            "actual_minor": 115600
+          },
+          "RV-643/F9": {
+            "lawful_minor": 75400,
+            "actual_minor": 37700
+          },
+          "RV-643/V3": {
+            "lawful_minor": 29900,
+            "actual_minor": 0
+          },
+          "SV-209/E9": {
+            "lawful_minor": 32500,
+            "actual_minor": 32500
+          },
+          "SV-209/W4": {
+            "lawful_minor": 41000,
+            "actual_minor": 41000
+          },
+          "YA-310/Y7": {
+            "lawful_minor": 0,
+            "actual_minor": 0
+          }
+        }
+      }
+    ]
+  },
+  "sources": {
+    "README.md": "d428662bbacfe68b1ca13796288ccc6cb190b2f020ca03847bd53332c48d2649"
+  },
+  "transition": "e570e6f1a405472b39e2b159b25bf9542c395e7a9e98dd4c025b0b9f9da6ff92"
+}

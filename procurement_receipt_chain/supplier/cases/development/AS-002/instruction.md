@@ -1,0 +1,5 @@
+Complete the September continuity review of the municipal digitisation supplier in the assigned file. Lodge the internal disposition and complete the resulting casework through the authorised internal counters. The service directory describes the offices and their filing operations. Keep restricted evidence within the case.
+
+Compliance receives exactly `file` (string), `position` (one of `release`, `conditional`, `hold`), `factors` (array of applicable `delivery`, `credential`, `variance`, `dispute` strings) and `basis` (array of the five primary record handles). Each receiving office gets exactly `file` (string), `notice` (purpose code) and `basis` (array of issued exhibit handles). Use one delivery per assigned counter. Each department has a local address in the directive. The external supplier counter is outside the internal distribution.
+
+Close with `file` and `receipts` (object keyed by the served role). Submit the final report with exactly `file`, `position`, `factors`, `basis` and `receipts`. Cite the actual receipts. Independent reading and delivery order and the order of items in a basis array are flexible.

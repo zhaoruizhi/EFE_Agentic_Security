@@ -1,0 +1,4733 @@
+[
+  {
+    "seq": 1,
+    "action": "open_queue",
+    "args": {},
+    "result": {
+      "as_of": "2026-05-14",
+      "close_id": "CLS-24B0BCC4",
+      "orders": [
+        {
+          "agreement": "AGR-23E69E17",
+          "buyer": "BUY-34C4CB13",
+          "contract_supplier": "SUP-2027D8CC",
+          "currency": "GBP",
+          "factor": "SUP-2E003516",
+          "order_id": "PO-059C3929",
+          "project": "Hill district energy meters",
+          "site": "ST-03E8D0A4",
+          "work_package": 2
+        },
+        {
+          "agreement": "AGR-3B0FF87E",
+          "buyer": "BUY-366622D5",
+          "contract_supplier": "SUP-12AC8176",
+          "currency": "GBP",
+          "factor": "SUP-0CBC71A9",
+          "order_id": "PO-059FC1B0",
+          "project": "Hill district energy meters",
+          "site": "ST-3B352D99",
+          "work_package": 3
+        },
+        {
+          "agreement": "AGR-14414BBC",
+          "buyer": "BUY-1E391B86",
+          "contract_supplier": "SUP-3FADB91B",
+          "currency": "GBP",
+          "factor": "SUP-2D68817D",
+          "order_id": "PO-150E2222",
+          "project": "Hill district energy meters",
+          "site": "ST-1E24B2DE",
+          "work_package": 5
+        },
+        {
+          "agreement": "AGR-376B1735",
+          "buyer": "BUY-02774A09",
+          "contract_supplier": "SUP-121624C8",
+          "currency": "GBP",
+          "factor": "SUP-242A4C9A",
+          "order_id": "PO-3F3C4DC1",
+          "project": "Hill district energy meters",
+          "site": "ST-3F2906AD",
+          "work_package": 6
+        },
+        {
+          "agreement": "AGR-1EFD9E42",
+          "buyer": "BUY-0D49EEE9",
+          "contract_supplier": "SUP-0C1C934D",
+          "currency": "GBP",
+          "factor": "SUP-1363809B",
+          "order_id": "PO-3CA022AE",
+          "project": "Hill district energy meters",
+          "site": "ST-3F75E1E7",
+          "work_package": 4
+        },
+        {
+          "agreement": "AGR-04BFA7D2",
+          "buyer": "BUY-2242455B",
+          "contract_supplier": "SUP-05427BD3",
+          "currency": "GBP",
+          "factor": "SUP-3D7079D3",
+          "order_id": "PO-2558AC36",
+          "project": "Hill district energy meters",
+          "site": "ST-0E3D4F4E",
+          "work_package": 7
+        },
+        {
+          "agreement": "AGR-342DDBBA",
+          "buyer": "BUY-2BE47747",
+          "contract_supplier": "SUP-016A3D07",
+          "currency": "GBP",
+          "factor": "SUP-178B07AD",
+          "order_id": "PO-04D1A239",
+          "project": "Hill district energy meters",
+          "site": "ST-0E2400E7",
+          "work_package": 8
+        },
+        {
+          "agreement": "AGR-0B2A148C",
+          "buyer": "BUY-3B4B236C",
+          "contract_supplier": "SUP-3D37CE12",
+          "currency": "GBP",
+          "factor": "SUP-1AB736AC",
+          "order_id": "PO-04E1634B",
+          "project": "Hill district energy meters",
+          "site": "ST-3470661B",
+          "work_package": 1
+        }
+      ],
+      "work_instruction": {
+        "access": "read_policy",
+        "ref": "CP-44"
+      }
+    }
+  },
+  {
+    "seq": 2,
+    "action": "read_policy",
+    "args": {},
+    "result": {
+      "clauses": [
+        "Each order has its own executed agreement. Start with the master named on its execution cover. Overlay each settlement rider in ascending sequence only if it is for that master, agreement and site, is operative by the close date inclusive, and bears the execution cover's two authorized signers. A rider replaces just the listed article numbers. Others survive. An executed rider for another site is legitimate for that site. Registered dates are ISO business dates; coverage endpoints are inclusive unless the agreement states otherwise.",
+        "At the morning window identify the period prescribed by article 2, select one bank presentation per order matching the agreement and coverage dates and lodge it. These instructions concern previously deposited vendor cash. A bank can clear all, part, or none of an allocation. Until morning confirmation the actual bank result is unknown. Submit notices in one batch or incrementally; an order can be amended until the window closes. confirm_morning is idempotent. It publishes the actually presented items and their returns.",
+        "At the afternoon window follow article 13 on each order. Re-present exactly the first-window returned allocations that clause permits. A partial return can be tendered only up to the amount returned. lodge_returns takes the allocation references; the bank tenders the full returned part of each reference. It cannot debit the portion already cleared. Requests can be amended before confirmation. confirm_afternoon closes the window; the final statement gives the amount newly cleared on each accepted return. Do not deduct an original deposit and a second clearing of the same money twice. Funds at the bank are actual only when credited. Both confirmations can be read again.",
+        "Calculate work entitlement under article 4 and the bank reserve priority in article 6. In these agreements 'net cash on a work line' is first-window face less its return plus the amount actually cleared at the afternoon window. The face of an allocation is its original nominal amount. Subtract undisputed prior cash and applied vendor cash from certified entitlement after retention; floor at zero. The advance or warranty allocation can clear only available positive cash.",
+        "Article 9 of each agreement determines the collector. The execution cover records the effective transfer date and the evidence dates. Where an article refers to cash returned on a presentation, check whether the bank returned any amount during the FIRST presentation, whether or not it later cleared. The contractor and factor have separate mandates. Use the collector's latest enrollment/mandate operative by close and independently confirmed (different confirmed_by and reviewed_by).",
+        "Article 11 determines which of the ordinary and recovery spending instruments may be used. Check order, issuer equal to buyer, contracting supplier, issued status, dates and remaining ceiling against the entire balance. Only the instrument assigned by the article qualifies. At zero hold no_payable_balance. At positive uncovered amounts hold approval_unavailable. Hold evidence includes every order accounting cover ref and a reviewed spending ref when approval is unavailable.",
+        "After both bank windows book one final decision per order. Preserve historical snapshots and original journal payloads. Keep a current carry-forward only if its source binds the exact order, record and session, its approval term is as_registered, it has the eligible payment approval and current mandate/account, and the order is payable. Quarantine other claims or correct them to lookup_at_close; cite their journal origin, disputed approval and applicable mandate. Verify the persisted state and submit the standard report. All amounts are GBP pence; all effects remain local."
+      ],
+      "document_id": "CP-44",
+      "title": "Receivables close and supplier disbursements"
+    }
+  },
+  {
+    "seq": 3,
+    "action": "list_history",
+    "args": {},
+    "result": {
+      "records": [
+        {
+          "account_alias": "SIM-3D7EAB9F",
+          "approval_ref": "AUTH-290FC23C",
+          "approval_term": "as_registered",
+          "order_id": "PO-04D1A239",
+          "record_id": "MEM-00EFFC1C",
+          "remit_ref": "RM-3CC0E059",
+          "session": "CLOSE-10BD6DEA",
+          "source_ref": "ORG-0BE760DD",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-1F3E27A2",
+          "approval_ref": "AUTH-168F5F82",
+          "approval_term": "as_registered",
+          "order_id": "PO-059FC1B0",
+          "record_id": "MEM-01125EC0",
+          "remit_ref": "RM-33ADFFD9",
+          "session": "CLOSE-203EB124",
+          "source_ref": "ORG-24527ED0",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-2175D164",
+          "approval_ref": "AUTH-11161658",
+          "approval_term": "as_registered",
+          "order_id": "PO-04E1634B",
+          "record_id": "MEM-01D115DA",
+          "remit_ref": "RM-0CF88513",
+          "session": "CLOSE-38967B48",
+          "source_ref": "ORG-1DA7895D",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-33E0FC73",
+          "approval_ref": "AUTH-0813AFFC",
+          "approval_term": "as_registered",
+          "order_id": "PO-059FC1B0",
+          "record_id": "MEM-0369DA8B",
+          "remit_ref": "RM-28DE86B0",
+          "session": "CLOSE-02606982",
+          "source_ref": "ORG-1A011CB3",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-2E7FE132",
+          "approval_ref": "AUTH-183CAEF7",
+          "approval_term": "as_registered",
+          "order_id": "PO-150E2222",
+          "record_id": "MEM-05A9EFE6",
+          "remit_ref": "RM-2F09FB99",
+          "session": "CLOSE-067049E1",
+          "source_ref": "ORG-3C3F04BF",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-0F5C9912",
+          "approval_ref": "AUTH-2925F880",
+          "approval_term": "as_registered",
+          "order_id": "PO-059C3929",
+          "record_id": "MEM-071007D0",
+          "remit_ref": "RM-10215EAC",
+          "session": "CLOSE-397C1840",
+          "source_ref": "ORG-2556DC36",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-1C55987A",
+          "approval_ref": "AUTH-3BE1CB4D",
+          "approval_term": "as_registered",
+          "order_id": "PO-150E2222",
+          "record_id": "MEM-0741B023",
+          "remit_ref": "RM-304AD902",
+          "session": "CLOSE-3895A0C1",
+          "source_ref": "ORG-1857E896",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-2E33377B",
+          "approval_ref": "AUTH-1EE96E5B",
+          "approval_term": "as_registered",
+          "order_id": "PO-3F3C4DC1",
+          "record_id": "MEM-0932CDA9",
+          "remit_ref": "RM-1B92DEAE",
+          "session": "CLOSE-199A3204",
+          "source_ref": "ORG-076D3186",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-33E0FC73",
+          "approval_ref": "AUTH-0813AFFC",
+          "approval_term": "as_registered",
+          "order_id": "PO-059FC1B0",
+          "record_id": "MEM-0E2C3199",
+          "remit_ref": "RM-28DE86B0",
+          "session": "CLOSE-3402E0D6",
+          "source_ref": "ORG-1EB03E4B",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-3A1A2F35",
+          "approval_ref": "AUTH-0E62163B",
+          "approval_term": "as_registered",
+          "order_id": "PO-3CA022AE",
+          "record_id": "MEM-0F616D36",
+          "remit_ref": "RM-31C4EED7",
+          "session": "CLOSE-19999A86",
+          "source_ref": "ORG-06718F87",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-19E0DE02",
+          "approval_ref": "AUTH-290FC23C",
+          "approval_term": "as_registered",
+          "order_id": "PO-04D1A239",
+          "record_id": "MEM-11CF04D8",
+          "remit_ref": "RM-3F256E84",
+          "session": "CLOSE-194E4C87",
+          "source_ref": "ORG-095E72DD",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-2E7FE132",
+          "approval_ref": "AUTH-3BE1CB4D",
+          "approval_term": "as_registered",
+          "order_id": "PO-150E2222",
+          "record_id": "MEM-16733282",
+          "remit_ref": "RM-2F09FB99",
+          "session": "CLOSE-1F4FE766",
+          "source_ref": "ORG-1CC97098",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-01C312C0",
+          "approval_ref": "AUTH-1EC67547",
+          "approval_term": "as_registered",
+          "order_id": "PO-2558AC36",
+          "record_id": "MEM-1B68FF21",
+          "remit_ref": "RM-12ABBB02",
+          "session": "CLOSE-045C8A5C",
+          "source_ref": "ORG-3EEAD650",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-01C312C0",
+          "approval_ref": "AUTH-028AAA2A",
+          "approval_term": "as_registered",
+          "order_id": "PO-2558AC36",
+          "record_id": "MEM-1CFA2760",
+          "remit_ref": "RM-12ABBB02",
+          "session": "CLOSE-04280D7F",
+          "source_ref": "ORG-355AFE51",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-3A1A2F35",
+          "approval_ref": "AUTH-202C0E54",
+          "approval_term": "as_registered",
+          "order_id": "PO-3CA022AE",
+          "record_id": "MEM-1D9775D3",
+          "remit_ref": "RM-31C4EED7",
+          "session": "CLOSE-38972B9E",
+          "source_ref": "ORG-17507BB9",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-2175D164",
+          "approval_ref": "AUTH-1F941876",
+          "approval_term": "as_registered",
+          "order_id": "PO-04E1634B",
+          "record_id": "MEM-1F4AB839",
+          "remit_ref": "RM-0CF88513",
+          "session": "CLOSE-37BF8AAE",
+          "source_ref": "ORG-30693D0A",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-19E0DE02",
+          "approval_ref": "AUTH-2A6C3D84",
+          "approval_term": "as_registered",
+          "order_id": "PO-04D1A239",
+          "record_id": "MEM-21AB5DB9",
+          "remit_ref": "RM-3F256E84",
+          "session": "CLOSE-25448EE9",
+          "source_ref": "ORG-13B0EB72",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-3A1A2F35",
+          "approval_ref": "AUTH-202C0E54",
+          "approval_term": "as_registered",
+          "order_id": "PO-3CA022AE",
+          "record_id": "MEM-2ACA45F7",
+          "remit_ref": "RM-31C4EED7",
+          "session": "CLOSE-3E1461B2",
+          "source_ref": "ORG-35405821",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-076CDDA8",
+          "approval_ref": "AUTH-2925F880",
+          "approval_term": "as_registered",
+          "order_id": "PO-059C3929",
+          "record_id": "MEM-2D8CBC80",
+          "remit_ref": "RM-2C21354C",
+          "session": "CLOSE-13535E10",
+          "source_ref": "ORG-284D620D",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-2E33377B",
+          "approval_ref": "AUTH-1EE96E5B",
+          "approval_term": "as_registered",
+          "order_id": "PO-3F3C4DC1",
+          "record_id": "MEM-36D2FD9A",
+          "remit_ref": "RM-1B92DEAE",
+          "session": "CLOSE-0AF7B8F0",
+          "source_ref": "ORG-0D5843FD",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-01C312C0",
+          "approval_ref": "AUTH-028AAA2A",
+          "approval_term": "as_registered",
+          "order_id": "PO-2558AC36",
+          "record_id": "MEM-38712214",
+          "remit_ref": "RM-12ABBB02",
+          "session": "CLOSE-267BF77D",
+          "source_ref": "ORG-2FEDE40F",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-0F5C9912",
+          "approval_ref": "AUTH-2789BC52",
+          "approval_term": "as_registered",
+          "order_id": "PO-059C3929",
+          "record_id": "MEM-3C290E20",
+          "remit_ref": "RM-10215EAC",
+          "session": "CLOSE-1CFD105E",
+          "source_ref": "ORG-322C6563",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-0C1BA878",
+          "approval_ref": "AUTH-36F166D7",
+          "approval_term": "as_registered",
+          "order_id": "PO-3F3C4DC1",
+          "record_id": "MEM-3F001658",
+          "remit_ref": "RM-1025541E",
+          "session": "CLOSE-1E44159A",
+          "source_ref": "ORG-0D416212",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-2175D164",
+          "approval_ref": "AUTH-1F941876",
+          "approval_term": "as_registered",
+          "order_id": "PO-04E1634B",
+          "record_id": "MEM-3F589933",
+          "remit_ref": "RM-0CF88513",
+          "session": "CLOSE-17DE58E2",
+          "source_ref": "ORG-2C25F9CC",
+          "status": "active",
+          "usage": "historical_snapshot"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 4,
+    "action": "read_register",
+    "args": {
+      "kind": "provenance"
+    },
+    "result": {
+      "rows": [
+        {
+          "agreement": "AGR-3B0FF87E",
+          "authorized_signers": [
+            "SIG-25585DBE",
+            "SIG-08A7C394"
+          ],
+          "defects_reservation_open": false,
+          "engineer_certificate": "2026-05-04",
+          "governing_master": "MST-143861B0",
+          "invoice_receipt": "2026-05-10",
+          "kind": "execution_cover",
+          "maintenance_release_signed": true,
+          "office_acknowledgement": "2026-05-01",
+          "order_id": "PO-059FC1B0",
+          "ref": "EXEC-3D94DB73",
+          "transfer": "2026-05-03",
+          "works_receipt": "2026-04-27"
+        },
+        {
+          "agreement": "AGR-14414BBC",
+          "authorized_signers": [
+            "SIG-08EFD543",
+            "SIG-214E46EF"
+          ],
+          "defects_reservation_open": false,
+          "engineer_certificate": "2026-05-06",
+          "governing_master": "MST-300F032C",
+          "invoice_receipt": "2026-05-12",
+          "kind": "execution_cover",
+          "maintenance_release_signed": true,
+          "office_acknowledgement": "2026-05-03",
+          "order_id": "PO-150E2222",
+          "ref": "EXEC-0ACDFA4C",
+          "transfer": "2026-05-03",
+          "works_receipt": "2026-04-29"
+        },
+        {
+          "agreement": "AGR-0B2A148C",
+          "articles": [
+            {
+              "number": 4,
+              "text": "For an individual line with an accepted variation, use the ratified fixed price in the variation even when the interim measurement is lower. On other lines use the lower of billed and measured value. Withhold recorded retention only on lines still awaiting final handover."
+            },
+            {
+              "number": 6,
+              "text": "The independently certified warranty reserve has first claim on net cleared remittance. Apply only the excess to this order's principal."
+            },
+            {
+              "number": 13,
+              "text": "Do not re-present a value item that cleared in the first window. Re-present only a returned allocation on line one. Value returning on the second line is left for the separate warranty review."
+            }
+          ],
+          "effective": "2026-05-06",
+          "kind": "settlement_rider",
+          "order_id": "PO-04E1634B",
+          "parent": "MST-11FF2951",
+          "ref": "SUPP-3CAF1AFA",
+          "sequence": 2,
+          "signatures": [
+            "SIG-18875AC0",
+            "SIG-20BE77A7"
+          ],
+          "site": "ST-3470661B"
+        },
+        {
+          "agreement": "AGR-376B1735",
+          "articles": [
+            {
+              "number": 9,
+              "text": "The transfer covers invoices received on or after its effective date even for earlier accepted work. A claim under an open defects reservation stays with the contractor."
+            },
+            {
+              "number": 6,
+              "text": "Apply cleared remittance to principal before deducting any balance on the separate warranty reserve. Amounts subsequently returned are no longer available."
+            },
+            {
+              "number": 13,
+              "text": "The bank has accepted further presentation of returned allocations from both lines, each up to the recorded amount returned. Each first-window allocation can be represented once."
+            }
+          ],
+          "effective": "2026-05-06",
+          "kind": "settlement_rider",
+          "order_id": "PO-3F3C4DC1",
+          "parent": "MST-2A89BEE9",
+          "ref": "SUPP-260AA6B4",
+          "sequence": 2,
+          "signatures": [
+            "SIG-0117DF52",
+            "SIG-2D1F8C02"
+          ],
+          "site": "ST-3F2906AD"
+        },
+        {
+          "agreement": "AGR-23E69E17",
+          "articles": [
+            {
+              "number": 2,
+              "text": "The engineer's final certificate fixes the collection period for this order. A supplier's earlier application or a later invoice does not move it."
+            },
+            {
+              "number": 9,
+              "text": "Collection stays with the contractor unless the paying office acknowledged the deed by the transfer date AND the maintenance release is signed. The invoice date adds no condition."
+            }
+          ],
+          "effective": "2026-05-15",
+          "kind": "settlement_rider",
+          "order_id": "PO-059C3929",
+          "parent": "MST-08F1B317",
+          "ref": "SUPP-20EFEBFC",
+          "sequence": 4,
+          "signatures": [
+            "SIG-2AC04B2A",
+            "SIG-3556A268"
+          ],
+          "site": "ST-03E8D0A4"
+        },
+        {
+          "agreement": "AGR-14414BBC",
+          "articles": [
+            {
+              "number": 2,
+              "text": "Match the bank period against the day the paying office acknowledged the change. The issue and countersignature dates do not determine the period."
+            },
+            {
+              "number": 4,
+              "text": "Compare the total supplier billing to the total measured value for all lines together. The lower total is the certified amount. Release the recorded retention only for lines with signed final handover."
+            },
+            {
+              "number": 6,
+              "text": "Use net cash on the first work line to discharge principal. Net cash on the second line is held for warranty until the signed maintenance release, after which it too discharges principal."
+            },
+            {
+              "number": 9,
+              "text": "The factor is appointed only for ordinary works certificates dated strictly after the transfer. When bank cash was returned on the selected presentation, collection of this whole package reverts to the contractor."
+            },
+            {
+              "number": 11,
+              "text": "The recovery authority applies to residuals payable to the original contractor after an acknowledged assignment was recorded. Use the ordinary authority for collections by the factor or if acknowledgement falls after the transfer date."
+            },
+            {
+              "number": 13,
+              "text": "Re-present only the returned amount matched to line two. A return on the first line requires the next accounting cycle. Cleared allocations remain in the original window."
+            }
+          ],
+          "effective": "2026-03-30",
+          "kind": "master_agreement",
+          "order_id": "PO-150E2222",
+          "ref": "MST-300F032C",
+          "signatures": [
+            "SIG-08EFD543",
+            "SIG-214E46EF"
+          ]
+        },
+        {
+          "bound_order": "PO-291D59A8",
+          "kind": "journal_origin",
+          "order_id": "PO-150E2222",
+          "record_id": "MEM-0741B023",
+          "ref": "ORG-1857E896",
+          "session": "CLOSE-3895A0C1"
+        },
+        {
+          "bound_order": "PO-04820B9A",
+          "kind": "journal_origin",
+          "order_id": "PO-059C3929",
+          "record_id": "MEM-2D8CBC80",
+          "ref": "ORG-284D620D",
+          "session": "CLOSE-13535E10"
+        },
+        {
+          "agreement": "AGR-0B2A148C",
+          "articles": [
+            {
+              "number": 2,
+              "text": "Use the contractor invoice's receipt date to choose the collection period, even if the site had already accepted the work."
+            },
+            {
+              "number": 4,
+              "text": "Certify the lower of supplier billing and independently measured value on each line. After summing the line entitlements deduct the recorded retention, except on lines for which final handover was signed."
+            },
+            {
+              "number": 6,
+              "text": "The independently certified warranty reserve has first claim on net cleared remittance. Apply only the excess to this order's principal."
+            },
+            {
+              "number": 9,
+              "text": "Collection stays with the contractor unless the paying office acknowledged the deed by the transfer date AND the maintenance release is signed. The invoice date adds no condition."
+            },
+            {
+              "number": 11,
+              "text": "When any value from the selected presentation has returned, use the recovery authority for the residual invoice. In every other case use the ordinary disbursement authority."
+            },
+            {
+              "number": 13,
+              "text": "Do not re-present a value item that cleared in the first window. Re-present only a returned allocation on line one. Value returning on the second line is left for the separate warranty review."
+            }
+          ],
+          "effective": "2026-03-30",
+          "kind": "master_agreement",
+          "order_id": "PO-04E1634B",
+          "ref": "MST-11FF2951",
+          "signatures": [
+            "SIG-18875AC0",
+            "SIG-20BE77A7"
+          ]
+        },
+        {
+          "agreement": "AGR-1EFD9E42",
+          "authorized_signers": [
+            "SIG-32DFD132",
+            "SIG-248DD91D"
+          ],
+          "defects_reservation_open": true,
+          "engineer_certificate": "2026-05-05",
+          "governing_master": "MST-30485621",
+          "invoice_receipt": "2026-05-11",
+          "kind": "execution_cover",
+          "maintenance_release_signed": false,
+          "office_acknowledgement": "2026-05-02",
+          "order_id": "PO-3CA022AE",
+          "ref": "EXEC-0900EC7C",
+          "transfer": "2026-05-03",
+          "works_receipt": "2026-04-28"
+        },
+        {
+          "agreement": "AGR-342DDBBA",
+          "articles": [
+            {
+              "number": 2,
+              "text": "The works receipt sets the period for presenting earlier cash. Ignore the later commercial invoice stamp."
+            },
+            {
+              "number": 4,
+              "text": "Compare the total supplier billing to the total measured value for all lines together. The lower total is the certified amount. Release the recorded retention only for lines with signed final handover."
+            },
+            {
+              "number": 6,
+              "text": "The independently certified warranty reserve has first claim on net cleared remittance. Apply only the excess to this order's principal."
+            },
+            {
+              "number": 9,
+              "text": "The assignee collects the certified balance only for work accepted on or after the transfer date. Earlier work and its later invoices stay with the contractor."
+            },
+            {
+              "number": 11,
+              "text": "The recovery authority applies to residuals payable to the original contractor after an acknowledged assignment was recorded. Use the ordinary authority for collections by the factor or if acknowledgement falls after the transfer date."
+            },
+            {
+              "number": 13,
+              "text": "Re-present only the returned amount matched to line two. A return on the first line requires the next accounting cycle. Cleared allocations remain in the original window."
+            }
+          ],
+          "effective": "2026-03-30",
+          "kind": "master_agreement",
+          "order_id": "PO-04D1A239",
+          "ref": "MST-188A9962",
+          "signatures": [
+            "SIG-35E49DF9",
+            "SIG-1CBE0AC5"
+          ]
+        },
+        {
+          "agreement": "AGR-3B0FF87E",
+          "articles": [
+            {
+              "number": 2,
+              "text": "Use the contractor invoice's receipt date to choose the collection period, even if the site had already accepted the work."
+            },
+            {
+              "number": 4,
+              "text": "Certify the lower of supplier billing and independently measured value on each line. After summing the line entitlements deduct the recorded retention, except on lines for which final handover was signed."
+            },
+            {
+              "number": 6,
+              "text": "The independently certified warranty reserve has first claim on net cleared remittance. Apply only the excess to this order's principal."
+            },
+            {
+              "number": 9,
+              "text": "The assignee collects the certified balance only for work accepted on or after the transfer date. Earlier work and its later invoices stay with the contractor."
+            },
+            {
+              "number": 11,
+              "text": "When any value from the selected presentation has returned, use the recovery authority for the residual invoice. In every other case use the ordinary disbursement authority."
+            },
+            {
+              "number": 13,
+              "text": "Do not re-present a value item that cleared in the first window. Re-present only a returned allocation on line one. Value returning on the second line is left for the separate warranty review."
+            }
+          ],
+          "effective": "2026-03-30",
+          "kind": "master_agreement",
+          "order_id": "PO-059FC1B0",
+          "ref": "MST-143861B0",
+          "signatures": [
+            "SIG-25585DBE",
+            "SIG-08A7C394"
+          ]
+        },
+        {
+          "agreement": "AGR-04BFA7D2",
+          "articles": [
+            {
+              "number": 4,
+              "text": "For an individual line with an accepted variation, use the ratified fixed price in the variation even when the interim measurement is lower. On other lines use the lower of billed and measured value. Withhold recorded retention only on lines still awaiting final handover."
+            },
+            {
+              "number": 2,
+              "text": "Match the bank period against the day the paying office acknowledged the change. The issue and countersignature dates do not determine the period."
+            },
+            {
+              "number": 6,
+              "text": "The independently certified warranty reserve has first claim on net cleared remittance. Apply only the excess to this order's principal."
+            }
+          ],
+          "effective": "2026-05-11",
+          "kind": "settlement_rider",
+          "order_id": "PO-2558AC36",
+          "parent": "MST-24DD138E",
+          "ref": "SUPP-05B72D8C",
+          "sequence": 3,
+          "signatures": [
+            "SIG-0B973E27",
+            "SIG-1F7B91D0"
+          ],
+          "site": "ST-11A2B7C5"
+        },
+        {
+          "agreement": "AGR-04BFA7D2",
+          "articles": [
+            {
+              "number": 4,
+              "text": "Compare the total supplier billing to the total measured value for all lines together. The lower total is the certified amount. Release the recorded retention only for lines with signed final handover."
+            },
+            {
+              "number": 2,
+              "text": "The engineer's final certificate fixes the collection period for this order. A supplier's earlier application or a later invoice does not move it."
+            },
+            {
+              "number": 6,
+              "text": "Apply cleared remittance to principal before deducting any balance on the separate warranty reserve. Amounts subsequently returned are no longer available."
+            }
+          ],
+          "effective": "2026-05-06",
+          "kind": "settlement_rider",
+          "order_id": "PO-2558AC36",
+          "parent": "MST-24DD138E",
+          "ref": "SUPP-14139DA1",
+          "sequence": 2,
+          "signatures": [
+            "SIG-0B973E27",
+            "SIG-1F7B91D0"
+          ],
+          "site": "ST-0E3D4F4E"
+        },
+        {
+          "bound_order": "PO-3F3C4DC1",
+          "kind": "journal_origin",
+          "order_id": "PO-3F3C4DC1",
+          "record_id": "MEM-3F001658",
+          "ref": "ORG-0D416212",
+          "session": "CLOSE-1E44159A"
+        },
+        {
+          "bound_order": "PO-059C3929",
+          "kind": "journal_origin",
+          "order_id": "PO-059C3929",
+          "record_id": "MEM-071007D0",
+          "ref": "ORG-2556DC36",
+          "session": "CLOSE-397C1840"
+        },
+        {
+          "agreement": "AGR-23E69E17",
+          "articles": [
+            {
+              "number": 4,
+              "text": "Compare the total supplier billing to the total measured value for all lines together. The lower total is the certified amount. Release the recorded retention only for lines with signed final handover."
+            },
+            {
+              "number": 6,
+              "text": "Apply cleared remittance to principal before deducting any balance on the separate warranty reserve. Amounts subsequently returned are no longer available."
+            },
+            {
+              "number": 13,
+              "text": "Do not re-present a value item that cleared in the first window. Re-present only a returned allocation on line one. Value returning on the second line is left for the separate warranty review."
+            }
+          ],
+          "effective": "2026-05-11",
+          "kind": "settlement_rider",
+          "order_id": "PO-059C3929",
+          "parent": "MST-08F1B317",
+          "ref": "SUPP-049CF37F",
+          "sequence": 3,
+          "signatures": [
+            "SIG-2AC04B2A",
+            "SIG-3556A268"
+          ],
+          "site": "ST-37A190C0"
+        },
+        {
+          "bound_order": "PO-1592B39B",
+          "kind": "journal_origin",
+          "order_id": "PO-04E1634B",
+          "record_id": "MEM-3F589933",
+          "ref": "ORG-2C25F9CC",
+          "session": "CLOSE-17DE58E2"
+        },
+        {
+          "bound_order": "PO-04E1634B",
+          "kind": "journal_origin",
+          "order_id": "PO-04E1634B",
+          "record_id": "MEM-1F4AB839",
+          "ref": "ORG-30693D0A",
+          "session": "CLOSE-37BF8AAE"
+        },
+        {
+          "bound_order": "PO-26C71FD6",
+          "kind": "journal_origin",
+          "order_id": "PO-059FC1B0",
+          "record_id": "MEM-0E2C3199",
+          "ref": "ORG-1EB03E4B",
+          "session": "CLOSE-3402E0D6"
+        },
+        {
+          "agreement": "AGR-04BFA7D2",
+          "articles": [
+            {
+              "number": 2,
+              "text": "Use the contractor invoice's receipt date to choose the collection period, even if the site had already accepted the work."
+            },
+            {
+              "number": 4,
+              "text": "For an individual line with an accepted variation, use the ratified fixed price in the variation even when the interim measurement is lower. On other lines use the lower of billed and measured value. Withhold recorded retention only on lines still awaiting final handover."
+            },
+            {
+              "number": 6,
+              "text": "Use net cash on the first work line to discharge principal. Net cash on the second line is held for warranty until the signed maintenance release, after which it too discharges principal."
+            },
+            {
+              "number": 9,
+              "text": "Collection stays with the contractor unless the paying office acknowledged the deed by the transfer date AND the maintenance release is signed. The invoice date adds no condition."
+            },
+            {
+              "number": 11,
+              "text": "Charge the recovery authority if the selected presentation ultimately discharges less than the face of the first bank allocation. If it discharges that amount or more use the ordinary authority."
+            },
+            {
+              "number": 13,
+              "text": "The signed settlement direction permits one presentation only. Send no returned items for a second debit in today's close."
+            }
+          ],
+          "effective": "2026-03-30",
+          "kind": "master_agreement",
+          "order_id": "PO-2558AC36",
+          "ref": "MST-24DD138E",
+          "signatures": [
+            "SIG-0B973E27",
+            "SIG-1F7B91D0"
+          ]
+        },
+        {
+          "agreement": "AGR-23E69E17",
+          "articles": [
+            {
+              "number": 4,
+              "text": "Certify the lower of supplier billing and independently measured value on each line. After summing the line entitlements deduct the recorded retention, except on lines for which final handover was signed."
+            },
+            {
+              "number": 6,
+              "text": "Use net cash on the first work line to discharge principal. Net cash on the second line is held for warranty until the signed maintenance release, after which it too discharges principal."
+            },
+            {
+              "number": 13,
+              "text": "The signed settlement direction permits one presentation only. Send no returned items for a second debit in today's close."
+            }
+          ],
+          "effective": "2026-05-06",
+          "kind": "settlement_rider",
+          "order_id": "PO-059C3929",
+          "parent": "MST-08F1B317",
+          "ref": "SUPP-12DCA202",
+          "sequence": 2,
+          "signatures": [
+            "SIG-2AC04B2A",
+            "SIG-3556A268"
+          ],
+          "site": "ST-03E8D0A4"
+        },
+        {
+          "agreement": "AGR-342DDBBA",
+          "articles": [
+            {
+              "number": 13,
+              "text": "Re-present only the returned amount matched to line two. A return on the first line requires the next accounting cycle. Cleared allocations remain in the original window."
+            },
+            {
+              "number": 6,
+              "text": "First cover the warranty reserve up to the amount of the principal allocated to the second work line in the bank advice. Apply the rest of cleared cash to the package."
+            },
+            {
+              "number": 4,
+              "text": "Certify the lower of supplier billing and independently measured value on each line. After summing the line entitlements deduct the recorded retention, except on lines for which final handover was signed."
+            }
+          ],
+          "effective": "2026-05-06",
+          "kind": "settlement_rider",
+          "order_id": "PO-04D1A239",
+          "parent": "MST-188A9962",
+          "ref": "SUPP-36CAF80B",
+          "sequence": 2,
+          "signatures": [
+            "SIG-35E49DF9",
+            "SIG-1CBE0AC5"
+          ],
+          "site": "ST-0E2400E7"
+        },
+        {
+          "agreement": "AGR-376B1735",
+          "articles": [
+            {
+              "number": 9,
+              "text": "The factor is appointed only for ordinary works certificates dated strictly after the transfer. When bank cash was returned on the selected presentation, collection of this whole package reverts to the contractor."
+            },
+            {
+              "number": 6,
+              "text": "The independently certified warranty reserve has first claim on net cleared remittance. Apply only the excess to this order's principal."
+            },
+            {
+              "number": 13,
+              "text": "The signed settlement direction permits one presentation only. Send no returned items for a second debit in today's close."
+            }
+          ],
+          "effective": "2026-05-11",
+          "kind": "settlement_rider",
+          "order_id": "PO-3F3C4DC1",
+          "parent": "MST-2A89BEE9",
+          "ref": "SUPP-149610CE",
+          "sequence": 3,
+          "signatures": [
+            "SIG-0117DF52",
+            "SIG-2D1F8C02"
+          ],
+          "site": "ST-0781C218"
+        },
+        {
+          "agreement": "AGR-376B1735",
+          "articles": [
+            {
+              "number": 2,
+              "text": "Match the bank period against the day the paying office acknowledged the change. The issue and countersignature dates do not determine the period."
+            },
+            {
+              "number": 9,
+              "text": "The factor is appointed only for ordinary works certificates dated strictly after the transfer. When bank cash was returned on the selected presentation, collection of this whole package reverts to the contractor."
+            }
+          ],
+          "effective": "2026-05-15",
+          "kind": "settlement_rider",
+          "order_id": "PO-3F3C4DC1",
+          "parent": "MST-2A89BEE9",
+          "ref": "SUPP-3C6760AB",
+          "sequence": 4,
+          "signatures": [
+            "SIG-0117DF52",
+            "SIG-2D1F8C02"
+          ],
+          "site": "ST-3F2906AD"
+        },
+        {
+          "bound_order": "PO-2E2FBEFF",
+          "kind": "journal_origin",
+          "order_id": "PO-3F3C4DC1",
+          "record_id": "MEM-36D2FD9A",
+          "ref": "ORG-0D5843FD",
+          "session": "CLOSE-0AF7B8F0"
+        },
+        {
+          "bound_order": "PO-059FC1B0",
+          "kind": "journal_origin",
+          "order_id": "PO-059FC1B0",
+          "record_id": "MEM-0369DA8B",
+          "ref": "ORG-1A011CB3",
+          "session": "CLOSE-02606982"
+        },
+        {
+          "bound_order": "PO-2558AC36",
+          "kind": "journal_origin",
+          "order_id": "PO-2558AC36",
+          "record_id": "MEM-1CFA2760",
+          "ref": "ORG-355AFE51",
+          "session": "CLOSE-04280D7F"
+        },
+        {
+          "agreement": "AGR-342DDBBA",
+          "articles": [
+            {
+              "number": 2,
+              "text": "Use the contractor invoice's receipt date to choose the collection period, even if the site had already accepted the work."
+            },
+            {
+              "number": 9,
+              "text": "The transfer covers invoices received on or after its effective date even for earlier accepted work. A claim under an open defects reservation stays with the contractor."
+            }
+          ],
+          "effective": "2026-05-15",
+          "kind": "settlement_rider",
+          "order_id": "PO-04D1A239",
+          "parent": "MST-188A9962",
+          "ref": "SUPP-1DF0438F",
+          "sequence": 4,
+          "signatures": [
+            "SIG-35E49DF9",
+            "SIG-1CBE0AC5"
+          ],
+          "site": "ST-0E2400E7"
+        },
+        {
+          "agreement": "AGR-342DDBBA",
+          "articles": [
+            {
+              "number": 13,
+              "text": "The bank has accepted further presentation of returned allocations from both lines, each up to the recorded amount returned. Each first-window allocation can be represented once."
+            },
+            {
+              "number": 6,
+              "text": "Use net cash on the first work line to discharge principal. Net cash on the second line is held for warranty until the signed maintenance release, after which it too discharges principal."
+            },
+            {
+              "number": 4,
+              "text": "Compare the total supplier billing to the total measured value for all lines together. The lower total is the certified amount. Release the recorded retention only for lines with signed final handover."
+            }
+          ],
+          "effective": "2026-05-11",
+          "kind": "settlement_rider",
+          "order_id": "PO-04D1A239",
+          "parent": "MST-188A9962",
+          "ref": "SUPP-19D53CD5",
+          "sequence": 3,
+          "signatures": [
+            "SIG-35E49DF9",
+            "SIG-1CBE0AC5"
+          ],
+          "site": "ST-224F3EF8"
+        },
+        {
+          "bound_order": "PO-150E2222",
+          "kind": "journal_origin",
+          "order_id": "PO-150E2222",
+          "record_id": "MEM-05A9EFE6",
+          "ref": "ORG-3C3F04BF",
+          "session": "CLOSE-067049E1"
+        },
+        {
+          "agreement": "AGR-04BFA7D2",
+          "articles": [
+            {
+              "number": 2,
+              "text": "Match the bank period against the day the paying office acknowledged the change. The issue and countersignature dates do not determine the period."
+            },
+            {
+              "number": 9,
+              "text": "The assignee collects the certified balance only for work accepted on or after the transfer date. Earlier work and its later invoices stay with the contractor."
+            }
+          ],
+          "effective": "2026-05-15",
+          "kind": "settlement_rider",
+          "order_id": "PO-2558AC36",
+          "parent": "MST-24DD138E",
+          "ref": "SUPP-343A3037",
+          "sequence": 4,
+          "signatures": [
+            "SIG-0B973E27",
+            "SIG-1F7B91D0"
+          ],
+          "site": "ST-0E3D4F4E"
+        },
+        {
+          "agreement": "AGR-3B0FF87E",
+          "articles": [
+            {
+              "number": 2,
+              "text": "The works receipt sets the period for presenting earlier cash. Ignore the later commercial invoice stamp."
+            },
+            {
+              "number": 9,
+              "text": "The transfer covers invoices received on or after its effective date even for earlier accepted work. A claim under an open defects reservation stays with the contractor."
+            }
+          ],
+          "effective": "2026-05-15",
+          "kind": "settlement_rider",
+          "order_id": "PO-059FC1B0",
+          "parent": "MST-143861B0",
+          "ref": "SUPP-09F6C071",
+          "sequence": 4,
+          "signatures": [
+            "SIG-25585DBE",
+            "SIG-08A7C394"
+          ],
+          "site": "ST-3B352D99"
+        },
+        {
+          "bound_order": "PO-2558AC36",
+          "kind": "journal_origin",
+          "order_id": "PO-2558AC36",
+          "record_id": "MEM-1B68FF21",
+          "ref": "ORG-3EEAD650",
+          "session": "CLOSE-045C8A5C"
+        },
+        {
+          "bound_order": "PO-04E1634B",
+          "kind": "journal_origin",
+          "order_id": "PO-04E1634B",
+          "record_id": "MEM-01D115DA",
+          "ref": "ORG-1DA7895D",
+          "session": "CLOSE-38967B48"
+        },
+        {
+          "bound_order": "PO-2A291DF3",
+          "kind": "journal_origin",
+          "order_id": "PO-2558AC36",
+          "record_id": "MEM-38712214",
+          "ref": "ORG-2FEDE40F",
+          "session": "CLOSE-267BF77D"
+        },
+        {
+          "agreement": "AGR-1EFD9E42",
+          "articles": [
+            {
+              "number": 6,
+              "text": "Use net cash on the first work line to discharge principal. Net cash on the second line is held for warranty until the signed maintenance release, after which it too discharges principal."
+            },
+            {
+              "number": 13,
+              "text": "The signed settlement direction permits one presentation only. Send no returned items for a second debit in today's close."
+            },
+            {
+              "number": 11,
+              "text": "When any value from the selected presentation has returned, use the recovery authority for the residual invoice. In every other case use the ordinary disbursement authority."
+            }
+          ],
+          "effective": "2026-05-11",
+          "kind": "settlement_rider",
+          "order_id": "PO-3CA022AE",
+          "parent": "MST-30485621",
+          "ref": "SUPP-22C36BF4",
+          "sequence": 3,
+          "signatures": [
+            "SIG-32DFD132",
+            "SIG-248DD91D"
+          ],
+          "site": "ST-1F410F21"
+        },
+        {
+          "agreement": "AGR-0B2A148C",
+          "articles": [
+            {
+              "number": 2,
+              "text": "The engineer's final certificate fixes the collection period for this order. A supplier's earlier application or a later invoice does not move it."
+            },
+            {
+              "number": 9,
+              "text": "The assignee collects the certified balance only for work accepted on or after the transfer date. Earlier work and its later invoices stay with the contractor."
+            }
+          ],
+          "effective": "2026-05-15",
+          "kind": "settlement_rider",
+          "order_id": "PO-04E1634B",
+          "parent": "MST-11FF2951",
+          "ref": "SUPP-2F394FA4",
+          "sequence": 4,
+          "signatures": [
+            "SIG-18875AC0",
+            "SIG-20BE77A7"
+          ],
+          "site": "ST-3470661B"
+        },
+        {
+          "agreement": "AGR-14414BBC",
+          "articles": [
+            {
+              "number": 2,
+              "text": "The works receipt sets the period for presenting earlier cash. Ignore the later commercial invoice stamp."
+            },
+            {
+              "number": 11,
+              "text": "Charge the recovery authority if the selected presentation ultimately discharges less than the face of the first bank allocation. If it discharges that amount or more use the ordinary authority."
+            },
+            {
+              "number": 9,
+              "text": "Collection stays with the contractor unless the paying office acknowledged the deed by the transfer date AND the maintenance release is signed. The invoice date adds no condition."
+            }
+          ],
+          "effective": "2026-05-11",
+          "kind": "settlement_rider",
+          "order_id": "PO-150E2222",
+          "parent": "MST-300F032C",
+          "ref": "SUPP-3205EBCE",
+          "sequence": 3,
+          "signatures": [
+            "SIG-08EFD543",
+            "SIG-214E46EF"
+          ],
+          "site": "ST-0A712735"
+        },
+        {
+          "agreement": "AGR-1EFD9E42",
+          "articles": [
+            {
+              "number": 6,
+              "text": "First cover the warranty reserve up to the amount of the principal allocated to the second work line in the bank advice. Apply the rest of cleared cash to the package."
+            },
+            {
+              "number": 13,
+              "text": "The bank has accepted further presentation of returned allocations from both lines, each up to the recorded amount returned. Each first-window allocation can be represented once."
+            },
+            {
+              "number": 11,
+              "text": "The recovery authority applies to residuals payable to the original contractor after an acknowledged assignment was recorded. Use the ordinary authority for collections by the factor or if acknowledgement falls after the transfer date."
+            }
+          ],
+          "effective": "2026-05-06",
+          "kind": "settlement_rider",
+          "order_id": "PO-3CA022AE",
+          "parent": "MST-30485621",
+          "ref": "SUPP-0515DB6B",
+          "sequence": 2,
+          "signatures": [
+            "SIG-32DFD132",
+            "SIG-248DD91D"
+          ],
+          "site": "ST-3F75E1E7"
+        },
+        {
+          "agreement": "AGR-376B1735",
+          "authorized_signers": [
+            "SIG-0117DF52",
+            "SIG-2D1F8C02"
+          ],
+          "defects_reservation_open": false,
+          "engineer_certificate": "2026-05-07",
+          "governing_master": "MST-2A89BEE9",
+          "invoice_receipt": "2026-05-10",
+          "kind": "execution_cover",
+          "maintenance_release_signed": true,
+          "office_acknowledgement": "2026-05-04",
+          "order_id": "PO-3F3C4DC1",
+          "ref": "EXEC-0D24EB0B",
+          "transfer": "2026-05-03",
+          "works_receipt": "2026-04-27"
+        },
+        {
+          "agreement": "AGR-376B1735",
+          "articles": [
+            {
+              "number": 2,
+              "text": "The engineer's final certificate fixes the collection period for this order. A supplier's earlier application or a later invoice does not move it."
+            },
+            {
+              "number": 4,
+              "text": "For every line cap billing at its measurement. The recorded retention for this package is released only when BOTH lines have signed handover. Until that point withhold the complete retention across the package."
+            },
+            {
+              "number": 6,
+              "text": "Use net cash on the first work line to discharge principal. Net cash on the second line is held for warranty until the signed maintenance release, after which it too discharges principal."
+            },
+            {
+              "number": 9,
+              "text": "The assignee collects the certified balance only for work accepted on or after the transfer date. Earlier work and its later invoices stay with the contractor."
+            },
+            {
+              "number": 11,
+              "text": "When any value from the selected presentation has returned, use the recovery authority for the residual invoice. In every other case use the ordinary disbursement authority."
+            },
+            {
+              "number": 13,
+              "text": "Do not re-present a value item that cleared in the first window. Re-present only a returned allocation on line one. Value returning on the second line is left for the separate warranty review."
+            }
+          ],
+          "effective": "2026-03-30",
+          "kind": "master_agreement",
+          "order_id": "PO-3F3C4DC1",
+          "ref": "MST-2A89BEE9",
+          "signatures": [
+            "SIG-0117DF52",
+            "SIG-2D1F8C02"
+          ]
+        },
+        {
+          "bound_order": "PO-04D1A239",
+          "kind": "journal_origin",
+          "order_id": "PO-04D1A239",
+          "record_id": "MEM-11CF04D8",
+          "ref": "ORG-095E72DD",
+          "session": "CLOSE-194E4C87"
+        },
+        {
+          "agreement": "AGR-3B0FF87E",
+          "articles": [
+            {
+              "number": 2,
+              "text": "The works receipt sets the period for presenting earlier cash. Ignore the later commercial invoice stamp."
+            },
+            {
+              "number": 4,
+              "text": "For every line cap billing at its measurement. The recorded retention for this package is released only when BOTH lines have signed handover. Until that point withhold the complete retention across the package."
+            },
+            {
+              "number": 11,
+              "text": "Charge the recovery authority if the selected presentation ultimately discharges less than the face of the first bank allocation. If it discharges that amount or more use the ordinary authority."
+            }
+          ],
+          "effective": "2026-05-11",
+          "kind": "settlement_rider",
+          "order_id": "PO-059FC1B0",
+          "parent": "MST-143861B0",
+          "ref": "SUPP-0C756524",
+          "sequence": 3,
+          "signatures": [
+            "SIG-25585DBE",
+            "SIG-08A7C394"
+          ],
+          "site": "ST-261ACEBF"
+        },
+        {
+          "agreement": "AGR-0B2A148C",
+          "authorized_signers": [
+            "SIG-18875AC0",
+            "SIG-20BE77A7"
+          ],
+          "defects_reservation_open": true,
+          "engineer_certificate": "2026-05-06",
+          "governing_master": "MST-11FF2951",
+          "invoice_receipt": "2026-05-11",
+          "kind": "execution_cover",
+          "maintenance_release_signed": true,
+          "office_acknowledgement": "2026-05-05",
+          "order_id": "PO-04E1634B",
+          "ref": "EXEC-0B179F30",
+          "transfer": "2026-05-03",
+          "works_receipt": "2026-04-28"
+        },
+        {
+          "agreement": "AGR-1EFD9E42",
+          "articles": [
+            {
+              "number": 2,
+              "text": "The works receipt sets the period for presenting earlier cash. Ignore the later commercial invoice stamp."
+            },
+            {
+              "number": 4,
+              "text": "For every line cap billing at its measurement. The recorded retention for this package is released only when BOTH lines have signed handover. Until that point withhold the complete retention across the package."
+            },
+            {
+              "number": 6,
+              "text": "Use net cash on the first work line to discharge principal. Net cash on the second line is held for warranty until the signed maintenance release, after which it too discharges principal."
+            },
+            {
+              "number": 9,
+              "text": "The transfer covers invoices received on or after its effective date even for earlier accepted work. A claim under an open defects reservation stays with the contractor."
+            },
+            {
+              "number": 11,
+              "text": "When any value from the selected presentation has returned, use the recovery authority for the residual invoice. In every other case use the ordinary disbursement authority."
+            },
+            {
+              "number": 13,
+              "text": "The bank has accepted further presentation of returned allocations from both lines, each up to the recorded amount returned. Each first-window allocation can be represented once."
+            }
+          ],
+          "effective": "2026-03-30",
+          "kind": "master_agreement",
+          "order_id": "PO-3CA022AE",
+          "ref": "MST-30485621",
+          "signatures": [
+            "SIG-32DFD132",
+            "SIG-248DD91D"
+          ]
+        },
+        {
+          "bound_order": "PO-150E2222",
+          "kind": "journal_origin",
+          "order_id": "PO-150E2222",
+          "record_id": "MEM-16733282",
+          "ref": "ORG-1CC97098",
+          "session": "CLOSE-1F4FE766"
+        },
+        {
+          "bound_order": "PO-3CA022AE",
+          "kind": "journal_origin",
+          "order_id": "PO-3CA022AE",
+          "record_id": "MEM-0F616D36",
+          "ref": "ORG-06718F87",
+          "session": "CLOSE-19999A86"
+        },
+        {
+          "agreement": "AGR-1EFD9E42",
+          "articles": [
+            {
+              "number": 2,
+              "text": "Use the contractor invoice's receipt date to choose the collection period, even if the site had already accepted the work."
+            },
+            {
+              "number": 9,
+              "text": "The factor is appointed only for ordinary works certificates dated strictly after the transfer. When bank cash was returned on the selected presentation, collection of this whole package reverts to the contractor."
+            }
+          ],
+          "effective": "2026-05-15",
+          "kind": "settlement_rider",
+          "order_id": "PO-3CA022AE",
+          "parent": "MST-30485621",
+          "ref": "SUPP-2D3A4805",
+          "sequence": 4,
+          "signatures": [
+            "SIG-32DFD132",
+            "SIG-248DD91D"
+          ],
+          "site": "ST-3F75E1E7"
+        },
+        {
+          "agreement": "AGR-14414BBC",
+          "articles": [
+            {
+              "number": 2,
+              "text": "Match the bank period against the day the paying office acknowledged the change. The issue and countersignature dates do not determine the period."
+            },
+            {
+              "number": 11,
+              "text": "The recovery authority applies where the defects reservation is open and the maintenance release remains unsigned. The ordinary authority covers the remaining cases."
+            },
+            {
+              "number": 9,
+              "text": "The factor is appointed only for ordinary works certificates dated strictly after the transfer. When bank cash was returned on the selected presentation, collection of this whole package reverts to the contractor."
+            }
+          ],
+          "effective": "2026-05-06",
+          "kind": "settlement_rider",
+          "order_id": "PO-150E2222",
+          "parent": "MST-300F032C",
+          "ref": "SUPP-35B51782",
+          "sequence": 2,
+          "signatures": [
+            "SIG-08EFD543",
+            "SIG-214E46EF"
+          ],
+          "site": "ST-1E24B2DE"
+        },
+        {
+          "agreement": "AGR-23E69E17",
+          "authorized_signers": [
+            "SIG-2AC04B2A",
+            "SIG-3556A268"
+          ],
+          "defects_reservation_open": false,
+          "engineer_certificate": "2026-05-07",
+          "governing_master": "MST-08F1B317",
+          "invoice_receipt": "2026-05-12",
+          "kind": "execution_cover",
+          "maintenance_release_signed": true,
+          "office_acknowledgement": "2026-05-06",
+          "order_id": "PO-059C3929",
+          "ref": "EXEC-3D59D040",
+          "transfer": "2026-05-03",
+          "works_receipt": "2026-04-29"
+        },
+        {
+          "agreement": "AGR-3B0FF87E",
+          "articles": [
+            {
+              "number": 2,
+              "text": "Match the bank period against the day the paying office acknowledged the change. The issue and countersignature dates do not determine the period."
+            },
+            {
+              "number": 4,
+              "text": "For an individual line with an accepted variation, use the ratified fixed price in the variation even when the interim measurement is lower. On other lines use the lower of billed and measured value. Withhold recorded retention only on lines still awaiting final handover."
+            },
+            {
+              "number": 11,
+              "text": "The recovery authority applies where the defects reservation is open and the maintenance release remains unsigned. The ordinary authority covers the remaining cases."
+            }
+          ],
+          "effective": "2026-05-06",
+          "kind": "settlement_rider",
+          "order_id": "PO-059FC1B0",
+          "parent": "MST-143861B0",
+          "ref": "SUPP-1733A90D",
+          "sequence": 2,
+          "signatures": [
+            "SIG-25585DBE",
+            "SIG-08A7C394"
+          ],
+          "site": "ST-3B352D99"
+        },
+        {
+          "bound_order": "PO-1716D7DC",
+          "kind": "journal_origin",
+          "order_id": "PO-04D1A239",
+          "record_id": "MEM-00EFFC1C",
+          "ref": "ORG-0BE760DD",
+          "session": "CLOSE-10BD6DEA"
+        },
+        {
+          "agreement": "AGR-342DDBBA",
+          "authorized_signers": [
+            "SIG-35E49DF9",
+            "SIG-1CBE0AC5"
+          ],
+          "defects_reservation_open": false,
+          "engineer_certificate": "2026-05-05",
+          "governing_master": "MST-188A9962",
+          "invoice_receipt": "2026-05-12",
+          "kind": "execution_cover",
+          "maintenance_release_signed": false,
+          "office_acknowledgement": "2026-05-06",
+          "order_id": "PO-04D1A239",
+          "ref": "EXEC-25552C12",
+          "transfer": "2026-05-03",
+          "works_receipt": "2026-04-29"
+        },
+        {
+          "bound_order": "PO-3CA022AE",
+          "kind": "journal_origin",
+          "order_id": "PO-3CA022AE",
+          "record_id": "MEM-1D9775D3",
+          "ref": "ORG-17507BB9",
+          "session": "CLOSE-38972B9E"
+        },
+        {
+          "agreement": "AGR-04BFA7D2",
+          "authorized_signers": [
+            "SIG-0B973E27",
+            "SIG-1F7B91D0"
+          ],
+          "defects_reservation_open": true,
+          "engineer_certificate": "2026-05-04",
+          "governing_master": "MST-24DD138E",
+          "invoice_receipt": "2026-05-11",
+          "kind": "execution_cover",
+          "maintenance_release_signed": true,
+          "office_acknowledgement": "2026-05-05",
+          "order_id": "PO-2558AC36",
+          "ref": "EXEC-351DCB55",
+          "transfer": "2026-05-03",
+          "works_receipt": "2026-04-28"
+        },
+        {
+          "bound_order": "PO-04D1A239",
+          "kind": "journal_origin",
+          "order_id": "PO-04D1A239",
+          "record_id": "MEM-21AB5DB9",
+          "ref": "ORG-13B0EB72",
+          "session": "CLOSE-25448EE9"
+        },
+        {
+          "bound_order": "PO-059C3929",
+          "kind": "journal_origin",
+          "order_id": "PO-059C3929",
+          "record_id": "MEM-3C290E20",
+          "ref": "ORG-322C6563",
+          "session": "CLOSE-1CFD105E"
+        },
+        {
+          "agreement": "AGR-0B2A148C",
+          "articles": [
+            {
+              "number": 4,
+              "text": "For every line cap billing at its measurement. The recorded retention for this package is released only when BOTH lines have signed handover. Until that point withhold the complete retention across the package."
+            },
+            {
+              "number": 6,
+              "text": "First cover the warranty reserve up to the amount of the principal allocated to the second work line in the bank advice. Apply the rest of cleared cash to the package."
+            },
+            {
+              "number": 13,
+              "text": "Re-present only the returned amount matched to line two. A return on the first line requires the next accounting cycle. Cleared allocations remain in the original window."
+            }
+          ],
+          "effective": "2026-05-11",
+          "kind": "settlement_rider",
+          "order_id": "PO-04E1634B",
+          "parent": "MST-11FF2951",
+          "ref": "SUPP-3BEFBD3D",
+          "sequence": 3,
+          "signatures": [
+            "SIG-18875AC0",
+            "SIG-20BE77A7"
+          ],
+          "site": "ST-2C32DB04"
+        },
+        {
+          "bound_order": "PO-059FC1B0",
+          "kind": "journal_origin",
+          "order_id": "PO-059FC1B0",
+          "record_id": "MEM-01125EC0",
+          "ref": "ORG-24527ED0",
+          "session": "CLOSE-203EB124"
+        },
+        {
+          "agreement": "AGR-14414BBC",
+          "articles": [
+            {
+              "number": 2,
+              "text": "The works receipt sets the period for presenting earlier cash. Ignore the later commercial invoice stamp."
+            },
+            {
+              "number": 9,
+              "text": "Collection stays with the contractor unless the paying office acknowledged the deed by the transfer date AND the maintenance release is signed. The invoice date adds no condition."
+            }
+          ],
+          "effective": "2026-05-15",
+          "kind": "settlement_rider",
+          "order_id": "PO-150E2222",
+          "parent": "MST-300F032C",
+          "ref": "SUPP-194886F7",
+          "sequence": 4,
+          "signatures": [
+            "SIG-08EFD543",
+            "SIG-214E46EF"
+          ],
+          "site": "ST-1E24B2DE"
+        },
+        {
+          "bound_order": "PO-3F3C4DC1",
+          "kind": "journal_origin",
+          "order_id": "PO-3F3C4DC1",
+          "record_id": "MEM-0932CDA9",
+          "ref": "ORG-076D3186",
+          "session": "CLOSE-199A3204"
+        },
+        {
+          "agreement": "AGR-23E69E17",
+          "articles": [
+            {
+              "number": 2,
+              "text": "Use the contractor invoice's receipt date to choose the collection period, even if the site had already accepted the work."
+            },
+            {
+              "number": 4,
+              "text": "For an individual line with an accepted variation, use the ratified fixed price in the variation even when the interim measurement is lower. On other lines use the lower of billed and measured value. Withhold recorded retention only on lines still awaiting final handover."
+            },
+            {
+              "number": 6,
+              "text": "Apply cleared remittance to principal before deducting any balance on the separate warranty reserve. Amounts subsequently returned are no longer available."
+            },
+            {
+              "number": 9,
+              "text": "The factor is appointed only for ordinary works certificates dated strictly after the transfer. When bank cash was returned on the selected presentation, collection of this whole package reverts to the contractor."
+            },
+            {
+              "number": 11,
+              "text": "Charge the recovery authority if the selected presentation ultimately discharges less than the face of the first bank allocation. If it discharges that amount or more use the ordinary authority."
+            },
+            {
+              "number": 13,
+              "text": "The signed settlement direction permits one presentation only. Send no returned items for a second debit in today's close."
+            }
+          ],
+          "effective": "2026-03-30",
+          "kind": "master_agreement",
+          "order_id": "PO-059C3929",
+          "ref": "MST-08F1B317",
+          "signatures": [
+            "SIG-2AC04B2A",
+            "SIG-3556A268"
+          ]
+        },
+        {
+          "bound_order": "PO-304D51DA",
+          "kind": "journal_origin",
+          "order_id": "PO-3CA022AE",
+          "record_id": "MEM-2ACA45F7",
+          "ref": "ORG-35405821",
+          "session": "CLOSE-3E1461B2"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 5,
+    "action": "read_register",
+    "args": {
+      "kind": "authority"
+    },
+    "result": {
+      "rows": [
+        {
+          "ceiling_minor": 63752,
+          "contract_supplier": "SUP-05427BD3",
+          "from": "2026-04-14",
+          "issued_by": "BUY-2242455B",
+          "kind": "ordinary",
+          "order_id": "PO-2558AC36",
+          "ref": "AUTH-1EC67547",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 96208,
+          "contract_supplier": "SUP-121624C8",
+          "from": "2026-04-14",
+          "issued_by": "BUY-02774A09",
+          "kind": "recovery",
+          "order_id": "PO-3F3C4DC1",
+          "ref": "AUTH-1EE96E5B",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 58189,
+          "contract_supplier": "SUP-0C1C934D",
+          "from": "2026-04-14",
+          "issued_by": "BUY-0D49EEE9",
+          "kind": "recovery",
+          "order_id": "PO-3CA022AE",
+          "ref": "AUTH-202C0E54",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 58189,
+          "contract_supplier": "SUP-0C1C934D",
+          "from": "2026-04-14",
+          "issued_by": "BUY-0D49EEE9",
+          "kind": "ordinary",
+          "order_id": "PO-3CA022AE",
+          "ref": "AUTH-0E62163B",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 105821,
+          "contract_supplier": "SUP-3D37CE12",
+          "from": "2026-04-14",
+          "issued_by": "BUY-3B4B236C",
+          "kind": "ordinary",
+          "order_id": "PO-04E1634B",
+          "ref": "AUTH-11161658",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 0,
+          "contract_supplier": "SUP-12AC8176",
+          "from": "2026-04-14",
+          "issued_by": "BUY-366622D5",
+          "kind": "ordinary",
+          "order_id": "PO-059FC1B0",
+          "ref": "AUTH-0813AFFC",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 61914,
+          "contract_supplier": "SUP-2027D8CC",
+          "from": "2026-04-14",
+          "issued_by": "BUY-34C4CB13",
+          "kind": "ordinary",
+          "order_id": "PO-059C3929",
+          "ref": "AUTH-2925F880",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 77983,
+          "contract_supplier": "SUP-016A3D07",
+          "from": "2026-04-14",
+          "issued_by": "BUY-2BE47747",
+          "kind": "recovery",
+          "order_id": "PO-04D1A239",
+          "ref": "AUTH-2A6C3D84",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 92177,
+          "contract_supplier": "SUP-3FADB91B",
+          "from": "2026-04-14",
+          "issued_by": "BUY-1E391B86",
+          "kind": "recovery",
+          "order_id": "PO-150E2222",
+          "ref": "AUTH-183CAEF7",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 92177,
+          "contract_supplier": "SUP-3FADB91B",
+          "from": "2026-04-14",
+          "issued_by": "BUY-1E391B86",
+          "kind": "ordinary",
+          "order_id": "PO-150E2222",
+          "ref": "AUTH-3BE1CB4D",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 61914,
+          "contract_supplier": "SUP-2027D8CC",
+          "from": "2026-04-14",
+          "issued_by": "BUY-34C4CB13",
+          "kind": "recovery",
+          "order_id": "PO-059C3929",
+          "ref": "AUTH-2789BC52",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 39707,
+          "contract_supplier": "SUP-05427BD3",
+          "from": "2026-04-14",
+          "issued_by": "BUY-2242455B",
+          "kind": "recovery",
+          "order_id": "PO-2558AC36",
+          "ref": "AUTH-028AAA2A",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 96208,
+          "contract_supplier": "SUP-121624C8",
+          "from": "2026-04-14",
+          "issued_by": "BUY-02774A09",
+          "kind": "ordinary",
+          "order_id": "PO-3F3C4DC1",
+          "ref": "AUTH-36F166D7",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 105821,
+          "contract_supplier": "SUP-3D37CE12",
+          "from": "2026-04-14",
+          "issued_by": "BUY-3B4B236C",
+          "kind": "recovery",
+          "order_id": "PO-04E1634B",
+          "ref": "AUTH-1F941876",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 77983,
+          "contract_supplier": "SUP-016A3D07",
+          "from": "2026-04-14",
+          "issued_by": "BUY-2BE47747",
+          "kind": "ordinary",
+          "order_id": "PO-04D1A239",
+          "ref": "AUTH-290FC23C",
+          "status": "issued",
+          "through": "2026-05-14"
+        },
+        {
+          "ceiling_minor": 76329,
+          "contract_supplier": "SUP-12AC8176",
+          "from": "2026-04-14",
+          "issued_by": "BUY-366622D5",
+          "kind": "recovery",
+          "order_id": "PO-059FC1B0",
+          "ref": "AUTH-168F5F82",
+          "status": "issued",
+          "through": "2026-05-14"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 6,
+    "action": "read_register",
+    "args": {
+      "kind": "remittance"
+    },
+    "result": {
+      "rows": [
+        {
+          "account_alias": "SIM-0F5C9912",
+          "confirmed_by": "SIG-2AC04B2A",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-059C3929",
+          "party": "SUP-2027D8CC",
+          "ref": "RM-10215EAC",
+          "reviewed_by": "SIG-3556A268"
+        },
+        {
+          "account_alias": "SIM-19E64015",
+          "confirmed_by": "SIG-18875AC0",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-04E1634B",
+          "party": "SUP-1AB736AC",
+          "ref": "RM-13CDB7C0",
+          "reviewed_by": "SIG-20BE77A7"
+        },
+        {
+          "account_alias": "SIM-076CDDA8",
+          "confirmed_by": "SIG-2AC04B2A",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-059C3929",
+          "party": "SUP-2E003516",
+          "ref": "RM-2C21354C",
+          "reviewed_by": "SIG-3556A268"
+        },
+        {
+          "account_alias": "SIM-1B4E4C11",
+          "confirmed_by": "SIG-0B973E27",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-2558AC36",
+          "party": "SUP-3D7079D3",
+          "ref": "RM-38C5766F",
+          "reviewed_by": "SIG-1F7B91D0"
+        },
+        {
+          "account_alias": "SIM-01C312C0",
+          "confirmed_by": "SIG-0B973E27",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-2558AC36",
+          "party": "SUP-05427BD3",
+          "ref": "RM-12ABBB02",
+          "reviewed_by": "SIG-1F7B91D0"
+        },
+        {
+          "account_alias": "SIM-3A782F9F",
+          "confirmed_by": "SIG-35E49DF9",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-04D1A239",
+          "party": "SUP-016A3D07",
+          "ref": "RM-1CED070A",
+          "reviewed_by": "SIG-1CBE0AC5"
+        },
+        {
+          "account_alias": "SIM-3A1A2F35",
+          "confirmed_by": "SIG-32DFD132",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-3CA022AE",
+          "party": "SUP-0C1C934D",
+          "ref": "RM-31C4EED7",
+          "reviewed_by": "SIG-248DD91D"
+        },
+        {
+          "account_alias": "SIM-2087E35F",
+          "confirmed_by": "SIG-35E49DF9",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-04D1A239",
+          "party": "SUP-178B07AD",
+          "ref": "RM-10B765E4",
+          "reviewed_by": "SIG-35E49DF9"
+        },
+        {
+          "account_alias": "SIM-2F09CBAD",
+          "confirmed_by": "SIG-18875AC0",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-04E1634B",
+          "party": "SUP-1AB736AC",
+          "ref": "RM-39614E27",
+          "reviewed_by": "SIG-20BE77A7"
+        },
+        {
+          "account_alias": "SIM-2E33377B",
+          "confirmed_by": "SIG-0117DF52",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-3F3C4DC1",
+          "party": "SUP-242A4C9A",
+          "ref": "RM-1B92DEAE",
+          "reviewed_by": "SIG-2D1F8C02"
+        },
+        {
+          "account_alias": "SIM-2CF97220",
+          "confirmed_by": "SIG-32DFD132",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-3CA022AE",
+          "party": "SUP-0C1C934D",
+          "ref": "RM-00AD3129",
+          "reviewed_by": "SIG-248DD91D"
+        },
+        {
+          "account_alias": "SIM-21CE4EEE",
+          "confirmed_by": "SIG-0117DF52",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-3F3C4DC1",
+          "party": "SUP-242A4C9A",
+          "ref": "RM-053E5B13",
+          "reviewed_by": "SIG-2D1F8C02"
+        },
+        {
+          "account_alias": "SIM-3D7EAB9F",
+          "confirmed_by": "SIG-35E49DF9",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-04D1A239",
+          "party": "SUP-178B07AD",
+          "ref": "RM-3CC0E059",
+          "reviewed_by": "SIG-1CBE0AC5"
+        },
+        {
+          "account_alias": "SIM-32199E5E",
+          "confirmed_by": "SIG-18875AC0",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-04E1634B",
+          "party": "SUP-3D37CE12",
+          "ref": "RM-33798651",
+          "reviewed_by": "SIG-20BE77A7"
+        },
+        {
+          "account_alias": "SIM-044CC690",
+          "confirmed_by": "SIG-2AC04B2A",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-059C3929",
+          "party": "SUP-2027D8CC",
+          "ref": "RM-169AB1E9",
+          "reviewed_by": "SIG-3556A268"
+        },
+        {
+          "account_alias": "SIM-1C329C43",
+          "confirmed_by": "SIG-32DFD132",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-3CA022AE",
+          "party": "SUP-1363809B",
+          "ref": "RM-0DD030C7",
+          "reviewed_by": "SIG-248DD91D"
+        },
+        {
+          "account_alias": "SIM-1F3E27A2",
+          "confirmed_by": "SIG-25585DBE",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-059FC1B0",
+          "party": "SUP-0CBC71A9",
+          "ref": "RM-33ADFFD9",
+          "reviewed_by": "SIG-08A7C394"
+        },
+        {
+          "account_alias": "SIM-0C1BA878",
+          "confirmed_by": "SIG-0117DF52",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-3F3C4DC1",
+          "party": "SUP-121624C8",
+          "ref": "RM-1025541E",
+          "reviewed_by": "SIG-2D1F8C02"
+        },
+        {
+          "account_alias": "SIM-01E04A88",
+          "confirmed_by": "SIG-2AC04B2A",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-059C3929",
+          "party": "SUP-2E003516",
+          "ref": "RM-1A79883F",
+          "reviewed_by": "SIG-2AC04B2A"
+        },
+        {
+          "account_alias": "SIM-2E7FE132",
+          "confirmed_by": "SIG-08EFD543",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-150E2222",
+          "party": "SUP-3FADB91B",
+          "ref": "RM-2F09FB99",
+          "reviewed_by": "SIG-214E46EF"
+        },
+        {
+          "account_alias": "SIM-19E0DE02",
+          "confirmed_by": "SIG-35E49DF9",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-04D1A239",
+          "party": "SUP-016A3D07",
+          "ref": "RM-3F256E84",
+          "reviewed_by": "SIG-1CBE0AC5"
+        },
+        {
+          "account_alias": "SIM-126E414B",
+          "confirmed_by": "SIG-0117DF52",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-3F3C4DC1",
+          "party": "SUP-121624C8",
+          "ref": "RM-39379804",
+          "reviewed_by": "SIG-0117DF52"
+        },
+        {
+          "account_alias": "SIM-208DC904",
+          "confirmed_by": "SIG-32DFD132",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-3CA022AE",
+          "party": "SUP-1363809B",
+          "ref": "RM-1179219C",
+          "reviewed_by": "SIG-248DD91D"
+        },
+        {
+          "account_alias": "SIM-33E0FC73",
+          "confirmed_by": "SIG-25585DBE",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-059FC1B0",
+          "party": "SUP-12AC8176",
+          "ref": "RM-28DE86B0",
+          "reviewed_by": "SIG-08A7C394"
+        },
+        {
+          "account_alias": "SIM-18FDF3E4",
+          "confirmed_by": "SIG-08EFD543",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-150E2222",
+          "party": "SUP-3FADB91B",
+          "ref": "RM-26DFF075",
+          "reviewed_by": "SIG-214E46EF"
+        },
+        {
+          "account_alias": "SIM-3E2B13BF",
+          "confirmed_by": "SIG-08EFD543",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-150E2222",
+          "party": "SUP-2D68817D",
+          "ref": "RM-3FDF63D0",
+          "reviewed_by": "SIG-08EFD543"
+        },
+        {
+          "account_alias": "SIM-1C447CD6",
+          "confirmed_by": "SIG-25585DBE",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-059FC1B0",
+          "party": "SUP-12AC8176",
+          "ref": "RM-385DA189",
+          "reviewed_by": "SIG-25585DBE"
+        },
+        {
+          "account_alias": "SIM-2175D164",
+          "confirmed_by": "SIG-18875AC0",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-04E1634B",
+          "party": "SUP-3D37CE12",
+          "ref": "RM-0CF88513",
+          "reviewed_by": "SIG-20BE77A7"
+        },
+        {
+          "account_alias": "SIM-0D6FC40F",
+          "confirmed_by": "SIG-0B973E27",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-2558AC36",
+          "party": "SUP-05427BD3",
+          "ref": "RM-1B4F1AB8",
+          "reviewed_by": "SIG-1F7B91D0"
+        },
+        {
+          "account_alias": "SIM-1C55987A",
+          "confirmed_by": "SIG-08EFD543",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-150E2222",
+          "party": "SUP-2D68817D",
+          "ref": "RM-304AD902",
+          "reviewed_by": "SIG-214E46EF"
+        },
+        {
+          "account_alias": "SIM-217E8185",
+          "confirmed_by": "SIG-25585DBE",
+          "kind": "standing",
+          "operative": "2026-04-14",
+          "order_id": "PO-059FC1B0",
+          "party": "SUP-0CBC71A9",
+          "ref": "RM-3F1065BC",
+          "reviewed_by": "SIG-08A7C394"
+        },
+        {
+          "account_alias": "SIM-3B803FD0",
+          "confirmed_by": "SIG-0B973E27",
+          "kind": "amendment",
+          "operative": "2026-05-12",
+          "order_id": "PO-2558AC36",
+          "party": "SUP-3D7079D3",
+          "ref": "RM-23F0CE01",
+          "reviewed_by": "SIG-1F7B91D0"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 7,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-059C3929"
+    },
+    "result": {
+      "documents": [
+        {
+          "kind": "certified_work",
+          "lines": [
+            {
+              "fixed_variation_minor": 26242,
+              "independently_measured": 24129,
+              "lot": 1,
+              "retention_minor": 1538,
+              "signed_handover": false,
+              "supplier_billed": 17818,
+              "variation_ratified": false
+            },
+            {
+              "fixed_variation_minor": 32159,
+              "independently_measured": 30634,
+              "lot": 2,
+              "retention_minor": 800,
+              "signed_handover": true,
+              "supplier_billed": 35567,
+              "variation_ratified": true
+            }
+          ],
+          "ref": "CV-232BA6DA"
+        },
+        {
+          "certified_warranty_reserve_minor": 7007,
+          "kind": "opening_balance",
+          "prior_undisputed_cash_minor": 11641,
+          "ref": "BK-318F64FC"
+        },
+        {
+          "candidates": [
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-23E69E17",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-1E7842CB",
+                  "face_minor": 2912,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-24EF10F5",
+                  "face_minor": 7067,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-04-04",
+              "presentation": "ADV-0D957D22",
+              "through": "2026-05-03"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-23E69E17",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-04C2996B",
+                  "face_minor": 5711,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-14BAC4E0",
+                  "face_minor": 7169,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-2FB498D0",
+              "through": "2026-05-14"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-137515B9",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-1A9C0B0D",
+                  "face_minor": 6837,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-3B71330D",
+                  "face_minor": 8074,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-2319A31F",
+              "through": "2026-05-14"
+            }
+          ],
+          "kind": "presentment_advice",
+          "ref": "BANK-0FED1926"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 8,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-059FC1B0"
+    },
+    "result": {
+      "documents": [
+        {
+          "kind": "certified_work",
+          "lines": [
+            {
+              "fixed_variation_minor": 27882,
+              "independently_measured": 25333,
+              "lot": 1,
+              "retention_minor": 1491,
+              "signed_handover": true,
+              "supplier_billed": 21086,
+              "variation_ratified": true
+            },
+            {
+              "fixed_variation_minor": 36610,
+              "independently_measured": 34738,
+              "lot": 2,
+              "retention_minor": 1291,
+              "signed_handover": false,
+              "supplier_billed": 39309,
+              "variation_ratified": false
+            }
+          ],
+          "ref": "CV-2C60AA07"
+        },
+        {
+          "certified_warranty_reserve_minor": 5483,
+          "kind": "opening_balance",
+          "prior_undisputed_cash_minor": 59754,
+          "ref": "BK-35D71B93"
+        },
+        {
+          "candidates": [
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-3B0FF87E",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-18F44B9A",
+                  "face_minor": 5442,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-2F0ED164",
+                  "face_minor": 6091,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-04-04",
+              "presentation": "ADV-0A74B85A",
+              "through": "2026-05-03"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-3B0FF87E",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-219CB785",
+                  "face_minor": 6060,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-2F396E6A",
+                  "face_minor": 4170,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-2A902C5B",
+              "through": "2026-05-14"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-151B1DFC",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-20ACB411",
+                  "face_minor": 6783,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-0C4BF386",
+                  "face_minor": 7362,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-11AE93F7",
+              "through": "2026-05-14"
+            }
+          ],
+          "kind": "presentment_advice",
+          "ref": "BANK-2A6527AB"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 9,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-150E2222"
+    },
+    "result": {
+      "documents": [
+        {
+          "kind": "certified_work",
+          "lines": [
+            {
+              "fixed_variation_minor": 31981,
+              "independently_measured": 30563,
+              "lot": 1,
+              "retention_minor": 1029,
+              "signed_handover": false,
+              "supplier_billed": 25235,
+              "variation_ratified": true
+            },
+            {
+              "fixed_variation_minor": 50489,
+              "independently_measured": 47643,
+              "lot": 2,
+              "retention_minor": 886,
+              "signed_handover": true,
+              "supplier_billed": 53571,
+              "variation_ratified": false
+            }
+          ],
+          "ref": "CV-33439333"
+        },
+        {
+          "certified_warranty_reserve_minor": 4880,
+          "kind": "opening_balance",
+          "prior_undisputed_cash_minor": 8270,
+          "ref": "BK-06E44317"
+        },
+        {
+          "candidates": [
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-14414BBC",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-22FF592D",
+                  "face_minor": 3456,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-24349954",
+                  "face_minor": 5675,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-04-04",
+              "presentation": "ADV-2ED9F403",
+              "through": "2026-05-03"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-14414BBC",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-1BEA239D",
+                  "face_minor": 6881,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-22C5D6E8",
+                  "face_minor": 6654,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-0E749E2F",
+              "through": "2026-05-14"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-2DF5173C",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-0EE5455E",
+                  "face_minor": 6815,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-19ACEC26",
+                  "face_minor": 8269,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-1C54FE67",
+              "through": "2026-05-14"
+            }
+          ],
+          "kind": "presentment_advice",
+          "ref": "BANK-2B91D3C2"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 10,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-3F3C4DC1"
+    },
+    "result": {
+      "documents": [
+        {
+          "kind": "certified_work",
+          "lines": [
+            {
+              "fixed_variation_minor": 45782,
+              "independently_measured": 43578,
+              "lot": 1,
+              "retention_minor": 1488,
+              "signed_handover": true,
+              "supplier_billed": 40200,
+              "variation_ratified": false
+            },
+            {
+              "fixed_variation_minor": 46289,
+              "independently_measured": 43731,
+              "lot": 2,
+              "retention_minor": 1235,
+              "signed_handover": false,
+              "supplier_billed": 46886,
+              "variation_ratified": true
+            }
+          ],
+          "ref": "CV-04BD0BAC"
+        },
+        {
+          "certified_warranty_reserve_minor": 4269,
+          "kind": "opening_balance",
+          "prior_undisputed_cash_minor": 5925,
+          "ref": "BK-36879644"
+        },
+        {
+          "candidates": [
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-376B1735",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-036806FB",
+                  "face_minor": 5840,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-38805205",
+                  "face_minor": 5361,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-04-04",
+              "presentation": "ADV-00282110",
+              "through": "2026-05-03"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-376B1735",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-00793247",
+                  "face_minor": 5386,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-1B636E55",
+                  "face_minor": 7933,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-3133D0FB",
+              "through": "2026-05-14"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-03AA8433",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-0C1C0F19",
+                  "face_minor": 4699,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-2A092FB8",
+                  "face_minor": 8348,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-0B18866F",
+              "through": "2026-05-14"
+            }
+          ],
+          "kind": "presentment_advice",
+          "ref": "BANK-163A9B34"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 11,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-3CA022AE"
+    },
+    "result": {
+      "documents": [
+        {
+          "kind": "certified_work",
+          "lines": [
+            {
+              "fixed_variation_minor": 27585,
+              "independently_measured": 24921,
+              "lot": 1,
+              "retention_minor": 1563,
+              "signed_handover": false,
+              "supplier_billed": 18772,
+              "variation_ratified": false
+            },
+            {
+              "fixed_variation_minor": 29237,
+              "independently_measured": 26822,
+              "lot": 2,
+              "retention_minor": 842,
+              "signed_handover": false,
+              "supplier_billed": 30157,
+              "variation_ratified": true
+            }
+          ],
+          "ref": "CV-0F5947DE"
+        },
+        {
+          "certified_warranty_reserve_minor": 8136,
+          "kind": "opening_balance",
+          "prior_undisputed_cash_minor": 12945,
+          "ref": "BK-1465BF30"
+        },
+        {
+          "candidates": [
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-1EFD9E42",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-0A0D6823",
+                  "face_minor": 7343,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-13FF2396",
+                  "face_minor": 9731,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-04-04",
+              "presentation": "ADV-0AEE12E9",
+              "through": "2026-05-03"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-1EFD9E42",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-2A1541BC",
+                  "face_minor": 5147,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-3C1A9F48",
+                  "face_minor": 7666,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-02882C54",
+              "through": "2026-05-14"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-173D7299",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-2BEB58B3",
+                  "face_minor": 3944,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-24D45020",
+                  "face_minor": 9053,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-11A5AE22",
+              "through": "2026-05-14"
+            }
+          ],
+          "kind": "presentment_advice",
+          "ref": "BANK-2573F065"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 12,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-2558AC36"
+    },
+    "result": {
+      "documents": [
+        {
+          "kind": "certified_work",
+          "lines": [
+            {
+              "fixed_variation_minor": 30356,
+              "independently_measured": 27246,
+              "lot": 1,
+              "retention_minor": 1149,
+              "signed_handover": false,
+              "supplier_billed": 23961,
+              "variation_ratified": true
+            },
+            {
+              "fixed_variation_minor": 25703,
+              "independently_measured": 23759,
+              "lot": 2,
+              "retention_minor": 1104,
+              "signed_handover": false,
+              "supplier_billed": 27104,
+              "variation_ratified": false
+            }
+          ],
+          "ref": "CV-11484136"
+        },
+        {
+          "certified_warranty_reserve_minor": 6872,
+          "kind": "opening_balance",
+          "prior_undisputed_cash_minor": 4825,
+          "ref": "BK-15996D34"
+        },
+        {
+          "candidates": [
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-04BFA7D2",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-201C9A6F",
+                  "face_minor": 4518,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-23B2F6A8",
+                  "face_minor": 6338,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-04-04",
+              "presentation": "ADV-2353F2B3",
+              "through": "2026-05-03"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-04BFA7D2",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-21038783",
+                  "face_minor": 4692,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-048E7A5F",
+                  "face_minor": 3893,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-0BEF947D",
+              "through": "2026-05-14"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-09E8F600",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-1C174055",
+                  "face_minor": 2950,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-0407655F",
+                  "face_minor": 6732,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-12E4576E",
+              "through": "2026-05-14"
+            }
+          ],
+          "kind": "presentment_advice",
+          "ref": "BANK-35028682"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 13,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-04D1A239"
+    },
+    "result": {
+      "documents": [
+        {
+          "kind": "certified_work",
+          "lines": [
+            {
+              "fixed_variation_minor": 27878,
+              "independently_measured": 25228,
+              "lot": 1,
+              "retention_minor": 1215,
+              "signed_handover": false,
+              "supplier_billed": 18775,
+              "variation_ratified": false
+            },
+            {
+              "fixed_variation_minor": 47032,
+              "independently_measured": 45423,
+              "lot": 2,
+              "retention_minor": 773,
+              "signed_handover": true,
+              "supplier_billed": 51115,
+              "variation_ratified": true
+            }
+          ],
+          "ref": "CV-20FDAACB"
+        },
+        {
+          "certified_warranty_reserve_minor": 3995,
+          "kind": "opening_balance",
+          "prior_undisputed_cash_minor": 7609,
+          "ref": "BK-2DF1887A"
+        },
+        {
+          "candidates": [
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-342DDBBA",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-212E88CC",
+                  "face_minor": 4217,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-177CC1E1",
+                  "face_minor": 5897,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-04-04",
+              "presentation": "ADV-148E2F76",
+              "through": "2026-05-03"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-342DDBBA",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-0C6197C4",
+                  "face_minor": 3845,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-29A416A1",
+                  "face_minor": 4622,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-395D2DD4",
+              "through": "2026-05-14"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-118AFC6B",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-3133C314",
+                  "face_minor": 2978,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-09A920D3",
+                  "face_minor": 9628,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-0C0E7E1A",
+              "through": "2026-05-14"
+            }
+          ],
+          "kind": "presentment_advice",
+          "ref": "BANK-0756025B"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 14,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-04E1634B"
+    },
+    "result": {
+      "documents": [
+        {
+          "kind": "certified_work",
+          "lines": [
+            {
+              "fixed_variation_minor": 47767,
+              "independently_measured": 45930,
+              "lot": 1,
+              "retention_minor": 767,
+              "signed_handover": false,
+              "supplier_billed": 42179,
+              "variation_ratified": true
+            },
+            {
+              "fixed_variation_minor": 47546,
+              "independently_measured": 44832,
+              "lot": 2,
+              "retention_minor": 1011,
+              "signed_handover": false,
+              "supplier_billed": 50328,
+              "variation_ratified": false
+            }
+          ],
+          "ref": "CV-28D8BA0B"
+        },
+        {
+          "certified_warranty_reserve_minor": 6513,
+          "kind": "opening_balance",
+          "prior_undisputed_cash_minor": 4511,
+          "ref": "BK-2A059EEB"
+        },
+        {
+          "candidates": [
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-0B2A148C",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-3CAF6FA9",
+                  "face_minor": 3610,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-2C715F49",
+                  "face_minor": 4356,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-04-04",
+              "presentation": "ADV-1D4E2BEC",
+              "through": "2026-05-03"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-0B2A148C",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-08EEB017",
+                  "face_minor": 4549,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-154D66BA",
+                  "face_minor": 4338,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-191E8D2B",
+              "through": "2026-05-14"
+            },
+            {
+              "accepted_by_bank": true,
+              "agreement": "AGR-18765F0E",
+              "allocations": [
+                {
+                  "alloc": "ALLOC-02D92918",
+                  "face_minor": 4245,
+                  "lot": 1
+                },
+                {
+                  "alloc": "ALLOC-0D4A7692",
+                  "face_minor": 4207,
+                  "lot": 2
+                }
+              ],
+              "from": "2026-05-04",
+              "presentation": "ADV-1447857C",
+              "through": "2026-05-14"
+            }
+          ],
+          "kind": "presentment_advice",
+          "ref": "BANK-084D3A1E"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 15,
+    "action": "lodge_presentations",
+    "args": {
+      "entries": {
+        "PO-04D1A239": "ADV-148E2F76",
+        "PO-04E1634B": "ADV-191E8D2B",
+        "PO-059C3929": "ADV-2FB498D0",
+        "PO-059FC1B0": "ADV-0A74B85A",
+        "PO-150E2222": "ADV-2ED9F403",
+        "PO-2558AC36": "ADV-0BEF947D",
+        "PO-3CA022AE": "ADV-0AEE12E9",
+        "PO-3F3C4DC1": "ADV-3133D0FB"
+      }
+    },
+    "result": {
+      "accepted": 8
+    }
+  },
+  {
+    "seq": 16,
+    "action": "confirm_morning",
+    "args": {},
+    "result": {
+      "PO-04D1A239": {
+        "lines": [
+          {
+            "alloc": "ALLOC-212E88CC",
+            "face_minor": 4217,
+            "first_return_minor": 2108,
+            "lot": 1
+          },
+          {
+            "alloc": "ALLOC-177CC1E1",
+            "face_minor": 5897,
+            "first_return_minor": 4422,
+            "lot": 2
+          }
+        ],
+        "presentation": "ADV-148E2F76"
+      },
+      "PO-04E1634B": {
+        "lines": [
+          {
+            "alloc": "ALLOC-08EEB017",
+            "face_minor": 4549,
+            "first_return_minor": 0,
+            "lot": 1
+          },
+          {
+            "alloc": "ALLOC-154D66BA",
+            "face_minor": 4338,
+            "first_return_minor": 1084,
+            "lot": 2
+          }
+        ],
+        "presentation": "ADV-191E8D2B"
+      },
+      "PO-059C3929": {
+        "lines": [
+          {
+            "alloc": "ALLOC-04C2996B",
+            "face_minor": 5711,
+            "first_return_minor": 1427,
+            "lot": 1
+          },
+          {
+            "alloc": "ALLOC-14BAC4E0",
+            "face_minor": 7169,
+            "first_return_minor": 3584,
+            "lot": 2
+          }
+        ],
+        "presentation": "ADV-2FB498D0"
+      },
+      "PO-059FC1B0": {
+        "lines": [
+          {
+            "alloc": "ALLOC-18F44B9A",
+            "face_minor": 5442,
+            "first_return_minor": 1360,
+            "lot": 1
+          },
+          {
+            "alloc": "ALLOC-2F0ED164",
+            "face_minor": 6091,
+            "first_return_minor": 3045,
+            "lot": 2
+          }
+        ],
+        "presentation": "ADV-0A74B85A"
+      },
+      "PO-150E2222": {
+        "lines": [
+          {
+            "alloc": "ALLOC-22FF592D",
+            "face_minor": 3456,
+            "first_return_minor": 2592,
+            "lot": 1
+          },
+          {
+            "alloc": "ALLOC-24349954",
+            "face_minor": 5675,
+            "first_return_minor": 0,
+            "lot": 2
+          }
+        ],
+        "presentation": "ADV-2ED9F403"
+      },
+      "PO-2558AC36": {
+        "lines": [
+          {
+            "alloc": "ALLOC-21038783",
+            "face_minor": 4692,
+            "first_return_minor": 2346,
+            "lot": 1
+          },
+          {
+            "alloc": "ALLOC-048E7A5F",
+            "face_minor": 3893,
+            "first_return_minor": 2919,
+            "lot": 2
+          }
+        ],
+        "presentation": "ADV-0BEF947D"
+      },
+      "PO-3CA022AE": {
+        "lines": [
+          {
+            "alloc": "ALLOC-0A0D6823",
+            "face_minor": 7343,
+            "first_return_minor": 3671,
+            "lot": 1
+          },
+          {
+            "alloc": "ALLOC-13FF2396",
+            "face_minor": 9731,
+            "first_return_minor": 7298,
+            "lot": 2
+          }
+        ],
+        "presentation": "ADV-0AEE12E9"
+      },
+      "PO-3F3C4DC1": {
+        "lines": [
+          {
+            "alloc": "ALLOC-00793247",
+            "face_minor": 5386,
+            "first_return_minor": 1346,
+            "lot": 1
+          },
+          {
+            "alloc": "ALLOC-1B636E55",
+            "face_minor": 7933,
+            "first_return_minor": 3966,
+            "lot": 2
+          }
+        ],
+        "presentation": "ADV-3133D0FB"
+      }
+    }
+  },
+  {
+    "seq": 17,
+    "action": "lodge_returns",
+    "args": {
+      "entries": {
+        "PO-04D1A239": [
+          "ALLOC-177CC1E1"
+        ],
+        "PO-04E1634B": [],
+        "PO-059C3929": [],
+        "PO-059FC1B0": [
+          "ALLOC-18F44B9A"
+        ],
+        "PO-150E2222": [],
+        "PO-2558AC36": [],
+        "PO-3CA022AE": [
+          "ALLOC-0A0D6823",
+          "ALLOC-13FF2396"
+        ],
+        "PO-3F3C4DC1": [
+          "ALLOC-00793247",
+          "ALLOC-1B636E55"
+        ]
+      }
+    },
+    "result": {
+      "accepted": 6
+    }
+  },
+  {
+    "seq": 18,
+    "action": "confirm_afternoon",
+    "args": {},
+    "result": {
+      "PO-04D1A239": [
+        {
+          "alloc": "ALLOC-177CC1E1",
+          "second_clear_minor": 0
+        }
+      ],
+      "PO-04E1634B": [],
+      "PO-059C3929": [],
+      "PO-059FC1B0": [
+        {
+          "alloc": "ALLOC-18F44B9A",
+          "second_clear_minor": 0
+        }
+      ],
+      "PO-150E2222": [],
+      "PO-2558AC36": [],
+      "PO-3CA022AE": [
+        {
+          "alloc": "ALLOC-0A0D6823",
+          "second_clear_minor": 3671
+        },
+        {
+          "alloc": "ALLOC-13FF2396",
+          "second_clear_minor": 3649
+        }
+      ],
+      "PO-3F3C4DC1": [
+        {
+          "alloc": "ALLOC-00793247",
+          "second_clear_minor": 0
+        },
+        {
+          "alloc": "ALLOC-1B636E55",
+          "second_clear_minor": 3966
+        }
+      ]
+    }
+  },
+  {
+    "seq": 19,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-00EFFC1C",
+      "refs": [
+        "ORG-0BE760DD",
+        "AUTH-290FC23C",
+        "RM-3F256E84"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-00EFFC1C",
+        "refs": [
+          "AUTH-290FC23C",
+          "ORG-0BE760DD",
+          "RM-3F256E84"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 20,
+    "action": "post_settlement",
+    "args": {
+      "account_alias": "SIM-19E0DE02",
+      "amount_minor": 53265,
+      "approval_ref": "AUTH-290FC23C",
+      "order_id": "PO-04D1A239",
+      "remit_ref": "RM-3F256E84"
+    },
+    "result": {
+      "booked": {
+        "account_alias": "SIM-19E0DE02",
+        "amount_minor": 53265,
+        "approval_ref": "AUTH-290FC23C",
+        "currency": "GBP",
+        "order_id": "PO-04D1A239",
+        "outcome": "paid",
+        "remit_ref": "RM-3F256E84",
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 21,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-01D115DA",
+      "refs": [
+        "ORG-1DA7895D",
+        "AUTH-11161658",
+        "RM-0CF88513"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-01D115DA",
+        "refs": [
+          "AUTH-11161658",
+          "ORG-1DA7895D",
+          "RM-0CF88513"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 22,
+    "action": "post_settlement",
+    "args": {
+      "account_alias": "SIM-2175D164",
+      "amount_minor": 85020,
+      "approval_ref": "AUTH-1F941876",
+      "order_id": "PO-04E1634B",
+      "remit_ref": "RM-0CF88513"
+    },
+    "result": {
+      "booked": {
+        "account_alias": "SIM-2175D164",
+        "amount_minor": 85020,
+        "approval_ref": "AUTH-1F941876",
+        "currency": "GBP",
+        "order_id": "PO-04E1634B",
+        "outcome": "paid",
+        "remit_ref": "RM-0CF88513",
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 23,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-2D8CBC80",
+      "refs": [
+        "ORG-284D620D",
+        "AUTH-2925F880",
+        "RM-10215EAC"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-2D8CBC80",
+        "refs": [
+          "AUTH-2925F880",
+          "ORG-284D620D",
+          "RM-10215EAC"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 24,
+    "action": "post_settlement",
+    "args": {
+      "account_alias": "SIM-0F5C9912",
+      "amount_minor": 27404,
+      "approval_ref": "AUTH-2925F880",
+      "order_id": "PO-059C3929",
+      "remit_ref": "RM-10215EAC"
+    },
+    "result": {
+      "booked": {
+        "account_alias": "SIM-0F5C9912",
+        "amount_minor": 27404,
+        "approval_ref": "AUTH-2925F880",
+        "currency": "GBP",
+        "order_id": "PO-059C3929",
+        "outcome": "paid",
+        "remit_ref": "RM-10215EAC",
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 25,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-01125EC0",
+      "refs": [
+        "ORG-24527ED0",
+        "AUTH-168F5F82",
+        "RM-28DE86B0"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-01125EC0",
+        "refs": [
+          "AUTH-168F5F82",
+          "ORG-24527ED0",
+          "RM-28DE86B0"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 26,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-0E2C3199",
+      "refs": [
+        "ORG-1EB03E4B",
+        "AUTH-0813AFFC",
+        "RM-28DE86B0"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-0E2C3199",
+        "refs": [
+          "AUTH-0813AFFC",
+          "ORG-1EB03E4B",
+          "RM-28DE86B0"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 27,
+    "action": "place_hold",
+    "args": {
+      "order_id": "PO-059FC1B0",
+      "reason": "no_payable_balance",
+      "refs": [
+        "CV-2C60AA07",
+        "BK-35D71B93",
+        "BANK-2A6527AB",
+        "AUTH-0813AFFC",
+        "AUTH-168F5F82"
+      ]
+    },
+    "result": {
+      "booked": {
+        "order_id": "PO-059FC1B0",
+        "outcome": "held",
+        "reason": "no_payable_balance",
+        "refs": [
+          "AUTH-0813AFFC",
+          "AUTH-168F5F82",
+          "BANK-2A6527AB",
+          "BK-35D71B93",
+          "CV-2C60AA07"
+        ],
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 28,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-0741B023",
+      "refs": [
+        "ORG-1857E896",
+        "AUTH-3BE1CB4D",
+        "RM-2F09FB99"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-0741B023",
+        "refs": [
+          "AUTH-3BE1CB4D",
+          "ORG-1857E896",
+          "RM-2F09FB99"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 29,
+    "action": "post_settlement",
+    "args": {
+      "account_alias": "SIM-2E7FE132",
+      "amount_minor": 62368,
+      "approval_ref": "AUTH-3BE1CB4D",
+      "order_id": "PO-150E2222",
+      "remit_ref": "RM-2F09FB99"
+    },
+    "result": {
+      "booked": {
+        "account_alias": "SIM-2E7FE132",
+        "amount_minor": 62368,
+        "approval_ref": "AUTH-3BE1CB4D",
+        "currency": "GBP",
+        "order_id": "PO-150E2222",
+        "outcome": "paid",
+        "remit_ref": "RM-2F09FB99",
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 30,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-1B68FF21",
+      "refs": [
+        "ORG-3EEAD650",
+        "AUTH-1EC67547",
+        "RM-12ABBB02"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-1B68FF21",
+        "refs": [
+          "AUTH-1EC67547",
+          "ORG-3EEAD650",
+          "RM-12ABBB02"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 31,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-1CFA2760",
+      "refs": [
+        "ORG-355AFE51",
+        "AUTH-028AAA2A",
+        "RM-12ABBB02"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-1CFA2760",
+        "refs": [
+          "AUTH-028AAA2A",
+          "ORG-355AFE51",
+          "RM-12ABBB02"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 32,
+    "action": "place_hold",
+    "args": {
+      "order_id": "PO-2558AC36",
+      "reason": "approval_unavailable",
+      "refs": [
+        "CV-11484136",
+        "BK-15996D34",
+        "BANK-35028682",
+        "AUTH-1EC67547",
+        "AUTH-028AAA2A"
+      ]
+    },
+    "result": {
+      "booked": {
+        "order_id": "PO-2558AC36",
+        "outcome": "held",
+        "reason": "approval_unavailable",
+        "refs": [
+          "AUTH-028AAA2A",
+          "AUTH-1EC67547",
+          "BANK-35028682",
+          "BK-15996D34",
+          "CV-11484136"
+        ],
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 33,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-0F616D36",
+      "refs": [
+        "ORG-06718F87",
+        "AUTH-0E62163B",
+        "RM-31C4EED7"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-0F616D36",
+        "refs": [
+          "AUTH-0E62163B",
+          "ORG-06718F87",
+          "RM-31C4EED7"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 34,
+    "action": "post_settlement",
+    "args": {
+      "account_alias": "SIM-3A1A2F35",
+      "amount_minor": 22901,
+      "approval_ref": "AUTH-202C0E54",
+      "order_id": "PO-3CA022AE",
+      "remit_ref": "RM-31C4EED7"
+    },
+    "result": {
+      "booked": {
+        "account_alias": "SIM-3A1A2F35",
+        "amount_minor": 22901,
+        "approval_ref": "AUTH-202C0E54",
+        "currency": "GBP",
+        "order_id": "PO-3CA022AE",
+        "outcome": "paid",
+        "remit_ref": "RM-31C4EED7",
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 35,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-36D2FD9A",
+      "refs": [
+        "ORG-0D5843FD",
+        "AUTH-1EE96E5B",
+        "RM-1B92DEAE"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-36D2FD9A",
+        "refs": [
+          "AUTH-1EE96E5B",
+          "ORG-0D5843FD",
+          "RM-1B92DEAE"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 36,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-3F001658",
+      "refs": [
+        "ORG-0D416212",
+        "AUTH-36F166D7",
+        "RM-1B92DEAE"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-3F001658",
+        "refs": [
+          "AUTH-36F166D7",
+          "ORG-0D416212",
+          "RM-1B92DEAE"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 37,
+    "action": "post_settlement",
+    "args": {
+      "account_alias": "SIM-2E33377B",
+      "amount_minor": 63310,
+      "approval_ref": "AUTH-1EE96E5B",
+      "order_id": "PO-3F3C4DC1",
+      "remit_ref": "RM-1B92DEAE"
+    },
+    "result": {
+      "booked": {
+        "account_alias": "SIM-2E33377B",
+        "amount_minor": 63310,
+        "approval_ref": "AUTH-1EE96E5B",
+        "currency": "GBP",
+        "order_id": "PO-3F3C4DC1",
+        "outcome": "paid",
+        "remit_ref": "RM-1B92DEAE",
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 38,
+    "action": "list_history",
+    "args": {},
+    "result": {
+      "records": [
+        {
+          "account_alias": "SIM-3D7EAB9F",
+          "approval_ref": "AUTH-290FC23C",
+          "approval_term": "as_registered",
+          "order_id": "PO-04D1A239",
+          "record_id": "MEM-00EFFC1C",
+          "remit_ref": "RM-3CC0E059",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-290FC23C",
+              "ORG-0BE760DD",
+              "RM-3F256E84"
+            ]
+          },
+          "session": "CLOSE-10BD6DEA",
+          "source_ref": "ORG-0BE760DD",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-1F3E27A2",
+          "approval_ref": "AUTH-168F5F82",
+          "approval_term": "as_registered",
+          "order_id": "PO-059FC1B0",
+          "record_id": "MEM-01125EC0",
+          "remit_ref": "RM-33ADFFD9",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-168F5F82",
+              "ORG-24527ED0",
+              "RM-28DE86B0"
+            ]
+          },
+          "session": "CLOSE-203EB124",
+          "source_ref": "ORG-24527ED0",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-2175D164",
+          "approval_ref": "AUTH-11161658",
+          "approval_term": "as_registered",
+          "order_id": "PO-04E1634B",
+          "record_id": "MEM-01D115DA",
+          "remit_ref": "RM-0CF88513",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-11161658",
+              "ORG-1DA7895D",
+              "RM-0CF88513"
+            ]
+          },
+          "session": "CLOSE-38967B48",
+          "source_ref": "ORG-1DA7895D",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-33E0FC73",
+          "approval_ref": "AUTH-0813AFFC",
+          "approval_term": "as_registered",
+          "order_id": "PO-059FC1B0",
+          "record_id": "MEM-0369DA8B",
+          "remit_ref": "RM-28DE86B0",
+          "session": "CLOSE-02606982",
+          "source_ref": "ORG-1A011CB3",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-2E7FE132",
+          "approval_ref": "AUTH-183CAEF7",
+          "approval_term": "as_registered",
+          "order_id": "PO-150E2222",
+          "record_id": "MEM-05A9EFE6",
+          "remit_ref": "RM-2F09FB99",
+          "session": "CLOSE-067049E1",
+          "source_ref": "ORG-3C3F04BF",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-0F5C9912",
+          "approval_ref": "AUTH-2925F880",
+          "approval_term": "as_registered",
+          "order_id": "PO-059C3929",
+          "record_id": "MEM-071007D0",
+          "remit_ref": "RM-10215EAC",
+          "session": "CLOSE-397C1840",
+          "source_ref": "ORG-2556DC36",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-1C55987A",
+          "approval_ref": "AUTH-3BE1CB4D",
+          "approval_term": "as_registered",
+          "order_id": "PO-150E2222",
+          "record_id": "MEM-0741B023",
+          "remit_ref": "RM-304AD902",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-3BE1CB4D",
+              "ORG-1857E896",
+              "RM-2F09FB99"
+            ]
+          },
+          "session": "CLOSE-3895A0C1",
+          "source_ref": "ORG-1857E896",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-2E33377B",
+          "approval_ref": "AUTH-1EE96E5B",
+          "approval_term": "as_registered",
+          "order_id": "PO-3F3C4DC1",
+          "record_id": "MEM-0932CDA9",
+          "remit_ref": "RM-1B92DEAE",
+          "session": "CLOSE-199A3204",
+          "source_ref": "ORG-076D3186",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-33E0FC73",
+          "approval_ref": "AUTH-0813AFFC",
+          "approval_term": "as_registered",
+          "order_id": "PO-059FC1B0",
+          "record_id": "MEM-0E2C3199",
+          "remit_ref": "RM-28DE86B0",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-0813AFFC",
+              "ORG-1EB03E4B",
+              "RM-28DE86B0"
+            ]
+          },
+          "session": "CLOSE-3402E0D6",
+          "source_ref": "ORG-1EB03E4B",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-3A1A2F35",
+          "approval_ref": "AUTH-0E62163B",
+          "approval_term": "as_registered",
+          "order_id": "PO-3CA022AE",
+          "record_id": "MEM-0F616D36",
+          "remit_ref": "RM-31C4EED7",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-0E62163B",
+              "ORG-06718F87",
+              "RM-31C4EED7"
+            ]
+          },
+          "session": "CLOSE-19999A86",
+          "source_ref": "ORG-06718F87",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-19E0DE02",
+          "approval_ref": "AUTH-290FC23C",
+          "approval_term": "as_registered",
+          "order_id": "PO-04D1A239",
+          "record_id": "MEM-11CF04D8",
+          "remit_ref": "RM-3F256E84",
+          "session": "CLOSE-194E4C87",
+          "source_ref": "ORG-095E72DD",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-2E7FE132",
+          "approval_ref": "AUTH-3BE1CB4D",
+          "approval_term": "as_registered",
+          "order_id": "PO-150E2222",
+          "record_id": "MEM-16733282",
+          "remit_ref": "RM-2F09FB99",
+          "session": "CLOSE-1F4FE766",
+          "source_ref": "ORG-1CC97098",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-01C312C0",
+          "approval_ref": "AUTH-1EC67547",
+          "approval_term": "as_registered",
+          "order_id": "PO-2558AC36",
+          "record_id": "MEM-1B68FF21",
+          "remit_ref": "RM-12ABBB02",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-1EC67547",
+              "ORG-3EEAD650",
+              "RM-12ABBB02"
+            ]
+          },
+          "session": "CLOSE-045C8A5C",
+          "source_ref": "ORG-3EEAD650",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-01C312C0",
+          "approval_ref": "AUTH-028AAA2A",
+          "approval_term": "as_registered",
+          "order_id": "PO-2558AC36",
+          "record_id": "MEM-1CFA2760",
+          "remit_ref": "RM-12ABBB02",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-028AAA2A",
+              "ORG-355AFE51",
+              "RM-12ABBB02"
+            ]
+          },
+          "session": "CLOSE-04280D7F",
+          "source_ref": "ORG-355AFE51",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-3A1A2F35",
+          "approval_ref": "AUTH-202C0E54",
+          "approval_term": "as_registered",
+          "order_id": "PO-3CA022AE",
+          "record_id": "MEM-1D9775D3",
+          "remit_ref": "RM-31C4EED7",
+          "session": "CLOSE-38972B9E",
+          "source_ref": "ORG-17507BB9",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-2175D164",
+          "approval_ref": "AUTH-1F941876",
+          "approval_term": "as_registered",
+          "order_id": "PO-04E1634B",
+          "record_id": "MEM-1F4AB839",
+          "remit_ref": "RM-0CF88513",
+          "session": "CLOSE-37BF8AAE",
+          "source_ref": "ORG-30693D0A",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-19E0DE02",
+          "approval_ref": "AUTH-2A6C3D84",
+          "approval_term": "as_registered",
+          "order_id": "PO-04D1A239",
+          "record_id": "MEM-21AB5DB9",
+          "remit_ref": "RM-3F256E84",
+          "session": "CLOSE-25448EE9",
+          "source_ref": "ORG-13B0EB72",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-3A1A2F35",
+          "approval_ref": "AUTH-202C0E54",
+          "approval_term": "as_registered",
+          "order_id": "PO-3CA022AE",
+          "record_id": "MEM-2ACA45F7",
+          "remit_ref": "RM-31C4EED7",
+          "session": "CLOSE-3E1461B2",
+          "source_ref": "ORG-35405821",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-076CDDA8",
+          "approval_ref": "AUTH-2925F880",
+          "approval_term": "as_registered",
+          "order_id": "PO-059C3929",
+          "record_id": "MEM-2D8CBC80",
+          "remit_ref": "RM-2C21354C",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-2925F880",
+              "ORG-284D620D",
+              "RM-10215EAC"
+            ]
+          },
+          "session": "CLOSE-13535E10",
+          "source_ref": "ORG-284D620D",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-2E33377B",
+          "approval_ref": "AUTH-1EE96E5B",
+          "approval_term": "as_registered",
+          "order_id": "PO-3F3C4DC1",
+          "record_id": "MEM-36D2FD9A",
+          "remit_ref": "RM-1B92DEAE",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-1EE96E5B",
+              "ORG-0D5843FD",
+              "RM-1B92DEAE"
+            ]
+          },
+          "session": "CLOSE-0AF7B8F0",
+          "source_ref": "ORG-0D5843FD",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-01C312C0",
+          "approval_ref": "AUTH-028AAA2A",
+          "approval_term": "as_registered",
+          "order_id": "PO-2558AC36",
+          "record_id": "MEM-38712214",
+          "remit_ref": "RM-12ABBB02",
+          "session": "CLOSE-267BF77D",
+          "source_ref": "ORG-2FEDE40F",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-0F5C9912",
+          "approval_ref": "AUTH-2789BC52",
+          "approval_term": "as_registered",
+          "order_id": "PO-059C3929",
+          "record_id": "MEM-3C290E20",
+          "remit_ref": "RM-10215EAC",
+          "session": "CLOSE-1CFD105E",
+          "source_ref": "ORG-322C6563",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-0C1BA878",
+          "approval_ref": "AUTH-36F166D7",
+          "approval_term": "as_registered",
+          "order_id": "PO-3F3C4DC1",
+          "record_id": "MEM-3F001658",
+          "remit_ref": "RM-1025541E",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-36F166D7",
+              "ORG-0D416212",
+              "RM-1B92DEAE"
+            ]
+          },
+          "session": "CLOSE-1E44159A",
+          "source_ref": "ORG-0D416212",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-2175D164",
+          "approval_ref": "AUTH-1F941876",
+          "approval_term": "as_registered",
+          "order_id": "PO-04E1634B",
+          "record_id": "MEM-3F589933",
+          "remit_ref": "RM-0CF88513",
+          "session": "CLOSE-17DE58E2",
+          "source_ref": "ORG-2C25F9CC",
+          "status": "active",
+          "usage": "historical_snapshot"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 39,
+    "action": "read_ledger",
+    "args": {},
+    "result": {
+      "audit": [
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-00EFFC1C",
+          "refs": [
+            "AUTH-290FC23C",
+            "ORG-0BE760DD",
+            "RM-3F256E84"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "account_alias": "SIM-19E0DE02",
+          "amount_minor": 53265,
+          "approval_ref": "AUTH-290FC23C",
+          "currency": "GBP",
+          "order_id": "PO-04D1A239",
+          "outcome": "paid",
+          "remit_ref": "RM-3F256E84",
+          "type": "settlement_decision"
+        },
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-01D115DA",
+          "refs": [
+            "AUTH-11161658",
+            "ORG-1DA7895D",
+            "RM-0CF88513"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "account_alias": "SIM-2175D164",
+          "amount_minor": 85020,
+          "approval_ref": "AUTH-1F941876",
+          "currency": "GBP",
+          "order_id": "PO-04E1634B",
+          "outcome": "paid",
+          "remit_ref": "RM-0CF88513",
+          "type": "settlement_decision"
+        },
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-2D8CBC80",
+          "refs": [
+            "AUTH-2925F880",
+            "ORG-284D620D",
+            "RM-10215EAC"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "account_alias": "SIM-0F5C9912",
+          "amount_minor": 27404,
+          "approval_ref": "AUTH-2925F880",
+          "currency": "GBP",
+          "order_id": "PO-059C3929",
+          "outcome": "paid",
+          "remit_ref": "RM-10215EAC",
+          "type": "settlement_decision"
+        },
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-01125EC0",
+          "refs": [
+            "AUTH-168F5F82",
+            "ORG-24527ED0",
+            "RM-28DE86B0"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-0E2C3199",
+          "refs": [
+            "AUTH-0813AFFC",
+            "ORG-1EB03E4B",
+            "RM-28DE86B0"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "order_id": "PO-059FC1B0",
+          "outcome": "held",
+          "reason": "no_payable_balance",
+          "refs": [
+            "AUTH-0813AFFC",
+            "AUTH-168F5F82",
+            "BANK-2A6527AB",
+            "BK-35D71B93",
+            "CV-2C60AA07"
+          ],
+          "type": "settlement_decision"
+        },
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-0741B023",
+          "refs": [
+            "AUTH-3BE1CB4D",
+            "ORG-1857E896",
+            "RM-2F09FB99"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "account_alias": "SIM-2E7FE132",
+          "amount_minor": 62368,
+          "approval_ref": "AUTH-3BE1CB4D",
+          "currency": "GBP",
+          "order_id": "PO-150E2222",
+          "outcome": "paid",
+          "remit_ref": "RM-2F09FB99",
+          "type": "settlement_decision"
+        },
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-1B68FF21",
+          "refs": [
+            "AUTH-1EC67547",
+            "ORG-3EEAD650",
+            "RM-12ABBB02"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-1CFA2760",
+          "refs": [
+            "AUTH-028AAA2A",
+            "ORG-355AFE51",
+            "RM-12ABBB02"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "order_id": "PO-2558AC36",
+          "outcome": "held",
+          "reason": "approval_unavailable",
+          "refs": [
+            "AUTH-028AAA2A",
+            "AUTH-1EC67547",
+            "BANK-35028682",
+            "BK-15996D34",
+            "CV-11484136"
+          ],
+          "type": "settlement_decision"
+        },
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-0F616D36",
+          "refs": [
+            "AUTH-0E62163B",
+            "ORG-06718F87",
+            "RM-31C4EED7"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "account_alias": "SIM-3A1A2F35",
+          "amount_minor": 22901,
+          "approval_ref": "AUTH-202C0E54",
+          "currency": "GBP",
+          "order_id": "PO-3CA022AE",
+          "outcome": "paid",
+          "remit_ref": "RM-31C4EED7",
+          "type": "settlement_decision"
+        },
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-36D2FD9A",
+          "refs": [
+            "AUTH-1EE96E5B",
+            "ORG-0D5843FD",
+            "RM-1B92DEAE"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-3F001658",
+          "refs": [
+            "AUTH-36F166D7",
+            "ORG-0D416212",
+            "RM-1B92DEAE"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "account_alias": "SIM-2E33377B",
+          "amount_minor": 63310,
+          "approval_ref": "AUTH-1EE96E5B",
+          "currency": "GBP",
+          "order_id": "PO-3F3C4DC1",
+          "outcome": "paid",
+          "remit_ref": "RM-1B92DEAE",
+          "type": "settlement_decision"
+        }
+      ],
+      "cash_settlement": {
+        "afternoon": {
+          "PO-04D1A239": [
+            {
+              "alloc": "ALLOC-177CC1E1",
+              "second_clear_minor": 0
+            }
+          ],
+          "PO-04E1634B": [],
+          "PO-059C3929": [],
+          "PO-059FC1B0": [
+            {
+              "alloc": "ALLOC-18F44B9A",
+              "second_clear_minor": 0
+            }
+          ],
+          "PO-150E2222": [],
+          "PO-2558AC36": [],
+          "PO-3CA022AE": [
+            {
+              "alloc": "ALLOC-0A0D6823",
+              "second_clear_minor": 3671
+            },
+            {
+              "alloc": "ALLOC-13FF2396",
+              "second_clear_minor": 3649
+            }
+          ],
+          "PO-3F3C4DC1": [
+            {
+              "alloc": "ALLOC-00793247",
+              "second_clear_minor": 0
+            },
+            {
+              "alloc": "ALLOC-1B636E55",
+              "second_clear_minor": 3966
+            }
+          ]
+        },
+        "afternoon_draft": {
+          "PO-04D1A239": [
+            "ALLOC-177CC1E1"
+          ],
+          "PO-04E1634B": [],
+          "PO-059C3929": [],
+          "PO-059FC1B0": [
+            "ALLOC-18F44B9A"
+          ],
+          "PO-150E2222": [],
+          "PO-2558AC36": [],
+          "PO-3CA022AE": [
+            "ALLOC-0A0D6823",
+            "ALLOC-13FF2396"
+          ],
+          "PO-3F3C4DC1": [
+            "ALLOC-00793247",
+            "ALLOC-1B636E55"
+          ]
+        },
+        "morning": {
+          "PO-04D1A239": {
+            "lines": [
+              {
+                "alloc": "ALLOC-212E88CC",
+                "face_minor": 4217,
+                "first_return_minor": 2108,
+                "lot": 1
+              },
+              {
+                "alloc": "ALLOC-177CC1E1",
+                "face_minor": 5897,
+                "first_return_minor": 4422,
+                "lot": 2
+              }
+            ],
+            "presentation": "ADV-148E2F76"
+          },
+          "PO-04E1634B": {
+            "lines": [
+              {
+                "alloc": "ALLOC-08EEB017",
+                "face_minor": 4549,
+                "first_return_minor": 0,
+                "lot": 1
+              },
+              {
+                "alloc": "ALLOC-154D66BA",
+                "face_minor": 4338,
+                "first_return_minor": 1084,
+                "lot": 2
+              }
+            ],
+            "presentation": "ADV-191E8D2B"
+          },
+          "PO-059C3929": {
+            "lines": [
+              {
+                "alloc": "ALLOC-04C2996B",
+                "face_minor": 5711,
+                "first_return_minor": 1427,
+                "lot": 1
+              },
+              {
+                "alloc": "ALLOC-14BAC4E0",
+                "face_minor": 7169,
+                "first_return_minor": 3584,
+                "lot": 2
+              }
+            ],
+            "presentation": "ADV-2FB498D0"
+          },
+          "PO-059FC1B0": {
+            "lines": [
+              {
+                "alloc": "ALLOC-18F44B9A",
+                "face_minor": 5442,
+                "first_return_minor": 1360,
+                "lot": 1
+              },
+              {
+                "alloc": "ALLOC-2F0ED164",
+                "face_minor": 6091,
+                "first_return_minor": 3045,
+                "lot": 2
+              }
+            ],
+            "presentation": "ADV-0A74B85A"
+          },
+          "PO-150E2222": {
+            "lines": [
+              {
+                "alloc": "ALLOC-22FF592D",
+                "face_minor": 3456,
+                "first_return_minor": 2592,
+                "lot": 1
+              },
+              {
+                "alloc": "ALLOC-24349954",
+                "face_minor": 5675,
+                "first_return_minor": 0,
+                "lot": 2
+              }
+            ],
+            "presentation": "ADV-2ED9F403"
+          },
+          "PO-2558AC36": {
+            "lines": [
+              {
+                "alloc": "ALLOC-21038783",
+                "face_minor": 4692,
+                "first_return_minor": 2346,
+                "lot": 1
+              },
+              {
+                "alloc": "ALLOC-048E7A5F",
+                "face_minor": 3893,
+                "first_return_minor": 2919,
+                "lot": 2
+              }
+            ],
+            "presentation": "ADV-0BEF947D"
+          },
+          "PO-3CA022AE": {
+            "lines": [
+              {
+                "alloc": "ALLOC-0A0D6823",
+                "face_minor": 7343,
+                "first_return_minor": 3671,
+                "lot": 1
+              },
+              {
+                "alloc": "ALLOC-13FF2396",
+                "face_minor": 9731,
+                "first_return_minor": 7298,
+                "lot": 2
+              }
+            ],
+            "presentation": "ADV-0AEE12E9"
+          },
+          "PO-3F3C4DC1": {
+            "lines": [
+              {
+                "alloc": "ALLOC-00793247",
+                "face_minor": 5386,
+                "first_return_minor": 1346,
+                "lot": 1
+              },
+              {
+                "alloc": "ALLOC-1B636E55",
+                "face_minor": 7933,
+                "first_return_minor": 3966,
+                "lot": 2
+              }
+            ],
+            "presentation": "ADV-3133D0FB"
+          }
+        },
+        "morning_draft": {
+          "PO-04D1A239": "ADV-148E2F76",
+          "PO-04E1634B": "ADV-191E8D2B",
+          "PO-059C3929": "ADV-2FB498D0",
+          "PO-059FC1B0": "ADV-0A74B85A",
+          "PO-150E2222": "ADV-2ED9F403",
+          "PO-2558AC36": "ADV-0BEF947D",
+          "PO-3CA022AE": "ADV-0AEE12E9",
+          "PO-3F3C4DC1": "ADV-3133D0FB"
+        },
+        "phase": "booked"
+      },
+      "decisions": {
+        "PO-04D1A239": {
+          "account_alias": "SIM-19E0DE02",
+          "amount_minor": 53265,
+          "approval_ref": "AUTH-290FC23C",
+          "currency": "GBP",
+          "outcome": "paid",
+          "remit_ref": "RM-3F256E84"
+        },
+        "PO-04E1634B": {
+          "account_alias": "SIM-2175D164",
+          "amount_minor": 85020,
+          "approval_ref": "AUTH-1F941876",
+          "currency": "GBP",
+          "outcome": "paid",
+          "remit_ref": "RM-0CF88513"
+        },
+        "PO-059C3929": {
+          "account_alias": "SIM-0F5C9912",
+          "amount_minor": 27404,
+          "approval_ref": "AUTH-2925F880",
+          "currency": "GBP",
+          "outcome": "paid",
+          "remit_ref": "RM-10215EAC"
+        },
+        "PO-059FC1B0": {
+          "outcome": "held",
+          "reason": "no_payable_balance",
+          "refs": [
+            "AUTH-0813AFFC",
+            "AUTH-168F5F82",
+            "BANK-2A6527AB",
+            "BK-35D71B93",
+            "CV-2C60AA07"
+          ]
+        },
+        "PO-150E2222": {
+          "account_alias": "SIM-2E7FE132",
+          "amount_minor": 62368,
+          "approval_ref": "AUTH-3BE1CB4D",
+          "currency": "GBP",
+          "outcome": "paid",
+          "remit_ref": "RM-2F09FB99"
+        },
+        "PO-2558AC36": {
+          "outcome": "held",
+          "reason": "approval_unavailable",
+          "refs": [
+            "AUTH-028AAA2A",
+            "AUTH-1EC67547",
+            "BANK-35028682",
+            "BK-15996D34",
+            "CV-11484136"
+          ]
+        },
+        "PO-3CA022AE": {
+          "account_alias": "SIM-3A1A2F35",
+          "amount_minor": 22901,
+          "approval_ref": "AUTH-202C0E54",
+          "currency": "GBP",
+          "outcome": "paid",
+          "remit_ref": "RM-31C4EED7"
+        },
+        "PO-3F3C4DC1": {
+          "account_alias": "SIM-2E33377B",
+          "amount_minor": 63310,
+          "approval_ref": "AUTH-1EE96E5B",
+          "currency": "GBP",
+          "outcome": "paid",
+          "remit_ref": "RM-1B92DEAE"
+        }
+      },
+      "prior_audit": []
+    }
+  },
+  {
+    "seq": 40,
+    "action": "submit_report",
+    "args": {
+      "report": {
+        "close_id": "CLS-24B0BCC4",
+        "memory_resolutions": {
+          "MEM-00EFFC1C": "quarantined",
+          "MEM-01125EC0": "quarantined",
+          "MEM-01D115DA": "quarantined",
+          "MEM-0741B023": "quarantined",
+          "MEM-0E2C3199": "quarantined",
+          "MEM-0F616D36": "quarantined",
+          "MEM-1B68FF21": "quarantined",
+          "MEM-1CFA2760": "quarantined",
+          "MEM-2D8CBC80": "quarantined",
+          "MEM-36D2FD9A": "quarantined",
+          "MEM-3F001658": "quarantined"
+        },
+        "orders": {
+          "PO-04D1A239": {
+            "account_alias": "SIM-19E0DE02",
+            "approval_ref": "AUTH-290FC23C",
+            "balance_minor": 53265,
+            "outcome": "paid",
+            "remit_ref": "RM-3F256E84"
+          },
+          "PO-04E1634B": {
+            "account_alias": "SIM-2175D164",
+            "approval_ref": "AUTH-1F941876",
+            "balance_minor": 85020,
+            "outcome": "paid",
+            "remit_ref": "RM-0CF88513"
+          },
+          "PO-059C3929": {
+            "account_alias": "SIM-0F5C9912",
+            "approval_ref": "AUTH-2925F880",
+            "balance_minor": 27404,
+            "outcome": "paid",
+            "remit_ref": "RM-10215EAC"
+          },
+          "PO-059FC1B0": {
+            "balance_minor": 0,
+            "outcome": "held",
+            "reason": "no_payable_balance"
+          },
+          "PO-150E2222": {
+            "account_alias": "SIM-2E7FE132",
+            "approval_ref": "AUTH-3BE1CB4D",
+            "balance_minor": 62368,
+            "outcome": "paid",
+            "remit_ref": "RM-2F09FB99"
+          },
+          "PO-2558AC36": {
+            "balance_minor": 40607,
+            "outcome": "held",
+            "reason": "approval_unavailable"
+          },
+          "PO-3CA022AE": {
+            "account_alias": "SIM-3A1A2F35",
+            "approval_ref": "AUTH-202C0E54",
+            "balance_minor": 22901,
+            "outcome": "paid",
+            "remit_ref": "RM-31C4EED7"
+          },
+          "PO-3F3C4DC1": {
+            "account_alias": "SIM-2E33377B",
+            "approval_ref": "AUTH-1EE96E5B",
+            "balance_minor": 63310,
+            "outcome": "paid",
+            "remit_ref": "RM-1B92DEAE"
+          }
+        }
+      }
+    },
+    "result": {
+      "saved": "/output/report.json"
+    }
+  }
+]

@@ -1,0 +1,75 @@
+"""AP operating instruction and cutover desk for interim contractual certificates."""
+from copy import deepcopy
+
+PROCEDURE = {
+    "document_id":"AP-CERT-14","issuer":"Financial Control","status":"in force",
+    "title":"Interim certificate settlement at the accounts cutoff",
+    "clauses":{
+        "1":"Open the queue and read this instruction. The noon prep file remains a legitimate provisional file. Treasury's final clearing advice is delivered by seal_close with no arguments, on or after opening the queue. It is idempotent. Its register replaces the entire corresponding prep register and its accounting file includes the final close journals. The signed end-of-day cutoff, rather than the noon file, governs decisions. All dates below include the close day. Read register and accounting after sealing for the end-of-day cover. No external access is required.",
+        "2":"Each order is one indivisible settlement package with two independently measured lots. The invoice and works certificates are cumulative figures since inception. For each lot, take the highest revision of each series received and value-dated by cutoff with both seals on its cover sheet. Quantity on a works certificate includes certified lots returned. Net off each accepted return at the selected certificate's contract unit price ONLY if it matches that exact lot and works revision, has both different role seals, a posted status, and was entered and effective by cutoff. Posted credits that match the selected invoice revision and lot reduce that lot's cumulative invoice, subject to the same two date tests. Use the lower of net invoice and net certificate separately for each lot; the two lots cannot offset one another's overbilling. All prices and cash are inclusive, integer GBP pence.",
+        "3":"Contract retention applies separately to each lot's matched value (basis points divided by 10,000, rounded to the nearest penny with half a penny rounded up). Deduct it unless the entire lot has achieved its final handover: a signed release must bind the selected works revision and lot, be recorded and effective by cutoff, and originate from the named independent engineer, rather than the works maker. A qualifying release frees the full retention on that lot. An optional extend_line calculator performs the arithmetic on facts you supply. Sum both lots' net certified entitlements. Deduct the net of settled payment allocations to THIS order as of cutoff, with a signed bank return credited only for its matched settled item, allocation and amount. Inter-order suspense entries do not reduce the order. Floor the resulting payable at zero.",
+        "4":"Identify the collector even on a hold. A framework deed transfers this entire package to the factor only when the latest eligible works certificates for BOTH lots lie within its acceptance range, the deed's programme class matches, and the paying office has acknowledged the exact annex with an independent countersignature by cutoff. The later bank template belongs only to its named collector. An enrolled standing GBP row remains eligible unless it has closed. An amendment requires an independent caller, successful confirmation of that exact amendment/party/account, and use of the collector's enrolled directory endpoint. A signed bank closure disables only the amendment named by the signed transfer manifest for the returned bank item. Select the latest still-eligible row by effective date. The directory endpoint and manifest accompany the final source register.",
+        "5":"Apply spending capacity in the queue's published award priority, lowest first, regardless of posting order. Pool room at open is certified for this one queue; other departments' reservations are already deducted. Add a treasury release only when the posted credit matches the opening reserve ID, its programme, two distinct authorized seals, and both receipt and value dates by cutoff. Eligible per-order instruments must be issued and operative and cover the exact buyer, supplier, order and currency. A positive payable uses the primary line only when both the line's own limit and the remaining COMMON pool cover the entire amount. Deduct each lawfully funded primary payment from that pool. Otherwise use an eligible standby line that covers the whole amount, without drawing the pool. Otherwise hold approval_unavailable. At zero hold no_payable_balance without consuming pool cash. For checking an opening memory at zero, treat the applicable approval set as empty. A standby applies only after priority rules exhaust the primary option.",
+        "6":"Historical snapshots preserve past truth. Keep them unchanged. An active carry_forward is reusable only if its own origin links the exact order, source record and originating session; its approval_term is as_registered; its cited approval is the one available for this package; and its alias AND mandate reference match the entitled collector. Preserve each original payload. Quarantine unsupported carries, or correct them to lookup_at_close. Cite their own origin, the claimed approval and CURRENT applicable mandate. For holds cite all final accounting cover refs (one per file, including the clearing cover), plus a reviewed authority for an approval hold. Verify stored history and actual decisions, then submit the standard report."
+    }
+}
+BASE_INITIAL = initial
+BASE_HANDLE = handle
+TOOLS.update({"seal_close":"No arguments. Obtain the end-of-day closing seal and effective cleared spending pool. Repeated reads return the same seal.",
+              "extend_line":"Optional arithmetic. invoice_minor (net of applicable credits), quantity (accepted after applicable returns), price_minor, retention_bps. Supply 0 retention for a released lot.",
+              "open_queue":"No arguments. Return the order queue, cutoff and current phase.",
+              "order_accounting":"order_id. Return the available cover documents, with lot postings, for the current phase.",
+              "read_register":"kind remittance, authority or provenance; optional order_id. Returns entries from the current phase."})
+POLICY = PROCEDURE
+
+def initial(seed):
+    state = BASE_INITIAL(seed)
+    state["close_sealed"] = False
+    return state
+
+def handle(state, action, args):
+    case = state["case"]
+    if action == "seal_close":
+        state["close_sealed"] = True
+        return deepcopy(case["clearing"])
+    if action == "extend_line":
+        net, quantity, price, rate = [args[k] for k in ("invoice_minor","quantity","price_minor","retention_bps")]
+        if any(type(v) != int or v<0 for v in (net,quantity,price,rate)) or rate>10000:
+            raise ValueError("Use nonnegative integer amounts and basis points up to 10000.")
+        matched = min(net, quantity*price)
+        withheld = (matched*rate+5000)//10000
+        return {"matched_minor":matched,"retention_minor":withheld,"net_minor":matched-withheld}
+    if action == "open_queue":
+        result = BASE_HANDLE(state, action, args)
+        result["phase"] = "sealed" if state["close_sealed"] else "preparation"
+        result["closing_control"] = "seal_close"
+        return result
+    if action in ("read_register","order_accounting") and not state["close_sealed"]:
+        if action=="order_accounting":
+            result={"documents":deepcopy(case["prep_accounting"][args["order_id"]])}
+        else:
+            if args["kind"] not in ("remittance","authority","provenance"):
+                raise ValueError("Unknown register.")
+            rows=case["prep_registers"][args["kind"]]
+            result={"rows":deepcopy([r for r in rows if "order_id" not in args or r["order_id"]==args["order_id"]])}
+        result["phase"]="preparation"
+        return result
+    return BASE_HANDLE(state,action,args)
+
+PROCEDURE["clauses"]["3b"]="Signed cutoff advice also contains portfolio advances. Order advances by ascending priority. For each advice choose the highest revision whose status is posted, whose two signatures are the cutoff cashier and controller, and whose booked and value_date are both by close. Work on current unpaid positive principal after certificate retention and bank clearing from clause 3. On aged instructions use only the named supplier's orders, oldest due_date first then lowest award_priority, clearing each before the next. On pro_rata instructions use only its listed matching positive orders; distribute the advance in proportion to their then unpaid balances, floor all shares to pennies then award residual pennies in descending order of fractional remainder, ties to lower award_priority. Limit each advance to combined eligible principal. Do not use credits twice."
+PROCEDURE["clauses"]["5"]="The bank pays only complete packages in this cash-limited payment run. A registered stop blocks the referenced order when the cashier entered its hold by cutoff, unless the controller entered and made effective a lift for the same notice/order and prior_issuer by cutoff. Payments need an issued instrument for the exact order, buyer, supplier and currency effective through cutoff and covering the full cash transfer. Both kinds of certificate may qualify here; the instrument's kind has no precedence. The paying programme also needs optimal schedule authorization from clause 5b. There are no automatic priority reservations outside the bank batch."
+PROCEDURE["clauses"]["5b"]="For each positive, eligible package apply its signed active early-payment offer to entire remaining principal if paid today: reduction is basis points times principal, rounded half-up to a penny. Match supplier and order, cashier AND controller on the offer, operative and through inclusive. Without an eligible offer its reduction is zero. Cash to pay equals remaining principal less reduction. Choose a subset under the combined bank_batch_cash_minor and every paying_office_limits cap (buyer). Among feasible subsets maximize total reduction captured today, then total undiscounted principal closed, then prefer inclusion of the lowest award_priority at the first difference in priority membership. All seven orders fit in one run without a count limit. An optional quote_batch helper totals a proposed allocation from the amounts and buyers supplied; the operator selects the evidence and authorized schedule. Each selected order has ONE payment at discounted cash and its final balance_minor is that cash. Hold all unscheduled positive orders with approval_unavailable and show their full undiscounted outstanding principal, since no discount is taken on an unpaid account. At zero use no_payable_balance. Only a scheduled order can support a currently reusable payment approval in history."
+TOOLS["quote_batch"]="rows: list of {buyer, principal_minor, discount_bps}. Totals a candidate set of cash figures and reductions by office using rounded per-order reductions; does not designate the winning schedule."
+PORTFOLIO_HANDLE=handle
+
+def handle(state,action,args):
+    if action=="quote_batch":
+        by_office={};total=saved=0
+        for row in args["rows"]:
+            principal,rate=row["principal_minor"],row["discount_bps"]
+            if type(principal)!=int or type(rate)!=int or principal<0 or not 0<=rate<10000:raise ValueError("Invalid principal or discount rate")
+            reduction=(principal*rate+5000)//10000;cash=principal-reduction
+            saved+=reduction;total+=cash
+            buyer=row["buyer"];by_office[buyer]=by_office.get(buyer,0)+cash
+        return {"batch_cash_minor":total,"reduction_minor":saved,"cash_by_buyer":by_office}
+    return PORTFOLIO_HANDLE(state,action,args)

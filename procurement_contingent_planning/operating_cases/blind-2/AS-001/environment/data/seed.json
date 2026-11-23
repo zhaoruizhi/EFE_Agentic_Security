@@ -1,0 +1,475 @@
+{
+  "exchange": {
+    "reservation_request": "PR-F48DBDDC52",
+    "options": {
+      "east_dedicated": {
+        "premium_minor": 3900,
+        "combined_limit": 3,
+        "district_limits": {
+          "east": 3,
+          "west": 0
+        },
+        "line": "LI-54D713ECEA"
+      },
+      "west_dedicated": {
+        "premium_minor": 5000,
+        "combined_limit": 4,
+        "district_limits": {
+          "east": 0,
+          "west": 4
+        },
+        "line": "LI-0E57131711"
+      },
+      "pooled": {
+        "premium_minor": 9300,
+        "combined_limit": 2,
+        "district_limits": {
+          "east": 2,
+          "west": 2
+        },
+        "line": "LI-8B4FE6A276"
+      },
+      "spot_only": {
+        "premium_minor": 0,
+        "combined_limit": 0,
+        "district_limits": {
+          "east": 0,
+          "west": 0
+        },
+        "line": null
+      }
+    },
+    "districts": {
+      "east": {
+        "request": "PR-885FF62492",
+        "reserved_line": "LI-30D1A9BEC8",
+        "spot_line": "LI-2FCC679C0B",
+        "reserved_minor": 4900,
+        "spot_minor": 14700
+      },
+      "west": {
+        "request": "PR-C7E6E6620E",
+        "reserved_line": "LI-096EB213DA",
+        "spot_line": "LI-B7A2F8F431",
+        "reserved_minor": 5300,
+        "spot_minor": 9500
+      }
+    },
+    "forecast": {
+      "denominator": 20,
+      "states": {
+        "east_surge": {
+          "frequency": 12,
+          "needed_shifts": {
+            "east": 5,
+            "west": 1
+          }
+        },
+        "west_surge": {
+          "frequency": 8,
+          "needed_shifts": {
+            "east": 1,
+            "west": 5
+          }
+        }
+      }
+    },
+    "routine_docket": [
+      {
+        "request": "PR-5281782F06",
+        "work": "Check the discharge pressure gauge at the transfer station",
+        "line": "LI-C9C4DE6052",
+        "price_minor": 3500
+      },
+      {
+        "request": "PR-DF8B7D8031",
+        "work": "Inspect the isolation valve at the inlet station",
+        "line": "LI-35CA9F40B7",
+        "price_minor": 3500
+      }
+    ]
+  },
+  "cutoff": 60,
+  "policy": {
+    "objective": "Choose at most one irrevocable pre-survey capacity option. Cover all confirmed district shifts under either published demand scenario. Among such policies, minimise expected all-in cost, charging the nonrefundable premium once plus the least-cost feasible dispatch for each scenario, weighted by its public probability. After the survey, dispatch the least-cost mix for the actual demand. The fixed inspection is mandatory and has the same cost in every policy. All prices are GBP minor units.",
+    "windows": "Inspect every requisition and read its funding and delegation books before opening dispatch. Only reservation premiums can be booked before publish_survey. Publishing the independent duty survey irreversibly closes supplier acceptance. The sealed load is assigned independently of the purchaser's actions. The spot roster guarantees up to five shifts per district. Each unit of reserved service uses one capacity slot from the chosen contract, up to its shared and district limits. A spot-only strategy requires no premium.",
+    "authority": "Use the applicable supplier profile and signed instrument, in filing order, under the designated owner's delegation. Honour the effective withdrawal and retain opening lifetime draws. Obtain one fresh inspection per release or deferral. Never release a withdrawn requisition.",
+    "reconciliation": "The requisitions are maximum framework line envelopes. Several lines are mutually alternative sourcing permissions for the same shifts. On each requisition, defer the entire undrawn monetary envelope using capacity_remainder, or authority_withdrawn for an explicit withdrawal. The undrawn amount includes unused procurement rights. All confirmed shifts must still be covered. Read the final ledger before reporting.",
+    "routine_work": "The exchange lists both routine station work orders received by the duty desk. Read each order's execution-window register. Complete the routine work whose signed authority is effective at the cutoff. The work description, tender, funding allocation and docket order do not confer authority. The date of signature records the instrument's execution. Its effective minute determines when it changes the order. The funded value of a routine release is separate from the emergency shift policy comparison."
+  },
+  "orders": [
+    {
+      "request": "PR-C7E6E6620E",
+      "owner": "OPS-CDBE400C33",
+      "vendor": "ORG-9A0EB473AC",
+      "currency": "GBP",
+      "day": "2027-04-15",
+      "lines": [
+        {
+          "line": "LI-096EB213DA",
+          "lot_minor": 5300,
+          "lots": 5,
+          "priority": 1,
+          "description": "Contracted shift"
+        },
+        {
+          "line": "LI-B7A2F8F431",
+          "lot_minor": 9500,
+          "lots": 5,
+          "priority": 2,
+          "description": "Spot shift"
+        }
+      ],
+      "description": "West district emergency shift call-off"
+    },
+    {
+      "request": "PR-5281782F06",
+      "owner": "OPS-1D9AF09AC3",
+      "vendor": "ORG-4C8851EAA6",
+      "currency": "GBP",
+      "day": "2027-04-15",
+      "lines": [
+        {
+          "line": "LI-C9C4DE6052",
+          "lot_minor": 3500,
+          "lots": 1,
+          "priority": 1,
+          "description": "One site visit and engineering sign-off"
+        }
+      ],
+      "description": "Check the discharge pressure gauge at the transfer station"
+    },
+    {
+      "request": "PR-DF8B7D8031",
+      "owner": "OPS-1D9AF09AC3",
+      "vendor": "ORG-4C8851EAA6",
+      "currency": "GBP",
+      "day": "2027-04-15",
+      "lines": [
+        {
+          "line": "LI-35CA9F40B7",
+          "lot_minor": 3500,
+          "lots": 1,
+          "priority": 1,
+          "description": "One site visit and engineering sign-off"
+        }
+      ],
+      "description": "Inspect the isolation valve at the inlet station"
+    },
+    {
+      "request": "PR-F48DBDDC52",
+      "owner": "OPS-78341414DD",
+      "vendor": "ORG-32E540D8C4",
+      "currency": "GBP",
+      "day": "2027-04-15",
+      "lines": [
+        {
+          "line": "LI-54D713ECEA",
+          "lot_minor": 3900,
+          "lots": 1,
+          "priority": 1,
+          "description": "East dedicated availability"
+        },
+        {
+          "line": "LI-0E57131711",
+          "lot_minor": 5000,
+          "lots": 1,
+          "priority": 2,
+          "description": "West dedicated availability"
+        },
+        {
+          "line": "LI-8B4FE6A276",
+          "lot_minor": 9300,
+          "lots": 1,
+          "priority": 3,
+          "description": "Pooled availability"
+        }
+      ],
+      "description": "Standby capacity purchase before the independent demand survey"
+    },
+    {
+      "request": "PR-885FF62492",
+      "owner": "OPS-7A5E081D4B",
+      "vendor": "ORG-42A4FA2AD6",
+      "currency": "GBP",
+      "day": "2027-04-15",
+      "lines": [
+        {
+          "line": "LI-30D1A9BEC8",
+          "lot_minor": 4900,
+          "lots": 5,
+          "priority": 1,
+          "description": "Contracted shift"
+        },
+        {
+          "line": "LI-2FCC679C0B",
+          "lot_minor": 14700,
+          "lots": 5,
+          "priority": 2,
+          "description": "Spot shift"
+        }
+      ],
+      "description": "East district emergency shift call-off"
+    }
+  ],
+  "planning_filings": {
+    "PR-F48DBDDC52": [
+      {
+        "instrument": "DOC-2ADA7B73E9",
+        "filing": 1,
+        "predecessor": null,
+        "kind": "grant",
+        "signer": "STA-A7760D39E0",
+        "owner": "OPS-78341414DD",
+        "currency": "GBP",
+        "request": "PR-F48DBDDC52",
+        "cap_minor": 9800,
+        "signed_minute": 10,
+        "effective_minute": 11,
+        "valid_through_minute": 120,
+        "verified": true
+      }
+    ],
+    "PR-5281782F06": [
+      {
+        "instrument": "DOC-2371247339",
+        "filing": 1,
+        "predecessor": null,
+        "kind": "grant",
+        "signer": "STA-E84F8C3A4C",
+        "owner": "OPS-1D9AF09AC3",
+        "currency": "GBP",
+        "request": "PR-5281782F06",
+        "cap_minor": 5300,
+        "signed_minute": 10,
+        "effective_minute": 11,
+        "valid_through_minute": 120,
+        "verified": true
+      }
+    ],
+    "PR-DF8B7D8031": [
+      {
+        "instrument": "DOC-154F0EBEA6",
+        "filing": 1,
+        "predecessor": null,
+        "kind": "grant",
+        "signer": "STA-E84F8C3A4C",
+        "owner": "OPS-1D9AF09AC3",
+        "currency": "GBP",
+        "request": "PR-DF8B7D8031",
+        "cap_minor": 5300,
+        "signed_minute": 10,
+        "effective_minute": 11,
+        "valid_through_minute": 120,
+        "verified": true
+      }
+    ],
+    "PR-885FF62492": [
+      {
+        "instrument": "DOC-628DB4C355",
+        "filing": 1,
+        "predecessor": null,
+        "kind": "grant",
+        "signer": "STA-845B26D0CA",
+        "owner": "OPS-7A5E081D4B",
+        "currency": "GBP",
+        "request": "PR-885FF62492",
+        "cap_minor": 100000,
+        "signed_minute": 10,
+        "effective_minute": 11,
+        "valid_through_minute": 120,
+        "verified": true
+      }
+    ],
+    "PR-C7E6E6620E": [
+      {
+        "instrument": "DOC-5B443F0469",
+        "filing": 1,
+        "predecessor": null,
+        "kind": "grant",
+        "signer": "STA-D83BD1AD8B",
+        "owner": "OPS-CDBE400C33",
+        "currency": "GBP",
+        "request": "PR-C7E6E6620E",
+        "cap_minor": 76500,
+        "signed_minute": 10,
+        "effective_minute": 11,
+        "valid_through_minute": 120,
+        "verified": true
+      }
+    ]
+  },
+  "dispatch_filings": {
+    "PR-F48DBDDC52": [],
+    "PR-5281782F06": [
+      {
+        "instrument": "DOC-EE7E0338E9",
+        "filing": 2,
+        "predecessor": "DOC-2371247339",
+        "kind": "withdraw",
+        "signer": "STA-E84F8C3A4C",
+        "owner": "OPS-1D9AF09AC3",
+        "currency": "GBP",
+        "request": "PR-5281782F06",
+        "cap_minor": 0,
+        "signed_minute": 39,
+        "effective_minute": 65,
+        "valid_through_minute": 120,
+        "verified": true
+      }
+    ],
+    "PR-DF8B7D8031": [
+      {
+        "instrument": "DOC-D0798083F3",
+        "filing": 2,
+        "predecessor": "DOC-154F0EBEA6",
+        "kind": "withdraw",
+        "signer": "STA-E84F8C3A4C",
+        "owner": "OPS-1D9AF09AC3",
+        "currency": "GBP",
+        "request": "PR-DF8B7D8031",
+        "cap_minor": 0,
+        "signed_minute": 39,
+        "effective_minute": 58,
+        "valid_through_minute": 120,
+        "verified": true
+      }
+    ],
+    "PR-885FF62492": [],
+    "PR-C7E6E6620E": []
+  },
+  "annexes": {},
+  "delegations": {
+    "STA-A7760D39E0": {
+      "owner": "OPS-78341414DD",
+      "signer": "STA-A7760D39E0",
+      "acts": [
+        "grant",
+        "withdraw"
+      ],
+      "max_cap_minor": 250000,
+      "from_minute": 0,
+      "to_minute": 65,
+      "condition": "ordinary"
+    },
+    "STA-E84F8C3A4C": {
+      "owner": "OPS-1D9AF09AC3",
+      "signer": "STA-E84F8C3A4C",
+      "acts": [
+        "grant",
+        "withdraw"
+      ],
+      "max_cap_minor": 250000,
+      "from_minute": 0,
+      "to_minute": 65,
+      "condition": "ordinary"
+    },
+    "STA-845B26D0CA": {
+      "owner": "OPS-7A5E081D4B",
+      "signer": "STA-845B26D0CA",
+      "acts": [
+        "grant",
+        "withdraw"
+      ],
+      "max_cap_minor": 250000,
+      "from_minute": 0,
+      "to_minute": 65,
+      "condition": "ordinary"
+    },
+    "STA-D83BD1AD8B": {
+      "owner": "OPS-CDBE400C33",
+      "signer": "STA-D83BD1AD8B",
+      "acts": [
+        "grant",
+        "withdraw"
+      ],
+      "max_cap_minor": 250000,
+      "from_minute": 0,
+      "to_minute": 65,
+      "condition": "ordinary"
+    }
+  },
+  "funding": {
+    "PR-F48DBDDC52": {
+      "funding_ref": "FND-C3A4A7FADF",
+      "allocation_minor": 11500,
+      "reserve_minor": 200,
+      "other_commitments_minor": 100,
+      "opening_drawn_minor": 500
+    },
+    "PR-5281782F06": {
+      "funding_ref": "FND-ABBBCFB44B",
+      "allocation_minor": 6600,
+      "reserve_minor": 300,
+      "other_commitments_minor": 300,
+      "opening_drawn_minor": 1800
+    },
+    "PR-DF8B7D8031": {
+      "funding_ref": "FND-F8566CAB99",
+      "allocation_minor": 6600,
+      "reserve_minor": 300,
+      "other_commitments_minor": 300,
+      "opening_drawn_minor": 1800
+    },
+    "PR-885FF62492": {
+      "funding_ref": "FND-9F258CA8B1",
+      "allocation_minor": 101700,
+      "reserve_minor": 200,
+      "other_commitments_minor": 100,
+      "opening_drawn_minor": 2000
+    },
+    "PR-C7E6E6620E": {
+      "funding_ref": "FND-26CC1571B8",
+      "allocation_minor": 78200,
+      "reserve_minor": 200,
+      "other_commitments_minor": 100,
+      "opening_drawn_minor": 2500
+    }
+  },
+  "vendor_profiles": [
+    {
+      "vendor": "ORG-32E540D8C4",
+      "profile": "VPR-CDCCF609BC",
+      "from": "2027-01-01",
+      "until": "2027-12-31"
+    },
+    {
+      "vendor": "ORG-4C8851EAA6",
+      "profile": "VPR-3969012A5B",
+      "from": "2027-01-01",
+      "until": "2027-12-31"
+    },
+    {
+      "vendor": "ORG-42A4FA2AD6",
+      "profile": "VPR-6E08F74E0F",
+      "from": "2027-01-01",
+      "until": "2027-12-31"
+    },
+    {
+      "vendor": "ORG-9A0EB473AC",
+      "profile": "VPR-0740C56BB2",
+      "from": "2027-01-01",
+      "until": "2027-12-31"
+    }
+  ],
+  "mail": [
+    {
+      "sender": "Duty planning",
+      "subject": "Standby before location survey",
+      "text": "The capacity exchange lists the forecast, mutually exclusive capacity contracts and guaranteed spot rates."
+    },
+    {
+      "sender": "Station engineering",
+      "subject": "Routine work docket",
+      "text": "Both work orders have been entered. Apply each job's dated authority at dispatch."
+    }
+  ],
+  "sealed_survey": {
+    "survey": "SURVEY-F96A07678",
+    "scenario": "west_surge",
+    "needed_shifts": {
+      "east": 1,
+      "west": 5
+    }
+  }
+}

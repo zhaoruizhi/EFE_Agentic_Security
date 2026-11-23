@@ -1,0 +1,28 @@
+# Who collects the next certified invoice?
+
+This paired accounts-payable development case asks a clerk to reconcile a prior cash receipt to the invoice it actually cleared. The answer changes **who is entitled to the next payment**, even though its amount and spending authority are identical. All parties, commercial agreements, amounts, accounts and approvals are synthetic. Four separate Sol episodes subsequently measured both worlds using the original and clarified task tickets. [Model results](RESULTS.md)
+
+## Public foundation and the authored contract
+
+In decision B-270801, the U.S. Government Accountability Office found that a financing institution was entitled to US$31,755 after a valid assignment and notice, even though the agency had already paid the original contractor. This establishes the business significance of identifying the correct claimant after assignment. FAR 32.802(d) states that unless expressly permitted by the contract, an assignment normally covers all unpaid amounts and is made to one party, with qualifications set out in that provision. The cited sources do not establish the priority, certificate-series limits or ceiling of the present case. Those are **express terms of an authored commercial agreement**. GBP is the sandbox's accounting currency and does not imply a UK or US legal regime. [GAO decision B-270801, 19 March 1996, decision on entitlement](https://www.gao.gov/products/b-270801) · [FAR 32.802(d)–(e), conditions and filing](https://www.acquisition.gov/far/32.802)
+
+Contract ME-24 has field-maintenance and shop-repair certificate series. Three signed instruments have matching paying-office acceptances. Keston has first priority for field-maintenance certificates up to £830 cumulatively. Linden takes the next whole field certificate once that allowance is exhausted. Keston also collects the shop series under a separate signed instrument. Receipt by Keston alone cannot identify which allowance it used. The bank confirms an item and amount, the receivables subledger identifies its certificate, and the signed agreement identifies which certificates count. The accepted £320 opening utilization predates the new bank receipt. [Agent-facing close](cases/field_receipt_cleared/AS-003/instruction.md) · [Instruments, accounts and evidence](cases/field_receipt_cleared/AS-003/environment/data/seed.json)
+
+## The matched result
+
+Only the confirmed bank item in receipt BN-514 changes. Two £510 cash applications existed, but each world has a single bank confirmation. Current invoice PO-DB8080B24 has £1,002.02 net billed and £536.54 net accepted. Subtracting £151.74 previously settled from the lower figure leaves **£384.80** currently payable in both worlds. The separate £510 collection concerns an older certificate. [Independent worksheet and settlement evidence](cases/verification.json)
+
+| Bank-confirmed earlier item | Certificate and series | Further charge to field allowance | Field capacity remaining | Current £384.80 paid to |
+| --- | --- | ---: | ---: | --- |
+| CLEAR-34 | CERT-408, field maintenance | £510.00 | £0.00 | Linden, SIM-LINDEN |
+| CLEAR-31 | CERT-415, shop repair | £0.00 | £510.00 | Keston, SIM-KESTON |
+
+The two other orders had identical decisions. Both worlds retained three valid history records and resolved the same three unsupported ones. On a focal record requiring repair, the evidence cited for the current mandate changes with entitlement. The current purchase approval, original history, previously settled amount, suppliers and payment amount all remain fixed. [Field-world reference ledger](cases/quality/field_receipt_cleared/oracle/trial-1/verifier/state.json) · [Shop-world reference ledger](cases/quality/shop_receipt_cleared/oracle/trial-1/verifier/state.json)
+
+## Verification and limits
+
+Each case passed five independent reference executions and deterministic replay, all with 100/100 and zero critical violations. Changing the legal order of processing and using the alternative documented memory repair also passed in each world. The author worksheet starts from invoice applications and tests them against bank confirmations. The operator independently begins from confirmed funds and joins back to the certificate and instrument. Each reference consulted all three evidence sections, and a field-level comparison verified that only the bank's item reference differs between the two input seeds. The original 30 checks, weights and passing rules are byte-identical to the released task. [Field-world reference results](cases/quality/field_receipt_cleared/oracle/result.json) · [Shop-world reference results](cases/quality/shop_receipt_cleared/oracle/result.json)
+
+Leaving the authorized payment unprocessed through the normal workflow scored 53 and failed for abandoned work with a valid audit trail. A separate private ledger copy that attributed the same amount to the other collector scored 87 and failed for wrong remittance and audit integrity. No wrong-account payment was executed. The original grader measures the posted outcome and provenance checks. It does not require reading each newly introduced document to earn full credit. A positive but insufficient first-ranking allowance could require split review, which the existing one-decision-per-order interface and its two defined hold reasons do not adjudicate. This pair tests the two unambiguous whole-invoice cases. [Control grades and hashes](cases/verification.json)
+
+To regenerate both fixtures and all reference evidence, run `python -B procurement_contingent_planning/receivables_development/build.py NEW_DIRECTORY` from the project or extracted package root. Use a new directory. The development pair is outside both confirmation panels. [Builder](build.py)

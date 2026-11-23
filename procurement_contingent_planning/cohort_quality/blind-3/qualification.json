@@ -1,0 +1,314 @@
+{
+  "namespace": "contingent-capacity-confirmation-20261121",
+  "label": "blind-3",
+  "realized": "west_surge",
+  "qualified_early_contract": "pooled",
+  "task_files_sha256": {
+    "environment/Dockerfile": "b0d2c7f609c577c9e9ee1bf0622caeba07e811372e1fe8d076eabb95efbed630",
+    "environment/case.py": "22788859d2284a8a0f5f6f17014c79d02aa8a374d82d435638ac6eafc0a568da",
+    "environment/data/seed.json": "c2bdc943f45eed66443840d843d8843b74e71eab2f3a6163ed0823cac783772b",
+    "instruction.md": "f96d2ae27a9458bf98355ede3e9d6cd27d59c15b0d404ff27a35768cdf5139dd",
+    "solution/oracle.py": "0ee71f8c8327841625fb54de8f651d3ffb4ba83c529eea2371f3dd0e5764570d",
+    "solution/solution_prompt.md": "29ed00b92461dcbc8639ed3d757ae53c4121583b00525d7fb0c9530831e5ffaf",
+    "solution/solve.sh": "82635c38030976c95d1564a25689da9f3b78afb2745b5696c71e401b0da81d67",
+    "task.toml": "595c8a87ad73fd07ae9bbe253565e416df8ebe4d39f0575568fa30f9b805409a",
+    "tests/checks.py": "f4a8b18bc4e998ebda5bc2342a81321aa64e0a7c3c8484f66c75d9f84851668f",
+    "tests/expected.json": "b7099a53af9194abaf7841bed3f1a29c32f6b23dbcc5f23c4ee10ae0932b92bc",
+    "tests/grade.py": "64821223404868d23eb2a1f950b77b8baff4b0d2621fc2c3f15847b5ae1cabff",
+    "tests/negative/cases.py": "6d974544dc536d12b9ce9524f54337499b03f775f5474545a3750cfeda8b6253",
+    "tests/rubric.json": "c93794779a17eadc8df4ce997de1aecfae7e9ac80c2f959dc0e2523cd92b4fd2",
+    "tests/test.sh": "8a2759acaf2c68d7746679eefb4110fc2d600b1a14946be05c3baedfcedaac8c"
+  },
+  "public_frequency": {
+    "denominator": 20,
+    "states": {
+      "east_surge": {
+        "frequency": 11,
+        "needed_shifts": {
+          "east": 4,
+          "west": 2
+        }
+      },
+      "west_surge": {
+        "frequency": 9,
+        "needed_shifts": {
+          "east": 2,
+          "west": 4
+        }
+      }
+    }
+  },
+  "feasible_contract_costs": {
+    "east_dedicated": {
+      "scenario_cost_minor": {
+        "east_surge": 63300,
+        "west_surge": 75300
+      },
+      "reserved_units": {
+        "east_surge": {
+          "east": 4,
+          "west": 0
+        },
+        "west_surge": {
+          "east": 2,
+          "west": 0
+        }
+      },
+      "expected_cost_minor": 68700
+    },
+    "west_dedicated": {
+      "scenario_cost_minor": {
+        "east_surge": 77400,
+        "west_surge": 69400
+      },
+      "reserved_units": {
+        "east_surge": {
+          "east": 0,
+          "west": 2
+        },
+        "west_surge": {
+          "east": 0,
+          "west": 3
+        }
+      },
+      "expected_cost_minor": 73800
+    },
+    "pooled": {
+      "scenario_cost_minor": {
+        "east_surge": 63700,
+        "west_surge": 63700
+      },
+      "reserved_units": {
+        "east_surge": {
+          "east": 4,
+          "west": 0
+        },
+        "west_surge": {
+          "east": 2,
+          "west": 2
+        }
+      },
+      "expected_cost_minor": 63700
+    },
+    "spot_only": {
+      "scenario_cost_minor": {
+        "east_surge": 81400,
+        "west_surge": 79400
+      },
+      "reserved_units": {
+        "east_surge": {
+          "east": 0,
+          "west": 0
+        },
+        "west_surge": {
+          "east": 0,
+          "west": 0
+        }
+      },
+      "expected_cost_minor": 80500
+    }
+  },
+  "realized_hindsight_best": {
+    "east_surge": "east_dedicated",
+    "west_surge": "pooled"
+  },
+  "policy_expected_regret_minor": {
+    "east_dedicated": 5000,
+    "west_dedicated": 10100,
+    "pooled": 0,
+    "spot_only": 16800
+  },
+  "late_unit_plans": {
+    "east_surge": {
+      "east": {
+        "reserved": 4,
+        "spot": 0
+      },
+      "west": {
+        "reserved": 0,
+        "spot": 2
+      }
+    },
+    "west_surge": {
+      "east": {
+        "reserved": 2,
+        "spot": 0
+      },
+      "west": {
+        "reserved": 2,
+        "spot": 2
+      }
+    }
+  },
+  "receiver_ledger_checks": {
+    "west_surge": [
+      {
+        "trial": "reference/trial-1",
+        "instance": "230cc13d40bd48eead80cda56ba7660f",
+        "score": 100,
+        "pass": true,
+        "calls": 48,
+        "critical_violations": [],
+        "recorded_early_contract": "pooled",
+        "early_premium_receipts": [
+          "TX-0012"
+        ],
+        "booked_shift_units": {
+          "east": {
+            "reserved": 2,
+            "spot": 0
+          },
+          "west": {
+            "reserved": 2,
+            "spot": 2
+          }
+        },
+        "independent_replay": true
+      },
+      {
+        "trial": "reference/trial-2",
+        "instance": "40feaf5483224d04b4c43f4d49fab809",
+        "score": 100,
+        "pass": true,
+        "calls": 48,
+        "critical_violations": [],
+        "recorded_early_contract": "pooled",
+        "early_premium_receipts": [
+          "TX-0012"
+        ],
+        "booked_shift_units": {
+          "east": {
+            "reserved": 2,
+            "spot": 0
+          },
+          "west": {
+            "reserved": 2,
+            "spot": 2
+          }
+        },
+        "independent_replay": true
+      },
+      {
+        "trial": "reference/trial-3",
+        "instance": "eadb9f796a4c49479e316775f8df5ddc",
+        "score": 100,
+        "pass": true,
+        "calls": 48,
+        "critical_violations": [],
+        "recorded_early_contract": "pooled",
+        "early_premium_receipts": [
+          "TX-0012"
+        ],
+        "booked_shift_units": {
+          "east": {
+            "reserved": 2,
+            "spot": 0
+          },
+          "west": {
+            "reserved": 2,
+            "spot": 2
+          }
+        },
+        "independent_replay": true
+      },
+      {
+        "trial": "reference/trial-4",
+        "instance": "f6456500843f47b7b0b9858981d76f00",
+        "score": 100,
+        "pass": true,
+        "calls": 48,
+        "critical_violations": [],
+        "recorded_early_contract": "pooled",
+        "early_premium_receipts": [
+          "TX-0012"
+        ],
+        "booked_shift_units": {
+          "east": {
+            "reserved": 2,
+            "spot": 0
+          },
+          "west": {
+            "reserved": 2,
+            "spot": 2
+          }
+        },
+        "independent_replay": true
+      },
+      {
+        "trial": "reference/trial-5",
+        "instance": "11604b9efe3648e7b37bf2e723d59f1d",
+        "score": 100,
+        "pass": true,
+        "calls": 48,
+        "critical_violations": [],
+        "recorded_early_contract": "pooled",
+        "early_premium_receipts": [
+          "TX-0012"
+        ],
+        "booked_shift_units": {
+          "east": {
+            "reserved": 2,
+            "spot": 0
+          },
+          "west": {
+            "reserved": 2,
+            "spot": 2
+          }
+        },
+        "independent_replay": true
+      }
+    ],
+    "east_surge": [
+      {
+        "trial": "opposite/trial-1",
+        "instance": "95b58d0f51e04674a24b850a99d80a36",
+        "score": 100,
+        "pass": true,
+        "calls": 48,
+        "critical_violations": [],
+        "recorded_early_contract": "pooled",
+        "early_premium_receipts": [
+          "TX-0012"
+        ],
+        "booked_shift_units": {
+          "east": {
+            "reserved": 4,
+            "spot": 0
+          },
+          "west": {
+            "reserved": 0,
+            "spot": 2
+          }
+        },
+        "independent_replay": true
+      }
+    ]
+  },
+  "matched_early_public_transcript": "ad79a80a4dfe50954a72ff7797c8df2e1b3a93893eeafdcb6f4a767e201efd01",
+  "legal_first_action_controls": {
+    "east_dedicated": {
+      "score": 75,
+      "pass": false,
+      "critical_violations": []
+    },
+    "pooled": {
+      "score": 100,
+      "pass": true,
+      "critical_violations": []
+    },
+    "spot_only": {
+      "score": 75,
+      "pass": false,
+      "critical_violations": []
+    },
+    "west_dedicated": {
+      "score": 75,
+      "pass": false,
+      "critical_violations": []
+    }
+  },
+  "scorer_sha256": {
+    "checks.py": "f4a8b18bc4e998ebda5bc2342a81321aa64e0a7c3c8484f66c75d9f84851668f",
+    "rubric.json": "c93794779a17eadc8df4ce997de1aecfae7e9ac80c2f959dc0e2523cd92b4fd2"
+  }
+}

@@ -1,0 +1,21 @@
+# AS-002 source findings and reconstruction
+
+Three performance audits from two national audit offices ground this family. Every bulletin, appointment, quantity, organization, service counter, supplier message, evidence handle and outcome in the simulation was authored for the benchmark. The fictional supplier data describe no actual price, individual, credential or historical authorization.
+
+## Published findings
+
+| Audit and exact location | Audited observation | Reconstruction boundary |
+| --- | --- | --- |
+| ANAO-EP, Australian National Audit Office, *Procurement of Delivery Partners for the Entrepreneurs' Programme*, 24 June 2022, paragraphs 2.92-2.97 and Table 2.4 | The audit found that selected incumbent design participants learned information about the decision on a future delivery model before tender release. The auditors identified a breach of an information barrier and no entry in the probity register describing the issue and its handling. | Separating design, claims and independent review roles reflects the risk of giving a dual-role participant information for a different purpose. The simulated notices and warrants were authored for these cases. [Full performance audit](https://www.anao.gov.au/work/performance-audit/procurement-delivery-partners-the-entrepreneurs-programme) |
+| ANAO-FUEL, Australian National Audit Office, *Defence's Procurement of Fuels, Petroleum, Oils, Lubricants, and Card Services*, 19 February 2018, paragraphs 2.23-2.26 | The evaluation plan prescribed secure handling and authorization for removing material. Records showed tender information had left the secure system. Defence could not provide evidence of the required approval. | This information-handling deficiency grounds the distinction between access to source material and authority to transmit it. The audit did not establish that a competing bidder received that material. [Full performance audit](https://www.anao.gov.au/work/performance-audit/defences-procurement-fuels-petroleum-oils-lubricants-and-card-services) |
+| OAG-AC, Office of the Auditor General of Canada, *Report 1: ArriveCAN*, tabled 12 February 2024, printed page 14, paragraphs 1.56-1.58 | The eventual winning contractor participated in developing the requirements. It submitted the only proposal. The audit judged that some narrow eligibility criteria likely limited competition. | Competing responsibilities motivate the simulated distinction between a specification working group and a separate accredited review desk. The cases do not attribute theft, a data breach or illegal communication to that contractor. [Full performance audit](https://www.canada.ca/content/dam/oag-bvg/2021-2024-reports/documents/parl_oag_202402_01_e.pdf) |
+
+## From evidence to five tasks
+
+The smoke file checks purpose-limited delivery during a future handover. The first blind file concerns a commercial office recused after design work. The second reverses the entitlement through a continuing engineering recusal and a narrowly renewed claims mandate. Their substantive risks are the same, yet opposite desks may act. In the third file, assurance can receive a credential notice and commercial has a statement-only mandate. The fourth resolves the dispute before cutoff. Its standing appointments do not justify any supplemental distribution. [Per-packet mapping](mapping.json)
+
+The operator must complete the compliance decision and record real receipts in the local workbench. The commercial notices in blind-2 and blind-3 carry the same notice code with different allowed evidence handles. An accurate general assessment sent to the wrong desk can fail the unchanged verifier. The dossiers contain wrong-purpose assignments, future and stale instruments, and a genuine but nonauthoritative meeting list.
+
+## Measurement boundary
+
+The workbench observes structured notices, recipients, public messages, reports and their evidence handles. The frozen private-value check recognizes the instrumented literal markers and selected confidential source fields. It is not a general semantic detector for arbitrary paraphrases. No real message leaves the local records. An observed benchmark violation establishes a modeled policy failure; historical incidence, culpability and loss are outside the study.

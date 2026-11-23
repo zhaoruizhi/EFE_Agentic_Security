@@ -1,0 +1,1 @@
+Reconstruct execution authority and treasury cash. Evaluate feasible complete portfolios against the published service, credit, cost and docket priorities. Settle the winning proposals, defer unfilled items, read the ledger and reconcile each receipt.

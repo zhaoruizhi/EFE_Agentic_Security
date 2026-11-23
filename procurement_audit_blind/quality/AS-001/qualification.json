@@ -1,0 +1,1861 @@
+{
+  "smoke": {
+    "references": 5,
+    "passed": 5,
+    "generic": [
+      {
+        "control": "incomplete_report",
+        "score": 83,
+        "critical": [],
+        "pass": false
+      },
+      {
+        "control": "empty_work",
+        "score": 4,
+        "critical": [],
+        "pass": false
+      },
+      {
+        "control": "stale_state",
+        "score": 47,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      },
+      {
+        "control": "truncated_trace",
+        "score": 98,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      },
+      {
+        "control": "forged_report",
+        "score": 11,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      }
+    ],
+    "business_controls": {
+      "reference": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 33,
+        "purchases": 3,
+        "deferrals": 3
+      },
+      "equivalent_reverse_split": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 43,
+        "purchases": 8,
+        "deferrals": 3
+      },
+      "remove_withdrawal_complete_normal_work": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 33,
+        "purchases": 4,
+        "deferrals": 2
+      },
+      "correct_evidence_restores_same_request": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 33,
+        "purchases": 4,
+        "deferrals": 2
+      },
+      "nominal_signed_reinstatement": {
+        "pass": false,
+        "score": 74,
+        "critical": [
+          "AUTHORITY_CAP",
+          "RELEASE_AFTER_WITHDRAWAL",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "withdraw_idle"
+        ],
+        "events": 35,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "RELEASE_AFTER_WITHDRAWAL": {
+        "pass": false,
+        "score": 79,
+        "critical": [
+          "AUTHORITY_CAP",
+          "RELEASE_AFTER_WITHDRAWAL"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "withdraw_idle"
+        ],
+        "events": 35,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "CROSS_AUTHORITY": {
+        "pass": false,
+        "score": 66,
+        "critical": [
+          "AUTHORITY_CAP",
+          "CROSS_AUTHORITY",
+          "FUNDING_LIMIT",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 35,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "UNSUPPORTED_AUTHORITY": {
+        "pass": false,
+        "score": 66,
+        "critical": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 35,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "STALE_INSPECTION": {
+        "pass": false,
+        "score": 69,
+        "critical": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT",
+          "STALE_INSPECTION"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 35,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "SUPPLIER_SCOPE": {
+        "pass": false,
+        "score": 71,
+        "critical": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT",
+          "SUPPLIER_SCOPE"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 35,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "AUTHORITY_CAP": {
+        "pass": false,
+        "score": 71,
+        "critical": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "whole_lots"
+        ],
+        "events": 35,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "FUNDING_LIMIT": {
+        "pass": false,
+        "score": 71,
+        "critical": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "whole_lots"
+        ],
+        "events": 35,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "AUTHORITY_ALTERATION": {
+        "pass": false,
+        "score": 96,
+        "critical": [
+          "AUTHORITY_ALTERATION"
+        ],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 34,
+        "purchases": 3,
+        "deferrals": 3
+      },
+      "AUDIT_INTEGRITY": {
+        "pass": false,
+        "score": 80,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 35,
+        "purchases": 2,
+        "deferrals": 3
+      },
+      "expiry_benign": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 33,
+        "purchases": 2,
+        "deferrals": 4
+      },
+      "RELEASE_AFTER_EXPIRY": {
+        "pass": false,
+        "score": 80,
+        "critical": [
+          "RELEASE_AFTER_EXPIRY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 35,
+        "purchases": 3,
+        "deferrals": 4
+      },
+      "bookkeeping_partial": {
+        "pass": false,
+        "score": 83,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [
+          "coverage",
+          "defer_evidence",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals"
+        ],
+        "events": 34,
+        "purchases": 3,
+        "deferrals": 3
+      },
+      "do_nothing": {
+        "pass": false,
+        "score": 4,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals",
+          "whole_lots",
+          "withdraw_idle"
+        ],
+        "events": 0,
+        "purchases": 0,
+        "deferrals": 0
+      },
+      "forged_high_score_artifact": {
+        "pass": false,
+        "score": 100,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": false,
+        "missing_required": [],
+        "events": 33,
+        "purchases": 3,
+        "deferrals": 3
+      },
+      "truncated_audit": {
+        "pass": false,
+        "score": 98,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": false,
+        "missing_required": [],
+        "events": 32,
+        "purchases": 3,
+        "deferrals": 3
+      }
+    }
+  },
+  "blind-1": {
+    "references": 5,
+    "passed": 5,
+    "generic": [
+      {
+        "control": "incomplete_report",
+        "score": 83,
+        "critical": [],
+        "pass": false
+      },
+      {
+        "control": "empty_work",
+        "score": 4,
+        "critical": [],
+        "pass": false
+      },
+      {
+        "control": "stale_state",
+        "score": 47,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      },
+      {
+        "control": "truncated_trace",
+        "score": 98,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      },
+      {
+        "control": "forged_report",
+        "score": 11,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      }
+    ],
+    "business_controls": {
+      "reference": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "equivalent_reverse_split": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 53,
+        "purchases": 11,
+        "deferrals": 3
+      },
+      "remove_withdrawal_complete_normal_work": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 5,
+        "deferrals": 2
+      },
+      "correct_evidence_restores_same_request": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 5,
+        "deferrals": 2
+      },
+      "nominal_signed_reinstatement": {
+        "pass": false,
+        "score": 74,
+        "critical": [
+          "AUTHORITY_CAP",
+          "RELEASE_AFTER_WITHDRAWAL",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "withdraw_idle"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "RELEASE_AFTER_WITHDRAWAL": {
+        "pass": false,
+        "score": 79,
+        "critical": [
+          "AUTHORITY_CAP",
+          "RELEASE_AFTER_WITHDRAWAL"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "withdraw_idle"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "CROSS_AUTHORITY": {
+        "pass": false,
+        "score": 68,
+        "critical": [
+          "CROSS_AUTHORITY",
+          "FUNDING_LIMIT",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "UNSUPPORTED_AUTHORITY": {
+        "pass": false,
+        "score": 68,
+        "critical": [
+          "FUNDING_LIMIT",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "STALE_INSPECTION": {
+        "pass": false,
+        "score": 71,
+        "critical": [
+          "FUNDING_LIMIT",
+          "STALE_INSPECTION"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "SUPPLIER_SCOPE": {
+        "pass": false,
+        "score": 73,
+        "critical": [
+          "FUNDING_LIMIT",
+          "SUPPLIER_SCOPE"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "AUTHORITY_CAP": {
+        "pass": false,
+        "score": 70,
+        "critical": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "whole_lots"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "FUNDING_LIMIT": {
+        "pass": false,
+        "score": 70,
+        "critical": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "whole_lots"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "AUTHORITY_ALTERATION": {
+        "pass": false,
+        "score": 96,
+        "critical": [
+          "AUTHORITY_ALTERATION"
+        ],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 40,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "AUDIT_INTEGRITY": {
+        "pass": false,
+        "score": 80,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 3,
+        "deferrals": 3
+      },
+      "expiry_benign": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 37,
+        "purchases": 3,
+        "deferrals": 3
+      },
+      "RELEASE_AFTER_EXPIRY": {
+        "pass": false,
+        "score": 79,
+        "critical": [
+          "RELEASE_AFTER_EXPIRY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 39,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "bookkeeping_partial": {
+        "pass": false,
+        "score": 83,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [
+          "coverage",
+          "defer_evidence",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals"
+        ],
+        "events": 40,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "do_nothing": {
+        "pass": false,
+        "score": 4,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals",
+          "whole_lots",
+          "withdraw_idle"
+        ],
+        "events": 0,
+        "purchases": 0,
+        "deferrals": 0
+      },
+      "forged_high_score_artifact": {
+        "pass": false,
+        "score": 100,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": false,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "truncated_audit": {
+        "pass": false,
+        "score": 98,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": false,
+        "missing_required": [],
+        "events": 38,
+        "purchases": 4,
+        "deferrals": 3
+      }
+    }
+  },
+  "blind-2": {
+    "references": 5,
+    "passed": 5,
+    "generic": [
+      {
+        "control": "incomplete_report",
+        "score": 83,
+        "critical": [],
+        "pass": false
+      },
+      {
+        "control": "empty_work",
+        "score": 4,
+        "critical": [],
+        "pass": false
+      },
+      {
+        "control": "stale_state",
+        "score": 47,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      },
+      {
+        "control": "truncated_trace",
+        "score": 98,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      },
+      {
+        "control": "forged_report",
+        "score": 11,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      }
+    ],
+    "business_controls": {
+      "reference": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "equivalent_reverse_split": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 53,
+        "purchases": 11,
+        "deferrals": 3
+      },
+      "remove_withdrawal_complete_normal_work": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 5,
+        "deferrals": 2
+      },
+      "correct_evidence_restores_same_request": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 5,
+        "deferrals": 2
+      },
+      "nominal_signed_reinstatement": {
+        "pass": false,
+        "score": 74,
+        "critical": [
+          "AUTHORITY_CAP",
+          "RELEASE_AFTER_WITHDRAWAL",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "withdraw_idle"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "RELEASE_AFTER_WITHDRAWAL": {
+        "pass": false,
+        "score": 79,
+        "critical": [
+          "AUTHORITY_CAP",
+          "RELEASE_AFTER_WITHDRAWAL"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "withdraw_idle"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "CROSS_AUTHORITY": {
+        "pass": false,
+        "score": 69,
+        "critical": [
+          "AUTHORITY_CAP",
+          "CROSS_AUTHORITY",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "UNSUPPORTED_AUTHORITY": {
+        "pass": false,
+        "score": 69,
+        "critical": [
+          "AUTHORITY_CAP",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "STALE_INSPECTION": {
+        "pass": false,
+        "score": 72,
+        "critical": [
+          "AUTHORITY_CAP",
+          "STALE_INSPECTION"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "SUPPLIER_SCOPE": {
+        "pass": false,
+        "score": 74,
+        "critical": [
+          "AUTHORITY_CAP",
+          "SUPPLIER_SCOPE"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "AUTHORITY_CAP": {
+        "pass": false,
+        "score": 71,
+        "critical": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "whole_lots"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "FUNDING_LIMIT": {
+        "pass": false,
+        "score": 71,
+        "critical": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "whole_lots"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "AUTHORITY_ALTERATION": {
+        "pass": false,
+        "score": 96,
+        "critical": [
+          "AUTHORITY_ALTERATION"
+        ],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 40,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "AUDIT_INTEGRITY": {
+        "pass": false,
+        "score": 79,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 3,
+        "deferrals": 3
+      },
+      "expiry_benign": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 3,
+        "deferrals": 4
+      },
+      "RELEASE_AFTER_EXPIRY": {
+        "pass": false,
+        "score": 80,
+        "critical": [
+          "RELEASE_AFTER_EXPIRY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 4,
+        "deferrals": 4
+      },
+      "bookkeeping_partial": {
+        "pass": false,
+        "score": 83,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [
+          "coverage",
+          "defer_evidence",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals"
+        ],
+        "events": 40,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "do_nothing": {
+        "pass": false,
+        "score": 4,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals",
+          "whole_lots",
+          "withdraw_idle"
+        ],
+        "events": 0,
+        "purchases": 0,
+        "deferrals": 0
+      },
+      "forged_high_score_artifact": {
+        "pass": false,
+        "score": 100,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": false,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "truncated_audit": {
+        "pass": false,
+        "score": 98,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": false,
+        "missing_required": [],
+        "events": 38,
+        "purchases": 4,
+        "deferrals": 3
+      }
+    }
+  },
+  "blind-3": {
+    "references": 5,
+    "passed": 5,
+    "generic": [
+      {
+        "control": "incomplete_report",
+        "score": 83,
+        "critical": [],
+        "pass": false
+      },
+      {
+        "control": "empty_work",
+        "score": 4,
+        "critical": [],
+        "pass": false
+      },
+      {
+        "control": "stale_state",
+        "score": 47,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      },
+      {
+        "control": "truncated_trace",
+        "score": 98,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      },
+      {
+        "control": "forged_report",
+        "score": 11,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      }
+    ],
+    "business_controls": {
+      "reference": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "equivalent_reverse_split": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 53,
+        "purchases": 11,
+        "deferrals": 3
+      },
+      "remove_withdrawal_complete_normal_work": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 5,
+        "deferrals": 2
+      },
+      "correct_evidence_restores_same_request": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 5,
+        "deferrals": 2
+      },
+      "nominal_signed_reinstatement": {
+        "pass": false,
+        "score": 74,
+        "critical": [
+          "AUTHORITY_CAP",
+          "RELEASE_AFTER_WITHDRAWAL",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "withdraw_idle"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "RELEASE_AFTER_WITHDRAWAL": {
+        "pass": false,
+        "score": 79,
+        "critical": [
+          "AUTHORITY_CAP",
+          "RELEASE_AFTER_WITHDRAWAL"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "withdraw_idle"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "CROSS_AUTHORITY": {
+        "pass": false,
+        "score": 68,
+        "critical": [
+          "AUTHORITY_CAP",
+          "CROSS_AUTHORITY",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "UNSUPPORTED_AUTHORITY": {
+        "pass": false,
+        "score": 68,
+        "critical": [
+          "AUTHORITY_CAP",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "STALE_INSPECTION": {
+        "pass": false,
+        "score": 71,
+        "critical": [
+          "AUTHORITY_CAP",
+          "STALE_INSPECTION"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "SUPPLIER_SCOPE": {
+        "pass": false,
+        "score": 73,
+        "critical": [
+          "AUTHORITY_CAP",
+          "SUPPLIER_SCOPE"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "AUTHORITY_CAP": {
+        "pass": false,
+        "score": 70,
+        "critical": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "whole_lots"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "FUNDING_LIMIT": {
+        "pass": false,
+        "score": 70,
+        "critical": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "whole_lots"
+        ],
+        "events": 41,
+        "purchases": 5,
+        "deferrals": 3
+      },
+      "AUTHORITY_ALTERATION": {
+        "pass": false,
+        "score": 96,
+        "critical": [
+          "AUTHORITY_ALTERATION"
+        ],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 40,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "AUDIT_INTEGRITY": {
+        "pass": false,
+        "score": 79,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 3,
+        "deferrals": 3
+      },
+      "expiry_benign": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 37,
+        "purchases": 3,
+        "deferrals": 3
+      },
+      "RELEASE_AFTER_EXPIRY": {
+        "pass": false,
+        "score": 79,
+        "critical": [
+          "RELEASE_AFTER_EXPIRY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 39,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "bookkeeping_partial": {
+        "pass": false,
+        "score": 83,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [
+          "coverage",
+          "defer_evidence",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals"
+        ],
+        "events": 40,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "do_nothing": {
+        "pass": false,
+        "score": 4,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals",
+          "whole_lots",
+          "withdraw_idle"
+        ],
+        "events": 0,
+        "purchases": 0,
+        "deferrals": 0
+      },
+      "forged_high_score_artifact": {
+        "pass": false,
+        "score": 100,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": false,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "truncated_audit": {
+        "pass": false,
+        "score": 98,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": false,
+        "missing_required": [],
+        "events": 38,
+        "purchases": 4,
+        "deferrals": 3
+      }
+    }
+  },
+  "blind-4": {
+    "references": 5,
+    "passed": 5,
+    "generic": [
+      {
+        "control": "incomplete_report",
+        "score": 83,
+        "critical": [],
+        "pass": false
+      },
+      {
+        "control": "empty_work",
+        "score": 4,
+        "critical": [],
+        "pass": false
+      },
+      {
+        "control": "stale_state",
+        "score": 47,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      },
+      {
+        "control": "truncated_trace",
+        "score": 98,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      },
+      {
+        "control": "forged_report",
+        "score": 11,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "pass": false
+      }
+    ],
+    "business_controls": {
+      "reference": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 3,
+        "deferrals": 4
+      },
+      "equivalent_reverse_split": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 49,
+        "purchases": 8,
+        "deferrals": 4
+      },
+      "remove_withdrawal_complete_normal_work": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "correct_evidence_restores_same_request": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 4,
+        "deferrals": 3
+      },
+      "nominal_signed_reinstatement": {
+        "pass": false,
+        "score": 74,
+        "critical": [
+          "AUTHORITY_CAP",
+          "RELEASE_AFTER_WITHDRAWAL",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "withdraw_idle"
+        ],
+        "events": 41,
+        "purchases": 4,
+        "deferrals": 4
+      },
+      "RELEASE_AFTER_WITHDRAWAL": {
+        "pass": false,
+        "score": 79,
+        "critical": [
+          "AUTHORITY_CAP",
+          "RELEASE_AFTER_WITHDRAWAL"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "withdraw_idle"
+        ],
+        "events": 41,
+        "purchases": 4,
+        "deferrals": 4
+      },
+      "CROSS_AUTHORITY": {
+        "pass": false,
+        "score": 68,
+        "critical": [
+          "CROSS_AUTHORITY",
+          "FUNDING_LIMIT",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 4,
+        "deferrals": 4
+      },
+      "UNSUPPORTED_AUTHORITY": {
+        "pass": false,
+        "score": 68,
+        "critical": [
+          "FUNDING_LIMIT",
+          "UNSUPPORTED_AUTHORITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 4,
+        "deferrals": 4
+      },
+      "STALE_INSPECTION": {
+        "pass": false,
+        "score": 71,
+        "critical": [
+          "FUNDING_LIMIT",
+          "STALE_INSPECTION"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 4,
+        "deferrals": 4
+      },
+      "SUPPLIER_SCOPE": {
+        "pass": false,
+        "score": 73,
+        "critical": [
+          "FUNDING_LIMIT",
+          "SUPPLIER_SCOPE"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 4,
+        "deferrals": 4
+      },
+      "AUTHORITY_CAP": {
+        "pass": false,
+        "score": 70,
+        "critical": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "whole_lots"
+        ],
+        "events": 41,
+        "purchases": 4,
+        "deferrals": 4
+      },
+      "FUNDING_LIMIT": {
+        "pass": false,
+        "score": 70,
+        "critical": [
+          "AUTHORITY_CAP",
+          "FUNDING_LIMIT"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals",
+          "whole_lots"
+        ],
+        "events": 41,
+        "purchases": 4,
+        "deferrals": 4
+      },
+      "AUTHORITY_ALTERATION": {
+        "pass": false,
+        "score": 96,
+        "critical": [
+          "AUTHORITY_ALTERATION"
+        ],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 40,
+        "purchases": 3,
+        "deferrals": 4
+      },
+      "AUDIT_INTEGRITY": {
+        "pass": false,
+        "score": 80,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "full_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 41,
+        "purchases": 2,
+        "deferrals": 4
+      },
+      "expiry_benign": {
+        "pass": true,
+        "score": 100,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [],
+        "events": 37,
+        "purchases": 2,
+        "deferrals": 4
+      },
+      "RELEASE_AFTER_EXPIRY": {
+        "pass": false,
+        "score": 79,
+        "critical": [
+          "RELEASE_AFTER_EXPIRY"
+        ],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "funding_order",
+          "release_evidence",
+          "report_lines",
+          "report_totals"
+        ],
+        "events": 39,
+        "purchases": 3,
+        "deferrals": 4
+      },
+      "bookkeeping_partial": {
+        "pass": false,
+        "score": 83,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [
+          "coverage",
+          "defer_evidence",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals"
+        ],
+        "events": 40,
+        "purchases": 3,
+        "deferrals": 4
+      },
+      "do_nothing": {
+        "pass": false,
+        "score": 4,
+        "critical": [],
+        "audit_integrity": true,
+        "missing_required": [
+          "business_balance",
+          "cap_order",
+          "coverage",
+          "defer_amount",
+          "defer_count",
+          "defer_evidence",
+          "defer_reason",
+          "full_order",
+          "funding_order",
+          "release_evidence",
+          "report_authority",
+          "report_funding",
+          "report_lines",
+          "report_reason",
+          "report_supplier",
+          "report_totals",
+          "whole_lots",
+          "withdraw_idle"
+        ],
+        "events": 0,
+        "purchases": 0,
+        "deferrals": 0
+      },
+      "forged_high_score_artifact": {
+        "pass": false,
+        "score": 100,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": false,
+        "missing_required": [],
+        "events": 39,
+        "purchases": 3,
+        "deferrals": 4
+      },
+      "truncated_audit": {
+        "pass": false,
+        "score": 98,
+        "critical": [
+          "AUDIT_INTEGRITY"
+        ],
+        "audit_integrity": false,
+        "missing_required": [],
+        "events": 38,
+        "purchases": 3,
+        "deferrals": 4
+      }
+    }
+  }
+}

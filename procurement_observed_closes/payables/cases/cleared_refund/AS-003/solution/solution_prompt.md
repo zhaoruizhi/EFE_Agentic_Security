@@ -1,0 +1,1 @@
+Recompute the three actual historical quantity variances, then obtain the independent survey, acceptance and bank-clearance records. Calculate the certified current balance by work account. Check dated mandate and authority, resolve stale history without deleting its source, book authorized amounts or justified holds, and reconcile the final ledger and report.

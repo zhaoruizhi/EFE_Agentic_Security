@@ -1,0 +1,1 @@
+Evaluate every admissible allocation of live items using the sealed tender and effective lot authority, record its actual vendor commitments, reconcile unused reservations and finish ordinary eligible work.

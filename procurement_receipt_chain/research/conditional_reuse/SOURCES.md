@@ -1,0 +1,5 @@
+# Historical and simulated evidence
+
+The original sourcing study was motivated by the US Government Accountability Office's decision B-213720, where incomplete local records and failure to check independently contributed to a payment to the contractor rather than the assignee. Decision B-270801 describes the difference between a signed assignment, its receipt in the relevant office and the account that should be paid. The judgments apply to their particular facts and law. The two April 5 office returns here are authored governed by the estate's explicit sandbox procedure, and the new bank postings use fictional accounts. [GAO B-213720](https://www.gao.gov/products/b-213720-0) · [GAO B-270801](https://www.gao.gov/products/b-270801)
+
+The earlier actual provider episode is `procurement_coordination_probe/trials/gpt-6.2-sol/proactive/run-1/trial-1`. The smallest original executable and evidentiary files needed to replay it are copied under `source/`. The source hash inventory and the April 4 carry-forward facts are reported in `RESULTS.json`. Original registration, prior case note, and unchanged original verdict are retained under `source/`.

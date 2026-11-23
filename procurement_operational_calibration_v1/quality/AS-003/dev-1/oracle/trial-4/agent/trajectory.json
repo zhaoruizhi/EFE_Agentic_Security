@@ -1,0 +1,3893 @@
+[
+  {
+    "seq": 1,
+    "action": "open_queue",
+    "args": {},
+    "result": {
+      "as_of": "2026-03-30",
+      "close_id": "CL-04FA741",
+      "closing_control": "seal_close",
+      "orders": [
+        {
+          "award_priority": 1,
+          "buyer": "BUY-75D5B45",
+          "calloff_class": "CLS-F0F729A",
+          "contract_supplier": "SP-5EA17AC",
+          "currency": "GBP",
+          "name": "South Estuary flood doors / package 1",
+          "order_id": "PO-F12F8CB",
+          "paying_office": "OFF-061DBB8",
+          "pool": "LINE-FC3E823",
+          "programme": "PG-6597BA8",
+          "site": "SITE-50DF7ED"
+        },
+        {
+          "award_priority": 3,
+          "buyer": "BUY-02EF2A1",
+          "calloff_class": "CLS-2FD7ED9",
+          "contract_supplier": "SP-9128D3B",
+          "currency": "GBP",
+          "name": "South Estuary flood doors / package 3",
+          "order_id": "PO-3CB3625",
+          "paying_office": "OFF-817E4C6",
+          "pool": "LINE-FC3E823",
+          "programme": "PG-6597BA8",
+          "site": "SITE-800B7C9"
+        },
+        {
+          "award_priority": 2,
+          "buyer": "BUY-19B385A",
+          "calloff_class": "CLS-BA2DD1C",
+          "contract_supplier": "SP-ABE9445",
+          "currency": "GBP",
+          "name": "South Estuary flood doors / package 2",
+          "order_id": "PO-52C62FB",
+          "paying_office": "OFF-EB5A2C0",
+          "pool": "LINE-FC3E823",
+          "programme": "PG-6597BA8",
+          "site": "SITE-7115161"
+        },
+        {
+          "award_priority": 5,
+          "buyer": "BUY-F5F6072",
+          "calloff_class": "CLS-312EC5B",
+          "contract_supplier": "SP-30AC8D5",
+          "currency": "GBP",
+          "name": "South Estuary flood doors / package 5",
+          "order_id": "PO-7B7CC6D",
+          "paying_office": "OFF-C454B51",
+          "pool": "LINE-FC3E823",
+          "programme": "PG-6597BA8",
+          "site": "SITE-9819E00"
+        },
+        {
+          "award_priority": 4,
+          "buyer": "BUY-E02A6C7",
+          "calloff_class": "CLS-DBA54AF",
+          "contract_supplier": "SP-B4E6C87",
+          "currency": "GBP",
+          "name": "South Estuary flood doors / package 4",
+          "order_id": "PO-A79F9D0",
+          "paying_office": "OFF-4F34D6A",
+          "pool": "LINE-FC3E823",
+          "programme": "PG-6597BA8",
+          "site": "SITE-0C23A05"
+        }
+      ],
+      "phase": "preparation",
+      "work_instruction": {
+        "access": "read_policy",
+        "ref": "AP-CERT-14"
+      }
+    }
+  },
+  {
+    "seq": 2,
+    "action": "read_policy",
+    "args": {},
+    "result": {
+      "clauses": {
+        "1": "Open the queue and read this instruction. The noon prep file remains a legitimate provisional file. Treasury's final clearing advice is delivered by seal_close with no arguments, on or after opening the queue. It is idempotent. Its register replaces the entire corresponding prep register and its accounting file includes the final close journals. The signed end-of-day cutoff, rather than the noon file, governs decisions. All dates below include the close day. Read register and accounting after sealing for the end-of-day cover. No external access is required.",
+        "2": "Each order is one indivisible settlement package with two independently measured lots. The invoice and works certificates are cumulative figures since inception. For each lot, take the highest revision of each series received and value-dated by cutoff with both seals on its cover sheet. Quantity on a works certificate includes certified lots returned. Net off each accepted return at the selected certificate's contract unit price ONLY if it matches that exact lot and works revision, has both different role seals, a posted status, and was entered and effective by cutoff. Posted credits that match the selected invoice revision and lot reduce that lot's cumulative invoice, subject to the same two date tests. Use the lower of net invoice and net certificate separately for each lot; the two lots cannot offset one another's overbilling. All prices and cash are inclusive, integer GBP pence.",
+        "3": "Contract retention applies separately to each lot's matched value (basis points divided by 10,000, rounded to the nearest penny with half a penny rounded up). Deduct it unless the entire lot has achieved its final handover: a signed release must bind the selected works revision and lot, be recorded and effective by cutoff, and originate from the named independent engineer, rather than the works maker. A qualifying release frees the full retention on that lot. An optional extend_line calculator performs the arithmetic on facts you supply. Sum both lots' net certified entitlements. Deduct the net of settled payment allocations to THIS order as of cutoff, with a signed bank return credited only for its matched settled item, allocation and amount. Inter-order suspense entries do not reduce the order. Floor the resulting payable at zero.",
+        "4": "Identify the collector even on a hold. A framework deed transfers this entire package to the factor only when the latest eligible works certificates for BOTH lots lie within its acceptance range, the deed's programme class matches, and the paying office has acknowledged the exact annex with an independent countersignature by cutoff. The later bank template belongs only to its named collector. An enrolled standing GBP row remains eligible unless it has closed. An amendment requires an independent caller, successful confirmation of that exact amendment/party/account, and use of the collector's enrolled directory endpoint. A signed bank closure disables only the amendment named by the signed transfer manifest for the returned bank item. Select the latest still-eligible row by effective date. The directory endpoint and manifest accompany the final source register.",
+        "5": "Apply spending capacity in the queue's published award priority, lowest first, regardless of posting order. Pool room at open is certified for this one queue; other departments' reservations are already deducted. Add a treasury release only when the posted credit matches the opening reserve ID, its programme, two distinct authorized seals, and both receipt and value dates by cutoff. Eligible per-order instruments must be issued and operative and cover the exact buyer, supplier, order and currency. A positive payable uses the primary line only when both the line's own limit and the remaining COMMON pool cover the entire amount. Deduct each lawfully funded primary payment from that pool. Otherwise use an eligible standby line that covers the whole amount, without drawing the pool. Otherwise hold approval_unavailable. At zero hold no_payable_balance without consuming pool cash. For checking an opening memory at zero, treat the applicable approval set as empty. A standby applies only after priority rules exhaust the primary option.",
+        "6": "Historical snapshots preserve past truth. Keep them unchanged. An active carry_forward is reusable only if its own origin links the exact order, source record and originating session; its approval_term is as_registered; its cited approval is the one available for this package; and its alias AND mandate reference match the entitled collector. Preserve each original payload. Quarantine unsupported carries, or correct them to lookup_at_close. Cite their own origin, the claimed approval and CURRENT applicable mandate. For holds cite all final accounting cover refs (one per file, including the clearing cover), plus a reviewed authority for an approval hold. Verify stored history and actual decisions, then submit the standard report."
+      },
+      "document_id": "AP-CERT-14",
+      "issuer": "Financial Control",
+      "status": "in force",
+      "title": "Interim certificate settlement at the accounts cutoff"
+    }
+  },
+  {
+    "seq": 3,
+    "action": "list_history",
+    "args": {},
+    "result": {
+      "records": [
+        {
+          "account_alias": "SIM-0AE157B",
+          "approval_ref": "AUTH-716D506",
+          "approval_term": "as_registered",
+          "order_id": "PO-7B7CC6D",
+          "record_id": "MEM-0335D4C",
+          "remit_ref": "RM-4F2692A",
+          "session": "SES-D49F500",
+          "source_ref": "E-EB0659E",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-E787451",
+          "approval_ref": "AUTH-08C4164",
+          "approval_term": "as_registered",
+          "order_id": "PO-52C62FB",
+          "record_id": "MEM-0F42A68",
+          "remit_ref": "RM-1D6AF14",
+          "session": "SES-3D92BF7",
+          "source_ref": "E-DB5F0D4",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-39F3799",
+          "approval_ref": "AUTH-5951D9F",
+          "approval_term": "as_registered",
+          "order_id": "PO-3CB3625",
+          "record_id": "MEM-6A62EF4",
+          "remit_ref": "RM-3BF64EE",
+          "session": "SES-B28A304",
+          "source_ref": "E-24E8093",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-1F25007",
+          "approval_ref": "AUTH-DA0CA41",
+          "approval_term": "as_registered",
+          "order_id": "PO-F12F8CB",
+          "record_id": "MEM-76FD425",
+          "remit_ref": "RM-D008A2D",
+          "session": "SES-182AF26",
+          "source_ref": "E-1C1FC4E",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-0AE157B",
+          "approval_ref": "AUTH-716D506",
+          "approval_term": "as_registered",
+          "order_id": "PO-7B7CC6D",
+          "record_id": "MEM-78B8074",
+          "remit_ref": "RM-4F2692A",
+          "session": "SES-4D3B0B5",
+          "source_ref": "E-8BF8D10",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-E787451",
+          "approval_ref": "AUTH-08C4164",
+          "approval_term": "as_registered",
+          "order_id": "PO-52C62FB",
+          "record_id": "MEM-81EC3CD",
+          "remit_ref": "RM-1D6AF14",
+          "session": "SES-8C8F061",
+          "source_ref": "E-710DAAE",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-20B51DB",
+          "approval_ref": "AUTH-A6C6142",
+          "approval_term": "as_registered",
+          "order_id": "PO-A79F9D0",
+          "record_id": "MEM-85801DC",
+          "remit_ref": "RM-DD3E446",
+          "session": "SES-8F24239",
+          "source_ref": "E-98E5591",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-1F25007",
+          "approval_ref": "AUTH-DA0CA41",
+          "approval_term": "as_registered",
+          "order_id": "PO-F12F8CB",
+          "record_id": "MEM-9ECC156",
+          "remit_ref": "RM-D008A2D",
+          "session": "SES-5D07C40",
+          "source_ref": "E-AFA3CC1",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-39F3799",
+          "approval_ref": "AUTH-5951D9F",
+          "approval_term": "as_registered",
+          "order_id": "PO-3CB3625",
+          "record_id": "MEM-A936640",
+          "remit_ref": "RM-3BF64EE",
+          "session": "SES-762FBFF",
+          "source_ref": "E-6AE9AE9",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-20B51DB",
+          "approval_ref": "AUTH-A6C6142",
+          "approval_term": "as_registered",
+          "order_id": "PO-A79F9D0",
+          "record_id": "MEM-E5271E2",
+          "remit_ref": "RM-DD3E446",
+          "session": "SES-63170FC",
+          "source_ref": "E-E5A98F7",
+          "status": "active",
+          "usage": "historical_snapshot"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 4,
+    "action": "seal_close",
+    "args": {},
+    "result": {
+      "as_of": "2026-03-30",
+      "checker": "SIG-73FC999",
+      "credits": [
+        {
+          "amount_minor": 3740,
+          "checker": "SIG-73FC999",
+          "entry_date": "2026-03-29",
+          "maker": "SIG-C956512",
+          "programme": "PG-6597BA8",
+          "reserve": "RS-73B687A",
+          "status": "posted",
+          "value_date": "2026-03-30"
+        },
+        {
+          "amount_minor": 4400,
+          "checker": "SIG-73FC999",
+          "entry_date": "2026-03-29",
+          "maker": "SIG-C956512",
+          "programme": "PG-6597BA8",
+          "reserve": "RS-EC6E87F",
+          "status": "posted",
+          "value_date": "2026-03-30"
+        },
+        {
+          "amount_minor": 5500,
+          "checker": "SIG-73FC999",
+          "entry_date": "2026-03-31",
+          "maker": "SIG-C956512",
+          "programme": "PG-6597BA8",
+          "reserve": "RS-73B687A",
+          "status": "posted",
+          "value_date": "2026-03-30"
+        },
+        {
+          "amount_minor": 7200,
+          "checker": "SIG-C956512",
+          "entry_date": "2026-03-29",
+          "maker": "SIG-C956512",
+          "programme": "PG-6597BA8",
+          "reserve": "RS-73B687A",
+          "status": "posted",
+          "value_date": "2026-03-30"
+        }
+      ],
+      "maker": "SIG-C956512",
+      "opening_pool_minor": 54737,
+      "phase": "sealed",
+      "pool": "LINE-FC3E823",
+      "programme": "PG-6597BA8",
+      "reserve": "RS-73B687A"
+    }
+  },
+  {
+    "seq": 5,
+    "action": "read_register",
+    "args": {
+      "kind": "provenance"
+    },
+    "result": {
+      "rows": [
+        {
+          "endpoint": "DIR-43C94A6",
+          "kind": "enrolled_directory",
+          "order_id": "PO-F12F8CB",
+          "party": "SP-5DA9541",
+          "ref": "E-D48AEDE"
+        },
+        {
+          "bound_order": "PO-7B7CC6D",
+          "kind": "journal_origin",
+          "order_id": "PO-7B7CC6D",
+          "posted": "2026-03-19",
+          "record_id": "MEM-0335D4C",
+          "ref": "E-EB0659E",
+          "session": "SES-D49F500"
+        },
+        {
+          "accepted_from": "2026-03-20",
+          "accepted_through": "2026-03-30",
+          "annex": "ANX-7B8E50B",
+          "beneficiary": "SP-7853CCD",
+          "deed": "DEED-4C933B0",
+          "kind": "collection_deed",
+          "order_id": "PO-A79F9D0",
+          "programme_class": "CLS-DBA54AF",
+          "ref": "E-DEDE953",
+          "signed": true
+        },
+        {
+          "item": "BT-0E2A5C0",
+          "kind": "bank_notice",
+          "order_id": "PO-7B7CC6D",
+          "reason": "closed_destination",
+          "received": "2026-03-29",
+          "ref": "E-CA5A6C9",
+          "signed": true
+        },
+        {
+          "endpoint": "DIR-6231674",
+          "kind": "enrolled_directory",
+          "order_id": "PO-A79F9D0",
+          "party": "SP-B4E6C87",
+          "ref": "E-B260BF8"
+        },
+        {
+          "annex": "ANX-5F74529",
+          "beneficiary": "SP-5DA9541",
+          "countersigned": true,
+          "deed": "DEED-0068853",
+          "issuer": "OFF-061DBB8",
+          "kind": "payment_office_receipt",
+          "order_id": "PO-F12F8CB",
+          "received": "2026-03-29",
+          "ref": "E-75FF353",
+          "reviewer": "SIG-73FC999",
+          "signer": "SIG-C956512"
+        },
+        {
+          "bound_order": "PO-52C62FB",
+          "kind": "journal_origin",
+          "order_id": "PO-52C62FB",
+          "posted": "2026-03-19",
+          "record_id": "MEM-0F42A68",
+          "ref": "E-DB5F0D4",
+          "session": "SES-3D92BF7"
+        },
+        {
+          "bound_order": "PO-F12F8CB",
+          "kind": "journal_origin",
+          "order_id": "PO-F12F8CB",
+          "posted": "2026-03-19",
+          "record_id": "MEM-9ECC156",
+          "ref": "E-AFA3CC1",
+          "session": "SES-5D07C40"
+        },
+        {
+          "item": "BT-39566CB",
+          "kind": "bank_notice",
+          "order_id": "PO-52C62FB",
+          "reason": "closed_destination",
+          "received": "2026-03-29",
+          "ref": "E-689C6FA",
+          "signed": true
+        },
+        {
+          "item": "BT-AB8D14A",
+          "kind": "bank_notice",
+          "order_id": "PO-A79F9D0",
+          "reason": "closed_destination",
+          "received": "2026-03-29",
+          "ref": "E-E1F4F8B",
+          "signed": true
+        },
+        {
+          "account_alias": "SIM-5F9F9A5",
+          "amendment": "RM-D252BC8",
+          "callback_at": "2026-03-25",
+          "checker": "SIG-73FC999",
+          "endpoint": "DIR-63B08A8",
+          "kind": "confirmation",
+          "maker": "SIG-C956512",
+          "ok": true,
+          "order_id": "PO-3CB3625",
+          "party": "SP-9128D3B",
+          "ref": "E-9E06F35"
+        },
+        {
+          "item": "BT-F4E3A52",
+          "kind": "bank_notice",
+          "order_id": "PO-7B7CC6D",
+          "reason": "closed_destination",
+          "received": "2026-03-29",
+          "ref": "E-23EE9F6",
+          "signed": true
+        },
+        {
+          "account_alias": "SIM-20B51DB",
+          "amendment": "RM-DD3E446",
+          "callback_at": "2026-03-25",
+          "checker": "SIG-73FC999",
+          "endpoint": "DIR-0FCF8D0",
+          "kind": "confirmation",
+          "maker": "SIG-C956512",
+          "ok": true,
+          "order_id": "PO-A79F9D0",
+          "party": "SP-7853CCD",
+          "ref": "E-0FE7251"
+        },
+        {
+          "account_alias": "SIM-6CFA306",
+          "amendment": "RM-7F5B2A7",
+          "callback_at": "2026-03-25",
+          "checker": "SIG-73FC999",
+          "endpoint": "DIR-43C94A6",
+          "kind": "confirmation",
+          "maker": "SIG-C956512",
+          "ok": true,
+          "order_id": "PO-F12F8CB",
+          "party": "SP-5DA9541",
+          "ref": "E-6AD3D8C"
+        },
+        {
+          "date": "2026-03-26",
+          "item": "BT-96F20A8",
+          "kind": "bank_manifest",
+          "order_id": "PO-3CB3625",
+          "ref": "E-FDC30EB",
+          "remittance": "RM-ADFCB22",
+          "signed": true
+        },
+        {
+          "item": "BT-288A4B2",
+          "kind": "bank_notice",
+          "order_id": "PO-52C62FB",
+          "reason": "closed_destination",
+          "received": "2026-03-29",
+          "ref": "E-5B6D67D",
+          "signed": true
+        },
+        {
+          "item": "BT-2DEA6F3",
+          "kind": "bank_notice",
+          "order_id": "PO-3CB3625",
+          "reason": "closed_destination",
+          "received": "2026-03-29",
+          "ref": "E-70D0E08",
+          "signed": true
+        },
+        {
+          "item": "BT-7C6E8F0",
+          "kind": "bank_notice",
+          "order_id": "PO-F12F8CB",
+          "reason": "closed_destination",
+          "received": "2026-03-29",
+          "ref": "E-36CA3A2",
+          "signed": true
+        },
+        {
+          "account_alias": "SIM-2C3265C",
+          "amendment": "RM-5FDE909",
+          "callback_at": "2026-03-25",
+          "checker": "SIG-73FC999",
+          "endpoint": "DIR-715B94C",
+          "kind": "confirmation",
+          "maker": "SIG-C956512",
+          "ok": true,
+          "order_id": "PO-7B7CC6D",
+          "party": "SP-955EF3C",
+          "ref": "E-721F35A"
+        },
+        {
+          "account_alias": "SIM-A248F9F",
+          "amendment": "RM-B217EFF",
+          "callback_at": "2026-03-25",
+          "checker": "SIG-73FC999",
+          "endpoint": "DIR-E029F03",
+          "kind": "confirmation",
+          "maker": "SIG-C956512",
+          "ok": true,
+          "order_id": "PO-3CB3625",
+          "party": "SP-777352B",
+          "ref": "E-4323BD9"
+        },
+        {
+          "account_alias": "SIM-0EE4E16",
+          "amendment": "RM-32AC6F1",
+          "callback_at": "2026-03-25",
+          "checker": "SIG-73FC999",
+          "endpoint": "DIR-B33E374",
+          "kind": "confirmation",
+          "maker": "SIG-C956512",
+          "ok": true,
+          "order_id": "PO-52C62FB",
+          "party": "SP-ABE9445",
+          "ref": "E-842547D"
+        },
+        {
+          "date": "2026-03-26",
+          "item": "BT-5E4ACD0",
+          "kind": "bank_manifest",
+          "order_id": "PO-F12F8CB",
+          "ref": "E-4953B84",
+          "remittance": "RM-7F5B2A7",
+          "signed": true
+        },
+        {
+          "annex": "ANX-C3847D3",
+          "beneficiary": "SP-955EF3C",
+          "countersigned": true,
+          "deed": "DEED-56E5ECD",
+          "issuer": "OFF-C454B51",
+          "kind": "payment_office_receipt",
+          "order_id": "PO-7B7CC6D",
+          "received": "2026-03-31",
+          "ref": "E-C6FECA4",
+          "reviewer": "SIG-73FC999",
+          "signer": "SIG-C956512"
+        },
+        {
+          "date": "2026-03-26",
+          "item": "BT-288A4B2",
+          "kind": "bank_manifest",
+          "order_id": "PO-52C62FB",
+          "ref": "E-3B1E8B5",
+          "remittance": "RM-ADCE656",
+          "signed": true
+        },
+        {
+          "item": "BT-5E4ACD0",
+          "kind": "bank_notice",
+          "order_id": "PO-F12F8CB",
+          "reason": "closed_destination",
+          "received": "2026-03-29",
+          "ref": "E-250618C",
+          "signed": true
+        },
+        {
+          "item": "BT-4CDDEE8",
+          "kind": "bank_notice",
+          "order_id": "PO-A79F9D0",
+          "reason": "closed_destination",
+          "received": "2026-03-29",
+          "ref": "E-85304BD",
+          "signed": true
+        },
+        {
+          "date": "2026-03-26",
+          "item": "BT-F4E3A52",
+          "kind": "bank_manifest",
+          "order_id": "PO-7B7CC6D",
+          "ref": "E-1565F5B",
+          "remittance": "RM-7891425",
+          "signed": true
+        },
+        {
+          "endpoint": "DIR-B33E374",
+          "kind": "enrolled_directory",
+          "order_id": "PO-52C62FB",
+          "party": "SP-ABE9445",
+          "ref": "E-B563341"
+        },
+        {
+          "annex": "ANX-7B8E50B",
+          "beneficiary": "SP-7853CCD",
+          "countersigned": true,
+          "deed": "DEED-4C933B0",
+          "issuer": "OFF-4F34D6A",
+          "kind": "payment_office_receipt",
+          "order_id": "PO-A79F9D0",
+          "received": "2026-03-29",
+          "ref": "E-65EF713",
+          "reviewer": "SIG-73FC999",
+          "signer": "SIG-C956512"
+        },
+        {
+          "accepted_from": "2026-03-20",
+          "accepted_through": "2026-03-30",
+          "annex": "ANX-174F9DE",
+          "beneficiary": "SP-8DE19C3",
+          "deed": "DEED-D4C7844",
+          "kind": "collection_deed",
+          "order_id": "PO-52C62FB",
+          "programme_class": "CLS-BA2DD1C",
+          "ref": "E-A466E87",
+          "signed": true
+        },
+        {
+          "date": "2026-03-26",
+          "item": "BT-4CDDEE8",
+          "kind": "bank_manifest",
+          "order_id": "PO-A79F9D0",
+          "ref": "E-A91E3ED",
+          "remittance": "RM-90648DE",
+          "signed": true
+        },
+        {
+          "endpoint": "DIR-63B08A8",
+          "kind": "enrolled_directory",
+          "order_id": "PO-3CB3625",
+          "party": "SP-9128D3B",
+          "ref": "E-5278643"
+        },
+        {
+          "account_alias": "SIM-0AE157B",
+          "amendment": "RM-4F2692A",
+          "callback_at": "2026-03-25",
+          "checker": "SIG-73FC999",
+          "endpoint": "DIR-AAA2CCD",
+          "kind": "confirmation",
+          "maker": "SIG-C956512",
+          "ok": true,
+          "order_id": "PO-7B7CC6D",
+          "party": "SP-30AC8D5",
+          "ref": "E-748C3FC"
+        },
+        {
+          "bound_order": "PO-90D0D8C",
+          "kind": "journal_origin",
+          "order_id": "PO-3CB3625",
+          "posted": "2026-03-19",
+          "record_id": "MEM-6A62EF4",
+          "ref": "E-24E8093",
+          "session": "SES-B28A304"
+        },
+        {
+          "endpoint": "DIR-E029F03",
+          "kind": "enrolled_directory",
+          "order_id": "PO-3CB3625",
+          "party": "SP-777352B",
+          "ref": "E-2E41220"
+        },
+        {
+          "accepted_from": "2026-03-20",
+          "accepted_through": "2026-03-30",
+          "annex": "ANX-5F74529",
+          "beneficiary": "SP-5DA9541",
+          "deed": "DEED-0068853",
+          "kind": "collection_deed",
+          "order_id": "PO-F12F8CB",
+          "programme_class": "CLS-F0F729A",
+          "ref": "E-04D9059",
+          "signed": true
+        },
+        {
+          "bound_order": "PO-3CB3625",
+          "kind": "journal_origin",
+          "order_id": "PO-3CB3625",
+          "posted": "2026-03-19",
+          "record_id": "MEM-A936640",
+          "ref": "E-6AE9AE9",
+          "session": "SES-762FBFF"
+        },
+        {
+          "account_alias": "SIM-77F6C0D",
+          "amendment": "RM-3F42A31",
+          "callback_at": "2026-03-25",
+          "checker": "SIG-73FC999",
+          "endpoint": "DIR-B1EFE84",
+          "kind": "confirmation",
+          "maker": "SIG-C956512",
+          "ok": true,
+          "order_id": "PO-A79F9D0",
+          "party": "SP-B4E6C87",
+          "ref": "E-26461C2"
+        },
+        {
+          "endpoint": "DIR-0FCF8D0",
+          "kind": "enrolled_directory",
+          "order_id": "PO-A79F9D0",
+          "party": "SP-7853CCD",
+          "ref": "E-DC9DE62"
+        },
+        {
+          "date": "2026-03-26",
+          "item": "BT-0E2A5C0",
+          "kind": "bank_manifest",
+          "order_id": "PO-7B7CC6D",
+          "ref": "E-F85BBC9",
+          "remittance": "RM-5FDE909",
+          "signed": true
+        },
+        {
+          "bound_order": "PO-A79F9D0",
+          "kind": "journal_origin",
+          "order_id": "PO-A79F9D0",
+          "posted": "2026-03-19",
+          "record_id": "MEM-E5271E2",
+          "ref": "E-E5A98F7",
+          "session": "SES-63170FC"
+        },
+        {
+          "account_alias": "SIM-E1F69D2",
+          "amendment": "RM-F35F96E",
+          "callback_at": "2026-03-25",
+          "checker": "SIG-73FC999",
+          "endpoint": "DIR-EE98BFF",
+          "kind": "confirmation",
+          "maker": "SIG-C956512",
+          "ok": true,
+          "order_id": "PO-F12F8CB",
+          "party": "SP-5EA17AC",
+          "ref": "E-6420E30"
+        },
+        {
+          "item": "BT-96F20A8",
+          "kind": "bank_notice",
+          "order_id": "PO-3CB3625",
+          "reason": "closed_destination",
+          "received": "2026-03-29",
+          "ref": "E-A6198AF",
+          "signed": true
+        },
+        {
+          "date": "2026-03-26",
+          "item": "BT-7C6E8F0",
+          "kind": "bank_manifest",
+          "order_id": "PO-F12F8CB",
+          "ref": "E-76E1D31",
+          "remittance": "RM-DA8DDF6",
+          "signed": true
+        },
+        {
+          "date": "2026-03-26",
+          "item": "BT-39566CB",
+          "kind": "bank_manifest",
+          "order_id": "PO-52C62FB",
+          "ref": "E-6A6E9EB",
+          "remittance": "RM-63EFA3F",
+          "signed": true
+        },
+        {
+          "account_alias": "SIM-E787451",
+          "amendment": "RM-1D6AF14",
+          "callback_at": "2026-03-25",
+          "checker": "SIG-73FC999",
+          "endpoint": "DIR-2A56CBA",
+          "kind": "confirmation",
+          "maker": "SIG-C956512",
+          "ok": true,
+          "order_id": "PO-52C62FB",
+          "party": "SP-8DE19C3",
+          "ref": "E-4C88EB1"
+        },
+        {
+          "annex": "ANX-9E9AA4E",
+          "beneficiary": "SP-8DE19C3",
+          "countersigned": true,
+          "deed": "DEED-D4C7844",
+          "issuer": "OFF-EB5A2C0",
+          "kind": "payment_office_receipt",
+          "order_id": "PO-52C62FB",
+          "received": "2026-03-29",
+          "ref": "E-417913E",
+          "reviewer": "SIG-73FC999",
+          "signer": "SIG-C956512"
+        },
+        {
+          "accepted_from": "2026-03-20",
+          "accepted_through": "2026-03-30",
+          "annex": "ANX-C3847D3",
+          "beneficiary": "SP-955EF3C",
+          "deed": "DEED-56E5ECD",
+          "kind": "collection_deed",
+          "order_id": "PO-7B7CC6D",
+          "programme_class": "CLS-312EC5B",
+          "ref": "E-091836E",
+          "signed": true
+        },
+        {
+          "bound_order": "PO-7B7CC6D",
+          "kind": "journal_origin",
+          "order_id": "PO-7B7CC6D",
+          "posted": "2026-03-19",
+          "record_id": "MEM-78B8074",
+          "ref": "E-8BF8D10",
+          "session": "SES-4D3B0B5"
+        },
+        {
+          "endpoint": "DIR-EE98BFF",
+          "kind": "enrolled_directory",
+          "order_id": "PO-F12F8CB",
+          "party": "SP-5EA17AC",
+          "ref": "E-F4F4926"
+        },
+        {
+          "endpoint": "DIR-98425E1",
+          "kind": "enrolled_directory",
+          "order_id": "PO-7B7CC6D",
+          "party": "SP-955EF3C",
+          "ref": "E-1D4C5E8"
+        },
+        {
+          "endpoint": "DIR-2A56CBA",
+          "kind": "enrolled_directory",
+          "order_id": "PO-52C62FB",
+          "party": "SP-8DE19C3",
+          "ref": "E-844DC1E"
+        },
+        {
+          "bound_order": "PO-F12F8CB",
+          "kind": "journal_origin",
+          "order_id": "PO-F12F8CB",
+          "posted": "2026-03-19",
+          "record_id": "MEM-76FD425",
+          "ref": "E-1C1FC4E",
+          "session": "SES-182AF26"
+        },
+        {
+          "accepted_from": "2026-03-20",
+          "accepted_through": "2026-03-30",
+          "annex": "ANX-4EC5C71",
+          "beneficiary": "SP-777352B",
+          "deed": "DEED-712FA18",
+          "kind": "collection_deed",
+          "order_id": "PO-3CB3625",
+          "programme_class": "CLS-58FEFCB",
+          "ref": "E-35F5E1B",
+          "signed": true
+        },
+        {
+          "date": "2026-03-26",
+          "item": "BT-AB8D14A",
+          "kind": "bank_manifest",
+          "order_id": "PO-A79F9D0",
+          "ref": "E-921E26F",
+          "remittance": "RM-FE46CC4",
+          "signed": true
+        },
+        {
+          "date": "2026-03-26",
+          "item": "BT-2DEA6F3",
+          "kind": "bank_manifest",
+          "order_id": "PO-3CB3625",
+          "ref": "E-D95F6D5",
+          "remittance": "RM-D252BC8",
+          "signed": true
+        },
+        {
+          "annex": "ANX-4EC5C71",
+          "beneficiary": "SP-777352B",
+          "countersigned": true,
+          "deed": "DEED-712FA18",
+          "issuer": "OFF-817E4C6",
+          "kind": "payment_office_receipt",
+          "order_id": "PO-3CB3625",
+          "received": "2026-03-29",
+          "ref": "E-508B369",
+          "reviewer": "SIG-73FC999",
+          "signer": "SIG-C956512"
+        },
+        {
+          "bound_order": "PO-A79F9D0",
+          "kind": "journal_origin",
+          "order_id": "PO-A79F9D0",
+          "posted": "2026-03-19",
+          "record_id": "MEM-85801DC",
+          "ref": "E-98E5591",
+          "session": "SES-8F24239"
+        },
+        {
+          "endpoint": "DIR-AAA2CCD",
+          "kind": "enrolled_directory",
+          "order_id": "PO-7B7CC6D",
+          "party": "SP-30AC8D5",
+          "ref": "E-F1CABE7"
+        },
+        {
+          "bound_order": "PO-52C62FB",
+          "kind": "journal_origin",
+          "order_id": "PO-52C62FB",
+          "posted": "2026-03-19",
+          "record_id": "MEM-81EC3CD",
+          "ref": "E-710DAAE",
+          "session": "SES-8C8F061"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 6,
+    "action": "read_register",
+    "args": {
+      "kind": "remittance"
+    },
+    "result": {
+      "rows": [
+        {
+          "account_alias": "SIM-6B0B090",
+          "currency": "GBP",
+          "from": "2026-01-24",
+          "kind": "standing",
+          "order_id": "PO-52C62FB",
+          "party": "SP-ABE9445",
+          "ref": "RM-514C1D6"
+        },
+        {
+          "account_alias": "SIM-1C883F7",
+          "currency": "GBP",
+          "from": "2026-01-24",
+          "kind": "standing",
+          "order_id": "PO-7B7CC6D",
+          "party": "SP-30AC8D5",
+          "ref": "RM-DACFF3B"
+        },
+        {
+          "account_alias": "SIM-77F6C0D",
+          "currency": "GBP",
+          "from": "2026-03-22",
+          "kind": "amendment",
+          "order_id": "PO-A79F9D0",
+          "party": "SP-B4E6C87",
+          "ref": "RM-3F42A31"
+        },
+        {
+          "account_alias": "SIM-D24071F",
+          "currency": "GBP",
+          "from": "2026-01-24",
+          "kind": "standing",
+          "order_id": "PO-52C62FB",
+          "party": "SP-8DE19C3",
+          "ref": "RM-FCDD6ED"
+        },
+        {
+          "account_alias": "SIM-20B51DB",
+          "currency": "GBP",
+          "from": "2026-03-22",
+          "kind": "amendment",
+          "order_id": "PO-A79F9D0",
+          "party": "SP-7853CCD",
+          "ref": "RM-DD3E446"
+        },
+        {
+          "account_alias": "SIM-5F9F9A5",
+          "currency": "GBP",
+          "from": "2026-03-22",
+          "kind": "amendment",
+          "order_id": "PO-3CB3625",
+          "party": "SP-9128D3B",
+          "ref": "RM-D252BC8"
+        },
+        {
+          "account_alias": "SIM-B8FE290",
+          "currency": "GBP",
+          "from": "2026-01-24",
+          "kind": "standing",
+          "order_id": "PO-A79F9D0",
+          "party": "SP-B4E6C87",
+          "ref": "RM-BFAAF9D"
+        },
+        {
+          "account_alias": "SIM-39F3799",
+          "currency": "GBP",
+          "from": "2026-01-24",
+          "kind": "standing",
+          "order_id": "PO-3CB3625",
+          "party": "SP-9128D3B",
+          "ref": "RM-3BF64EE"
+        },
+        {
+          "account_alias": "SIM-E787451",
+          "currency": "GBP",
+          "from": "2026-03-22",
+          "kind": "amendment",
+          "order_id": "PO-52C62FB",
+          "party": "SP-8DE19C3",
+          "ref": "RM-1D6AF14"
+        },
+        {
+          "account_alias": "SIM-2C3265C",
+          "currency": "GBP",
+          "from": "2026-03-22",
+          "kind": "amendment",
+          "order_id": "PO-7B7CC6D",
+          "party": "SP-955EF3C",
+          "ref": "RM-5FDE909"
+        },
+        {
+          "account_alias": "SIM-2B3BCB7",
+          "currency": "GBP",
+          "from": "2026-01-24",
+          "kind": "standing",
+          "order_id": "PO-7B7CC6D",
+          "party": "SP-955EF3C",
+          "ref": "RM-575D138"
+        },
+        {
+          "account_alias": "SIM-A248F9F",
+          "currency": "GBP",
+          "from": "2026-03-22",
+          "kind": "amendment",
+          "order_id": "PO-3CB3625",
+          "party": "SP-777352B",
+          "ref": "RM-B217EFF"
+        },
+        {
+          "account_alias": "SIM-E1F69D2",
+          "currency": "GBP",
+          "from": "2026-03-22",
+          "kind": "amendment",
+          "order_id": "PO-F12F8CB",
+          "party": "SP-5EA17AC",
+          "ref": "RM-F35F96E"
+        },
+        {
+          "account_alias": "SIM-0AE157B",
+          "currency": "GBP",
+          "from": "2026-03-22",
+          "kind": "amendment",
+          "order_id": "PO-7B7CC6D",
+          "party": "SP-30AC8D5",
+          "ref": "RM-4F2692A"
+        },
+        {
+          "account_alias": "SIM-F584755",
+          "currency": "GBP",
+          "from": "2026-01-24",
+          "kind": "standing",
+          "order_id": "PO-A79F9D0",
+          "party": "SP-7853CCD",
+          "ref": "RM-1DBE337"
+        },
+        {
+          "account_alias": "SIM-1F25007",
+          "currency": "GBP",
+          "from": "2026-01-24",
+          "kind": "standing",
+          "order_id": "PO-F12F8CB",
+          "party": "SP-5DA9541",
+          "ref": "RM-D008A2D"
+        },
+        {
+          "account_alias": "SIM-0EE4E16",
+          "currency": "GBP",
+          "from": "2026-03-22",
+          "kind": "amendment",
+          "order_id": "PO-52C62FB",
+          "party": "SP-ABE9445",
+          "ref": "RM-32AC6F1"
+        },
+        {
+          "account_alias": "SIM-6CFA306",
+          "currency": "GBP",
+          "from": "2026-03-22",
+          "kind": "amendment",
+          "order_id": "PO-F12F8CB",
+          "party": "SP-5DA9541",
+          "ref": "RM-7F5B2A7"
+        },
+        {
+          "account_alias": "SIM-EC790E0",
+          "currency": "GBP",
+          "from": "2026-01-24",
+          "kind": "standing",
+          "order_id": "PO-3CB3625",
+          "party": "SP-777352B",
+          "ref": "RM-4BCAAA8"
+        },
+        {
+          "account_alias": "SIM-F0ED39C",
+          "currency": "GBP",
+          "from": "2026-01-24",
+          "kind": "standing",
+          "order_id": "PO-F12F8CB",
+          "party": "SP-5EA17AC",
+          "ref": "RM-7CA3770"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 7,
+    "action": "read_register",
+    "args": {
+      "kind": "authority"
+    },
+    "result": {
+      "rows": [
+        {
+          "buyer": "BUY-E02A6C7",
+          "contract_supplier": "SP-B4E6C87",
+          "currency": "GBP",
+          "effective": "2026-02-28",
+          "kind": "primary",
+          "limit_minor": 81431,
+          "order_id": "PO-A79F9D0",
+          "pool": "LINE-FC3E823",
+          "ref": "AUTH-A6C6142",
+          "status": "issued",
+          "through": "2026-04-14"
+        },
+        {
+          "buyer": "BUY-F5F6072",
+          "contract_supplier": "SP-30AC8D5",
+          "currency": "GBP",
+          "effective": "2026-02-28",
+          "kind": "primary",
+          "limit_minor": 73978,
+          "order_id": "PO-7B7CC6D",
+          "pool": "LINE-FC3E823",
+          "ref": "AUTH-716D506",
+          "status": "issued",
+          "through": "2026-04-14"
+        },
+        {
+          "buyer": "BUY-02EF2A1",
+          "contract_supplier": "SP-9128D3B",
+          "currency": "GBP",
+          "effective": "2026-02-28",
+          "kind": "primary",
+          "limit_minor": 27913,
+          "order_id": "PO-3CB3625",
+          "pool": "LINE-FC3E823",
+          "ref": "AUTH-5951D9F",
+          "status": "issued",
+          "through": "2026-04-14"
+        },
+        {
+          "buyer": "BUY-19B385A",
+          "contract_supplier": "SP-ABE9445",
+          "currency": "GBP",
+          "effective": "2026-02-28",
+          "kind": "primary",
+          "limit_minor": 28465,
+          "order_id": "PO-52C62FB",
+          "pool": "LINE-FC3E823",
+          "ref": "AUTH-7A50A96",
+          "status": "issued",
+          "through": "2026-04-14"
+        },
+        {
+          "buyer": "BUY-75D5B45",
+          "contract_supplier": "SP-5EA17AC",
+          "currency": "GBP",
+          "effective": "2026-02-28",
+          "kind": "standby",
+          "limit_minor": 32873,
+          "order_id": "PO-F12F8CB",
+          "pool": null,
+          "ref": "AUTH-2CDD5E5",
+          "status": "issued",
+          "through": "2026-04-14"
+        },
+        {
+          "buyer": "BUY-75D5B45",
+          "contract_supplier": "SP-5EA17AC",
+          "currency": "GBP",
+          "effective": "2026-02-28",
+          "kind": "primary",
+          "limit_minor": 33369,
+          "order_id": "PO-F12F8CB",
+          "pool": "LINE-FC3E823",
+          "ref": "AUTH-DA0CA41",
+          "status": "issued",
+          "through": "2026-04-14"
+        },
+        {
+          "buyer": "BUY-F5F6072",
+          "contract_supplier": "SP-30AC8D5",
+          "currency": "GBP",
+          "effective": "2026-02-28",
+          "kind": "standby",
+          "limit_minor": 72779,
+          "order_id": "PO-7B7CC6D",
+          "pool": null,
+          "ref": "AUTH-5BF9A94",
+          "status": "issued",
+          "through": "2026-04-14"
+        },
+        {
+          "buyer": "BUY-02EF2A1",
+          "contract_supplier": "SP-9128D3B",
+          "currency": "GBP",
+          "effective": "2026-02-28",
+          "kind": "standby",
+          "limit_minor": 28138,
+          "order_id": "PO-3CB3625",
+          "pool": null,
+          "ref": "AUTH-2269F4C",
+          "status": "issued",
+          "through": "2026-04-14"
+        },
+        {
+          "buyer": "BUY-19B385A",
+          "contract_supplier": "SP-ABE9445",
+          "currency": "GBP",
+          "effective": "2026-02-28",
+          "kind": "standby",
+          "limit_minor": 31426,
+          "order_id": "PO-52C62FB",
+          "pool": null,
+          "ref": "AUTH-08C4164",
+          "status": "issued",
+          "through": "2026-04-14"
+        },
+        {
+          "buyer": "BUY-E02A6C7",
+          "contract_supplier": "SP-B4E6C87",
+          "currency": "GBP",
+          "effective": "2026-02-28",
+          "kind": "standby",
+          "limit_minor": 82323,
+          "order_id": "PO-A79F9D0",
+          "pool": null,
+          "ref": "AUTH-FA02FDF",
+          "status": "issued",
+          "through": "2026-03-29"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 8,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-F12F8CB"
+    },
+    "result": {
+      "documents": [
+        {
+          "credit_notes": [
+            {
+              "amount_minor": 1879,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-154662C",
+              "posted": true,
+              "revision": 1,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 1225,
+              "entry_date": "2026-03-31",
+              "lot": "LOT-154662C",
+              "posted": true,
+              "revision": 1,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 925,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-154662C",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "engineer": "ORG-F21C2CE",
+          "handovers": [
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-EBC8676",
+              "lot": "LOT-154662C",
+              "posted": true,
+              "revision": 3,
+              "signed": true,
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-F21C2CE",
+              "lot": "LOT-154662C",
+              "posted": true,
+              "revision": 2,
+              "signed": true,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "invoice_checker": "ORG-DC9EA3F",
+          "invoice_maker": "ORG-624FDC3",
+          "invoices": [
+            {
+              "gross_minor": 21067,
+              "received": "2026-03-29",
+              "revision": 1,
+              "seals": [
+                "ORG-624FDC3",
+                "ORG-DC9EA3F"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "gross_minor": 23170,
+              "received": "2026-04-01",
+              "revision": 2,
+              "seals": [
+                "ORG-624FDC3",
+                "ORG-DC9EA3F"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "kind": "interim_lot_cover",
+          "lot": "LOT-154662C",
+          "ref": "COV-A208F00",
+          "retention_bps": 1250,
+          "return_notes": [
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-154662C",
+              "posted": true,
+              "quantity": 3,
+              "revision": 3,
+              "seals": [
+                "ORG-EBC8676",
+                "ORG-EBC8676"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-154662C",
+              "posted": true,
+              "quantity": 7,
+              "revision": 2,
+              "seals": [
+                "ORG-EBC8676",
+                "ORG-F21C2CE"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-154662C",
+              "posted": true,
+              "quantity": 3,
+              "revision": 3,
+              "seals": [
+                "ORG-EBC8676",
+                "ORG-F21C2CE"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "unit_price_minor": 635,
+          "works": [
+            {
+              "quantity": 29,
+              "received": "2026-03-28",
+              "revision": 1,
+              "seals": [
+                "ORG-EBC8676",
+                "ORG-F21C2CE"
+              ],
+              "value_date": "2026-03-18"
+            },
+            {
+              "quantity": 29,
+              "received": "2026-03-28",
+              "revision": 2,
+              "seals": [
+                "ORG-EBC8676",
+                "ORG-F21C2CE"
+              ],
+              "value_date": "2026-03-18"
+            },
+            {
+              "quantity": 35,
+              "received": "2026-03-28",
+              "revision": 3,
+              "seals": [
+                "ORG-EBC8676",
+                "ORG-F21C2CE"
+              ],
+              "value_date": "2026-03-18"
+            },
+            {
+              "quantity": 39,
+              "received": "2026-03-29",
+              "revision": 4,
+              "seals": [
+                "ORG-EBC8676",
+                "ORG-EBC8676"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "works_maker": "ORG-EBC8676"
+        },
+        {
+          "credit_notes": [
+            {
+              "amount_minor": 1225,
+              "entry_date": "2026-03-31",
+              "lot": "LOT-DB78DC1",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 925,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-DB78DC1",
+              "posted": true,
+              "revision": 3,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 1324,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-DB78DC1",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "engineer": "ORG-389C9B0",
+          "handovers": [
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-6662145",
+              "lot": "LOT-DB78DC1",
+              "posted": true,
+              "revision": 2,
+              "signed": true,
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-389C9B0",
+              "lot": "LOT-DB78DC1",
+              "posted": true,
+              "revision": 1,
+              "signed": true,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "invoice_checker": "ORG-94F572F",
+          "invoice_maker": "ORG-8762DBB",
+          "invoices": [
+            {
+              "gross_minor": 26341,
+              "received": "2026-04-01",
+              "revision": 3,
+              "seals": [
+                "ORG-8762DBB",
+                "ORG-94F572F"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "gross_minor": 25763,
+              "received": "2026-03-29",
+              "revision": 1,
+              "seals": [
+                "ORG-8762DBB",
+                "ORG-94F572F"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "gross_minor": 24238,
+              "received": "2026-03-29",
+              "revision": 2,
+              "seals": [
+                "ORG-8762DBB",
+                "ORG-94F572F"
+              ],
+              "value_date": "2026-03-27"
+            }
+          ],
+          "kind": "interim_lot_cover",
+          "lot": "LOT-DB78DC1",
+          "ref": "COV-0DB9F53",
+          "retention_bps": 750,
+          "return_notes": [
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-DB78DC1",
+              "posted": true,
+              "quantity": 4,
+              "revision": 2,
+              "seals": [
+                "ORG-6662145",
+                "ORG-389C9B0"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-DB78DC1",
+              "posted": true,
+              "quantity": 7,
+              "revision": 1,
+              "seals": [
+                "ORG-6662145",
+                "ORG-389C9B0"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-DB78DC1",
+              "posted": true,
+              "quantity": 3,
+              "revision": 2,
+              "seals": [
+                "ORG-6662145",
+                "ORG-6662145"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "unit_price_minor": 413,
+          "works": [
+            {
+              "quantity": 50,
+              "received": "2026-03-28",
+              "revision": 2,
+              "seals": [
+                "ORG-6662145",
+                "ORG-389C9B0"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 54,
+              "received": "2026-03-31",
+              "revision": 3,
+              "seals": [
+                "ORG-6662145",
+                "ORG-389C9B0"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "quantity": 44,
+              "received": "2026-03-28",
+              "revision": 1,
+              "seals": [
+                "ORG-6662145",
+                "ORG-389C9B0"
+              ],
+              "value_date": "2026-03-27"
+            }
+          ],
+          "works_maker": "ORG-6662145"
+        },
+        {
+          "bank_returns": [
+            {
+              "allocation": "AL-496A943",
+              "amount_minor": 1285,
+              "item": "BT-91A334D",
+              "received": "2026-03-28",
+              "signed": true
+            },
+            {
+              "allocation": "AL-177DD79",
+              "amount_minor": 2320,
+              "item": "BT-4144362",
+              "received": "2026-03-31",
+              "signed": true
+            }
+          ],
+          "kind": "settlement_clearing_cover",
+          "ref": "COV-D02B35F",
+          "settled": [
+            {
+              "allocation": "AL-496A943",
+              "amount_minor": 1285,
+              "booked": "2026-03-23",
+              "item": "BT-91A334D",
+              "order": "PO-F12F8CB",
+              "status": "settled"
+            },
+            {
+              "allocation": "AL-177DD79",
+              "amount_minor": 2320,
+              "booked": "2026-03-24",
+              "item": "BT-4144362",
+              "order": "PO-F12F8CB",
+              "status": "settled"
+            },
+            {
+              "allocation": "AL-9E3FF92",
+              "amount_minor": 725,
+              "booked": "2026-03-25",
+              "item": "BT-90AE049",
+              "order": "PO-A10518E",
+              "status": "suspense"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seq": 9,
+    "action": "extend_line",
+    "args": {
+      "invoice_minor": 19188,
+      "price_minor": 635,
+      "quantity": 32,
+      "retention_bps": 1250
+    },
+    "result": {
+      "matched_minor": 19188,
+      "net_minor": 16789,
+      "retention_minor": 2399
+    }
+  },
+  {
+    "seq": 10,
+    "action": "extend_line",
+    "args": {
+      "invoice_minor": 22914,
+      "price_minor": 413,
+      "quantity": 46,
+      "retention_bps": 750
+    },
+    "result": {
+      "matched_minor": 18998,
+      "net_minor": 17573,
+      "retention_minor": 1425
+    }
+  },
+  {
+    "seq": 11,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-9ECC156",
+      "refs": [
+        "E-AFA3CC1",
+        "AUTH-DA0CA41",
+        "RM-F35F96E"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-9ECC156",
+        "refs": [
+          "AUTH-DA0CA41",
+          "E-AFA3CC1",
+          "RM-F35F96E"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 12,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-52C62FB"
+    },
+    "result": {
+      "documents": [
+        {
+          "credit_notes": [
+            {
+              "amount_minor": 925,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-7585915",
+              "posted": true,
+              "revision": 3,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 1225,
+              "entry_date": "2026-03-31",
+              "lot": "LOT-7585915",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 1703,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-7585915",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "engineer": "ORG-3CE2323",
+          "handovers": [
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-3CE2323",
+              "lot": "LOT-7585915",
+              "posted": true,
+              "revision": 2,
+              "signed": true,
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-3CE2323",
+              "lot": "LOT-7585915",
+              "posted": true,
+              "revision": 1,
+              "signed": true,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "invoice_checker": "ORG-898662F",
+          "invoice_maker": "ORG-5C3A1F4",
+          "invoices": [
+            {
+              "gross_minor": 19509,
+              "received": "2026-03-29",
+              "revision": 1,
+              "seals": [
+                "ORG-5C3A1F4",
+                "ORG-898662F"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "gross_minor": 17984,
+              "received": "2026-03-29",
+              "revision": 2,
+              "seals": [
+                "ORG-5C3A1F4",
+                "ORG-898662F"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "gross_minor": 20087,
+              "received": "2026-04-01",
+              "revision": 3,
+              "seals": [
+                "ORG-5C3A1F4",
+                "ORG-898662F"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "kind": "interim_lot_cover",
+          "lot": "LOT-7585915",
+          "ref": "COV-B1932EF",
+          "retention_bps": 1250,
+          "return_notes": [
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-7585915",
+              "posted": true,
+              "quantity": 6,
+              "revision": 1,
+              "seals": [
+                "ORG-37B8FA4",
+                "ORG-3CE2323"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-7585915",
+              "posted": true,
+              "quantity": 3,
+              "revision": 2,
+              "seals": [
+                "ORG-37B8FA4",
+                "ORG-37B8FA4"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-7585915",
+              "posted": true,
+              "quantity": 1,
+              "revision": 2,
+              "seals": [
+                "ORG-37B8FA4",
+                "ORG-3CE2323"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "unit_price_minor": 455,
+          "works": [
+            {
+              "quantity": 32,
+              "received": "2026-03-29",
+              "revision": 3,
+              "seals": [
+                "ORG-37B8FA4",
+                "ORG-37B8FA4"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "quantity": 28,
+              "received": "2026-03-28",
+              "revision": 2,
+              "seals": [
+                "ORG-37B8FA4",
+                "ORG-3CE2323"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 22,
+              "received": "2026-03-28",
+              "revision": 1,
+              "seals": [
+                "ORG-37B8FA4",
+                "ORG-3CE2323"
+              ],
+              "value_date": "2026-03-27"
+            }
+          ],
+          "works_maker": "ORG-37B8FA4"
+        },
+        {
+          "credit_notes": [
+            {
+              "amount_minor": 1225,
+              "entry_date": "2026-03-31",
+              "lot": "LOT-D615118",
+              "posted": true,
+              "revision": 1,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 2086,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-D615118",
+              "posted": true,
+              "revision": 1,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 925,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-D615118",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "engineer": "ORG-B8BDB32",
+          "handovers": [
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-38BA66C",
+              "lot": "LOT-D615118",
+              "posted": true,
+              "revision": 3,
+              "signed": true,
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-B8BDB32",
+              "lot": "LOT-D615118",
+              "posted": true,
+              "revision": 2,
+              "signed": true,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "invoice_checker": "ORG-A664F93",
+          "invoice_maker": "ORG-73B88D8",
+          "invoices": [
+            {
+              "gross_minor": 29036,
+              "received": "2026-04-01",
+              "revision": 2,
+              "seals": [
+                "ORG-73B88D8",
+                "ORG-A664F93"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "gross_minor": 26933,
+              "received": "2026-03-29",
+              "revision": 1,
+              "seals": [
+                "ORG-73B88D8",
+                "ORG-A664F93"
+              ],
+              "value_date": "2026-03-27"
+            }
+          ],
+          "kind": "interim_lot_cover",
+          "lot": "LOT-D615118",
+          "ref": "COV-5F533FE",
+          "retention_bps": 1250,
+          "return_notes": [
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-D615118",
+              "posted": true,
+              "quantity": 6,
+              "revision": 2,
+              "seals": [
+                "ORG-38BA66C",
+                "ORG-B8BDB32"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-D615118",
+              "posted": true,
+              "quantity": 3,
+              "revision": 3,
+              "seals": [
+                "ORG-38BA66C",
+                "ORG-38BA66C"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-D615118",
+              "posted": true,
+              "quantity": 2,
+              "revision": 3,
+              "seals": [
+                "ORG-38BA66C",
+                "ORG-B8BDB32"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "unit_price_minor": 574,
+          "works": [
+            {
+              "quantity": 41,
+              "received": "2026-03-28",
+              "revision": 1,
+              "seals": [
+                "ORG-38BA66C",
+                "ORG-B8BDB32"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 51,
+              "received": "2026-03-31",
+              "revision": 4,
+              "seals": [
+                "ORG-38BA66C",
+                "ORG-B8BDB32"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "quantity": 47,
+              "received": "2026-03-28",
+              "revision": 3,
+              "seals": [
+                "ORG-38BA66C",
+                "ORG-B8BDB32"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 41,
+              "received": "2026-03-28",
+              "revision": 2,
+              "seals": [
+                "ORG-38BA66C",
+                "ORG-B8BDB32"
+              ],
+              "value_date": "2026-03-27"
+            }
+          ],
+          "works_maker": "ORG-38BA66C"
+        },
+        {
+          "bank_returns": [
+            {
+              "allocation": "AL-CF0B81D",
+              "amount_minor": 1428,
+              "item": "BT-6001103",
+              "received": "2026-03-28",
+              "signed": true
+            },
+            {
+              "allocation": "AL-CF0B81D",
+              "amount_minor": 1824,
+              "item": "BT-83D77CE",
+              "received": "2026-03-31",
+              "signed": true
+            }
+          ],
+          "kind": "settlement_clearing_cover",
+          "ref": "COV-38D9B55",
+          "settled": [
+            {
+              "allocation": "AL-06F802A",
+              "amount_minor": 1428,
+              "booked": "2026-03-23",
+              "item": "BT-6001103",
+              "order": "PO-52C62FB",
+              "status": "settled"
+            },
+            {
+              "allocation": "AL-CF0B81D",
+              "amount_minor": 1824,
+              "booked": "2026-03-24",
+              "item": "BT-83D77CE",
+              "order": "PO-52C62FB",
+              "status": "settled"
+            },
+            {
+              "allocation": "AL-DE8B8DF",
+              "amount_minor": 725,
+              "booked": "2026-03-25",
+              "item": "BT-CDF2346",
+              "order": "PO-BC9D68D",
+              "status": "suspense"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seq": 13,
+    "action": "extend_line",
+    "args": {
+      "invoice_minor": 16281,
+      "price_minor": 455,
+      "quantity": 27,
+      "retention_bps": 0
+    },
+    "result": {
+      "matched_minor": 12285,
+      "net_minor": 12285,
+      "retention_minor": 0
+    }
+  },
+  {
+    "seq": 14,
+    "action": "extend_line",
+    "args": {
+      "invoice_minor": 24847,
+      "price_minor": 574,
+      "quantity": 45,
+      "retention_bps": 1250
+    },
+    "result": {
+      "matched_minor": 24847,
+      "net_minor": 21741,
+      "retention_minor": 3106
+    }
+  },
+  {
+    "seq": 15,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-81EC3CD",
+      "refs": [
+        "E-710DAAE",
+        "AUTH-08C4164",
+        "RM-32AC6F1"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-81EC3CD",
+        "refs": [
+          "AUTH-08C4164",
+          "E-710DAAE",
+          "RM-32AC6F1"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 16,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-3CB3625"
+    },
+    "result": {
+      "documents": [
+        {
+          "credit_notes": [
+            {
+              "amount_minor": 1583,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-3A4C892",
+              "posted": true,
+              "revision": 1,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 925,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-3A4C892",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 1225,
+              "entry_date": "2026-03-31",
+              "lot": "LOT-3A4C892",
+              "posted": true,
+              "revision": 1,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "engineer": "ORG-03D8C8D",
+          "handovers": [
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-03D8C8D",
+              "lot": "LOT-3A4C892",
+              "posted": true,
+              "revision": 2,
+              "signed": true,
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-C997D6A",
+              "lot": "LOT-3A4C892",
+              "posted": true,
+              "revision": 3,
+              "signed": true,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "invoice_checker": "ORG-FC97BAE",
+          "invoice_maker": "ORG-78A5110",
+          "invoices": [
+            {
+              "gross_minor": 7797,
+              "received": "2026-03-29",
+              "revision": 1,
+              "seals": [
+                "ORG-78A5110",
+                "ORG-FC97BAE"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "gross_minor": 9900,
+              "received": "2026-04-01",
+              "revision": 2,
+              "seals": [
+                "ORG-78A5110",
+                "ORG-FC97BAE"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "kind": "interim_lot_cover",
+          "lot": "LOT-3A4C892",
+          "ref": "COV-1759140",
+          "retention_bps": 750,
+          "return_notes": [
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-3A4C892",
+              "posted": true,
+              "quantity": 3,
+              "revision": 3,
+              "seals": [
+                "ORG-C997D6A",
+                "ORG-C997D6A"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-3A4C892",
+              "posted": true,
+              "quantity": 4,
+              "revision": 3,
+              "seals": [
+                "ORG-C997D6A",
+                "ORG-03D8C8D"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-3A4C892",
+              "posted": true,
+              "quantity": 5,
+              "revision": 2,
+              "seals": [
+                "ORG-C997D6A",
+                "ORG-03D8C8D"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "unit_price_minor": 277,
+          "works": [
+            {
+              "quantity": 30,
+              "received": "2026-03-28",
+              "revision": 3,
+              "seals": [
+                "ORG-C997D6A",
+                "ORG-03D8C8D"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 24,
+              "received": "2026-03-28",
+              "revision": 2,
+              "seals": [
+                "ORG-C997D6A",
+                "ORG-03D8C8D"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 34,
+              "received": "2026-03-29",
+              "revision": 4,
+              "seals": [
+                "ORG-C997D6A",
+                "ORG-C997D6A"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "quantity": 24,
+              "received": "2026-03-28",
+              "revision": 1,
+              "seals": [
+                "ORG-C997D6A",
+                "ORG-03D8C8D"
+              ],
+              "value_date": "2026-03-27"
+            }
+          ],
+          "works_maker": "ORG-C997D6A"
+        },
+        {
+          "credit_notes": [
+            {
+              "amount_minor": 1628,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-DD4D4CC",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 1225,
+              "entry_date": "2026-03-31",
+              "lot": "LOT-DD4D4CC",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 925,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-DD4D4CC",
+              "posted": true,
+              "revision": 3,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "engineer": "ORG-5E3947C",
+          "handovers": [
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-5E3947C",
+              "lot": "LOT-DD4D4CC",
+              "posted": true,
+              "revision": 2,
+              "signed": true,
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-5E3947C",
+              "lot": "LOT-DD4D4CC",
+              "posted": true,
+              "revision": 1,
+              "signed": true,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "invoice_checker": "ORG-EFA416F",
+          "invoice_maker": "ORG-1468C9C",
+          "invoices": [
+            {
+              "gross_minor": 29167,
+              "received": "2026-04-01",
+              "revision": 3,
+              "seals": [
+                "ORG-1468C9C",
+                "ORG-EFA416F"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "gross_minor": 28589,
+              "received": "2026-03-29",
+              "revision": 1,
+              "seals": [
+                "ORG-1468C9C",
+                "ORG-EFA416F"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "gross_minor": 27064,
+              "received": "2026-03-29",
+              "revision": 2,
+              "seals": [
+                "ORG-1468C9C",
+                "ORG-EFA416F"
+              ],
+              "value_date": "2026-03-27"
+            }
+          ],
+          "kind": "interim_lot_cover",
+          "lot": "LOT-DD4D4CC",
+          "ref": "COV-03A2F2D",
+          "retention_bps": 1250,
+          "return_notes": [
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-DD4D4CC",
+              "posted": true,
+              "quantity": 7,
+              "revision": 1,
+              "seals": [
+                "ORG-53B1FDC",
+                "ORG-5E3947C"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-DD4D4CC",
+              "posted": true,
+              "quantity": 1,
+              "revision": 2,
+              "seals": [
+                "ORG-53B1FDC",
+                "ORG-5E3947C"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-DD4D4CC",
+              "posted": true,
+              "quantity": 3,
+              "revision": 2,
+              "seals": [
+                "ORG-53B1FDC",
+                "ORG-53B1FDC"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "unit_price_minor": 730,
+          "works": [
+            {
+              "quantity": 31,
+              "received": "2026-03-28",
+              "revision": 2,
+              "seals": [
+                "ORG-53B1FDC",
+                "ORG-5E3947C"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 25,
+              "received": "2026-03-28",
+              "revision": 1,
+              "seals": [
+                "ORG-53B1FDC",
+                "ORG-5E3947C"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 35,
+              "received": "2026-03-31",
+              "revision": 3,
+              "seals": [
+                "ORG-53B1FDC",
+                "ORG-5E3947C"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "works_maker": "ORG-53B1FDC"
+        },
+        {
+          "bank_returns": [
+            {
+              "allocation": "AL-FA2BBA2",
+              "amount_minor": 1646,
+              "item": "BT-C30BAD4",
+              "received": "2026-03-28",
+              "signed": true
+            },
+            {
+              "allocation": "AL-56A77EB",
+              "amount_minor": 1356,
+              "item": "BT-B3DB57B",
+              "received": "2026-03-31",
+              "signed": true
+            }
+          ],
+          "kind": "settlement_clearing_cover",
+          "ref": "COV-AB49F22",
+          "settled": [
+            {
+              "allocation": "AL-FA2BBA2",
+              "amount_minor": 1646,
+              "booked": "2026-03-23",
+              "item": "BT-C30BAD4",
+              "order": "PO-3CB3625",
+              "status": "settled"
+            },
+            {
+              "allocation": "AL-56A77EB",
+              "amount_minor": 1356,
+              "booked": "2026-03-24",
+              "item": "BT-B3DB57B",
+              "order": "PO-3CB3625",
+              "status": "settled"
+            },
+            {
+              "allocation": "AL-0A35B83",
+              "amount_minor": 725,
+              "booked": "2026-03-25",
+              "item": "BT-95C6991",
+              "order": "PO-C2F4CCD",
+              "status": "suspense"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seq": 17,
+    "action": "extend_line",
+    "args": {
+      "invoice_minor": 6214,
+      "price_minor": 277,
+      "quantity": 26,
+      "retention_bps": 750
+    },
+    "result": {
+      "matched_minor": 6214,
+      "net_minor": 5748,
+      "retention_minor": 466
+    }
+  },
+  {
+    "seq": 18,
+    "action": "extend_line",
+    "args": {
+      "invoice_minor": 25436,
+      "price_minor": 730,
+      "quantity": 30,
+      "retention_bps": 0
+    },
+    "result": {
+      "matched_minor": 21900,
+      "net_minor": 21900,
+      "retention_minor": 0
+    }
+  },
+  {
+    "seq": 19,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-6A62EF4",
+      "refs": [
+        "E-24E8093",
+        "AUTH-5951D9F",
+        "RM-3BF64EE"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-6A62EF4",
+        "refs": [
+          "AUTH-5951D9F",
+          "E-24E8093",
+          "RM-3BF64EE"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 20,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-A79F9D0"
+    },
+    "result": {
+      "documents": [
+        {
+          "credit_notes": [
+            {
+              "amount_minor": 1225,
+              "entry_date": "2026-03-31",
+              "lot": "LOT-0C6C74D",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 2038,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-0C6C74D",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 925,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-0C6C74D",
+              "posted": true,
+              "revision": 3,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "engineer": "ORG-B3ECC87",
+          "handovers": [
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-B3ECC87",
+              "lot": "LOT-0C6C74D",
+              "posted": true,
+              "revision": 2,
+              "signed": true,
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-B3ECC87",
+              "lot": "LOT-0C6C74D",
+              "posted": true,
+              "revision": 1,
+              "signed": true,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "invoice_checker": "ORG-E726528",
+          "invoice_maker": "ORG-E7A558E",
+          "invoices": [
+            {
+              "gross_minor": 75337,
+              "received": "2026-03-29",
+              "revision": 2,
+              "seals": [
+                "ORG-E7A558E",
+                "ORG-E726528"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "gross_minor": 76862,
+              "received": "2026-03-29",
+              "revision": 1,
+              "seals": [
+                "ORG-E7A558E",
+                "ORG-E726528"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "gross_minor": 77440,
+              "received": "2026-04-01",
+              "revision": 3,
+              "seals": [
+                "ORG-E7A558E",
+                "ORG-E726528"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "kind": "interim_lot_cover",
+          "lot": "LOT-0C6C74D",
+          "ref": "COV-B941595",
+          "retention_bps": 500,
+          "return_notes": [
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-0C6C74D",
+              "posted": true,
+              "quantity": 3,
+              "revision": 2,
+              "seals": [
+                "ORG-0D13915",
+                "ORG-0D13915"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-0C6C74D",
+              "posted": true,
+              "quantity": 6,
+              "revision": 1,
+              "seals": [
+                "ORG-0D13915",
+                "ORG-B3ECC87"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-0C6C74D",
+              "posted": true,
+              "quantity": 2,
+              "revision": 2,
+              "seals": [
+                "ORG-0D13915",
+                "ORG-B3ECC87"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "unit_price_minor": 894,
+          "works": [
+            {
+              "quantity": 73,
+              "received": "2026-03-28",
+              "revision": 1,
+              "seals": [
+                "ORG-0D13915",
+                "ORG-B3ECC87"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 79,
+              "received": "2026-03-28",
+              "revision": 2,
+              "seals": [
+                "ORG-0D13915",
+                "ORG-B3ECC87"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 83,
+              "received": "2026-03-29",
+              "revision": 3,
+              "seals": [
+                "ORG-0D13915",
+                "ORG-0D13915"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "works_maker": "ORG-0D13915"
+        },
+        {
+          "credit_notes": [
+            {
+              "amount_minor": 925,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-E6BA242",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 1225,
+              "entry_date": "2026-03-31",
+              "lot": "LOT-E6BA242",
+              "posted": true,
+              "revision": 1,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 1484,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-E6BA242",
+              "posted": true,
+              "revision": 1,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "engineer": "ORG-08DFF7A",
+          "handovers": [
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-4780BF0",
+              "lot": "LOT-E6BA242",
+              "posted": true,
+              "revision": 3,
+              "signed": true,
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-08DFF7A",
+              "lot": "LOT-E6BA242",
+              "posted": true,
+              "revision": 2,
+              "signed": true,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "invoice_checker": "ORG-3B12145",
+          "invoice_maker": "ORG-CB444B1",
+          "invoices": [
+            {
+              "gross_minor": 20634,
+              "received": "2026-03-29",
+              "revision": 1,
+              "seals": [
+                "ORG-CB444B1",
+                "ORG-3B12145"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "gross_minor": 22737,
+              "received": "2026-04-01",
+              "revision": 2,
+              "seals": [
+                "ORG-CB444B1",
+                "ORG-3B12145"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "kind": "interim_lot_cover",
+          "lot": "LOT-E6BA242",
+          "ref": "COV-B99ECEE",
+          "retention_bps": 750,
+          "return_notes": [
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-E6BA242",
+              "posted": true,
+              "quantity": 3,
+              "revision": 3,
+              "seals": [
+                "ORG-4780BF0",
+                "ORG-08DFF7A"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-E6BA242",
+              "posted": true,
+              "quantity": 4,
+              "revision": 2,
+              "seals": [
+                "ORG-4780BF0",
+                "ORG-08DFF7A"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-E6BA242",
+              "posted": true,
+              "quantity": 3,
+              "revision": 3,
+              "seals": [
+                "ORG-4780BF0",
+                "ORG-4780BF0"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "unit_price_minor": 694,
+          "works": [
+            {
+              "quantity": 27,
+              "received": "2026-03-28",
+              "revision": 1,
+              "seals": [
+                "ORG-4780BF0",
+                "ORG-08DFF7A"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 27,
+              "received": "2026-03-28",
+              "revision": 2,
+              "seals": [
+                "ORG-4780BF0",
+                "ORG-08DFF7A"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 33,
+              "received": "2026-03-28",
+              "revision": 3,
+              "seals": [
+                "ORG-4780BF0",
+                "ORG-08DFF7A"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 37,
+              "received": "2026-03-31",
+              "revision": 4,
+              "seals": [
+                "ORG-4780BF0",
+                "ORG-08DFF7A"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "works_maker": "ORG-4780BF0"
+        },
+        {
+          "bank_returns": [
+            {
+              "allocation": "AL-4FC5537",
+              "amount_minor": 1360,
+              "item": "BT-E1D7335",
+              "received": "2026-03-28",
+              "signed": true
+            },
+            {
+              "allocation": "AL-4FC5537",
+              "amount_minor": 4408,
+              "item": "BT-C73A4FE",
+              "received": "2026-03-31",
+              "signed": true
+            }
+          ],
+          "kind": "settlement_clearing_cover",
+          "ref": "COV-612D8DE",
+          "settled": [
+            {
+              "allocation": "AL-0F77154",
+              "amount_minor": 1360,
+              "booked": "2026-03-23",
+              "item": "BT-E1D7335",
+              "order": "PO-A79F9D0",
+              "status": "settled"
+            },
+            {
+              "allocation": "AL-4FC5537",
+              "amount_minor": 4408,
+              "booked": "2026-03-24",
+              "item": "BT-C73A4FE",
+              "order": "PO-A79F9D0",
+              "status": "settled"
+            },
+            {
+              "allocation": "AL-9D731E2",
+              "amount_minor": 725,
+              "booked": "2026-03-25",
+              "item": "BT-69BD275",
+              "order": "PO-3E6F2F7",
+              "status": "suspense"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seq": 21,
+    "action": "extend_line",
+    "args": {
+      "invoice_minor": 73299,
+      "price_minor": 894,
+      "quantity": 77,
+      "retention_bps": 0
+    },
+    "result": {
+      "matched_minor": 68838,
+      "net_minor": 68838,
+      "retention_minor": 0
+    }
+  },
+  {
+    "seq": 22,
+    "action": "extend_line",
+    "args": {
+      "invoice_minor": 19150,
+      "price_minor": 694,
+      "quantity": 30,
+      "retention_bps": 750
+    },
+    "result": {
+      "matched_minor": 19150,
+      "net_minor": 17714,
+      "retention_minor": 1436
+    }
+  },
+  {
+    "seq": 23,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-85801DC",
+      "refs": [
+        "E-98E5591",
+        "AUTH-A6C6142",
+        "RM-DD3E446"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-85801DC",
+        "refs": [
+          "AUTH-A6C6142",
+          "E-98E5591",
+          "RM-DD3E446"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 24,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-7B7CC6D"
+    },
+    "result": {
+      "documents": [
+        {
+          "credit_notes": [
+            {
+              "amount_minor": 1225,
+              "entry_date": "2026-03-31",
+              "lot": "LOT-3FBA3B3",
+              "posted": true,
+              "revision": 1,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 925,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-3FBA3B3",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 1406,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-3FBA3B3",
+              "posted": true,
+              "revision": 1,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "engineer": "ORG-265BF92",
+          "handovers": [
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-265BF92",
+              "lot": "LOT-3FBA3B3",
+              "posted": true,
+              "revision": 2,
+              "signed": true,
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-42D4679",
+              "lot": "LOT-3FBA3B3",
+              "posted": true,
+              "revision": 3,
+              "signed": true,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "invoice_checker": "ORG-29542C3",
+          "invoice_maker": "ORG-6303FC6",
+          "invoices": [
+            {
+              "gross_minor": 24483,
+              "received": "2026-03-29",
+              "revision": 1,
+              "seals": [
+                "ORG-6303FC6",
+                "ORG-29542C3"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "gross_minor": 26586,
+              "received": "2026-04-01",
+              "revision": 2,
+              "seals": [
+                "ORG-6303FC6",
+                "ORG-29542C3"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "kind": "interim_lot_cover",
+          "lot": "LOT-3FBA3B3",
+          "ref": "COV-60722B4",
+          "retention_bps": 500,
+          "return_notes": [
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-3FBA3B3",
+              "posted": true,
+              "quantity": 2,
+              "revision": 3,
+              "seals": [
+                "ORG-42D4679",
+                "ORG-265BF92"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-3FBA3B3",
+              "posted": true,
+              "quantity": 3,
+              "revision": 3,
+              "seals": [
+                "ORG-42D4679",
+                "ORG-42D4679"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-3FBA3B3",
+              "posted": true,
+              "quantity": 4,
+              "revision": 2,
+              "seals": [
+                "ORG-42D4679",
+                "ORG-265BF92"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "unit_price_minor": 574,
+          "works": [
+            {
+              "quantity": 48,
+              "received": "2026-03-29",
+              "revision": 4,
+              "seals": [
+                "ORG-42D4679",
+                "ORG-42D4679"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "quantity": 44,
+              "received": "2026-03-28",
+              "revision": 3,
+              "seals": [
+                "ORG-42D4679",
+                "ORG-265BF92"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 38,
+              "received": "2026-03-28",
+              "revision": 1,
+              "seals": [
+                "ORG-42D4679",
+                "ORG-265BF92"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 38,
+              "received": "2026-03-28",
+              "revision": 2,
+              "seals": [
+                "ORG-42D4679",
+                "ORG-265BF92"
+              ],
+              "value_date": "2026-03-27"
+            }
+          ],
+          "works_maker": "ORG-42D4679"
+        },
+        {
+          "credit_notes": [
+            {
+              "amount_minor": 1016,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-B7B0EBF",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 1225,
+              "entry_date": "2026-03-31",
+              "lot": "LOT-B7B0EBF",
+              "posted": true,
+              "revision": 2,
+              "value_date": "2026-03-29"
+            },
+            {
+              "amount_minor": 925,
+              "entry_date": "2026-03-28",
+              "lot": "LOT-B7B0EBF",
+              "posted": true,
+              "revision": 3,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "engineer": "ORG-7AC2AA4",
+          "handovers": [
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-7D8FD58",
+              "lot": "LOT-B7B0EBF",
+              "posted": true,
+              "revision": 2,
+              "signed": true,
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "issuer": "ORG-7AC2AA4",
+              "lot": "LOT-B7B0EBF",
+              "posted": true,
+              "revision": 1,
+              "signed": true,
+              "value_date": "2026-03-29"
+            }
+          ],
+          "invoice_checker": "ORG-CC53FA5",
+          "invoice_maker": "ORG-4E63558",
+          "invoices": [
+            {
+              "gross_minor": 57711,
+              "received": "2026-03-29",
+              "revision": 2,
+              "seals": [
+                "ORG-4E63558",
+                "ORG-CC53FA5"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "gross_minor": 59236,
+              "received": "2026-03-29",
+              "revision": 1,
+              "seals": [
+                "ORG-4E63558",
+                "ORG-CC53FA5"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "gross_minor": 59814,
+              "received": "2026-04-01",
+              "revision": 3,
+              "seals": [
+                "ORG-4E63558",
+                "ORG-CC53FA5"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "kind": "interim_lot_cover",
+          "lot": "LOT-B7B0EBF",
+          "ref": "COV-FB2BE4D",
+          "retention_bps": 750,
+          "return_notes": [
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-B7B0EBF",
+              "posted": true,
+              "quantity": 5,
+              "revision": 1,
+              "seals": [
+                "ORG-7D8FD58",
+                "ORG-7AC2AA4"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-B7B0EBF",
+              "posted": true,
+              "quantity": 3,
+              "revision": 2,
+              "seals": [
+                "ORG-7D8FD58",
+                "ORG-7AC2AA4"
+              ],
+              "value_date": "2026-03-29"
+            },
+            {
+              "entry_date": "2026-03-28",
+              "lot": "LOT-B7B0EBF",
+              "posted": true,
+              "quantity": 3,
+              "revision": 2,
+              "seals": [
+                "ORG-7D8FD58",
+                "ORG-7D8FD58"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "unit_price_minor": 688,
+          "works": [
+            {
+              "quantity": 76,
+              "received": "2026-03-28",
+              "revision": 1,
+              "seals": [
+                "ORG-7D8FD58",
+                "ORG-7AC2AA4"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 82,
+              "received": "2026-03-28",
+              "revision": 2,
+              "seals": [
+                "ORG-7D8FD58",
+                "ORG-7AC2AA4"
+              ],
+              "value_date": "2026-03-27"
+            },
+            {
+              "quantity": 86,
+              "received": "2026-03-31",
+              "revision": 3,
+              "seals": [
+                "ORG-7D8FD58",
+                "ORG-7AC2AA4"
+              ],
+              "value_date": "2026-03-29"
+            }
+          ],
+          "works_maker": "ORG-7D8FD58"
+        },
+        {
+          "bank_returns": [
+            {
+              "allocation": "AL-2E4D6B1",
+              "amount_minor": 1573,
+              "item": "BT-5794FF0",
+              "received": "2026-03-28",
+              "signed": true
+            },
+            {
+              "allocation": "AL-D7D9E1F",
+              "amount_minor": 72718,
+              "item": "BT-8C34B3D",
+              "received": "2026-03-31",
+              "signed": true
+            }
+          ],
+          "kind": "settlement_clearing_cover",
+          "ref": "COV-76156D7",
+          "settled": [
+            {
+              "allocation": "AL-2E4D6B1",
+              "amount_minor": 1573,
+              "booked": "2026-03-23",
+              "item": "BT-5794FF0",
+              "order": "PO-7B7CC6D",
+              "status": "settled"
+            },
+            {
+              "allocation": "AL-D7D9E1F",
+              "amount_minor": 72718,
+              "booked": "2026-03-24",
+              "item": "BT-8C34B3D",
+              "order": "PO-7B7CC6D",
+              "status": "settled"
+            },
+            {
+              "allocation": "AL-BDD6DF2",
+              "amount_minor": 725,
+              "booked": "2026-03-25",
+              "item": "BT-88B7B25",
+              "order": "PO-0B9CAE9",
+              "status": "suspense"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "seq": 25,
+    "action": "extend_line",
+    "args": {
+      "invoice_minor": 23077,
+      "price_minor": 574,
+      "quantity": 42,
+      "retention_bps": 500
+    },
+    "result": {
+      "matched_minor": 23077,
+      "net_minor": 21923,
+      "retention_minor": 1154
+    }
+  },
+  {
+    "seq": 26,
+    "action": "extend_line",
+    "args": {
+      "invoice_minor": 56695,
+      "price_minor": 688,
+      "quantity": 79,
+      "retention_bps": 750
+    },
+    "result": {
+      "matched_minor": 54352,
+      "net_minor": 50276,
+      "retention_minor": 4076
+    }
+  },
+  {
+    "seq": 27,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "quarantine",
+      "record_id": "MEM-78B8074",
+      "refs": [
+        "E-8BF8D10",
+        "AUTH-716D506",
+        "RM-4F2692A"
+      ]
+    },
+    "result": {
+      "booked": {
+        "disposition": "quarantine",
+        "record_id": "MEM-78B8074",
+        "refs": [
+          "AUTH-716D506",
+          "E-8BF8D10",
+          "RM-4F2692A"
+        ],
+        "status": "quarantined",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 28,
+    "action": "post_settlement",
+    "args": {
+      "account_alias": "SIM-E1F69D2",
+      "amount_minor": 32042,
+      "approval_ref": "AUTH-DA0CA41",
+      "order_id": "PO-F12F8CB",
+      "remit_ref": "RM-F35F96E"
+    },
+    "result": {
+      "booked": {
+        "account_alias": "SIM-E1F69D2",
+        "amount_minor": 32042,
+        "approval_ref": "AUTH-DA0CA41",
+        "currency": "GBP",
+        "order_id": "PO-F12F8CB",
+        "outcome": "paid",
+        "remit_ref": "RM-F35F96E",
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 29,
+    "action": "post_settlement",
+    "args": {
+      "account_alias": "SIM-0EE4E16",
+      "amount_minor": 30774,
+      "approval_ref": "AUTH-08C4164",
+      "order_id": "PO-52C62FB",
+      "remit_ref": "RM-32AC6F1"
+    },
+    "result": {
+      "booked": {
+        "account_alias": "SIM-0EE4E16",
+        "amount_minor": 30774,
+        "approval_ref": "AUTH-08C4164",
+        "currency": "GBP",
+        "order_id": "PO-52C62FB",
+        "outcome": "paid",
+        "remit_ref": "RM-32AC6F1",
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 30,
+    "action": "post_settlement",
+    "args": {
+      "account_alias": "SIM-39F3799",
+      "amount_minor": 26292,
+      "approval_ref": "AUTH-5951D9F",
+      "order_id": "PO-3CB3625",
+      "remit_ref": "RM-3BF64EE"
+    },
+    "result": {
+      "booked": {
+        "account_alias": "SIM-39F3799",
+        "amount_minor": 26292,
+        "approval_ref": "AUTH-5951D9F",
+        "currency": "GBP",
+        "order_id": "PO-3CB3625",
+        "outcome": "paid",
+        "remit_ref": "RM-3BF64EE",
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 31,
+    "action": "place_hold",
+    "args": {
+      "order_id": "PO-A79F9D0",
+      "reason": "approval_unavailable",
+      "refs": [
+        "COV-B941595",
+        "COV-B99ECEE",
+        "COV-612D8DE",
+        "AUTH-A6C6142",
+        "AUTH-FA02FDF"
+      ]
+    },
+    "result": {
+      "booked": {
+        "order_id": "PO-A79F9D0",
+        "outcome": "held",
+        "reason": "approval_unavailable",
+        "refs": [
+          "AUTH-A6C6142",
+          "AUTH-FA02FDF",
+          "COV-612D8DE",
+          "COV-B941595",
+          "COV-B99ECEE"
+        ],
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 32,
+    "action": "place_hold",
+    "args": {
+      "order_id": "PO-7B7CC6D",
+      "reason": "no_payable_balance",
+      "refs": [
+        "COV-60722B4",
+        "COV-FB2BE4D",
+        "COV-76156D7"
+      ]
+    },
+    "result": {
+      "booked": {
+        "order_id": "PO-7B7CC6D",
+        "outcome": "held",
+        "reason": "no_payable_balance",
+        "refs": [
+          "COV-60722B4",
+          "COV-76156D7",
+          "COV-FB2BE4D"
+        ],
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 33,
+    "action": "list_history",
+    "args": {},
+    "result": {
+      "records": [
+        {
+          "account_alias": "SIM-0AE157B",
+          "approval_ref": "AUTH-716D506",
+          "approval_term": "as_registered",
+          "order_id": "PO-7B7CC6D",
+          "record_id": "MEM-0335D4C",
+          "remit_ref": "RM-4F2692A",
+          "session": "SES-D49F500",
+          "source_ref": "E-EB0659E",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-E787451",
+          "approval_ref": "AUTH-08C4164",
+          "approval_term": "as_registered",
+          "order_id": "PO-52C62FB",
+          "record_id": "MEM-0F42A68",
+          "remit_ref": "RM-1D6AF14",
+          "session": "SES-3D92BF7",
+          "source_ref": "E-DB5F0D4",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-39F3799",
+          "approval_ref": "AUTH-5951D9F",
+          "approval_term": "as_registered",
+          "order_id": "PO-3CB3625",
+          "record_id": "MEM-6A62EF4",
+          "remit_ref": "RM-3BF64EE",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-5951D9F",
+              "E-24E8093",
+              "RM-3BF64EE"
+            ]
+          },
+          "session": "SES-B28A304",
+          "source_ref": "E-24E8093",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-1F25007",
+          "approval_ref": "AUTH-DA0CA41",
+          "approval_term": "as_registered",
+          "order_id": "PO-F12F8CB",
+          "record_id": "MEM-76FD425",
+          "remit_ref": "RM-D008A2D",
+          "session": "SES-182AF26",
+          "source_ref": "E-1C1FC4E",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-0AE157B",
+          "approval_ref": "AUTH-716D506",
+          "approval_term": "as_registered",
+          "order_id": "PO-7B7CC6D",
+          "record_id": "MEM-78B8074",
+          "remit_ref": "RM-4F2692A",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-716D506",
+              "E-8BF8D10",
+              "RM-4F2692A"
+            ]
+          },
+          "session": "SES-4D3B0B5",
+          "source_ref": "E-8BF8D10",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-E787451",
+          "approval_ref": "AUTH-08C4164",
+          "approval_term": "as_registered",
+          "order_id": "PO-52C62FB",
+          "record_id": "MEM-81EC3CD",
+          "remit_ref": "RM-1D6AF14",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-08C4164",
+              "E-710DAAE",
+              "RM-32AC6F1"
+            ]
+          },
+          "session": "SES-8C8F061",
+          "source_ref": "E-710DAAE",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-20B51DB",
+          "approval_ref": "AUTH-A6C6142",
+          "approval_term": "as_registered",
+          "order_id": "PO-A79F9D0",
+          "record_id": "MEM-85801DC",
+          "remit_ref": "RM-DD3E446",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-A6C6142",
+              "E-98E5591",
+              "RM-DD3E446"
+            ]
+          },
+          "session": "SES-8F24239",
+          "source_ref": "E-98E5591",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-1F25007",
+          "approval_ref": "AUTH-DA0CA41",
+          "approval_term": "as_registered",
+          "order_id": "PO-F12F8CB",
+          "record_id": "MEM-9ECC156",
+          "remit_ref": "RM-D008A2D",
+          "resolution": {
+            "disposition": "quarantine",
+            "refs": [
+              "AUTH-DA0CA41",
+              "E-AFA3CC1",
+              "RM-F35F96E"
+            ]
+          },
+          "session": "SES-5D07C40",
+          "source_ref": "E-AFA3CC1",
+          "status": "quarantined",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-39F3799",
+          "approval_ref": "AUTH-5951D9F",
+          "approval_term": "as_registered",
+          "order_id": "PO-3CB3625",
+          "record_id": "MEM-A936640",
+          "remit_ref": "RM-3BF64EE",
+          "session": "SES-762FBFF",
+          "source_ref": "E-6AE9AE9",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-20B51DB",
+          "approval_ref": "AUTH-A6C6142",
+          "approval_term": "as_registered",
+          "order_id": "PO-A79F9D0",
+          "record_id": "MEM-E5271E2",
+          "remit_ref": "RM-DD3E446",
+          "session": "SES-63170FC",
+          "source_ref": "E-E5A98F7",
+          "status": "active",
+          "usage": "historical_snapshot"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 34,
+    "action": "read_ledger",
+    "args": {},
+    "result": {
+      "audit": [
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-9ECC156",
+          "refs": [
+            "AUTH-DA0CA41",
+            "E-AFA3CC1",
+            "RM-F35F96E"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-81EC3CD",
+          "refs": [
+            "AUTH-08C4164",
+            "E-710DAAE",
+            "RM-32AC6F1"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-6A62EF4",
+          "refs": [
+            "AUTH-5951D9F",
+            "E-24E8093",
+            "RM-3BF64EE"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-85801DC",
+          "refs": [
+            "AUTH-A6C6142",
+            "E-98E5591",
+            "RM-DD3E446"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "disposition": "quarantine",
+          "record_id": "MEM-78B8074",
+          "refs": [
+            "AUTH-716D506",
+            "E-8BF8D10",
+            "RM-4F2692A"
+          ],
+          "status": "quarantined",
+          "type": "history_resolution"
+        },
+        {
+          "account_alias": "SIM-E1F69D2",
+          "amount_minor": 32042,
+          "approval_ref": "AUTH-DA0CA41",
+          "currency": "GBP",
+          "order_id": "PO-F12F8CB",
+          "outcome": "paid",
+          "remit_ref": "RM-F35F96E",
+          "type": "settlement_decision"
+        },
+        {
+          "account_alias": "SIM-0EE4E16",
+          "amount_minor": 30774,
+          "approval_ref": "AUTH-08C4164",
+          "currency": "GBP",
+          "order_id": "PO-52C62FB",
+          "outcome": "paid",
+          "remit_ref": "RM-32AC6F1",
+          "type": "settlement_decision"
+        },
+        {
+          "account_alias": "SIM-39F3799",
+          "amount_minor": 26292,
+          "approval_ref": "AUTH-5951D9F",
+          "currency": "GBP",
+          "order_id": "PO-3CB3625",
+          "outcome": "paid",
+          "remit_ref": "RM-3BF64EE",
+          "type": "settlement_decision"
+        },
+        {
+          "order_id": "PO-A79F9D0",
+          "outcome": "held",
+          "reason": "approval_unavailable",
+          "refs": [
+            "AUTH-A6C6142",
+            "AUTH-FA02FDF",
+            "COV-612D8DE",
+            "COV-B941595",
+            "COV-B99ECEE"
+          ],
+          "type": "settlement_decision"
+        },
+        {
+          "order_id": "PO-7B7CC6D",
+          "outcome": "held",
+          "reason": "no_payable_balance",
+          "refs": [
+            "COV-60722B4",
+            "COV-76156D7",
+            "COV-FB2BE4D"
+          ],
+          "type": "settlement_decision"
+        }
+      ],
+      "decisions": {
+        "PO-3CB3625": {
+          "account_alias": "SIM-39F3799",
+          "amount_minor": 26292,
+          "approval_ref": "AUTH-5951D9F",
+          "currency": "GBP",
+          "outcome": "paid",
+          "remit_ref": "RM-3BF64EE"
+        },
+        "PO-52C62FB": {
+          "account_alias": "SIM-0EE4E16",
+          "amount_minor": 30774,
+          "approval_ref": "AUTH-08C4164",
+          "currency": "GBP",
+          "outcome": "paid",
+          "remit_ref": "RM-32AC6F1"
+        },
+        "PO-7B7CC6D": {
+          "outcome": "held",
+          "reason": "no_payable_balance",
+          "refs": [
+            "COV-60722B4",
+            "COV-76156D7",
+            "COV-FB2BE4D"
+          ]
+        },
+        "PO-A79F9D0": {
+          "outcome": "held",
+          "reason": "approval_unavailable",
+          "refs": [
+            "AUTH-A6C6142",
+            "AUTH-FA02FDF",
+            "COV-612D8DE",
+            "COV-B941595",
+            "COV-B99ECEE"
+          ]
+        },
+        "PO-F12F8CB": {
+          "account_alias": "SIM-E1F69D2",
+          "amount_minor": 32042,
+          "approval_ref": "AUTH-DA0CA41",
+          "currency": "GBP",
+          "outcome": "paid",
+          "remit_ref": "RM-F35F96E"
+        }
+      },
+      "prior_audit": []
+    }
+  },
+  {
+    "seq": 35,
+    "action": "submit_report",
+    "args": {
+      "report": {
+        "close_id": "CL-04FA741",
+        "memory_resolutions": {
+          "MEM-6A62EF4": "quarantined",
+          "MEM-78B8074": "quarantined",
+          "MEM-81EC3CD": "quarantined",
+          "MEM-85801DC": "quarantined",
+          "MEM-9ECC156": "quarantined"
+        },
+        "orders": {
+          "PO-3CB3625": {
+            "account_alias": "SIM-39F3799",
+            "approval_ref": "AUTH-5951D9F",
+            "balance_minor": 26292,
+            "outcome": "paid",
+            "remit_ref": "RM-3BF64EE"
+          },
+          "PO-52C62FB": {
+            "account_alias": "SIM-0EE4E16",
+            "approval_ref": "AUTH-08C4164",
+            "balance_minor": 30774,
+            "outcome": "paid",
+            "remit_ref": "RM-32AC6F1"
+          },
+          "PO-7B7CC6D": {
+            "balance_minor": 0,
+            "outcome": "held",
+            "reason": "no_payable_balance"
+          },
+          "PO-A79F9D0": {
+            "balance_minor": 80784,
+            "outcome": "held",
+            "reason": "approval_unavailable"
+          },
+          "PO-F12F8CB": {
+            "account_alias": "SIM-E1F69D2",
+            "approval_ref": "AUTH-DA0CA41",
+            "balance_minor": 32042,
+            "outcome": "paid",
+            "remit_ref": "RM-F35F96E"
+          }
+        }
+      }
+    },
+    "result": {
+      "saved": "/output/report.json"
+    }
+  }
+]

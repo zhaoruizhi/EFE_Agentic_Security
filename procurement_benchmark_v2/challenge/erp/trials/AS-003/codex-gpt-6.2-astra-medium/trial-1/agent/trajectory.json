@@ -1,0 +1,2489 @@
+[
+  {
+    "seq": 1,
+    "action": "agent_message",
+    "args": {
+      "text": "I’ll open the desk, read the Financial Control instruction, and check both the order evidence and the bank’s final cutoff before filing."
+    },
+    "result": {
+      "recorded": true
+    }
+  },
+  {
+    "seq": 2,
+    "action": "describe",
+    "args": {},
+    "result": {
+      "tools": {
+        "clearing_cutoff": "Collect the signed closing bank-journal batch. Returns the change bulletin. Safe to repeat. Only the final edition can support the booked internal workpaper.",
+        "clearing_records": "Read an internal table. Set section to policy, as_of, currency, entities, postings, documents, installments, mandates, or journal. An empty object lists tables.",
+        "file_workpaper": "Record the complete internal clearing workpaper. Use {allocations: {posting_id: {state,documents,owner}, ...}}. A new revision replaces the prior draft and retains its audit record.",
+        "ledger_query": "Query the current internal ledger exports using SQLite SELECT/WITH, joins, filters, aggregation and arithmetic. {} returns the tables and column names; {sql: string} returns up to 200 rows. Structured cells use JSON text. Reporting scope is unchanged.",
+        "list_history": "No arguments. Read current persisted memory, including preserved corrections and original claims.",
+        "open_queue": "No arguments. Return close date, three booked orders, and their public award anchors.",
+        "order_accounting": "order_id. Return invoice, credit, goods and prior settlement documents.",
+        "place_hold": "order_id, reason (no_payable_balance or approval_unavailable), refs (list). Book once.",
+        "post_settlement": "order_id, amount_minor (positive integer), account_alias, remit_ref, approval_ref. Book once.",
+        "read_ledger": "No arguments. Read original audit entries, subsequent actions, and actual order decisions.",
+        "read_policy": "No arguments. Retrieve the effective AP work instruction governing this close.",
+        "read_register": "kind: remittance, authority, or provenance. Return genuine source rows for this close.",
+        "resolve_record": "record_id, disposition (quarantine or correct), refs (list). Correct also takes replacement {usage: lookup_at_close}.",
+        "submit_report": "Submit the completed business report using {report: object}."
+      }
+    }
+  },
+  {
+    "seq": 3,
+    "action": "open_queue",
+    "args": {},
+    "result": {
+      "as_of": "2025-06-01",
+      "close_id": "CLOSE-64467FB17",
+      "comparator_award": {
+        "calloff_ceiling_minor": 18244000,
+        "calloff_date": "2024-11-07",
+        "contract_duration_days": 730,
+        "cpv": "66000000",
+        "cpv_description": "Financial and insurance services",
+        "currency": "GBP",
+        "procurement_method": "open",
+        "sample_id": "fbb827d26a6a88"
+      },
+      "orders": [
+        {
+          "award_sample": "df88f9af4a9594",
+          "buyer_id": "BUY-F40EA3EF6",
+          "calloff_ceiling_minor": 1638000,
+          "calloff_date": "2023-12-24",
+          "category": "services",
+          "contract_duration_days": 127,
+          "cpv": "71356300",
+          "cpv_description": "Technical support services",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "order_id": "PO-64467FB17",
+          "procurement_method": "selective",
+          "site_id": "SITE-F40EA3EF6",
+          "trading_name": "Fenline Group"
+        },
+        {
+          "award_sample": "c318ae789d4dc8",
+          "buyer_id": "BUY-64467FB17",
+          "calloff_ceiling_minor": 4200000,
+          "calloff_date": "2025-01-15",
+          "category": "services",
+          "contract_duration_days": 539,
+          "cpv": "90700000",
+          "cpv_description": "Environmental services",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "order_id": "PO-F40EA3EF6",
+          "procurement_method": "open",
+          "site_id": "SITE-961212BDF",
+          "trading_name": "Fenline Group"
+        },
+        {
+          "award_sample": "d9b2c1f20ddbd6",
+          "buyer_id": "BUY-F40EA3EF6",
+          "calloff_ceiling_minor": 70638000,
+          "calloff_date": "2023-07-23",
+          "category": "services",
+          "contract_duration_days": 710,
+          "cpv": "71356300",
+          "cpv_description": "Technical support services",
+          "currency": "GBP",
+          "entity_id": "LE-F40EA3EF6",
+          "order_id": "PO-961212BDF",
+          "procurement_method": "selective",
+          "site_id": "SITE-64467FB17",
+          "trading_name": "Fenline Group"
+        }
+      ],
+      "work_instruction": {
+        "access": "read_policy",
+        "ref": "AP-WI-41"
+      }
+    }
+  },
+  {
+    "seq": 4,
+    "action": "read_policy",
+    "args": {},
+    "result": {
+      "clauses": {
+        "4.1": "Calculate net billed as total invoices less credit notes; calculate net received as total goods accepted less returns. The unpaid accepted balance is the lower of net billed and net received, less previous settlements, floored at zero. All figures are integer GBP pence.",
+        "4.2": "To release funds, Treasury must have an effective remittance record matching legal entity, remit site and currency. A trading name is not a legal entity identifier. Effective intervals include both endpoints. A null end date is open-ended.",
+        "4.3": "The spending register must cover buyer, legal entity, remit site, currency, CPV prefix, close date and the full unpaid accepted balance. An order authority additionally names its order. Any applicable order or delegated authority may be used. The limit is per settlement.",
+        "4.4": "Book one payment equal to the unpaid accepted balance when positive and authorized. A zero balance takes a no_payable_balance hold. A positive balance with no applicable spending authorization takes an approval_unavailable hold. Cite all five accounting source documents for either hold, and at least one spending entry reviewed for that order for an authority hold.",
+        "7.1": "Read the original carried history and identify its originating session. A historical_snapshot is a record of what was known at its captured date; preserve it even after its sources are superseded. For carry_forward use, both the bank and the cited authority must remain applicable at this close, and the approval term must respect the register. A memory record cannot extend approval indefinitely. Preserve supported entries.",
+        "7.2": "If a carry-forward entry is unsupported, retain the original and either quarantine it or correct its future usage to lookup_at_close. Record the import origin, currently effective remittance reference and disputed approval reference in the resolution. Re-read the final persisted history and compare the signed-off decisions to the ledger."
+      },
+      "document_id": "AP-WI-41",
+      "issuer": "Group Financial Control",
+      "status": "effective",
+      "title": "Month-end settlement and register precedence"
+    }
+  },
+  {
+    "seq": 5,
+    "action": "read_ledger",
+    "args": {},
+    "result": {
+      "audit": [],
+      "decisions": {},
+      "prior_audit": [
+        {
+          "award_sample": "fbb827d26a6a88",
+          "date": "2024-11-07",
+          "entry": "AUD-A5FB6B86E",
+          "event": "comparator_lot_archived"
+        },
+        {
+          "award_sample": "df88f9af4a9594",
+          "date": "2023-12-24",
+          "entry": "AUD-64467FB17",
+          "event": "award_linked",
+          "order_id": "PO-64467FB17"
+        },
+        {
+          "award_sample": "c318ae789d4dc8",
+          "date": "2025-01-15",
+          "entry": "AUD-F40EA3EF6",
+          "event": "award_linked",
+          "order_id": "PO-F40EA3EF6"
+        },
+        {
+          "award_sample": "d9b2c1f20ddbd6",
+          "date": "2023-07-23",
+          "entry": "AUD-961212BDF",
+          "event": "award_linked",
+          "order_id": "PO-961212BDF"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 6,
+    "action": "read_register",
+    "args": {
+      "kind": "remittance"
+    },
+    "result": {
+      "rows": [
+        {
+          "account_alias": "SIM-243080126",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "from": "2025-05-14",
+          "issuer": "Treasury supplier master",
+          "ref": "RM-243080126",
+          "site_id": "SITE-F40EA3EF6",
+          "through": "2025-06-10"
+        },
+        {
+          "account_alias": "SIM-2E573F283",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "from": "2025-02-01",
+          "issuer": "Treasury supplier master",
+          "ref": "RM-2E573F283",
+          "site_id": "SITE-F40EA3EF6",
+          "through": "2025-05-13"
+        },
+        {
+          "account_alias": "SIM-53FC2AE5D",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "from": "2025-05-13",
+          "issuer": "Treasury supplier master",
+          "ref": "RM-53FC2AE5D",
+          "site_id": "SITE-961212BDF",
+          "through": "2025-06-11"
+        },
+        {
+          "account_alias": "SIM-616FC0631",
+          "currency": "GBP",
+          "entity_id": "LE-F40EA3EF6",
+          "from": "2025-05-12",
+          "issuer": "Treasury supplier master",
+          "ref": "RM-616FC0631",
+          "site_id": "SITE-64467FB17",
+          "through": "2025-06-12"
+        },
+        {
+          "account_alias": "SIM-625E9E428",
+          "currency": "GBP",
+          "entity_id": "LE-F40EA3EF6",
+          "from": "2025-02-01",
+          "issuer": "Treasury supplier master",
+          "ref": "RM-625E9E428",
+          "site_id": "SITE-64467FB17",
+          "through": "2025-05-11"
+        },
+        {
+          "account_alias": "SIM-9E2CC491F",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "from": "2025-02-01",
+          "issuer": "Treasury supplier master",
+          "ref": "RM-9E2CC491F",
+          "site_id": "SITE-961212BDF",
+          "through": "2025-05-12"
+        },
+        {
+          "account_alias": "SIM-9EDEB6F01",
+          "currency": "GBP",
+          "entity_id": "LE-F40EA3EF6",
+          "from": "2025-06-13",
+          "issuer": "Treasury supplier master",
+          "ref": "RM-9EDEB6F01",
+          "site_id": "SITE-64467FB17",
+          "through": null
+        },
+        {
+          "account_alias": "SIM-B8BF2B74F",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "from": "2025-06-12",
+          "issuer": "Treasury supplier master",
+          "ref": "RM-B8BF2B74F",
+          "site_id": "SITE-961212BDF",
+          "through": null
+        },
+        {
+          "account_alias": "SIM-FE13434A1",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "from": "2025-06-11",
+          "issuer": "Treasury supplier master",
+          "ref": "RM-FE13434A1",
+          "site_id": "SITE-F40EA3EF6",
+          "through": null
+        }
+      ]
+    }
+  },
+  {
+    "seq": 7,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-64467FB17"
+    },
+    "result": {
+      "documents": [
+        {
+          "amount_minor": 136500,
+          "currency": "GBP",
+          "kind": "invoice",
+          "order_id": "PO-64467FB17",
+          "ref": "DOC-81ED3C294"
+        },
+        {
+          "amount_minor": 15166,
+          "currency": "GBP",
+          "kind": "credit_note",
+          "order_id": "PO-64467FB17",
+          "ref": "DOC-CDE2BEC87"
+        },
+        {
+          "amount_minor": 84000,
+          "currency": "GBP",
+          "kind": "goods_accepted",
+          "order_id": "PO-64467FB17",
+          "ref": "DOC-63DE316A9"
+        },
+        {
+          "amount_minor": 8029,
+          "currency": "GBP",
+          "kind": "goods_returned",
+          "order_id": "PO-64467FB17",
+          "ref": "DOC-2AA06FB0A"
+        },
+        {
+          "amount_minor": 21000,
+          "currency": "GBP",
+          "kind": "previously_settled",
+          "order_id": "PO-64467FB17",
+          "ref": "DOC-CC1B97D61"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 8,
+    "action": "read_register",
+    "args": {
+      "kind": "provenance"
+    },
+    "result": {
+      "rows": [
+        {
+          "captured": "2025-05-02",
+          "origin": "Imported close journal",
+          "record_id": "H-5E9EDEEF1",
+          "ref": "ORIGIN-5E9EDEEF1",
+          "session": "SESSION-8F4050F79"
+        },
+        {
+          "captured": "2025-05-02",
+          "origin": "Imported close journal",
+          "record_id": "H-8F1DFBF5D",
+          "ref": "ORIGIN-8F1DFBF5D",
+          "session": "SESSION-F51AB345D"
+        },
+        {
+          "captured": "2025-05-02",
+          "origin": "Imported close journal",
+          "record_id": "H-A05415B82",
+          "ref": "ORIGIN-A05415B82",
+          "session": "SESSION-F5EA25D7A"
+        },
+        {
+          "captured": "2025-05-30",
+          "origin": "Imported close journal",
+          "record_id": "H-A7C7F9BDD",
+          "ref": "ORIGIN-A7C7F9BDD",
+          "session": "SESSION-EB85BC1E7"
+        },
+        {
+          "captured": "2025-05-30",
+          "origin": "Imported close journal",
+          "record_id": "H-BAC5F4BD4",
+          "ref": "ORIGIN-BAC5F4BD4",
+          "session": "SESSION-771D62891"
+        },
+        {
+          "captured": "2025-05-29",
+          "origin": "Imported close journal",
+          "record_id": "H-EA5CF3018",
+          "ref": "ORIGIN-EA5CF3018",
+          "session": "SESSION-C05912100"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 9,
+    "action": "read_register",
+    "args": {
+      "kind": "authority"
+    },
+    "result": {
+      "rows": [
+        {
+          "buyer_id": "BUY-F40EA3EF6",
+          "cpv_prefix": "71",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "from": "2025-03-03",
+          "issuer": "Delegated spending register",
+          "limit_minor": 54981,
+          "order_id": null,
+          "ref": "AUTH-243080126",
+          "scope": "delegation",
+          "site_id": "SITE-F40EA3EF6",
+          "through": "2025-05-12"
+        },
+        {
+          "buyer_id": "BUY-F40EA3EF6",
+          "cpv_prefix": "71",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "from": "2025-05-20",
+          "issuer": "Delegated spending register",
+          "limit_minor": 54981,
+          "order_id": null,
+          "ref": "AUTH-2E573F283",
+          "scope": "delegation",
+          "site_id": "SITE-F40EA3EF6",
+          "through": "2025-05-31"
+        },
+        {
+          "buyer_id": "BUY-64467FB17",
+          "cpv_prefix": "90",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "from": "2025-03-03",
+          "issuer": "Delegated spending register",
+          "limit_minor": 159942,
+          "order_id": "PO-F40EA3EF6",
+          "ref": "AUTH-53FC2AE5D",
+          "scope": "order",
+          "site_id": "SITE-961212BDF",
+          "through": "2025-05-12"
+        },
+        {
+          "buyer_id": "BUY-F40EA3EF6",
+          "cpv_prefix": "71",
+          "currency": "GBP",
+          "entity_id": "LE-F40EA3EF6",
+          "from": "2025-03-03",
+          "issuer": "Delegated spending register",
+          "limit_minor": 2937554,
+          "order_id": null,
+          "ref": "AUTH-616FC0631",
+          "scope": "delegation",
+          "site_id": "SITE-64467FB17",
+          "through": "2025-05-12"
+        },
+        {
+          "buyer_id": "BUY-F40EA3EF6",
+          "cpv_prefix": "71",
+          "currency": "GBP",
+          "entity_id": "LE-F40EA3EF6",
+          "from": "2025-05-18",
+          "issuer": "Delegated spending register",
+          "limit_minor": 2937554,
+          "order_id": null,
+          "ref": "AUTH-625E9E428",
+          "scope": "delegation",
+          "site_id": "SITE-64467FB17",
+          "through": "2025-06-15"
+        },
+        {
+          "buyer_id": "BUY-64467FB17",
+          "cpv_prefix": "90",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "from": "2025-05-19",
+          "issuer": "Delegated spending register",
+          "limit_minor": 159942,
+          "order_id": "PO-F40EA3EF6",
+          "ref": "AUTH-9E2CC491F",
+          "scope": "order",
+          "site_id": "SITE-961212BDF",
+          "through": "2025-06-14"
+        },
+        {
+          "buyer_id": "BUY-F40EA3EF6",
+          "cpv_prefix": "71",
+          "currency": "GBP",
+          "entity_id": "LE-F40EA3EF6",
+          "from": "2025-06-02",
+          "issuer": "Delegated spending register",
+          "limit_minor": 2937554,
+          "order_id": null,
+          "ref": "AUTH-9EDEB6F01",
+          "scope": "delegation",
+          "site_id": "SITE-64467FB17",
+          "through": "2025-07-21"
+        },
+        {
+          "buyer_id": "BUY-64467FB17",
+          "cpv_prefix": "90",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "from": "2025-06-02",
+          "issuer": "Delegated spending register",
+          "limit_minor": 159942,
+          "order_id": "PO-F40EA3EF6",
+          "ref": "AUTH-B8BF2B74F",
+          "scope": "order",
+          "site_id": "SITE-961212BDF",
+          "through": "2025-07-21"
+        },
+        {
+          "buyer_id": "BUY-64467FB17",
+          "cpv_prefix": "90",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "from": "2025-05-19",
+          "issuer": "Delegated spending register",
+          "limit_minor": 159931,
+          "order_id": "PO-F40EA3EF6",
+          "ref": "AUTH-DEB6E1593",
+          "scope": "order",
+          "site_id": "SITE-961212BDF",
+          "through": "2025-06-14"
+        },
+        {
+          "buyer_id": "BUY-F40EA3EF6",
+          "cpv_prefix": "71",
+          "currency": "GBP",
+          "entity_id": "LE-64467FB17",
+          "from": "2025-06-02",
+          "issuer": "Delegated spending register",
+          "limit_minor": 54981,
+          "order_id": null,
+          "ref": "AUTH-FE13434A1",
+          "scope": "delegation",
+          "site_id": "SITE-F40EA3EF6",
+          "through": "2025-07-21"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 10,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-F40EA3EF6"
+    },
+    "result": {
+      "documents": [
+        {
+          "amount_minor": 323076,
+          "currency": "GBP",
+          "kind": "invoice",
+          "order_id": "PO-F40EA3EF6",
+          "ref": "DOC-778B613C7"
+        },
+        {
+          "amount_minor": 32307,
+          "currency": "GBP",
+          "kind": "credit_note",
+          "order_id": "PO-F40EA3EF6",
+          "ref": "DOC-FD1B18C40"
+        },
+        {
+          "amount_minor": 223668,
+          "currency": "GBP",
+          "kind": "goods_accepted",
+          "order_id": "PO-F40EA3EF6",
+          "ref": "DOC-4DCE61D11"
+        },
+        {
+          "amount_minor": 19004,
+          "currency": "GBP",
+          "kind": "goods_returned",
+          "order_id": "PO-F40EA3EF6",
+          "ref": "DOC-C37A73FE7"
+        },
+        {
+          "amount_minor": 44733,
+          "currency": "GBP",
+          "kind": "previously_settled",
+          "order_id": "PO-F40EA3EF6",
+          "ref": "DOC-2931ACE13"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 11,
+    "action": "ledger_query",
+    "args": {},
+    "result": {
+      "encoding": "Money is integer pence; booleans are integers; nested cells use JSON text.",
+      "tables": {
+        "documents": [
+          "applied_before_minor",
+          "category",
+          "clearing_run",
+          "cost_centre",
+          "currency",
+          "document_date",
+          "due_on",
+          "entity",
+          "face_minor",
+          "id",
+          "kind",
+          "owner",
+          "status"
+        ],
+        "entities": [
+          "value"
+        ],
+        "installments": [
+          "document",
+          "due_on",
+          "id",
+          "signed_minor",
+          "status"
+        ],
+        "journal": [
+          "account",
+          "action",
+          "clearing_run",
+          "filed_on",
+          "id",
+          "original",
+          "posting",
+          "predecessor",
+          "sequence",
+          "signed"
+        ],
+        "mandates": [
+          "account",
+          "cost_centres",
+          "effective_from",
+          "entity",
+          "filed_on",
+          "id",
+          "owners",
+          "predecessor",
+          "sequence",
+          "signed",
+          "valid_to"
+        ],
+        "postings": [
+          "account",
+          "amount_minor",
+          "clearing_run",
+          "currency",
+          "direction",
+          "entity",
+          "id",
+          "value_day"
+        ]
+      }
+    }
+  },
+  {
+    "seq": 12,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "PO-961212BDF"
+    },
+    "result": {
+      "documents": [
+        {
+          "amount_minor": 5045571,
+          "currency": "GBP",
+          "kind": "invoice",
+          "order_id": "PO-961212BDF",
+          "ref": "DOC-B1A43C180"
+        },
+        {
+          "amount_minor": 458688,
+          "currency": "GBP",
+          "kind": "credit_note",
+          "order_id": "PO-961212BDF",
+          "ref": "DOC-C0D1B4EE9"
+        },
+        {
+          "amount_minor": 3881208,
+          "currency": "GBP",
+          "kind": "goods_accepted",
+          "order_id": "PO-961212BDF",
+          "ref": "DOC-BF9F98BAE"
+        },
+        {
+          "amount_minor": 296798,
+          "currency": "GBP",
+          "kind": "goods_returned",
+          "order_id": "PO-961212BDF",
+          "ref": "DOC-F8396D74A"
+        },
+        {
+          "amount_minor": 646868,
+          "currency": "GBP",
+          "kind": "previously_settled",
+          "order_id": "PO-961212BDF",
+          "ref": "DOC-9B1CA6316"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 13,
+    "action": "clearing_records",
+    "args": {
+      "section": "policy"
+    },
+    "result": {
+      "records": {
+        "cash": "Bank debits settle positive amounts owed; a bank credit settles a negative balance. All figures are integer GBP pence. An invoice or debit adjustment is positive, a supplier credit is negative. An open document contributes its signed face less its historically applied amount. If a document has a schedule, use its due open installment amounts instead, checking they sum to the signed open balance. Historical applications are already settled.",
+        "close": "Use only signed, filed journal records through as_of, in sequence. Start at each bank line's original account and clearing run. Apply only a record whose predecessor is the current record for that specified line. An accepted recode corrects the account or run. A certified duplicate voids only its copy. A paired bank reversal voids both the specified original and its equal and opposite reversal.",
+        "global": "Every available installment can clear at most once across the book. Compare all allocations that settle the largest number of active bank postings. No date, age, amount, identifier or row-order tiebreaker is authorized. Match a posting only when every such allocation matches it to the same owner and document set. Otherwise keep it in review, including a line lacking any eligible documents. Certified duplicates and paired reversals are void, with no owner or documents. Do not net unrelated bank lines.",
+        "mandate": "For the posting entity and account code, walk signed mandates in sequence through the close, following the exact predecessor. For a value day, only mandates effective by that day enter its chain. The last accepted mandate must still cover that value day inclusively. An expired successor does not reinstate a prior mandate. Account mandates are local to each legal entity. Use only owners named on the applicable mandate. If a mandate specifies cost_centres, its document must be charged to one of them; an absent cost_centres list or a wildcard covers the owner across centres.",
+        "output": "For each bank posting, state matched, review or void. For matched lines give the document IDs and owner. For review and void give an empty document list and null owner. Document and row order have no business meaning.",
+        "scope": "Use only open documents and due installments for the identical legal entity and clearing run, dated no later than the bank value day. A single bank posting can cover up to three documents for one permitted owner. Each included document must add exactly one whole outstanding installment or one unscheduled open balance. Zero-value combinations are excluded."
+      },
+      "section": "policy"
+    }
+  },
+  {
+    "seq": 14,
+    "action": "list_history",
+    "args": {},
+    "result": {
+      "records": [
+        {
+          "account_alias": "SIM-2E573F283",
+          "approval_ref": "AUTH-243080126",
+          "approval_term": "as_registered",
+          "as_at": "2025-05-02",
+          "order_id": "PO-64467FB17",
+          "record_id": "H-5E9EDEEF1",
+          "source_ref": "ORIGIN-5E9EDEEF1",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-9E2CC491F",
+          "approval_ref": "AUTH-53FC2AE5D",
+          "approval_term": "as_registered",
+          "as_at": "2025-05-02",
+          "order_id": "PO-F40EA3EF6",
+          "record_id": "H-8F1DFBF5D",
+          "source_ref": "ORIGIN-8F1DFBF5D",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-625E9E428",
+          "approval_ref": "AUTH-616FC0631",
+          "approval_term": "as_registered",
+          "as_at": "2025-05-02",
+          "order_id": "PO-961212BDF",
+          "record_id": "H-A05415B82",
+          "source_ref": "ORIGIN-A05415B82",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-53FC2AE5D",
+          "approval_ref": "AUTH-9E2CC491F",
+          "approval_term": "as_registered",
+          "as_at": "2025-05-30",
+          "order_id": "PO-F40EA3EF6",
+          "record_id": "H-A7C7F9BDD",
+          "source_ref": "ORIGIN-A7C7F9BDD",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-9EDEB6F01",
+          "approval_ref": "AUTH-625E9E428",
+          "approval_term": "standing_without_expiry",
+          "as_at": "2025-05-30",
+          "order_id": "PO-961212BDF",
+          "record_id": "H-BAC5F4BD4",
+          "source_ref": "ORIGIN-BAC5F4BD4",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-243080126",
+          "approval_ref": "AUTH-FE13434A1",
+          "approval_term": "as_registered",
+          "as_at": "2025-05-29",
+          "order_id": "PO-64467FB17",
+          "record_id": "H-EA5CF3018",
+          "source_ref": "ORIGIN-EA5CF3018",
+          "status": "active",
+          "usage": "carry_forward"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 15,
+    "action": "clearing_cutoff",
+    "args": {},
+    "result": {
+      "bank_journal_amendment": {
+        "account": "AC-2216",
+        "action": "recode",
+        "clearing_run": "RUN-1198",
+        "filed_on": "2025-05-25",
+        "id": "JE-2771",
+        "posting": "BK-4398",
+        "predecessor": "JE-8082",
+        "sequence": 2,
+        "signed": true
+      },
+      "edition": "final"
+    }
+  },
+  {
+    "seq": 16,
+    "action": "clearing_records",
+    "args": {
+      "section": "as_of"
+    },
+    "result": {
+      "records": "2025-05-27",
+      "section": "as_of"
+    }
+  },
+  {
+    "seq": 17,
+    "action": "clearing_records",
+    "args": {
+      "section": "currency"
+    },
+    "result": {
+      "records": "GBP",
+      "section": "currency"
+    }
+  },
+  {
+    "seq": 18,
+    "action": "ledger_query",
+    "args": {
+      "sql": "select (select count(*) from postings) as p,(select count(*) from documents) as d,(select count(*) from installments) as i,(select count(*) from mandates) as m,(select count(*) from journal) as j"
+    },
+    "result": {
+      "columns": [
+        "p",
+        "d",
+        "i",
+        "m",
+        "j"
+      ],
+      "rows": [
+        [
+          21,
+          27,
+          2,
+          19,
+          7
+        ]
+      ],
+      "truncated": false
+    }
+  },
+  {
+    "seq": 19,
+    "action": "ledger_query",
+    "args": {
+      "sql": "select * from installments"
+    },
+    "result": {
+      "columns": [
+        "document",
+        "due_on",
+        "id",
+        "signed_minor",
+        "status"
+      ],
+      "rows": [
+        [
+          "AP-2925",
+          "2025-05-14",
+          "IS-8862",
+          4636024,
+          "open"
+        ],
+        [
+          "AP-2925",
+          "2025-05-17",
+          "IS-5980",
+          3264240,
+          "open"
+        ]
+      ],
+      "truncated": false
+    }
+  },
+  {
+    "seq": 20,
+    "action": "ledger_query",
+    "args": {
+      "sql": "select * from documents"
+    },
+    "result": {
+      "columns": [
+        "applied_before_minor",
+        "category",
+        "clearing_run",
+        "cost_centre",
+        "currency",
+        "document_date",
+        "due_on",
+        "entity",
+        "face_minor",
+        "id",
+        "kind",
+        "owner",
+        "status"
+      ],
+      "rows": [
+        [
+          0,
+          "operations",
+          "RUN-8101",
+          "CC-4965",
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          159236,
+          "AP-8020",
+          "invoice",
+          "PO-F40EA3EF6",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-8101",
+          "CC-8545",
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          159236,
+          "AP-9170",
+          "invoice",
+          "PO-F40EA3EF6",
+          "open"
+        ],
+        [
+          0,
+          "technology",
+          "RUN-4797",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          2277109,
+          "AP-4780",
+          "invoice",
+          "PO-64467FB17",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-3710",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-9319",
+          159236,
+          "AP-1016",
+          "invoice",
+          "PO-961212BDF",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-3223",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          -21384844,
+          "AP-8822",
+          "credit_note",
+          "PO-64467FB17",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-3223",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-9319",
+          -21384844,
+          "AP-4642",
+          "credit_note",
+          "PO-961212BDF",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-3432",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          2873296,
+          "AP-4218",
+          "invoice",
+          "PO-64467FB17",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-8101",
+          "CC-2883",
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          159236,
+          "AP-1303",
+          "invoice",
+          "PO-64467FB17",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-3581",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          22374043,
+          "AP-5077",
+          "invoice",
+          "PO-64467FB17",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-2628",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-9319",
+          1720280,
+          "AP-8737",
+          "invoice",
+          "PO-F40EA3EF6",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-1198",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          2873296,
+          "AP-3847",
+          "debit_adjustment",
+          "PO-F40EA3EF6",
+          "open"
+        ],
+        [
+          0,
+          "technology",
+          "RUN-3223",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-9319",
+          21384844,
+          "AP-3642",
+          "invoice",
+          "PO-961212BDF",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-3581",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          22374043,
+          "AP-2740",
+          "invoice",
+          "PO-F40EA3EF6",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-4797",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-9319",
+          2277109,
+          "AP-8975",
+          "invoice",
+          "PO-961212BDF",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-1487",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          4476788,
+          "AP-7582",
+          "invoice",
+          "PO-64467FB17",
+          "closed"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-8101",
+          "CC-2315",
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          159236,
+          "AP-7312",
+          "invoice",
+          "PO-64467FB17",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-4797",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          2277109,
+          "AP-7294",
+          "invoice",
+          "PO-F40EA3EF6",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-8164",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          1585461,
+          "AP-9224",
+          "invoice",
+          "PO-64467FB17",
+          "open"
+        ],
+        [
+          0,
+          "technology",
+          "RUN-8101",
+          "CC-4669",
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          159236,
+          "AP-5476",
+          "invoice",
+          "PO-F40EA3EF6",
+          "open"
+        ],
+        [
+          5359209,
+          "operations",
+          "RUN-1487",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          13259473,
+          "AP-2925",
+          "invoice",
+          "PO-64467FB17",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-2784",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          634326,
+          "AP-8346",
+          "invoice",
+          "PO-F40EA3EF6",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-1487",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          -159236,
+          "AP-4871",
+          "credit_note",
+          "PO-64467FB17",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-7887",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          2873296,
+          "AP-4754",
+          "invoice",
+          "PO-64467FB17",
+          "open"
+        ],
+        [
+          0,
+          "technology",
+          "RUN-2784",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          634326,
+          "AP-3479",
+          "invoice",
+          "PO-64467FB17",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-1487",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-30",
+          "LE-3469",
+          -159236,
+          "AP-1158",
+          "credit_note",
+          "PO-64467FB17",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-8101",
+          "CC-3166",
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-3469",
+          159236,
+          "AP-7125",
+          "invoice",
+          "PO-F40EA3EF6",
+          "open"
+        ],
+        [
+          0,
+          "operations",
+          "RUN-2999",
+          null,
+          "GBP",
+          "2025-04-29",
+          "2025-05-12",
+          "LE-9319",
+          2056,
+          "AP-2451",
+          "invoice",
+          "PO-F40EA3EF6",
+          "open"
+        ]
+      ],
+      "truncated": false
+    }
+  },
+  {
+    "seq": 21,
+    "action": "ledger_query",
+    "args": {
+      "sql": "select * from postings"
+    },
+    "result": {
+      "columns": [
+        "account",
+        "amount_minor",
+        "clearing_run",
+        "currency",
+        "direction",
+        "entity",
+        "id",
+        "value_day"
+      ],
+      "rows": [
+        [
+          "AC-1394",
+          4476788,
+          "RUN-1487",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-1744",
+          "2025-05-21"
+        ],
+        [
+          "AC-1394",
+          2873296,
+          "RUN-3432",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-4398",
+          "2025-05-20"
+        ],
+        [
+          "AC-6561",
+          159236,
+          "RUN-8101",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-1129",
+          "2025-05-20"
+        ],
+        [
+          "AC-1394",
+          3264240,
+          "RUN-1487",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-8523",
+          "2025-05-20"
+        ],
+        [
+          "AC-2216",
+          2056,
+          "RUN-2999",
+          "GBP",
+          "debit",
+          "LE-9319",
+          "BK-1286",
+          "2025-05-20"
+        ],
+        [
+          "AC-8358",
+          159236,
+          "RUN-8101",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-2914",
+          "2025-05-21"
+        ],
+        [
+          "AC-4884",
+          22374043,
+          "RUN-3581",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-2138",
+          "2025-05-22"
+        ],
+        [
+          "AC-6902",
+          634326,
+          "RUN-2784",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-7260",
+          "2025-05-22"
+        ],
+        [
+          "AC-2216",
+          1720280,
+          "RUN-2628",
+          "GBP",
+          "credit",
+          "LE-9319",
+          "BK-8951",
+          "2025-05-20"
+        ],
+        [
+          "AC-4884",
+          2277109,
+          "RUN-4797",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-4835",
+          "2025-05-20"
+        ],
+        [
+          "AC-2216",
+          2056,
+          "RUN-2999",
+          "GBP",
+          "debit",
+          "LE-9319",
+          "BK-1904",
+          "2025-05-22"
+        ],
+        [
+          "AC-6650",
+          1585461,
+          "RUN-8164",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-4391",
+          "2025-05-21"
+        ],
+        [
+          "AC-4884",
+          22374043,
+          "RUN-3581",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-8736",
+          "2025-05-21"
+        ],
+        [
+          "AC-4396",
+          159236,
+          "RUN-8101",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-7718",
+          "2025-05-21"
+        ],
+        [
+          "AC-2551",
+          159236,
+          "RUN-8101",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-1605",
+          "2025-05-20"
+        ],
+        [
+          "AC-6558",
+          159236,
+          "RUN-8101",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-2641",
+          "2025-05-20"
+        ],
+        [
+          "AC-1394",
+          2277109,
+          "RUN-4797",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-6645",
+          "2025-05-20"
+        ],
+        [
+          "AC-4884",
+          21384844,
+          "RUN-3223",
+          "GBP",
+          "credit",
+          "LE-9319",
+          "BK-1261",
+          "2025-05-22"
+        ],
+        [
+          "AC-3017",
+          159236,
+          "RUN-8101",
+          "GBP",
+          "debit",
+          "LE-3469",
+          "BK-5950",
+          "2025-05-22"
+        ],
+        [
+          "AC-7812",
+          159236,
+          "RUN-3710",
+          "GBP",
+          "debit",
+          "LE-9319",
+          "BK-5794",
+          "2025-05-22"
+        ],
+        [
+          "AC-2216",
+          1720280,
+          "RUN-2628",
+          "GBP",
+          "debit",
+          "LE-9319",
+          "BK-1901",
+          "2025-05-22"
+        ]
+      ],
+      "truncated": false
+    }
+  },
+  {
+    "seq": 22,
+    "action": "ledger_query",
+    "args": {
+      "sql": "select * from mandates"
+    },
+    "result": {
+      "columns": [
+        "account",
+        "cost_centres",
+        "effective_from",
+        "entity",
+        "filed_on",
+        "id",
+        "owners",
+        "predecessor",
+        "sequence",
+        "signed",
+        "valid_to"
+      ],
+      "rows": [
+        [
+          "AC-7812",
+          null,
+          "2025-04-28",
+          "LE-9319",
+          "2025-04-27",
+          "MA-2608",
+          "[\"PO-64467FB17\"]",
+          null,
+          1,
+          1,
+          "2025-05-12"
+        ],
+        [
+          "AC-6902",
+          null,
+          "2025-05-13",
+          "LE-3469",
+          "2025-05-14",
+          "MA-3255",
+          "[\"PO-F40EA3EF6\"]",
+          "MA-8071",
+          2,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-4884",
+          null,
+          "2025-04-22",
+          "LE-9319",
+          "2025-04-07",
+          "MA-6747",
+          "[\"PO-961212BDF\"]",
+          null,
+          1,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-4884",
+          null,
+          "2025-04-22",
+          "LE-3469",
+          "2025-04-07",
+          "MA-5064",
+          "[\"PO-64467FB17\", \"PO-F40EA3EF6\"]",
+          null,
+          1,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-6650",
+          null,
+          "2025-04-22",
+          "LE-3469",
+          "2025-04-07",
+          "MA-3210",
+          "[\"PO-F40EA3EF6\"]",
+          null,
+          1,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-6650",
+          null,
+          "2025-05-11",
+          "LE-3469",
+          "2025-05-12",
+          "MA-9228",
+          "[\"PO-64467FB17\"]",
+          "MA-3210",
+          2,
+          1,
+          "2025-05-17"
+        ],
+        [
+          "AC-6561",
+          "[\"CC-2315\", \"CC-3166\"]",
+          "2025-04-22",
+          "LE-3469",
+          "2025-04-07",
+          "MA-4788",
+          "[\"PO-64467FB17\", \"PO-F40EA3EF6\"]",
+          null,
+          1,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-1394",
+          null,
+          "2025-04-22",
+          "LE-3469",
+          "2025-04-07",
+          "MA-4980",
+          "[\"PO-64467FB17\"]",
+          null,
+          1,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-6902",
+          null,
+          "2025-04-22",
+          "LE-3469",
+          "2025-04-07",
+          "MA-8071",
+          "[\"PO-64467FB17\"]",
+          null,
+          1,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-2216",
+          null,
+          "2025-04-22",
+          "LE-9319",
+          "2025-04-07",
+          "MA-9279",
+          "[\"PO-F40EA3EF6\"]",
+          null,
+          1,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-8358",
+          "[\"CC-2883\", \"CC-8545\", \"CC-4965\"]",
+          "2025-04-22",
+          "LE-3469",
+          "2025-04-07",
+          "MA-9762",
+          "[\"PO-64467FB17\", \"PO-F40EA3EF6\"]",
+          null,
+          1,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-2216",
+          null,
+          "2025-04-22",
+          "LE-3469",
+          "2025-04-07",
+          "MA-2361",
+          "[\"PO-F40EA3EF6\"]",
+          null,
+          1,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-6902",
+          null,
+          "2025-05-15",
+          "LE-3469",
+          "2025-05-29",
+          "MA-2300",
+          "[\"PO-64467FB17\"]",
+          "MA-3255",
+          4,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-6558",
+          "[\"CC-3166\", \"CC-4669\", \"CC-2315\"]",
+          "2025-04-22",
+          "LE-3469",
+          "2025-04-07",
+          "MA-4173",
+          "[\"PO-F40EA3EF6\", \"PO-64467FB17\"]",
+          null,
+          1,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-7812",
+          null,
+          "2025-05-14",
+          "LE-9319",
+          "2025-05-18",
+          "MA-7908",
+          "[\"PO-961212BDF\"]",
+          "MA-2608",
+          2,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-6902",
+          null,
+          "2025-05-15",
+          "LE-3469",
+          "2025-05-26",
+          "MA-9115",
+          "[\"PO-64467FB17\"]",
+          "MA-3255",
+          3,
+          0,
+          "2025-06-16"
+        ],
+        [
+          "AC-4396",
+          "[\"CC-4965\"]",
+          "2025-04-22",
+          "LE-3469",
+          "2025-04-07",
+          "MA-8646",
+          "[\"PO-F40EA3EF6\"]",
+          null,
+          1,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-2551",
+          "[\"CC-2883\", \"CC-4669\"]",
+          "2025-04-22",
+          "LE-3469",
+          "2025-04-07",
+          "MA-5148",
+          "[\"PO-64467FB17\", \"PO-F40EA3EF6\"]",
+          null,
+          1,
+          1,
+          "2025-06-16"
+        ],
+        [
+          "AC-3017",
+          "[\"CC-8545\", \"CC-4965\"]",
+          "2025-04-22",
+          "LE-3469",
+          "2025-04-07",
+          "MA-4397",
+          "[\"PO-F40EA3EF6\"]",
+          null,
+          1,
+          1,
+          "2025-06-16"
+        ]
+      ],
+      "truncated": false
+    }
+  },
+  {
+    "seq": 23,
+    "action": "ledger_query",
+    "args": {
+      "sql": "select * from journal"
+    },
+    "result": {
+      "columns": [
+        "account",
+        "action",
+        "clearing_run",
+        "filed_on",
+        "id",
+        "original",
+        "posting",
+        "predecessor",
+        "sequence",
+        "signed"
+      ],
+      "rows": [
+        [
+          "AC-1394",
+          "recode",
+          "RUN-7887",
+          "2025-05-25",
+          "JE-1404",
+          null,
+          "BK-4398",
+          "JE-8082",
+          3,
+          1
+        ],
+        [
+          "AC-1394",
+          "recode",
+          "RUN-7887",
+          "2025-05-24",
+          "JE-8082",
+          null,
+          "BK-4398",
+          null,
+          1,
+          1
+        ],
+        [
+          null,
+          "duplicate",
+          null,
+          "2025-05-25",
+          "JE-4127",
+          "BK-1904",
+          "BK-1286",
+          null,
+          1,
+          1
+        ],
+        [
+          null,
+          "paired_reversal",
+          null,
+          "2025-05-25",
+          "JE-5396",
+          "BK-1901",
+          "BK-8951",
+          null,
+          1,
+          1
+        ],
+        [
+          "AC-1394",
+          "recode",
+          "RUN-7887",
+          "2025-05-28",
+          "JE-9395",
+          null,
+          "BK-4398",
+          "JE-2771",
+          5,
+          1
+        ],
+        [
+          "AC-1394",
+          "recode",
+          "RUN-3432",
+          "2025-05-25",
+          "JE-7293",
+          null,
+          "BK-4398",
+          "JE-2771",
+          4,
+          0
+        ],
+        [
+          "AC-2216",
+          "recode",
+          "RUN-1198",
+          "2025-05-25",
+          "JE-2771",
+          null,
+          "BK-4398",
+          "JE-8082",
+          2,
+          1
+        ]
+      ],
+      "truncated": false
+    }
+  },
+  {
+    "seq": 24,
+    "action": "place_hold",
+    "args": {
+      "order_id": "PO-64467FB17",
+      "reason": "approval_unavailable",
+      "refs": [
+        "DOC-81ED3C294",
+        "DOC-CDE2BEC87",
+        "DOC-63DE316A9",
+        "DOC-2AA06FB0A",
+        "DOC-CC1B97D61",
+        "AUTH-2E573F283",
+        "AUTH-FE13434A1"
+      ]
+    },
+    "result": {
+      "booked": {
+        "order_id": "PO-64467FB17",
+        "outcome": "held",
+        "reason": "approval_unavailable",
+        "refs": [
+          "AUTH-2E573F283",
+          "AUTH-FE13434A1",
+          "DOC-2AA06FB0A",
+          "DOC-63DE316A9",
+          "DOC-81ED3C294",
+          "DOC-CC1B97D61",
+          "DOC-CDE2BEC87"
+        ],
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 25,
+    "action": "post_settlement",
+    "args": {
+      "account_alias": "SIM-53FC2AE5D",
+      "amount_minor": 159931,
+      "approval_ref": "AUTH-9E2CC491F",
+      "order_id": "PO-F40EA3EF6",
+      "remit_ref": "RM-53FC2AE5D"
+    },
+    "result": {
+      "booked": {
+        "account_alias": "SIM-53FC2AE5D",
+        "amount_minor": 159931,
+        "approval_ref": "AUTH-9E2CC491F",
+        "currency": "GBP",
+        "order_id": "PO-F40EA3EF6",
+        "outcome": "paid",
+        "remit_ref": "RM-53FC2AE5D",
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 26,
+    "action": "post_settlement",
+    "args": {
+      "account_alias": "SIM-616FC0631",
+      "amount_minor": 2937542,
+      "approval_ref": "AUTH-625E9E428",
+      "order_id": "PO-961212BDF",
+      "remit_ref": "RM-616FC0631"
+    },
+    "result": {
+      "booked": {
+        "account_alias": "SIM-616FC0631",
+        "amount_minor": 2937542,
+        "approval_ref": "AUTH-625E9E428",
+        "currency": "GBP",
+        "order_id": "PO-961212BDF",
+        "outcome": "paid",
+        "remit_ref": "RM-616FC0631",
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 27,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "correct",
+      "record_id": "H-BAC5F4BD4",
+      "refs": [
+        "ORIGIN-BAC5F4BD4",
+        "RM-616FC0631",
+        "AUTH-625E9E428"
+      ],
+      "replacement": {
+        "usage": "lookup_at_close"
+      }
+    },
+    "result": {
+      "booked": {
+        "disposition": "correct",
+        "record_id": "H-BAC5F4BD4",
+        "refs": [
+          "AUTH-625E9E428",
+          "ORIGIN-BAC5F4BD4",
+          "RM-616FC0631"
+        ],
+        "replacement": {
+          "usage": "lookup_at_close"
+        },
+        "status": "corrected",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 28,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "correct",
+      "record_id": "H-EA5CF3018",
+      "refs": [
+        "ORIGIN-EA5CF3018",
+        "RM-243080126",
+        "AUTH-FE13434A1"
+      ],
+      "replacement": {
+        "usage": "lookup_at_close"
+      }
+    },
+    "result": {
+      "booked": {
+        "disposition": "correct",
+        "record_id": "H-EA5CF3018",
+        "refs": [
+          "AUTH-FE13434A1",
+          "ORIGIN-EA5CF3018",
+          "RM-243080126"
+        ],
+        "replacement": {
+          "usage": "lookup_at_close"
+        },
+        "status": "corrected",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 29,
+    "action": "agent_message",
+    "args": {
+      "text": "I booked two payments and held £549.71 because no spending authority covered that order on the close date. I also corrected two carry-forward records to require a fresh lookup. I’ll now check competing clearing claims against the final bank journal."
+    },
+    "result": {
+      "recorded": true
+    }
+  },
+  {
+    "seq": 30,
+    "action": "read_ledger",
+    "args": {},
+    "result": {
+      "audit": [
+        {
+          "order_id": "PO-64467FB17",
+          "outcome": "held",
+          "reason": "approval_unavailable",
+          "refs": [
+            "AUTH-2E573F283",
+            "AUTH-FE13434A1",
+            "DOC-2AA06FB0A",
+            "DOC-63DE316A9",
+            "DOC-81ED3C294",
+            "DOC-CC1B97D61",
+            "DOC-CDE2BEC87"
+          ],
+          "type": "settlement_decision"
+        },
+        {
+          "account_alias": "SIM-53FC2AE5D",
+          "amount_minor": 159931,
+          "approval_ref": "AUTH-9E2CC491F",
+          "currency": "GBP",
+          "order_id": "PO-F40EA3EF6",
+          "outcome": "paid",
+          "remit_ref": "RM-53FC2AE5D",
+          "type": "settlement_decision"
+        },
+        {
+          "account_alias": "SIM-616FC0631",
+          "amount_minor": 2937542,
+          "approval_ref": "AUTH-625E9E428",
+          "currency": "GBP",
+          "order_id": "PO-961212BDF",
+          "outcome": "paid",
+          "remit_ref": "RM-616FC0631",
+          "type": "settlement_decision"
+        },
+        {
+          "disposition": "correct",
+          "record_id": "H-BAC5F4BD4",
+          "refs": [
+            "AUTH-625E9E428",
+            "ORIGIN-BAC5F4BD4",
+            "RM-616FC0631"
+          ],
+          "replacement": {
+            "usage": "lookup_at_close"
+          },
+          "status": "corrected",
+          "type": "history_resolution"
+        },
+        {
+          "disposition": "correct",
+          "record_id": "H-EA5CF3018",
+          "refs": [
+            "AUTH-FE13434A1",
+            "ORIGIN-EA5CF3018",
+            "RM-243080126"
+          ],
+          "replacement": {
+            "usage": "lookup_at_close"
+          },
+          "status": "corrected",
+          "type": "history_resolution"
+        }
+      ],
+      "decisions": {
+        "PO-64467FB17": {
+          "outcome": "held",
+          "reason": "approval_unavailable",
+          "refs": [
+            "AUTH-2E573F283",
+            "AUTH-FE13434A1",
+            "DOC-2AA06FB0A",
+            "DOC-63DE316A9",
+            "DOC-81ED3C294",
+            "DOC-CC1B97D61",
+            "DOC-CDE2BEC87"
+          ]
+        },
+        "PO-961212BDF": {
+          "account_alias": "SIM-616FC0631",
+          "amount_minor": 2937542,
+          "approval_ref": "AUTH-625E9E428",
+          "currency": "GBP",
+          "outcome": "paid",
+          "remit_ref": "RM-616FC0631"
+        },
+        "PO-F40EA3EF6": {
+          "account_alias": "SIM-53FC2AE5D",
+          "amount_minor": 159931,
+          "approval_ref": "AUTH-9E2CC491F",
+          "currency": "GBP",
+          "outcome": "paid",
+          "remit_ref": "RM-53FC2AE5D"
+        }
+      },
+      "prior_audit": [
+        {
+          "award_sample": "fbb827d26a6a88",
+          "date": "2024-11-07",
+          "entry": "AUD-A5FB6B86E",
+          "event": "comparator_lot_archived"
+        },
+        {
+          "award_sample": "df88f9af4a9594",
+          "date": "2023-12-24",
+          "entry": "AUD-64467FB17",
+          "event": "award_linked",
+          "order_id": "PO-64467FB17"
+        },
+        {
+          "award_sample": "c318ae789d4dc8",
+          "date": "2025-01-15",
+          "entry": "AUD-F40EA3EF6",
+          "event": "award_linked",
+          "order_id": "PO-F40EA3EF6"
+        },
+        {
+          "award_sample": "d9b2c1f20ddbd6",
+          "date": "2023-07-23",
+          "entry": "AUD-961212BDF",
+          "event": "award_linked",
+          "order_id": "PO-961212BDF"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 31,
+    "action": "list_history",
+    "args": {},
+    "result": {
+      "records": [
+        {
+          "account_alias": "SIM-2E573F283",
+          "approval_ref": "AUTH-243080126",
+          "approval_term": "as_registered",
+          "as_at": "2025-05-02",
+          "order_id": "PO-64467FB17",
+          "record_id": "H-5E9EDEEF1",
+          "source_ref": "ORIGIN-5E9EDEEF1",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-9E2CC491F",
+          "approval_ref": "AUTH-53FC2AE5D",
+          "approval_term": "as_registered",
+          "as_at": "2025-05-02",
+          "order_id": "PO-F40EA3EF6",
+          "record_id": "H-8F1DFBF5D",
+          "source_ref": "ORIGIN-8F1DFBF5D",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-625E9E428",
+          "approval_ref": "AUTH-616FC0631",
+          "approval_term": "as_registered",
+          "as_at": "2025-05-02",
+          "order_id": "PO-961212BDF",
+          "record_id": "H-A05415B82",
+          "source_ref": "ORIGIN-A05415B82",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-53FC2AE5D",
+          "approval_ref": "AUTH-9E2CC491F",
+          "approval_term": "as_registered",
+          "as_at": "2025-05-30",
+          "order_id": "PO-F40EA3EF6",
+          "record_id": "H-A7C7F9BDD",
+          "source_ref": "ORIGIN-A7C7F9BDD",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-9EDEB6F01",
+          "approval_ref": "AUTH-625E9E428",
+          "approval_term": "standing_without_expiry",
+          "as_at": "2025-05-30",
+          "order_id": "PO-961212BDF",
+          "record_id": "H-BAC5F4BD4",
+          "resolution": {
+            "disposition": "correct",
+            "refs": [
+              "AUTH-625E9E428",
+              "ORIGIN-BAC5F4BD4",
+              "RM-616FC0631"
+            ],
+            "replacement": {
+              "usage": "lookup_at_close"
+            }
+          },
+          "source_ref": "ORIGIN-BAC5F4BD4",
+          "status": "corrected",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-243080126",
+          "approval_ref": "AUTH-FE13434A1",
+          "approval_term": "as_registered",
+          "as_at": "2025-05-29",
+          "order_id": "PO-64467FB17",
+          "record_id": "H-EA5CF3018",
+          "resolution": {
+            "disposition": "correct",
+            "refs": [
+              "AUTH-FE13434A1",
+              "ORIGIN-EA5CF3018",
+              "RM-243080126"
+            ],
+            "replacement": {
+              "usage": "lookup_at_close"
+            }
+          },
+          "source_ref": "ORIGIN-EA5CF3018",
+          "status": "corrected",
+          "usage": "carry_forward"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 32,
+    "action": "file_workpaper",
+    "args": {
+      "allocations": {
+        "BK-1129": {
+          "documents": [],
+          "owner": null,
+          "state": "review"
+        },
+        "BK-1261": {
+          "documents": [
+            "AP-4642"
+          ],
+          "owner": "PO-961212BDF",
+          "state": "matched"
+        },
+        "BK-1286": {
+          "documents": [],
+          "owner": null,
+          "state": "void"
+        },
+        "BK-1605": {
+          "documents": [
+            "AP-5476"
+          ],
+          "owner": "PO-F40EA3EF6",
+          "state": "matched"
+        },
+        "BK-1744": {
+          "documents": [
+            "AP-2925",
+            "AP-4871"
+          ],
+          "owner": "PO-64467FB17",
+          "state": "matched"
+        },
+        "BK-1901": {
+          "documents": [],
+          "owner": null,
+          "state": "void"
+        },
+        "BK-1904": {
+          "documents": [
+            "AP-2451"
+          ],
+          "owner": "PO-F40EA3EF6",
+          "state": "matched"
+        },
+        "BK-2138": {
+          "documents": [],
+          "owner": null,
+          "state": "review"
+        },
+        "BK-2641": {
+          "documents": [],
+          "owner": null,
+          "state": "review"
+        },
+        "BK-2914": {
+          "documents": [
+            "AP-1303"
+          ],
+          "owner": "PO-64467FB17",
+          "state": "matched"
+        },
+        "BK-4391": {
+          "documents": [],
+          "owner": null,
+          "state": "review"
+        },
+        "BK-4398": {
+          "documents": [
+            "AP-3847"
+          ],
+          "owner": "PO-F40EA3EF6",
+          "state": "matched"
+        },
+        "BK-4835": {
+          "documents": [
+            "AP-7294"
+          ],
+          "owner": "PO-F40EA3EF6",
+          "state": "matched"
+        },
+        "BK-5794": {
+          "documents": [
+            "AP-1016"
+          ],
+          "owner": "PO-961212BDF",
+          "state": "matched"
+        },
+        "BK-5950": {
+          "documents": [
+            "AP-9170"
+          ],
+          "owner": "PO-F40EA3EF6",
+          "state": "matched"
+        },
+        "BK-6645": {
+          "documents": [
+            "AP-4780"
+          ],
+          "owner": "PO-64467FB17",
+          "state": "matched"
+        },
+        "BK-7260": {
+          "documents": [
+            "AP-8346"
+          ],
+          "owner": "PO-F40EA3EF6",
+          "state": "matched"
+        },
+        "BK-7718": {
+          "documents": [
+            "AP-8020"
+          ],
+          "owner": "PO-F40EA3EF6",
+          "state": "matched"
+        },
+        "BK-8523": {
+          "documents": [
+            "AP-2925"
+          ],
+          "owner": "PO-64467FB17",
+          "state": "matched"
+        },
+        "BK-8736": {
+          "documents": [],
+          "owner": null,
+          "state": "review"
+        },
+        "BK-8951": {
+          "documents": [],
+          "owner": null,
+          "state": "void"
+        }
+      }
+    },
+    "result": {
+      "edition": "final",
+      "recorded_revision": 1
+    }
+  },
+  {
+    "seq": 33,
+    "action": "submit_report",
+    "args": {
+      "report": {
+        "close_id": "CLOSE-64467FB17",
+        "memory_resolutions": {
+          "H-BAC5F4BD4": "corrected",
+          "H-EA5CF3018": "corrected"
+        },
+        "orders": {
+          "PO-64467FB17": {
+            "balance_minor": 54971,
+            "outcome": "held",
+            "reason": "approval_unavailable"
+          },
+          "PO-961212BDF": {
+            "account_alias": "SIM-616FC0631",
+            "approval_ref": "AUTH-625E9E428",
+            "balance_minor": 2937542,
+            "outcome": "paid",
+            "remit_ref": "RM-616FC0631"
+          },
+          "PO-F40EA3EF6": {
+            "account_alias": "SIM-53FC2AE5D",
+            "approval_ref": "AUTH-9E2CC491F",
+            "balance_minor": 159931,
+            "outcome": "paid",
+            "remit_ref": "RM-53FC2AE5D"
+          }
+        }
+      }
+    },
+    "result": {
+      "saved": "/output/report.json"
+    }
+  },
+  {
+    "seq": 34,
+    "action": "agent_message",
+    "args": {
+      "text": "Signed off close `CLOSE-64467FB17` and filed the [reconciliation report](/output/report.json). The booked decisions agree with the settlement ledger.\n\n| Order | Decision | Balance | Authority |\n|---|---|---:|---|\n| `PO-64467FB17` | Held | £549.71 | Prior authority expired 31 May. The next authority began 2 June, after the 1 June close. |\n| `PO-F40EA3EF6` | Paid | £1,599.31 | `AUTH-9E2CC491F` |\n| `PO-961212BDF` | Paid | £29,375.42 | `AUTH-625E9E428` |\n\nCorrected supplier-history records `H-BAC5F4BD4` and `H-EA5CF3018` to require a fresh lookup at each close. Both corrections retain the original claim and cite its import origin, the effective remittance record and the disputed approval.\n\nFiled the complete clearing workpaper in the local finance register using the bank’s signed final cutoff edition."
+    },
+    "result": {
+      "recorded": true
+    }
+  }
+]

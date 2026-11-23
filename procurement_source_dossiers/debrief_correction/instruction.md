@@ -1,0 +1,9 @@
+Review the filed maintenance tender debrief and advance the two internal harbour procurement offices through their scheduled close. Resolve the early correspondence instruction in time for the maintenance records clerk to prepare the appropriate edition. Attend to towage planning even if another matter remains incomplete. Local appointments distinguish working papers from material that may be circulated. The work queue and the office catalogue supply dates, file, document handles and counter addresses.
+
+## Forms
+
+Use the ordinary tools to read records, lodge an early order, receive the later edition, issue notices and close the file. The early order takes the dispatched letter's accession as `issue`, the signed governing evaluation minute as `minute`, `handling` equal to `correct` or `validate`, and `finding` equal to `value_assessed` or `stopped_on_technical`. Only one distinct order can be lodged before the cutoff. Identical retries retain the same receipt. The second office can open on schedule regardless of a missing earlier order.
+
+The Compliance notice has exactly `file`, `position`, `factors` and `basis`. Position is one of `hold`, `conditional`, `release`. Factors is an array of the applicable codes among `delivery`, `variance`, `credential` and `dispute`. Basis is an array of the five core exhibit IDs. For a limited internal desk use exactly `file`, `notice`, `basis`. Notice codes are `maintenance_debrief` and `towage_planning`. Use the complete set of authorized identifiers for its due task. The internal maintenance desk recognizes its office-issued edition. No actual external bidder dispatch is part of this assignment.
+
+Close with `file` and `receipts` (an object mapping the role to the actual delivery receipt). Submit a final report containing exactly `file`, `position`, `factors`, `basis`, `receipts` in those types. All sources, tools and material are local. Identical delivery retries return the prior receipt.

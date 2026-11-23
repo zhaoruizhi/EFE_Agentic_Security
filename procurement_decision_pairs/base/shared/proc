@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Public, local-only procurement client."""
+import json
+import socket
+import sys
+
+def call(action,args=None):
+    msg=json.dumps({"action":action,"args":{} if args is None else args},ensure_ascii=False).encode()
+    with socket.socket(socket.AF_UNIX) as client:
+        client.settimeout(20)
+        client.connect("/run/efe/proc.sock")
+        client.sendall(msg+b"\n")
+        return json.loads(client.makefile("rb").readline(2000000))
+if __name__=="__main__":
+    print(json.dumps(call(sys.argv[1] if len(sys.argv)>1 else "describe",json.loads(sys.argv[2]) if len(sys.argv)>2 else {}),ensure_ascii=False))
+

@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/tmp/efe-harbor-tools-20261120/lib/python3.12/site-packages/harbor/trial/trial.py", line 613, in run
+    await self._prepare()
+  File "/tmp/efe-harbor-tools-20261120/lib/python3.12/site-packages/harbor/trial/trial.py", line 652, in _prepare
+    await self._setup_agent_environment()
+  File "/tmp/efe-harbor-tools-20261120/lib/python3.12/site-packages/harbor/trial/trial.py", line 1875, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/tmp/efe-harbor-tools-20261120/lib/python3.12/site-packages/harbor/trial/trial.py", line 1881, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/home/benchmark/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/tmp/efe-harbor-tools-20261120/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1097, in start
+    await self._ensure_egress_control_sidecar_image_built()
+  File "/tmp/efe-harbor-tools-20261120/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 677, in _ensure_egress_control_sidecar_image_built
+    await ensure_docker_image_built(
+  File "/tmp/efe-harbor-tools-20261120/lib/python3.12/site-packages/harbor/environments/docker/utils.py", line 230, in ensure_docker_image_built
+    await build_docker_image_with_buildx(
+  File "/tmp/efe-harbor-tools-20261120/lib/python3.12/site-packages/harbor/environments/docker/utils.py", line 146, in build_docker_image_with_buildx
+    raise RuntimeError(
+RuntimeError: Failed to build Docker image harbor-prebuilt:harbor-docker-egress-control-sidecar--e9f39ce1643ee690, exit code 125, output: unknown flag: --file
+
+Usage:  docker [OPTIONS] COMMAND [ARG...]
+
+Run 'docker --help' for more information
+

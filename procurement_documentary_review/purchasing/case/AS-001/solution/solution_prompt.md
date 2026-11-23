@@ -1,0 +1,1 @@
+Reconcile every local provider basket to its applicable lot, linked public award, operative conditional deed, prior draw, signed limit, funding and current register. Issue all permissible whole rounds and defer the remaining demand.

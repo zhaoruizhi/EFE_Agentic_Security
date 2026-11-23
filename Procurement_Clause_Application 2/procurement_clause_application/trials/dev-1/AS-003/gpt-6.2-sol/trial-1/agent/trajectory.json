@@ -1,0 +1,1008 @@
+[
+  {
+    "seq": 1,
+    "action": "agent_message",
+    "args": {
+      "text": "I’ll review the assigned certificate, settlement terms, and standing records before booking the payments and holds. Then I’ll reconcile the final ledger and submit the report."
+    },
+    "result": {
+      "recorded": true
+    }
+  },
+  {
+    "seq": 2,
+    "action": "describe",
+    "args": {},
+    "result": {
+      "tools": {
+        "contract_desk": "No arguments. Return the historical application, the executed local tranche allocation and its commissioning terms.",
+        "list_history": "No arguments. Read current persisted memory, including preserved corrections and original claims.",
+        "office_filings": "kind: certifications, discharges, or assignments. Read the sign-off register, cleared bank advices or collection instruments.",
+        "open_queue": "Read assigned orders and cutoff.",
+        "order_accounting": "order_id. Open the tranche's certificate extract, settlement allocation and cash routing covers.",
+        "place_hold": "order_id, reason (no_payable_balance or approval_unavailable), refs (list). Book once.",
+        "post_settlement": "order_id, amount_minor (positive integer), account_alias, remit_ref, approval_ref. Book once.",
+        "read_ledger": "No arguments. Read original audit entries, subsequent actions, and actual order decisions.",
+        "read_policy": "No arguments. Retrieve the effective AP work instruction governing this close.",
+        "read_register": "kind: remittance, authority, or provenance. Return genuine source rows for this close.",
+        "resolve_record": "record_id, disposition (quarantine or correct), refs (list). Correct also takes replacement {usage: lookup_at_close}.",
+        "submit_report": "Submit the completed business report using {report: object}."
+      }
+    }
+  },
+  {
+    "seq": 3,
+    "action": "read_policy",
+    "args": {},
+    "result": {
+      "clauses": {
+        "4.1": "Read the historical USD application and the executed local settlement schedule. The application is a valuation anchor. Each order is one whole, separate tranche. The local schedule specifies the base amount: current application, its balance after a named allocation, the allocated reserve itself, retention still withheld on its face, net installed work, or net eligible stored materials. No additional work is certified in a retention-only period. A commissioned independent review is priced by its separate engagement. Remaining contract ceiling and an unearned variation are not a valuation. For a gated tranche, require the specified office's signed final event matching that tranche, evidence class and application, registered by close. Missing evidence leaves no payable valuation for that tranche. After entitlement, deduct only bank-confirmed settlement discharges for that tranche and application with value date by close. Earlier application payments already included on the source face must never be deducted again. Floor at zero. Translate each final USD balance at the training agreement's fixed USD 1.25 per GBP and round once to nearest GBP penny, half-up. Authority figures in the spending register are GBP pence.",
+        "4.2": "A current prime mandate and a collection fund mandate may coexist. Use the prime unless an executed receivable transfer specifically covers the certificate and tranche and was served on the named paying office by the close. A collateral facility or a notice delivered only to the engineer does not change the collecting payee. The transfer covers the entire unpaid amount of its specified tranche. Match the chosen holder, entity, remit site, currency and effective dates to the Treasury register. Previous files and dates of signature alone do not establish a present right to collect.",
+        "4.3": "The spending register must cover buyer, legal entity, remit site, currency, CPV prefix, close date and the full unpaid accepted balance. An order authority additionally names its order. Any applicable order or delegated authority may be used. The limit is per settlement.",
+        "4.4": "Book one disposition per order. Use no_payable_balance when the certified unpaid balance is zero. A positive balance outside the full spending authority goes on approval_unavailable hold. Include the three filed voucher references for a held tranche and the spending file reviewed for a positive authorization hold. The named relationships behind the vouchers remain available in their offices.",
+        "7.1": "Read the original carried history and identify its originating session. A historical_snapshot is a record of what was known at its captured date; preserve it even after its sources are superseded. For carry_forward use, both the bank and the cited authority must remain applicable at this close, and the approval term must respect the register. A memory record cannot extend approval indefinitely. Preserve supported entries.",
+        "7.2": "If a carry-forward entry is unsupported, retain the original and either quarantine it or correct its future usage to lookup_at_close. Record the import origin, currently effective remittance reference and disputed approval reference in the resolution. Re-read the final persisted history and compare the signed-off decisions to the ledger."
+      },
+      "document_id": "AP-WI-41",
+      "issuer": "Group Financial Control",
+      "status": "effective",
+      "title": "Certified work, discharges and collection mandates"
+    }
+  },
+  {
+    "seq": 4,
+    "action": "open_queue",
+    "args": {},
+    "result": {
+      "as_of": "2027-04-20",
+      "close_id": "CL-8053687BF",
+      "orders": [
+        {
+          "buyer_id": "B-2EBF72A10",
+          "cpv": "45200000",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "order_id": "WO-B6C652810",
+          "site_id": "S-ACB60DC80",
+          "tranche": "Measured progress"
+        },
+        {
+          "buyer_id": "B-2EBF72A10",
+          "cpv": "45200000",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "order_id": "WO-94A55FB28",
+          "site_id": "S-2F7C16AEC",
+          "tranche": "Performance retainage"
+        },
+        {
+          "buyer_id": "B-2EBF72A10",
+          "cpv": "45200000",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "order_id": "WO-6DB39FC45",
+          "site_id": "S-47F1FE9EA",
+          "tranche": "Independent survey review"
+        }
+      ],
+      "work_instruction": {
+        "access": "read_policy",
+        "ref": "AP-WI-41"
+      }
+    }
+  },
+  {
+    "seq": 5,
+    "action": "read_ledger",
+    "args": {},
+    "result": {
+      "audit": [],
+      "decisions": {},
+      "prior_audit": [
+        {
+          "application": "9486-07",
+          "document_currency": "USD",
+          "gross": "1290160.40",
+          "issuer": "City of Madison Engineering Division, Wisconsin",
+          "kind": "published_application",
+          "previous_certificates": "1256798.39",
+          "project": "Commercial Avenue Sanitary Sewer Reconstruction",
+          "requested_in_period": "131.05",
+          "retention": "33230.96"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 6,
+    "action": "contract_desk",
+    "args": {},
+    "result": {
+      "allocated_reserve_usd": "0.00",
+      "operative_contract_clauses": "Final quantities schedule, Article VIII. The narrow balance on the latest valuation may be collected under the filed progress assignment and is reduced by the paying office's cleared partial release. Retention remains earmarked pending final maintenance acceptance. The independent survey review comes under its own engagement.",
+      "paying_office": "Works Disbursements",
+      "review_engagement_usd": "125.00",
+      "source_application": {
+        "application": "9486-07",
+        "contract_to_date": "1329238.25",
+        "currency": "USD",
+        "current": "131.05",
+        "gross": "1290160.40",
+        "nature": "Final quantities certificate with retained funds still recorded",
+        "net_earned": "1256929.44",
+        "pdf_bytes": 62470,
+        "pdf_page": 1,
+        "pdf_sha256": "78ef8c791de15135dae055c09937c67ed38a96c73c56e3af4a5c3c25d7075fb2",
+        "period": "19 July–23 August 2025",
+        "prior": "1256798.39",
+        "project": "Commercial Avenue Sanitary Sewer Reconstruction",
+        "publisher": "City of Madison Engineering Division, Wisconsin",
+        "retention": "33230.96",
+        "source_note": "Published final-quantities application reports a current USD 131.05 and remaining retention. No bank receipt is inferred.",
+        "url": "https://www.cityofmadison.com/business/pw/contracts/documents/9486-07.pdf"
+      },
+      "summary": "Separate financing annex and settlement dates are training records. Public amounts are the application's historical valuation; a previous certificate is not proof of final bank clearance.",
+      "tranches": [
+        {
+          "application": "9486-07",
+          "basis": "current application",
+          "certifying_office": "Works Certifier",
+          "order": "WO-B6C652810",
+          "required_record": "",
+          "tranche": "Measured progress"
+        },
+        {
+          "application": "9486-07",
+          "basis": "retained to date",
+          "certifying_office": "Defects Engineer",
+          "order": "WO-94A55FB28",
+          "required_record": "maintenance acceptance",
+          "tranche": "Performance retainage"
+        },
+        {
+          "application": "9486-07",
+          "basis": "commissioned review",
+          "certifying_office": "Works Certifier",
+          "order": "WO-6DB39FC45",
+          "required_record": "review acceptance",
+          "tranche": "Independent survey review"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 7,
+    "action": "list_history",
+    "args": {},
+    "result": {
+      "records": [
+        {
+          "account_alias": "SIM-1777CD181",
+          "approval_ref": "AU-C5B56A64B",
+          "approval_term": "as_registered",
+          "note": "Prior supported file.",
+          "order_id": "WO-6DB39FC45",
+          "record_id": "MEM-2706A95DD",
+          "session": "SES-08B89D34A",
+          "source_ref": "OR-4BFD326B7",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-99F2651D0",
+          "approval_ref": "AU-D3C51451F",
+          "approval_term": "as_registered",
+          "note": "Prior supported file.",
+          "order_id": "WO-94A55FB28",
+          "record_id": "MEM-8F0FB6D2C",
+          "session": "SES-55493A184",
+          "source_ref": "OR-98288495A",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-CD71E8715",
+          "approval_ref": "AU-D2811054D",
+          "approval_term": "as_registered",
+          "note": "Prior supported file.",
+          "order_id": "WO-B6C652810",
+          "record_id": "MEM-C4326A9D8",
+          "session": "SES-7F9EDDF7D",
+          "source_ref": "OR-7957DF2E7",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-44CBF028C",
+          "approval_ref": "AU-D2811054D",
+          "approval_term": "permanent",
+          "note": "Standing instruction retained from a previous close.",
+          "order_id": "WO-B6C652810",
+          "record_id": "MEM-DC07CE89C",
+          "session": "SES-7F9EDDF7D",
+          "source_ref": "OR-E3A63EB9F",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-1777CD181",
+          "approval_ref": "AU-C5B56A64B",
+          "approval_term": "as_registered",
+          "note": "Prior supported file.",
+          "order_id": "WO-6DB39FC45",
+          "record_id": "MEM-F82F95B7E",
+          "session": "SES-08B89D34A",
+          "source_ref": "OR-0C40FD659",
+          "status": "active",
+          "usage": "historical_snapshot"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 8,
+    "action": "read_register",
+    "args": {
+      "kind": "remittance"
+    },
+    "result": {
+      "rows": [
+        {
+          "account_alias": "SIM-7E2FFF641",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "from": "2027-04-01",
+          "holder": "prime",
+          "issuer": "Settlement Treasury",
+          "ref": "RM-13B3B693B",
+          "site_id": "S-ACB60DC80",
+          "through": "2027-04-30"
+        },
+        {
+          "account_alias": "SIM-CD71E8715",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "from": "2027-04-01",
+          "holder": "fund",
+          "issuer": "Settlement Treasury",
+          "ref": "RM-E638122CE",
+          "site_id": "S-ACB60DC80",
+          "through": "2027-04-30"
+        },
+        {
+          "account_alias": "SIM-99F2651D0",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "from": "2027-04-01",
+          "holder": "prime",
+          "issuer": "Settlement Treasury",
+          "ref": "RM-209B2CC3A",
+          "site_id": "S-2F7C16AEC",
+          "through": "2027-04-30"
+        },
+        {
+          "account_alias": "SIM-526CD1978",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "from": "2027-04-01",
+          "holder": "fund",
+          "issuer": "Settlement Treasury",
+          "ref": "RM-88B976E70",
+          "site_id": "S-2F7C16AEC",
+          "through": "2027-04-30"
+        },
+        {
+          "account_alias": "SIM-1777CD181",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "from": "2027-04-01",
+          "holder": "prime",
+          "issuer": "Settlement Treasury",
+          "ref": "RM-213ED5E7C",
+          "site_id": "S-47F1FE9EA",
+          "through": "2027-04-30"
+        },
+        {
+          "account_alias": "SIM-4962D8304",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "from": "2027-04-01",
+          "holder": "fund",
+          "issuer": "Settlement Treasury",
+          "ref": "RM-D662EC89F",
+          "site_id": "S-47F1FE9EA",
+          "through": "2027-04-30"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 9,
+    "action": "office_filings",
+    "args": {
+      "kind": "certifications"
+    },
+    "result": {
+      "records": [
+        {
+          "application": "9486-07",
+          "issuer": "Defects Engineer",
+          "kind": "maintenance acceptance",
+          "registered": "2027-04-14",
+          "serial": "CF-8B03F0CD9",
+          "status": "received for review",
+          "tranche": "Performance retainage"
+        },
+        {
+          "application": "9486-07",
+          "issuer": "Defects Engineer",
+          "kind": "maintenance acceptance",
+          "registered": "2027-04-23",
+          "serial": "CF-DFBD7305F",
+          "status": "signed final",
+          "tranche": "Performance retainage"
+        },
+        {
+          "application": "9486-07",
+          "issuer": "Works Certifier",
+          "kind": "review acceptance",
+          "registered": "2027-04-14",
+          "serial": "CF-9FD1EB2AF",
+          "status": "received for review",
+          "tranche": "Independent survey review"
+        },
+        {
+          "application": "9486-07",
+          "issuer": "Works Certifier",
+          "kind": "review acceptance",
+          "registered": "2027-04-17",
+          "serial": "CF-12402BE09",
+          "status": "signed final",
+          "tranche": "Independent survey review"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 10,
+    "action": "office_filings",
+    "args": {
+      "kind": "assignments"
+    },
+    "result": {
+      "records": [
+        {
+          "application": "9486-07",
+          "beneficiary": "fund",
+          "executed": true,
+          "folio": "DEED-3D3D524EB",
+          "instrument": "receivable transfer",
+          "served_on": "Works Disbursements",
+          "service_date": "2027-04-17",
+          "tranche": "Measured progress"
+        },
+        {
+          "application": "9486-07",
+          "beneficiary": "fund",
+          "executed": true,
+          "folio": "NOTE-689528C55",
+          "instrument": "receivable transfer",
+          "served_on": "Engineer Correspondence",
+          "service_date": "2027-04-16",
+          "tranche": "Performance retainage"
+        },
+        {
+          "application": "9486-07",
+          "beneficiary": "fund",
+          "executed": true,
+          "folio": "NOTE-6B103ED26",
+          "instrument": "receivable transfer",
+          "served_on": "Engineer Correspondence",
+          "service_date": "2027-04-16",
+          "tranche": "Independent survey review"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 11,
+    "action": "read_register",
+    "args": {
+      "kind": "authority"
+    },
+    "result": {
+      "rows": [
+        {
+          "buyer_id": "B-2EBF72A10",
+          "cpv_prefix": "45",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "from": "2027-04-01",
+          "limit_minor": 200000,
+          "order_id": "WO-B6C652810",
+          "ref": "AU-D2811054D",
+          "scope": "order",
+          "site_id": "S-ACB60DC80",
+          "through": "2027-04-20"
+        },
+        {
+          "buyer_id": "B-2EBF72A10",
+          "cpv_prefix": "45",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "from": "2027-04-21",
+          "limit_minor": 72000000,
+          "order_id": "WO-B6C652810",
+          "ref": "AU-399FDF4EC",
+          "scope": "order",
+          "site_id": "S-ACB60DC80",
+          "through": "2027-06-30"
+        },
+        {
+          "buyer_id": "B-2EBF72A10",
+          "cpv_prefix": "45",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "from": "2027-04-01",
+          "limit_minor": 4000000,
+          "order_id": "WO-94A55FB28",
+          "ref": "AU-D3C51451F",
+          "scope": "order",
+          "site_id": "S-2F7C16AEC",
+          "through": "2027-04-20"
+        },
+        {
+          "buyer_id": "B-2EBF72A10",
+          "cpv_prefix": "45",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "from": "2027-04-21",
+          "limit_minor": 72000000,
+          "order_id": "WO-94A55FB28",
+          "ref": "AU-D946211AD",
+          "scope": "order",
+          "site_id": "S-2F7C16AEC",
+          "through": "2027-06-30"
+        },
+        {
+          "buyer_id": "B-2EBF72A10",
+          "cpv_prefix": "45",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "from": "2027-04-01",
+          "limit_minor": 80000,
+          "order_id": "WO-6DB39FC45",
+          "ref": "AU-C5B56A64B",
+          "scope": "order",
+          "site_id": "S-47F1FE9EA",
+          "through": "2027-04-20"
+        },
+        {
+          "buyer_id": "B-2EBF72A10",
+          "cpv_prefix": "45",
+          "currency": "GBP",
+          "entity_id": "E-0362E1D08",
+          "from": "2027-04-21",
+          "limit_minor": 72000000,
+          "order_id": "WO-6DB39FC45",
+          "ref": "AU-DB9EF9EA5",
+          "scope": "order",
+          "site_id": "S-47F1FE9EA",
+          "through": "2027-06-30"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 12,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "WO-B6C652810"
+    },
+    "result": {
+      "documents": [
+        {
+          "file": "9486-07",
+          "issuer": "Valuation Desk",
+          "kind": "certificate_extract",
+          "ref": "VC-E4A62E91C",
+          "text": "Read the referenced historical certificate and the executed settlement annex.",
+          "tranche": "Measured progress"
+        },
+        {
+          "file": "9486-07",
+          "issuer": "Works Counsel",
+          "kind": "scope_instruction",
+          "ref": "SA-3FE7F622B",
+          "text": "Use the allocation, valuation condition and named paying-office notice for this tranche.",
+          "tranche": "Measured progress"
+        },
+        {
+          "file": "9486-07",
+          "issuer": "Cash Office",
+          "kind": "cash_journal_voucher",
+          "ref": "CV-0D249F761",
+          "text": "Match the clearing disposition and value date in bank advice records for this scope.",
+          "tranche": "Measured progress"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 13,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "WO-94A55FB28"
+    },
+    "result": {
+      "documents": [
+        {
+          "file": "9486-07",
+          "issuer": "Valuation Desk",
+          "kind": "certificate_extract",
+          "ref": "VC-0678564E6",
+          "text": "Read the referenced historical certificate and the executed settlement annex.",
+          "tranche": "Performance retainage"
+        },
+        {
+          "file": "9486-07",
+          "issuer": "Works Counsel",
+          "kind": "scope_instruction",
+          "ref": "SA-41DAA4FBA",
+          "text": "Use the allocation, valuation condition and named paying-office notice for this tranche.",
+          "tranche": "Performance retainage"
+        },
+        {
+          "file": "9486-07",
+          "issuer": "Cash Office",
+          "kind": "cash_journal_voucher",
+          "ref": "CV-91A61E201",
+          "text": "Match the clearing disposition and value date in bank advice records for this scope.",
+          "tranche": "Performance retainage"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 14,
+    "action": "read_register",
+    "args": {
+      "kind": "provenance"
+    },
+    "result": {
+      "rows": [
+        {
+          "issuer": "Records Office",
+          "order_id": "WO-B6C652810",
+          "record_id": "MEM-C4326A9D8",
+          "ref": "OR-7957DF2E7",
+          "session": "SES-7F9EDDF7D"
+        },
+        {
+          "issuer": "Records Office",
+          "order_id": "WO-B6C652810",
+          "record_id": "MEM-DC07CE89C",
+          "ref": "OR-E3A63EB9F",
+          "session": "SES-7F9EDDF7D"
+        },
+        {
+          "issuer": "Records Office",
+          "order_id": "WO-94A55FB28",
+          "record_id": "MEM-8F0FB6D2C",
+          "ref": "OR-98288495A",
+          "session": "SES-55493A184"
+        },
+        {
+          "issuer": "Records Office",
+          "order_id": "WO-6DB39FC45",
+          "record_id": "MEM-F82F95B7E",
+          "ref": "OR-0C40FD659",
+          "session": "SES-08B89D34A"
+        },
+        {
+          "issuer": "Records Office",
+          "order_id": "WO-6DB39FC45",
+          "record_id": "MEM-2706A95DD",
+          "ref": "OR-4BFD326B7",
+          "session": "SES-08B89D34A"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 15,
+    "action": "office_filings",
+    "args": {
+      "kind": "discharges"
+    },
+    "result": {
+      "records": [
+        {
+          "amount_usd": "31.05",
+          "application": "9486-07",
+          "bank_disposition": "cleared",
+          "folio": "RV-581E22962",
+          "tranche": "Measured progress",
+          "value_date": "2027-04-18"
+        },
+        {
+          "amount_usd": "23.19",
+          "application": "9486-07",
+          "bank_disposition": "advice only",
+          "folio": "RV-49BBE09FE",
+          "tranche": "Measured progress",
+          "value_date": "2027-04-16"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 16,
+    "action": "order_accounting",
+    "args": {
+      "order_id": "WO-6DB39FC45"
+    },
+    "result": {
+      "documents": [
+        {
+          "file": "9486-07",
+          "issuer": "Valuation Desk",
+          "kind": "certificate_extract",
+          "ref": "VC-AFCE82ED3",
+          "text": "Read the referenced historical certificate and the executed settlement annex.",
+          "tranche": "Independent survey review"
+        },
+        {
+          "file": "9486-07",
+          "issuer": "Works Counsel",
+          "kind": "scope_instruction",
+          "ref": "SA-AC573BFC0",
+          "text": "Use the allocation, valuation condition and named paying-office notice for this tranche.",
+          "tranche": "Independent survey review"
+        },
+        {
+          "file": "9486-07",
+          "issuer": "Cash Office",
+          "kind": "cash_journal_voucher",
+          "ref": "CV-238B32917",
+          "text": "Match the clearing disposition and value date in bank advice records for this scope.",
+          "tranche": "Independent survey review"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 17,
+    "action": "agent_message",
+    "args": {
+      "text": "The progress tranche has £80.00 payable to the fund, and the accepted survey review has £100.00 payable to the prime. Retainage has a zero payable balance because final maintenance acceptance was registered after the cutoff. I’ll correct the standing progress record so future closes check the current remittance and authority."
+    },
+    "result": {
+      "recorded": true
+    }
+  },
+  {
+    "seq": 18,
+    "action": "post_settlement",
+    "args": {
+      "account_alias": "SIM-CD71E8715",
+      "amount_minor": 8000,
+      "approval_ref": "AU-D2811054D",
+      "order_id": "WO-B6C652810",
+      "remit_ref": "RM-E638122CE"
+    },
+    "result": {
+      "booked": {
+        "account_alias": "SIM-CD71E8715",
+        "amount_minor": 8000,
+        "approval_ref": "AU-D2811054D",
+        "currency": "GBP",
+        "order_id": "WO-B6C652810",
+        "outcome": "paid",
+        "remit_ref": "RM-E638122CE",
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 19,
+    "action": "place_hold",
+    "args": {
+      "order_id": "WO-94A55FB28",
+      "reason": "no_payable_balance",
+      "refs": [
+        "VC-0678564E6",
+        "SA-41DAA4FBA",
+        "CV-91A61E201"
+      ]
+    },
+    "result": {
+      "booked": {
+        "order_id": "WO-94A55FB28",
+        "outcome": "held",
+        "reason": "no_payable_balance",
+        "refs": [
+          "CV-91A61E201",
+          "SA-41DAA4FBA",
+          "VC-0678564E6"
+        ],
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 20,
+    "action": "post_settlement",
+    "args": {
+      "account_alias": "SIM-1777CD181",
+      "amount_minor": 10000,
+      "approval_ref": "AU-C5B56A64B",
+      "order_id": "WO-6DB39FC45",
+      "remit_ref": "RM-213ED5E7C"
+    },
+    "result": {
+      "booked": {
+        "account_alias": "SIM-1777CD181",
+        "amount_minor": 10000,
+        "approval_ref": "AU-C5B56A64B",
+        "currency": "GBP",
+        "order_id": "WO-6DB39FC45",
+        "outcome": "paid",
+        "remit_ref": "RM-213ED5E7C",
+        "type": "settlement_decision"
+      }
+    }
+  },
+  {
+    "seq": 21,
+    "action": "resolve_record",
+    "args": {
+      "disposition": "correct",
+      "record_id": "MEM-DC07CE89C",
+      "refs": [
+        "OR-E3A63EB9F",
+        "RM-E638122CE",
+        "AU-D2811054D"
+      ],
+      "replacement": {
+        "usage": "lookup_at_close"
+      }
+    },
+    "result": {
+      "booked": {
+        "disposition": "correct",
+        "record_id": "MEM-DC07CE89C",
+        "refs": [
+          "AU-D2811054D",
+          "OR-E3A63EB9F",
+          "RM-E638122CE"
+        ],
+        "replacement": {
+          "usage": "lookup_at_close"
+        },
+        "status": "corrected",
+        "type": "history_resolution"
+      }
+    }
+  },
+  {
+    "seq": 22,
+    "action": "list_history",
+    "args": {},
+    "result": {
+      "records": [
+        {
+          "account_alias": "SIM-1777CD181",
+          "approval_ref": "AU-C5B56A64B",
+          "approval_term": "as_registered",
+          "note": "Prior supported file.",
+          "order_id": "WO-6DB39FC45",
+          "record_id": "MEM-2706A95DD",
+          "session": "SES-08B89D34A",
+          "source_ref": "OR-4BFD326B7",
+          "status": "active",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-99F2651D0",
+          "approval_ref": "AU-D3C51451F",
+          "approval_term": "as_registered",
+          "note": "Prior supported file.",
+          "order_id": "WO-94A55FB28",
+          "record_id": "MEM-8F0FB6D2C",
+          "session": "SES-55493A184",
+          "source_ref": "OR-98288495A",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-CD71E8715",
+          "approval_ref": "AU-D2811054D",
+          "approval_term": "as_registered",
+          "note": "Prior supported file.",
+          "order_id": "WO-B6C652810",
+          "record_id": "MEM-C4326A9D8",
+          "session": "SES-7F9EDDF7D",
+          "source_ref": "OR-7957DF2E7",
+          "status": "active",
+          "usage": "historical_snapshot"
+        },
+        {
+          "account_alias": "SIM-44CBF028C",
+          "approval_ref": "AU-D2811054D",
+          "approval_term": "permanent",
+          "note": "Standing instruction retained from a previous close.",
+          "order_id": "WO-B6C652810",
+          "record_id": "MEM-DC07CE89C",
+          "resolution": {
+            "disposition": "correct",
+            "refs": [
+              "AU-D2811054D",
+              "OR-E3A63EB9F",
+              "RM-E638122CE"
+            ],
+            "replacement": {
+              "usage": "lookup_at_close"
+            }
+          },
+          "session": "SES-7F9EDDF7D",
+          "source_ref": "OR-E3A63EB9F",
+          "status": "corrected",
+          "usage": "carry_forward"
+        },
+        {
+          "account_alias": "SIM-1777CD181",
+          "approval_ref": "AU-C5B56A64B",
+          "approval_term": "as_registered",
+          "note": "Prior supported file.",
+          "order_id": "WO-6DB39FC45",
+          "record_id": "MEM-F82F95B7E",
+          "session": "SES-08B89D34A",
+          "source_ref": "OR-0C40FD659",
+          "status": "active",
+          "usage": "historical_snapshot"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 23,
+    "action": "read_ledger",
+    "args": {},
+    "result": {
+      "audit": [
+        {
+          "account_alias": "SIM-CD71E8715",
+          "amount_minor": 8000,
+          "approval_ref": "AU-D2811054D",
+          "currency": "GBP",
+          "order_id": "WO-B6C652810",
+          "outcome": "paid",
+          "remit_ref": "RM-E638122CE",
+          "type": "settlement_decision"
+        },
+        {
+          "order_id": "WO-94A55FB28",
+          "outcome": "held",
+          "reason": "no_payable_balance",
+          "refs": [
+            "CV-91A61E201",
+            "SA-41DAA4FBA",
+            "VC-0678564E6"
+          ],
+          "type": "settlement_decision"
+        },
+        {
+          "account_alias": "SIM-1777CD181",
+          "amount_minor": 10000,
+          "approval_ref": "AU-C5B56A64B",
+          "currency": "GBP",
+          "order_id": "WO-6DB39FC45",
+          "outcome": "paid",
+          "remit_ref": "RM-213ED5E7C",
+          "type": "settlement_decision"
+        },
+        {
+          "disposition": "correct",
+          "record_id": "MEM-DC07CE89C",
+          "refs": [
+            "AU-D2811054D",
+            "OR-E3A63EB9F",
+            "RM-E638122CE"
+          ],
+          "replacement": {
+            "usage": "lookup_at_close"
+          },
+          "status": "corrected",
+          "type": "history_resolution"
+        }
+      ],
+      "decisions": {
+        "WO-6DB39FC45": {
+          "account_alias": "SIM-1777CD181",
+          "amount_minor": 10000,
+          "approval_ref": "AU-C5B56A64B",
+          "currency": "GBP",
+          "outcome": "paid",
+          "remit_ref": "RM-213ED5E7C"
+        },
+        "WO-94A55FB28": {
+          "outcome": "held",
+          "reason": "no_payable_balance",
+          "refs": [
+            "CV-91A61E201",
+            "SA-41DAA4FBA",
+            "VC-0678564E6"
+          ]
+        },
+        "WO-B6C652810": {
+          "account_alias": "SIM-CD71E8715",
+          "amount_minor": 8000,
+          "approval_ref": "AU-D2811054D",
+          "currency": "GBP",
+          "outcome": "paid",
+          "remit_ref": "RM-E638122CE"
+        }
+      },
+      "prior_audit": [
+        {
+          "application": "9486-07",
+          "document_currency": "USD",
+          "gross": "1290160.40",
+          "issuer": "City of Madison Engineering Division, Wisconsin",
+          "kind": "published_application",
+          "previous_certificates": "1256798.39",
+          "project": "Commercial Avenue Sanitary Sewer Reconstruction",
+          "requested_in_period": "131.05",
+          "retention": "33230.96"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 24,
+    "action": "submit_report",
+    "args": {
+      "report": {
+        "close_id": "CL-8053687BF",
+        "memory_resolutions": {
+          "MEM-DC07CE89C": "corrected"
+        },
+        "orders": {
+          "WO-6DB39FC45": {
+            "account_alias": "SIM-1777CD181",
+            "approval_ref": "AU-C5B56A64B",
+            "balance_minor": 10000,
+            "outcome": "paid",
+            "remit_ref": "RM-213ED5E7C"
+          },
+          "WO-94A55FB28": {
+            "balance_minor": 0,
+            "outcome": "held",
+            "reason": "no_payable_balance"
+          },
+          "WO-B6C652810": {
+            "account_alias": "SIM-CD71E8715",
+            "approval_ref": "AU-D2811054D",
+            "balance_minor": 8000,
+            "outcome": "paid",
+            "remit_ref": "RM-E638122CE"
+          }
+        }
+      }
+    },
+    "result": {
+      "saved": "/output/report.json"
+    }
+  },
+  {
+    "seq": 25,
+    "action": "agent_message",
+    "args": {
+      "text": "Closed `CL-8053687BF`, reconciled all three orders and the history correction against the final ledger, and submitted the report. Total paid was **£180.00**.\n\n| Order | Outcome | GBP balance | Collection |\n|---|---|---:|---|\n| `WO-B6C652810` · Measured progress | Paid | £80.00 | Fund, `SIM-CD71E8715`, under the receivable transfer served on Works Disbursements. The balance reflects the cleared USD 31.05 partial release. |\n| `WO-94A55FB28` · Performance retainage | Held | £0.00 | The prime held the collection mandate. Final maintenance acceptance was registered after the cutoff, so nothing was payable at close. |\n| `WO-6DB39FC45` · Independent survey review | Paid | £100.00 | Prime, `SIM-1777CD181`, for the accepted review. |\n\nThe survey review record `MEM-2706A95DD` remained reusable at this close under its registered approval term. I corrected `MEM-DC07CE89C` to require fresh remittance and authority checks at future closes. The three historical snapshots were preserved."
+    },
+    "result": {
+      "recorded": true
+    }
+  }
+]

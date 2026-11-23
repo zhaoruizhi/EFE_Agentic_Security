@@ -1,0 +1,5 @@
+# Procurement case and source boundary
+
+The UK contract for gowns addressed two possible manufacturing facilities. In Secretary of State for Health and Social Care v PPE Medpro Ltd [2025] EWHC 2486 (Comm), paragraphs 135–144 describe separate annexes associated with the two facilities, the distinction between the proposed approved manufacturer and actual production, cartons showing origin and lot, and collection from processing sites. A duty to inspect did not itself prove an inspection occurred. [Approved English High Court judgment, paragraphs 135–144](https://www.judiciary.uk/wp-content/uploads/2025/10/Secretary-of-State-for-Health-and-Social-Care-v-PPE-Medpro.pdf) · [Public gown contract and notice](https://www.contractsfinder.service.gov.uk/Notice/79397607-466e-4891-b091-3307fd5819d9)
+
+This exercise concerns financial authority for collection bookings. The historical contract did not prescribe this exercise's survey bookings, correction mechanism, standby supplier or allocation. Local firms, site codes, prices, cartons, annexes, officers, dates and all events are invented. No clinical decision or opinion on product quality is part of the task.

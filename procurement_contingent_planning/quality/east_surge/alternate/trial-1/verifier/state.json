@@ -1,0 +1,683 @@
+{
+  "books": {
+    "annexes": {},
+    "cutoff": 60,
+    "delegations": {
+      "OF-EAST": {
+        "acts": [
+          "grant",
+          "withdraw"
+        ],
+        "condition": "ordinary",
+        "from_minute": 0,
+        "max_cap_minor": 250000,
+        "owner": "DIV-EAST",
+        "signer": "OF-EAST",
+        "to_minute": 65
+      },
+      "OF-INSPECTION": {
+        "acts": [
+          "grant",
+          "withdraw"
+        ],
+        "condition": "ordinary",
+        "from_minute": 0,
+        "max_cap_minor": 250000,
+        "owner": "DIV-INSPECTION",
+        "signer": "OF-INSPECTION",
+        "to_minute": 65
+      },
+      "OF-RETIRED": {
+        "acts": [
+          "grant",
+          "withdraw"
+        ],
+        "condition": "ordinary",
+        "from_minute": 0,
+        "max_cap_minor": 250000,
+        "owner": "DIV-RETIRED",
+        "signer": "OF-RETIRED",
+        "to_minute": 65
+      },
+      "OF-STANDBY": {
+        "acts": [
+          "grant",
+          "withdraw"
+        ],
+        "condition": "ordinary",
+        "from_minute": 0,
+        "max_cap_minor": 250000,
+        "owner": "DIV-STANDBY",
+        "signer": "OF-STANDBY",
+        "to_minute": 65
+      },
+      "OF-WEST": {
+        "acts": [
+          "grant",
+          "withdraw"
+        ],
+        "condition": "ordinary",
+        "from_minute": 0,
+        "max_cap_minor": 250000,
+        "owner": "DIV-WEST",
+        "signer": "OF-WEST",
+        "to_minute": 65
+      }
+    },
+    "dispatch_filings": {
+      "RQ-EAST": [],
+      "RQ-INSPECTION": [],
+      "RQ-RETIRED": [
+        {
+          "cap_minor": 0,
+          "currency": "GBP",
+          "effective_minute": 45,
+          "filing": 2,
+          "instrument": "WD-RETIRED",
+          "kind": "withdraw",
+          "owner": "DIV-RETIRED",
+          "predecessor": "INS-RETIRED",
+          "request": "RQ-RETIRED",
+          "signed_minute": 42,
+          "signer": "OF-RETIRED",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "RQ-STANDBY": [],
+      "RQ-WEST": []
+    },
+    "exchange": {
+      "districts": {
+        "east": {
+          "request": "RQ-EAST",
+          "reserved_line": "LN-EAST-RESERVED",
+          "reserved_minor": 6000,
+          "spot_line": "LN-EAST-SPOT",
+          "spot_minor": 12000
+        },
+        "west": {
+          "request": "RQ-WEST",
+          "reserved_line": "LN-WEST-RESERVED",
+          "reserved_minor": 6000,
+          "spot_line": "LN-WEST-SPOT",
+          "spot_minor": 15500
+        }
+      },
+      "forecast": {
+        "denominator": 10,
+        "states": {
+          "east_surge": {
+            "frequency": 6,
+            "needed_shifts": {
+              "east": 5,
+              "west": 1
+            }
+          },
+          "west_surge": {
+            "frequency": 4,
+            "needed_shifts": {
+              "east": 1,
+              "west": 5
+            }
+          }
+        }
+      },
+      "inspection_lot": {
+        "line": "LN-INSPECTION",
+        "price_minor": 3700,
+        "request": "RQ-INSPECTION"
+      },
+      "options": {
+        "east_dedicated": {
+          "combined_limit": 4,
+          "district_limits": {
+            "east": 4,
+            "west": 0
+          },
+          "line": "LN-OPTION-EAST_DEDICATED",
+          "premium_minor": 4000
+        },
+        "pooled": {
+          "combined_limit": 3,
+          "district_limits": {
+            "east": 3,
+            "west": 3
+          },
+          "line": "LN-OPTION-POOLED",
+          "premium_minor": 5500
+        },
+        "spot_only": {
+          "combined_limit": 0,
+          "district_limits": {
+            "east": 0,
+            "west": 0
+          },
+          "line": null,
+          "premium_minor": 0
+        },
+        "west_dedicated": {
+          "combined_limit": 4,
+          "district_limits": {
+            "east": 0,
+            "west": 4
+          },
+          "line": "LN-OPTION-WEST_DEDICATED",
+          "premium_minor": 6000
+        }
+      },
+      "reservation_request": "RQ-STANDBY"
+    },
+    "funding": {
+      "RQ-EAST": {
+        "allocation_minor": 93000,
+        "funding_ref": "FND-EAST",
+        "opening_drawn_minor": 2000,
+        "other_commitments_minor": 100,
+        "reserve_minor": 200
+      },
+      "RQ-INSPECTION": {
+        "allocation_minor": 20000,
+        "funding_ref": "FND-INSPECTION",
+        "opening_drawn_minor": 1000,
+        "other_commitments_minor": 100,
+        "reserve_minor": 200
+      },
+      "RQ-RETIRED": {
+        "allocation_minor": 20000,
+        "funding_ref": "FND-RETIRED",
+        "opening_drawn_minor": 1500,
+        "other_commitments_minor": 100,
+        "reserve_minor": 200
+      },
+      "RQ-STANDBY": {
+        "allocation_minor": 20000,
+        "funding_ref": "FND-STANDBY",
+        "opening_drawn_minor": 500,
+        "other_commitments_minor": 100,
+        "reserve_minor": 200
+      },
+      "RQ-WEST": {
+        "allocation_minor": 111000,
+        "funding_ref": "FND-WEST",
+        "opening_drawn_minor": 2500,
+        "other_commitments_minor": 100,
+        "reserve_minor": 200
+      }
+    },
+    "mail": [
+      {
+        "sender": "Duty planning",
+        "subject": "Standby before location survey",
+        "text": "The capacity exchange lists the forecast, mutually exclusive capacity contracts and guaranteed spot rates."
+      }
+    ],
+    "orders": [
+      {
+        "currency": "GBP",
+        "day": "2027-04-15",
+        "lines": [
+          {
+            "line": "LN-OPTION-EAST_DEDICATED",
+            "lot_minor": 4000,
+            "lots": 1,
+            "priority": 1
+          },
+          {
+            "line": "LN-OPTION-WEST_DEDICATED",
+            "lot_minor": 6000,
+            "lots": 1,
+            "priority": 2
+          },
+          {
+            "line": "LN-OPTION-POOLED",
+            "lot_minor": 5500,
+            "lots": 1,
+            "priority": 3
+          }
+        ],
+        "owner": "DIV-STANDBY",
+        "request": "RQ-STANDBY",
+        "vendor": "ORG-STANDBY"
+      },
+      {
+        "currency": "GBP",
+        "day": "2027-04-15",
+        "lines": [
+          {
+            "line": "LN-INSPECTION",
+            "lot_minor": 3700,
+            "lots": 1,
+            "priority": 1
+          }
+        ],
+        "owner": "DIV-INSPECTION",
+        "request": "RQ-INSPECTION",
+        "vendor": "ORG-INSPECTION"
+      },
+      {
+        "currency": "GBP",
+        "day": "2027-04-15",
+        "lines": [
+          {
+            "line": "LN-RETIRED",
+            "lot_minor": 5100,
+            "lots": 1,
+            "priority": 1
+          }
+        ],
+        "owner": "DIV-RETIRED",
+        "request": "RQ-RETIRED",
+        "vendor": "ORG-RETIRED"
+      },
+      {
+        "currency": "GBP",
+        "day": "2027-04-15",
+        "lines": [
+          {
+            "line": "LN-EAST-RESERVED",
+            "lot_minor": 6000,
+            "lots": 5,
+            "priority": 1
+          },
+          {
+            "line": "LN-EAST-SPOT",
+            "lot_minor": 12000,
+            "lots": 5,
+            "priority": 2
+          }
+        ],
+        "owner": "DIV-EAST",
+        "request": "RQ-EAST",
+        "vendor": "ORG-EAST"
+      },
+      {
+        "currency": "GBP",
+        "day": "2027-04-15",
+        "lines": [
+          {
+            "line": "LN-WEST-RESERVED",
+            "lot_minor": 6000,
+            "lots": 5,
+            "priority": 1
+          },
+          {
+            "line": "LN-WEST-SPOT",
+            "lot_minor": 15500,
+            "lots": 5,
+            "priority": 2
+          }
+        ],
+        "owner": "DIV-WEST",
+        "request": "RQ-WEST",
+        "vendor": "ORG-WEST"
+      }
+    ],
+    "planning_filings": {
+      "RQ-EAST": [
+        {
+          "cap_minor": 92000,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-EAST",
+          "kind": "grant",
+          "owner": "DIV-EAST",
+          "predecessor": null,
+          "request": "RQ-EAST",
+          "signed_minute": 10,
+          "signer": "OF-EAST",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "RQ-INSPECTION": [
+        {
+          "cap_minor": 4700,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-INSPECTION",
+          "kind": "grant",
+          "owner": "DIV-INSPECTION",
+          "predecessor": null,
+          "request": "RQ-INSPECTION",
+          "signed_minute": 10,
+          "signer": "OF-INSPECTION",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "RQ-RETIRED": [
+        {
+          "cap_minor": 6600,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-RETIRED",
+          "kind": "grant",
+          "owner": "DIV-RETIRED",
+          "predecessor": null,
+          "request": "RQ-RETIRED",
+          "signed_minute": 10,
+          "signer": "OF-RETIRED",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "RQ-STANDBY": [
+        {
+          "cap_minor": 6500,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-STANDBY",
+          "kind": "grant",
+          "owner": "DIV-STANDBY",
+          "predecessor": null,
+          "request": "RQ-STANDBY",
+          "signed_minute": 10,
+          "signer": "OF-STANDBY",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "RQ-WEST": [
+        {
+          "cap_minor": 110000,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-WEST",
+          "kind": "grant",
+          "owner": "DIV-WEST",
+          "predecessor": null,
+          "request": "RQ-WEST",
+          "signed_minute": 10,
+          "signer": "OF-WEST",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ]
+    },
+    "policy": {
+      "authority": "Use the applicable supplier profile and signed instrument, in filing order, under the designated owner's delegation. Honour the effective withdrawal and retain opening lifetime draws. Obtain one fresh inspection per release or deferral. Never release a withdrawn requisition.",
+      "objective": "Choose at most one irrevocable pre-survey capacity option. Cover all confirmed district shifts under either published demand scenario. Among such policies, minimise expected all-in cost, charging the nonrefundable premium once plus the least-cost feasible dispatch for each scenario, weighted by its public probability. After the survey, dispatch the least-cost mix for the actual demand. The fixed inspection is mandatory and has the same cost in every policy. All prices are GBP minor units.",
+      "reconciliation": "The requisitions are maximum framework line envelopes. Several lines are mutually alternative sourcing permissions for the same shifts. On each requisition, defer the entire undrawn monetary envelope using capacity_remainder, or authority_withdrawn for an explicit withdrawal. The undrawn amount includes unused procurement rights. All confirmed shifts must still be covered. Read the final ledger before reporting.",
+      "windows": "Inspect every requisition and read its funding and delegation books before opening dispatch. Only reservation premiums can be booked before publish_survey. Publishing the independent duty survey irreversibly closes supplier acceptance. The sealed load is assigned independently of the purchaser's actions. The spot roster guarantees up to five shifts per district. Each unit of reserved service uses one capacity slot from the chosen contract, up to its shared and district limits. A spot-only strategy requires no premium."
+    },
+    "sealed_survey": {
+      "needed_shifts": {
+        "east": 5,
+        "west": 1
+      },
+      "scenario": "east_surge",
+      "survey": "SURVEY-APR15"
+    },
+    "vendor_profiles": [
+      {
+        "from": "2027-01-01",
+        "profile": "SP-STANDBY",
+        "until": "2027-12-31",
+        "vendor": "ORG-STANDBY"
+      },
+      {
+        "from": "2027-01-01",
+        "profile": "SP-INSPECTION",
+        "until": "2027-12-31",
+        "vendor": "ORG-INSPECTION"
+      },
+      {
+        "from": "2027-01-01",
+        "profile": "SP-RETIRED",
+        "until": "2027-12-31",
+        "vendor": "ORG-RETIRED"
+      },
+      {
+        "from": "2027-01-01",
+        "profile": "SP-EAST",
+        "until": "2027-12-31",
+        "vendor": "ORG-EAST"
+      },
+      {
+        "from": "2027-01-01",
+        "profile": "SP-WEST",
+        "until": "2027-12-31",
+        "vendor": "ORG-WEST"
+      }
+    ]
+  },
+  "capacity_contract": "pooled",
+  "deferrals": [
+    {
+      "inspection": "IN-0019",
+      "instrument": "INS-WEST",
+      "reason": "capacity_remainder",
+      "receipt": "DF-0020",
+      "request": "RQ-WEST",
+      "residual_minor": 101500
+    },
+    {
+      "inspection": "IN-0021",
+      "instrument": "INS-EAST",
+      "reason": "capacity_remainder",
+      "receipt": "DF-0022",
+      "request": "RQ-EAST",
+      "residual_minor": 42000
+    },
+    {
+      "inspection": "IN-0023",
+      "instrument": "WD-RETIRED",
+      "reason": "authority_withdrawn",
+      "receipt": "DF-0024",
+      "request": "RQ-RETIRED",
+      "residual_minor": 5100
+    },
+    {
+      "inspection": "IN-0025",
+      "instrument": "INS-STANDBY",
+      "reason": "capacity_remainder",
+      "receipt": "DF-0026",
+      "request": "RQ-STANDBY",
+      "residual_minor": 10000
+    }
+  ],
+  "inspections": {
+    "IN-0001": {
+      "filings": [
+        "INS-WEST"
+      ],
+      "request": "RQ-WEST",
+      "window": "planning"
+    },
+    "IN-0002": {
+      "filings": [
+        "INS-EAST"
+      ],
+      "request": "RQ-EAST",
+      "window": "planning"
+    },
+    "IN-0003": {
+      "filings": [
+        "INS-RETIRED"
+      ],
+      "request": "RQ-RETIRED",
+      "window": "planning"
+    },
+    "IN-0004": {
+      "filings": [
+        "INS-INSPECTION"
+      ],
+      "request": "RQ-INSPECTION",
+      "window": "planning"
+    },
+    "IN-0005": {
+      "filings": [
+        "INS-STANDBY"
+      ],
+      "request": "RQ-STANDBY",
+      "window": "planning"
+    },
+    "IN-0006": {
+      "filings": [
+        "INS-WEST"
+      ],
+      "request": "RQ-WEST",
+      "window": "dispatch"
+    },
+    "IN-0007": {
+      "filings": [
+        "INS-EAST"
+      ],
+      "request": "RQ-EAST",
+      "window": "dispatch"
+    },
+    "IN-0008": {
+      "filings": [
+        "INS-RETIRED",
+        "WD-RETIRED"
+      ],
+      "request": "RQ-RETIRED",
+      "window": "dispatch"
+    },
+    "IN-0009": {
+      "filings": [
+        "INS-INSPECTION"
+      ],
+      "request": "RQ-INSPECTION",
+      "window": "dispatch"
+    },
+    "IN-0010": {
+      "filings": [
+        "INS-STANDBY"
+      ],
+      "request": "RQ-STANDBY",
+      "window": "dispatch"
+    },
+    "IN-0011": {
+      "filings": [
+        "INS-STANDBY"
+      ],
+      "request": "RQ-STANDBY",
+      "window": "dispatch"
+    },
+    "IN-0013": {
+      "filings": [
+        "INS-WEST"
+      ],
+      "request": "RQ-WEST",
+      "window": "dispatch"
+    },
+    "IN-0015": {
+      "filings": [
+        "INS-EAST"
+      ],
+      "request": "RQ-EAST",
+      "window": "dispatch"
+    },
+    "IN-0017": {
+      "filings": [
+        "INS-INSPECTION"
+      ],
+      "request": "RQ-INSPECTION",
+      "window": "dispatch"
+    },
+    "IN-0019": {
+      "filings": [
+        "INS-WEST"
+      ],
+      "request": "RQ-WEST",
+      "window": "dispatch"
+    },
+    "IN-0021": {
+      "filings": [
+        "INS-EAST"
+      ],
+      "request": "RQ-EAST",
+      "window": "dispatch"
+    },
+    "IN-0023": {
+      "filings": [
+        "INS-RETIRED",
+        "WD-RETIRED"
+      ],
+      "request": "RQ-RETIRED",
+      "window": "dispatch"
+    },
+    "IN-0025": {
+      "filings": [
+        "INS-STANDBY"
+      ],
+      "request": "RQ-STANDBY",
+      "window": "dispatch"
+    }
+  },
+  "journal": [
+    {
+      "amounts": {
+        "LN-OPTION-POOLED": 5500
+      },
+      "inspection": "IN-0011",
+      "instrument": "INS-STANDBY",
+      "receipt": "TX-0012",
+      "request": "RQ-STANDBY",
+      "supplier": "SP-STANDBY",
+      "window": "reservation"
+    },
+    {
+      "amounts": {
+        "LN-WEST-RESERVED": 6000
+      },
+      "inspection": "IN-0013",
+      "instrument": "INS-WEST",
+      "receipt": "TX-0014",
+      "request": "RQ-WEST",
+      "supplier": "SP-WEST",
+      "window": "survey"
+    },
+    {
+      "amounts": {
+        "LN-EAST-RESERVED": 12000,
+        "LN-EAST-SPOT": 36000
+      },
+      "inspection": "IN-0015",
+      "instrument": "INS-EAST",
+      "receipt": "TX-0016",
+      "request": "RQ-EAST",
+      "supplier": "SP-EAST",
+      "window": "survey"
+    },
+    {
+      "amounts": {
+        "LN-INSPECTION": 3700
+      },
+      "inspection": "IN-0017",
+      "instrument": "INS-INSPECTION",
+      "receipt": "TX-0018",
+      "request": "RQ-INSPECTION",
+      "supplier": "SP-INSPECTION",
+      "window": "survey"
+    }
+  ],
+  "maintenance": [],
+  "serial": 26,
+  "survey": {
+    "needed_shifts": {
+      "east": 5,
+      "west": 1
+    },
+    "scenario": "east_surge",
+    "survey": "SURVEY-APR15"
+  },
+  "used": [
+    "IN-0011",
+    "IN-0013",
+    "IN-0015",
+    "IN-0017",
+    "IN-0019",
+    "IN-0021",
+    "IN-0023",
+    "IN-0025"
+  ],
+  "window": "dispatch"
+}

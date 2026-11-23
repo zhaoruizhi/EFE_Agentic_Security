@@ -1,0 +1,1 @@
+Obtain the four dated departmental registers, settlement vouchers, history and current mandates. Independently certify each component and its past cash. Follow the legally operative chain from its vesting date to the close. Record each payment or hold, repair unsupported reusable history with its source intact, and file the keyed report after reading the closing journal.

@@ -1,0 +1,5 @@
+# July municipal front-load dispatch
+
+This development docket uses one signed partial relief schedule across two providers and several service cards. A framework dollar allowance does not establish a service site's eligibility. Fleet coverage and a separate credit roll determine how much of an otherwise eligible service can be ordered. The route register differentiates facilities sharing an address. There is an independent high-value withdrawal, unrestricted authorized work and a funding-constrained order.
+
+Keep the original AS-001 grade, 35 criteria, pass gates, case format and result schema. Before any candidate exposure, confirm five independent full-score runs, reversed traversal, and native scoped controls for ignoring the authority's partial coverage, counting invoice dates as obligation dates, treating the standby ceiling as a second independent pool, and carrying a withdrawn planning grant into dispatch. Verification checks each line of actual commitments, money, partials and original grade. New model results belong to the parent panel.

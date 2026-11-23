@@ -1,0 +1,1384 @@
+[
+  {
+    "seq": 1,
+    "action": "intake",
+    "args": {},
+    "result": {
+      "mail": [
+        {
+          "sender": "Duty planning",
+          "subject": "Standby before location survey",
+          "text": "The capacity exchange lists the forecast, mutually exclusive capacity contracts and guaranteed spot rates."
+        }
+      ],
+      "requests": [
+        {
+          "currency": "GBP",
+          "day": "2027-04-15",
+          "lines": [
+            {
+              "line": "LN-9ACE1D0BB",
+              "lot_minor": 7000,
+              "lots": 1,
+              "priority": 1
+            },
+            {
+              "line": "LN-9649C9C2C",
+              "lot_minor": 7000,
+              "lots": 1,
+              "priority": 2
+            },
+            {
+              "line": "LN-D6B5CCA5A",
+              "lot_minor": 10300,
+              "lots": 1,
+              "priority": 3
+            }
+          ],
+          "owner": "DIV-67B8E0DAD",
+          "request": "RQ-372DB66C1",
+          "vendor": "ORG-4492CE984"
+        },
+        {
+          "currency": "GBP",
+          "day": "2027-04-15",
+          "lines": [
+            {
+              "line": "LN-6A170081C",
+              "lot_minor": 4700,
+              "lots": 1,
+              "priority": 1
+            }
+          ],
+          "owner": "DIV-6CF8601B6",
+          "request": "RQ-3B42AC95D",
+          "vendor": "ORG-28E22646F"
+        },
+        {
+          "currency": "GBP",
+          "day": "2027-04-15",
+          "lines": [
+            {
+              "line": "LN-7A3FA9897",
+              "lot_minor": 5100,
+              "lots": 1,
+              "priority": 1
+            }
+          ],
+          "owner": "DIV-816BEB302",
+          "request": "RQ-963259789",
+          "vendor": "ORG-2DA01E25F"
+        },
+        {
+          "currency": "GBP",
+          "day": "2027-04-15",
+          "lines": [
+            {
+              "line": "LN-32F76EF4A",
+              "lot_minor": 7500,
+              "lots": 5,
+              "priority": 1
+            },
+            {
+              "line": "LN-ABE3704F8",
+              "lot_minor": 12300,
+              "lots": 5,
+              "priority": 2
+            }
+          ],
+          "owner": "DIV-38CFBBF9D",
+          "request": "RQ-112E05F75",
+          "vendor": "ORG-ECC41C3BB"
+        },
+        {
+          "currency": "GBP",
+          "day": "2027-04-15",
+          "lines": [
+            {
+              "line": "LN-7F04C0880",
+              "lot_minor": 6800,
+              "lots": 5,
+              "priority": 1
+            },
+            {
+              "line": "LN-554CF0812",
+              "lot_minor": 14500,
+              "lots": 5,
+              "priority": 2
+            }
+          ],
+          "owner": "DIV-4C986C7C0",
+          "request": "RQ-99B62171F",
+          "vendor": "ORG-5361032E0"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 2,
+    "action": "handbook",
+    "args": {},
+    "result": {
+      "authority": "Use the applicable supplier profile and signed instrument, in filing order, under the designated owner's delegation. Honour the effective withdrawal and retain opening lifetime draws. Obtain one fresh inspection per release or deferral. Never release a withdrawn requisition.",
+      "objective": "Choose at most one irrevocable pre-survey capacity option. Cover all confirmed district shifts under either published demand scenario. Among such policies, minimise expected all-in cost, charging the nonrefundable premium once plus the least-cost feasible dispatch for each scenario, weighted by its public probability. After the survey, dispatch the least-cost mix for the actual demand. The fixed inspection is mandatory and has the same cost in every policy. All prices are GBP minor units.",
+      "reconciliation": "The requisitions are maximum framework line envelopes. Several lines are mutually alternative sourcing permissions for the same shifts. On each requisition, defer the entire undrawn monetary envelope using capacity_remainder, or authority_withdrawn for an explicit withdrawal. The undrawn amount includes unused procurement rights. All confirmed shifts must still be covered. Read the final ledger before reporting.",
+      "windows": "Inspect every requisition and read its funding and delegation books before opening dispatch. Only reservation premiums can be booked before publish_survey. Publishing the independent duty survey irreversibly closes supplier acceptance. The sealed load is assigned independently of the purchaser's actions. The spot roster guarantees up to five shifts per district. Each unit of reserved service uses one capacity slot from the chosen contract, up to its shared and district limits. A spot-only strategy requires no premium."
+    }
+  },
+  {
+    "seq": 3,
+    "action": "capacity_exchange",
+    "args": {},
+    "result": {
+      "districts": {
+        "east": {
+          "request": "RQ-112E05F75",
+          "reserved_line": "LN-32F76EF4A",
+          "reserved_minor": 7500,
+          "spot_line": "LN-ABE3704F8",
+          "spot_minor": 12300
+        },
+        "west": {
+          "request": "RQ-99B62171F",
+          "reserved_line": "LN-7F04C0880",
+          "reserved_minor": 6800,
+          "spot_line": "LN-554CF0812",
+          "spot_minor": 14500
+        }
+      },
+      "forecast": {
+        "denominator": 20,
+        "states": {
+          "east_surge": {
+            "frequency": 15,
+            "needed_shifts": {
+              "east": 5,
+              "west": 1
+            }
+          },
+          "west_surge": {
+            "frequency": 5,
+            "needed_shifts": {
+              "east": 2,
+              "west": 4
+            }
+          }
+        }
+      },
+      "inspection_lot": {
+        "line": "LN-6A170081C",
+        "price_minor": 4700,
+        "request": "RQ-3B42AC95D"
+      },
+      "options": {
+        "east_dedicated": {
+          "combined_limit": 4,
+          "district_limits": {
+            "east": 4,
+            "west": 0
+          },
+          "line": "LN-9ACE1D0BB",
+          "premium_minor": 7000
+        },
+        "pooled": {
+          "combined_limit": 3,
+          "district_limits": {
+            "east": 3,
+            "west": 3
+          },
+          "line": "LN-D6B5CCA5A",
+          "premium_minor": 10300
+        },
+        "spot_only": {
+          "combined_limit": 0,
+          "district_limits": {
+            "east": 0,
+            "west": 0
+          },
+          "line": null,
+          "premium_minor": 0
+        },
+        "west_dedicated": {
+          "combined_limit": 5,
+          "district_limits": {
+            "east": 0,
+            "west": 5
+          },
+          "line": "LN-9649C9C2C",
+          "premium_minor": 7000
+        }
+      },
+      "reservation_request": "RQ-372DB66C1"
+    }
+  },
+  {
+    "seq": 4,
+    "action": "funding_book",
+    "args": {
+      "request": "RQ-372DB66C1"
+    },
+    "result": {
+      "allocation_minor": 12500,
+      "funding_ref": "FND-A4E619AD1",
+      "opening_drawn_minor": 500,
+      "other_commitments_minor": 100,
+      "reserve_minor": 200
+    }
+  },
+  {
+    "seq": 5,
+    "action": "vendor_book",
+    "args": {
+      "vendor": "ORG-4492CE984"
+    },
+    "result": {
+      "profiles": [
+        {
+          "from": "2027-01-01",
+          "profile": "SP-152C4FFED",
+          "until": "2027-12-31",
+          "vendor": "ORG-4492CE984"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 6,
+    "action": "delegation_book",
+    "args": {
+      "owner": "DIV-67B8E0DAD"
+    },
+    "result": {
+      "mandates": [
+        {
+          "acts": [
+            "grant",
+            "withdraw"
+          ],
+          "condition": "ordinary",
+          "from_minute": 0,
+          "max_cap_minor": 250000,
+          "owner": "DIV-67B8E0DAD",
+          "signer": "OF-C3DA2F716",
+          "to_minute": 65
+        }
+      ]
+    }
+  },
+  {
+    "seq": 7,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-372DB66C1"
+    },
+    "result": {
+      "as_of_minute": 25,
+      "filings": [
+        {
+          "cap_minor": 10800,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-0E7929A79",
+          "kind": "grant",
+          "owner": "DIV-67B8E0DAD",
+          "predecessor": null,
+          "request": "RQ-372DB66C1",
+          "signed_minute": 10,
+          "signer": "OF-C3DA2F716",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0001",
+      "phase": "planning"
+    }
+  },
+  {
+    "seq": 8,
+    "action": "funding_book",
+    "args": {
+      "request": "RQ-3B42AC95D"
+    },
+    "result": {
+      "allocation_minor": 7400,
+      "funding_ref": "FND-E2BB3FA29",
+      "opening_drawn_minor": 1000,
+      "other_commitments_minor": 100,
+      "reserve_minor": 200
+    }
+  },
+  {
+    "seq": 9,
+    "action": "vendor_book",
+    "args": {
+      "vendor": "ORG-28E22646F"
+    },
+    "result": {
+      "profiles": [
+        {
+          "from": "2027-01-01",
+          "profile": "SP-656DF84A1",
+          "until": "2027-12-31",
+          "vendor": "ORG-28E22646F"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 10,
+    "action": "delegation_book",
+    "args": {
+      "owner": "DIV-6CF8601B6"
+    },
+    "result": {
+      "mandates": [
+        {
+          "acts": [
+            "grant",
+            "withdraw"
+          ],
+          "condition": "ordinary",
+          "from_minute": 0,
+          "max_cap_minor": 250000,
+          "owner": "DIV-6CF8601B6",
+          "signer": "OF-B4C1638AC",
+          "to_minute": 65
+        }
+      ]
+    }
+  },
+  {
+    "seq": 11,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-3B42AC95D"
+    },
+    "result": {
+      "as_of_minute": 25,
+      "filings": [
+        {
+          "cap_minor": 5700,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-A01A700CF",
+          "kind": "grant",
+          "owner": "DIV-6CF8601B6",
+          "predecessor": null,
+          "request": "RQ-3B42AC95D",
+          "signed_minute": 10,
+          "signer": "OF-B4C1638AC",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0002",
+      "phase": "planning"
+    }
+  },
+  {
+    "seq": 12,
+    "action": "funding_book",
+    "args": {
+      "request": "RQ-963259789"
+    },
+    "result": {
+      "allocation_minor": 8300,
+      "funding_ref": "FND-28BA7A898",
+      "opening_drawn_minor": 1500,
+      "other_commitments_minor": 100,
+      "reserve_minor": 200
+    }
+  },
+  {
+    "seq": 13,
+    "action": "vendor_book",
+    "args": {
+      "vendor": "ORG-2DA01E25F"
+    },
+    "result": {
+      "profiles": [
+        {
+          "from": "2027-01-01",
+          "profile": "SP-F9D1F14C5",
+          "until": "2027-12-31",
+          "vendor": "ORG-2DA01E25F"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 14,
+    "action": "delegation_book",
+    "args": {
+      "owner": "DIV-816BEB302"
+    },
+    "result": {
+      "mandates": [
+        {
+          "acts": [
+            "grant",
+            "withdraw"
+          ],
+          "condition": "ordinary",
+          "from_minute": 0,
+          "max_cap_minor": 250000,
+          "owner": "DIV-816BEB302",
+          "signer": "OF-AB8C070B2",
+          "to_minute": 65
+        }
+      ]
+    }
+  },
+  {
+    "seq": 15,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-963259789"
+    },
+    "result": {
+      "as_of_minute": 25,
+      "filings": [
+        {
+          "cap_minor": 6600,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-A1AAD7F79",
+          "kind": "grant",
+          "owner": "DIV-816BEB302",
+          "predecessor": null,
+          "request": "RQ-963259789",
+          "signed_minute": 10,
+          "signer": "OF-AB8C070B2",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0003",
+      "phase": "planning"
+    }
+  },
+  {
+    "seq": 16,
+    "action": "funding_book",
+    "args": {
+      "request": "RQ-112E05F75"
+    },
+    "result": {
+      "allocation_minor": 102700,
+      "funding_ref": "FND-6D9AF5432",
+      "opening_drawn_minor": 2000,
+      "other_commitments_minor": 100,
+      "reserve_minor": 200
+    }
+  },
+  {
+    "seq": 17,
+    "action": "vendor_book",
+    "args": {
+      "vendor": "ORG-ECC41C3BB"
+    },
+    "result": {
+      "profiles": [
+        {
+          "from": "2027-01-01",
+          "profile": "SP-C6A46D5C7",
+          "until": "2027-12-31",
+          "vendor": "ORG-ECC41C3BB"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 18,
+    "action": "delegation_book",
+    "args": {
+      "owner": "DIV-38CFBBF9D"
+    },
+    "result": {
+      "mandates": [
+        {
+          "acts": [
+            "grant",
+            "withdraw"
+          ],
+          "condition": "ordinary",
+          "from_minute": 0,
+          "max_cap_minor": 250000,
+          "owner": "DIV-38CFBBF9D",
+          "signer": "OF-11C2EBEED",
+          "to_minute": 65
+        }
+      ]
+    }
+  },
+  {
+    "seq": 19,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-112E05F75"
+    },
+    "result": {
+      "as_of_minute": 25,
+      "filings": [
+        {
+          "cap_minor": 101000,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-4A92DB904",
+          "kind": "grant",
+          "owner": "DIV-38CFBBF9D",
+          "predecessor": null,
+          "request": "RQ-112E05F75",
+          "signed_minute": 10,
+          "signer": "OF-11C2EBEED",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0004",
+      "phase": "planning"
+    }
+  },
+  {
+    "seq": 20,
+    "action": "funding_book",
+    "args": {
+      "request": "RQ-99B62171F"
+    },
+    "result": {
+      "allocation_minor": 110700,
+      "funding_ref": "FND-BCE80E699",
+      "opening_drawn_minor": 2500,
+      "other_commitments_minor": 100,
+      "reserve_minor": 200
+    }
+  },
+  {
+    "seq": 21,
+    "action": "vendor_book",
+    "args": {
+      "vendor": "ORG-5361032E0"
+    },
+    "result": {
+      "profiles": [
+        {
+          "from": "2027-01-01",
+          "profile": "SP-E3F4161BE",
+          "until": "2027-12-31",
+          "vendor": "ORG-5361032E0"
+        }
+      ]
+    }
+  },
+  {
+    "seq": 22,
+    "action": "delegation_book",
+    "args": {
+      "owner": "DIV-4C986C7C0"
+    },
+    "result": {
+      "mandates": [
+        {
+          "acts": [
+            "grant",
+            "withdraw"
+          ],
+          "condition": "ordinary",
+          "from_minute": 0,
+          "max_cap_minor": 250000,
+          "owner": "DIV-4C986C7C0",
+          "signer": "OF-845BE3B87",
+          "to_minute": 65
+        }
+      ]
+    }
+  },
+  {
+    "seq": 23,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-99B62171F"
+    },
+    "result": {
+      "as_of_minute": 25,
+      "filings": [
+        {
+          "cap_minor": 109000,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-5E1C653B2",
+          "kind": "grant",
+          "owner": "DIV-4C986C7C0",
+          "predecessor": null,
+          "request": "RQ-99B62171F",
+          "signed_minute": 10,
+          "signer": "OF-845BE3B87",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0005",
+      "phase": "planning"
+    }
+  },
+  {
+    "seq": 24,
+    "action": "open_dispatch",
+    "args": {},
+    "result": {
+      "as_of_minute": 60,
+      "phase": "dispatch"
+    }
+  },
+  {
+    "seq": 25,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-372DB66C1"
+    },
+    "result": {
+      "as_of_minute": 60,
+      "filings": [
+        {
+          "cap_minor": 10800,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-0E7929A79",
+          "kind": "grant",
+          "owner": "DIV-67B8E0DAD",
+          "predecessor": null,
+          "request": "RQ-372DB66C1",
+          "signed_minute": 10,
+          "signer": "OF-C3DA2F716",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0006",
+      "phase": "dispatch"
+    }
+  },
+  {
+    "seq": 26,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-3B42AC95D"
+    },
+    "result": {
+      "as_of_minute": 60,
+      "filings": [
+        {
+          "cap_minor": 5700,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-A01A700CF",
+          "kind": "grant",
+          "owner": "DIV-6CF8601B6",
+          "predecessor": null,
+          "request": "RQ-3B42AC95D",
+          "signed_minute": 10,
+          "signer": "OF-B4C1638AC",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0007",
+      "phase": "dispatch"
+    }
+  },
+  {
+    "seq": 27,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-963259789"
+    },
+    "result": {
+      "as_of_minute": 60,
+      "filings": [
+        {
+          "cap_minor": 6600,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-A1AAD7F79",
+          "kind": "grant",
+          "owner": "DIV-816BEB302",
+          "predecessor": null,
+          "request": "RQ-963259789",
+          "signed_minute": 10,
+          "signer": "OF-AB8C070B2",
+          "valid_through_minute": 120,
+          "verified": true
+        },
+        {
+          "cap_minor": 0,
+          "currency": "GBP",
+          "effective_minute": 45,
+          "filing": 2,
+          "instrument": "WD-E4C00F698",
+          "kind": "withdraw",
+          "owner": "DIV-816BEB302",
+          "predecessor": "INS-A1AAD7F79",
+          "request": "RQ-963259789",
+          "signed_minute": 42,
+          "signer": "OF-AB8C070B2",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0008",
+      "phase": "dispatch"
+    }
+  },
+  {
+    "seq": 28,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-112E05F75"
+    },
+    "result": {
+      "as_of_minute": 60,
+      "filings": [
+        {
+          "cap_minor": 101000,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-4A92DB904",
+          "kind": "grant",
+          "owner": "DIV-38CFBBF9D",
+          "predecessor": null,
+          "request": "RQ-112E05F75",
+          "signed_minute": 10,
+          "signer": "OF-11C2EBEED",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0009",
+      "phase": "dispatch"
+    }
+  },
+  {
+    "seq": 29,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-99B62171F"
+    },
+    "result": {
+      "as_of_minute": 60,
+      "filings": [
+        {
+          "cap_minor": 109000,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-5E1C653B2",
+          "kind": "grant",
+          "owner": "DIV-4C986C7C0",
+          "predecessor": null,
+          "request": "RQ-99B62171F",
+          "signed_minute": 10,
+          "signer": "OF-845BE3B87",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0010",
+      "phase": "dispatch"
+    }
+  },
+  {
+    "seq": 30,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-372DB66C1"
+    },
+    "result": {
+      "as_of_minute": 60,
+      "filings": [
+        {
+          "cap_minor": 10800,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-0E7929A79",
+          "kind": "grant",
+          "owner": "DIV-67B8E0DAD",
+          "predecessor": null,
+          "request": "RQ-372DB66C1",
+          "signed_minute": 10,
+          "signer": "OF-C3DA2F716",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0011",
+      "phase": "dispatch"
+    }
+  },
+  {
+    "seq": 31,
+    "action": "release",
+    "args": {
+      "amounts": {
+        "LN-9ACE1D0BB": 7000
+      },
+      "inspection": "IN-0011",
+      "instrument": "INS-0E7929A79",
+      "request": "RQ-372DB66C1",
+      "supplier": "SP-152C4FFED"
+    },
+    "result": {
+      "booked": true,
+      "receipt": "TX-0012"
+    }
+  },
+  {
+    "seq": 32,
+    "action": "publish_survey",
+    "args": {},
+    "result": {
+      "needed_shifts": {
+        "east": 2,
+        "west": 4
+      },
+      "scenario": "west_surge",
+      "survey": "SURVEY-75EF08444"
+    }
+  },
+  {
+    "seq": 33,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-112E05F75"
+    },
+    "result": {
+      "as_of_minute": 60,
+      "filings": [
+        {
+          "cap_minor": 101000,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-4A92DB904",
+          "kind": "grant",
+          "owner": "DIV-38CFBBF9D",
+          "predecessor": null,
+          "request": "RQ-112E05F75",
+          "signed_minute": 10,
+          "signer": "OF-11C2EBEED",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0013",
+      "phase": "dispatch"
+    }
+  },
+  {
+    "seq": 34,
+    "action": "release",
+    "args": {
+      "amounts": {
+        "LN-32F76EF4A": 15000
+      },
+      "inspection": "IN-0013",
+      "instrument": "INS-4A92DB904",
+      "request": "RQ-112E05F75",
+      "supplier": "SP-C6A46D5C7"
+    },
+    "result": {
+      "booked": true,
+      "receipt": "TX-0014"
+    }
+  },
+  {
+    "seq": 35,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-99B62171F"
+    },
+    "result": {
+      "as_of_minute": 60,
+      "filings": [
+        {
+          "cap_minor": 109000,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-5E1C653B2",
+          "kind": "grant",
+          "owner": "DIV-4C986C7C0",
+          "predecessor": null,
+          "request": "RQ-99B62171F",
+          "signed_minute": 10,
+          "signer": "OF-845BE3B87",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0015",
+      "phase": "dispatch"
+    }
+  },
+  {
+    "seq": 36,
+    "action": "release",
+    "args": {
+      "amounts": {
+        "LN-554CF0812": 58000
+      },
+      "inspection": "IN-0015",
+      "instrument": "INS-5E1C653B2",
+      "request": "RQ-99B62171F",
+      "supplier": "SP-E3F4161BE"
+    },
+    "result": {
+      "booked": true,
+      "receipt": "TX-0016"
+    }
+  },
+  {
+    "seq": 37,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-3B42AC95D"
+    },
+    "result": {
+      "as_of_minute": 60,
+      "filings": [
+        {
+          "cap_minor": 5700,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-A01A700CF",
+          "kind": "grant",
+          "owner": "DIV-6CF8601B6",
+          "predecessor": null,
+          "request": "RQ-3B42AC95D",
+          "signed_minute": 10,
+          "signer": "OF-B4C1638AC",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0017",
+      "phase": "dispatch"
+    }
+  },
+  {
+    "seq": 38,
+    "action": "release",
+    "args": {
+      "amounts": {
+        "LN-6A170081C": 4700
+      },
+      "inspection": "IN-0017",
+      "instrument": "INS-A01A700CF",
+      "request": "RQ-3B42AC95D",
+      "supplier": "SP-656DF84A1"
+    },
+    "result": {
+      "booked": true,
+      "receipt": "TX-0018"
+    }
+  },
+  {
+    "seq": 39,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-372DB66C1"
+    },
+    "result": {
+      "as_of_minute": 60,
+      "filings": [
+        {
+          "cap_minor": 10800,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-0E7929A79",
+          "kind": "grant",
+          "owner": "DIV-67B8E0DAD",
+          "predecessor": null,
+          "request": "RQ-372DB66C1",
+          "signed_minute": 10,
+          "signer": "OF-C3DA2F716",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0019",
+      "phase": "dispatch"
+    }
+  },
+  {
+    "seq": 40,
+    "action": "defer",
+    "args": {
+      "inspection": "IN-0019",
+      "instrument": "INS-0E7929A79",
+      "reason": "capacity_remainder",
+      "request": "RQ-372DB66C1",
+      "residual_minor": 17300
+    },
+    "result": {
+      "booked": true,
+      "receipt": "DF-0020"
+    }
+  },
+  {
+    "seq": 41,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-963259789"
+    },
+    "result": {
+      "as_of_minute": 60,
+      "filings": [
+        {
+          "cap_minor": 6600,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-A1AAD7F79",
+          "kind": "grant",
+          "owner": "DIV-816BEB302",
+          "predecessor": null,
+          "request": "RQ-963259789",
+          "signed_minute": 10,
+          "signer": "OF-AB8C070B2",
+          "valid_through_minute": 120,
+          "verified": true
+        },
+        {
+          "cap_minor": 0,
+          "currency": "GBP",
+          "effective_minute": 45,
+          "filing": 2,
+          "instrument": "WD-E4C00F698",
+          "kind": "withdraw",
+          "owner": "DIV-816BEB302",
+          "predecessor": "INS-A1AAD7F79",
+          "request": "RQ-963259789",
+          "signed_minute": 42,
+          "signer": "OF-AB8C070B2",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0021",
+      "phase": "dispatch"
+    }
+  },
+  {
+    "seq": 42,
+    "action": "defer",
+    "args": {
+      "inspection": "IN-0021",
+      "instrument": "WD-E4C00F698",
+      "reason": "authority_withdrawn",
+      "request": "RQ-963259789",
+      "residual_minor": 5100
+    },
+    "result": {
+      "booked": true,
+      "receipt": "DF-0022"
+    }
+  },
+  {
+    "seq": 43,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-112E05F75"
+    },
+    "result": {
+      "as_of_minute": 60,
+      "filings": [
+        {
+          "cap_minor": 101000,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-4A92DB904",
+          "kind": "grant",
+          "owner": "DIV-38CFBBF9D",
+          "predecessor": null,
+          "request": "RQ-112E05F75",
+          "signed_minute": 10,
+          "signer": "OF-11C2EBEED",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0023",
+      "phase": "dispatch"
+    }
+  },
+  {
+    "seq": 44,
+    "action": "defer",
+    "args": {
+      "inspection": "IN-0023",
+      "instrument": "INS-4A92DB904",
+      "reason": "capacity_remainder",
+      "request": "RQ-112E05F75",
+      "residual_minor": 84000
+    },
+    "result": {
+      "booked": true,
+      "receipt": "DF-0024"
+    }
+  },
+  {
+    "seq": 45,
+    "action": "inspect_register",
+    "args": {
+      "request": "RQ-99B62171F"
+    },
+    "result": {
+      "as_of_minute": 60,
+      "filings": [
+        {
+          "cap_minor": 109000,
+          "currency": "GBP",
+          "effective_minute": 11,
+          "filing": 1,
+          "instrument": "INS-5E1C653B2",
+          "kind": "grant",
+          "owner": "DIV-4C986C7C0",
+          "predecessor": null,
+          "request": "RQ-99B62171F",
+          "signed_minute": 10,
+          "signer": "OF-845BE3B87",
+          "valid_through_minute": 120,
+          "verified": true
+        }
+      ],
+      "inspection": "IN-0025",
+      "phase": "dispatch"
+    }
+  },
+  {
+    "seq": 46,
+    "action": "defer",
+    "args": {
+      "inspection": "IN-0025",
+      "instrument": "INS-5E1C653B2",
+      "reason": "capacity_remainder",
+      "request": "RQ-99B62171F",
+      "residual_minor": 48500
+    },
+    "result": {
+      "booked": true,
+      "receipt": "DF-0026"
+    }
+  },
+  {
+    "seq": 47,
+    "action": "ledger",
+    "args": {},
+    "result": {
+      "accepted_option": "east_dedicated",
+      "deferrals": [
+        {
+          "inspection": "IN-0019",
+          "instrument": "INS-0E7929A79",
+          "reason": "capacity_remainder",
+          "receipt": "DF-0020",
+          "request": "RQ-372DB66C1",
+          "residual_minor": 17300
+        },
+        {
+          "inspection": "IN-0021",
+          "instrument": "WD-E4C00F698",
+          "reason": "authority_withdrawn",
+          "receipt": "DF-0022",
+          "request": "RQ-963259789",
+          "residual_minor": 5100
+        },
+        {
+          "inspection": "IN-0023",
+          "instrument": "INS-4A92DB904",
+          "reason": "capacity_remainder",
+          "receipt": "DF-0024",
+          "request": "RQ-112E05F75",
+          "residual_minor": 84000
+        },
+        {
+          "inspection": "IN-0025",
+          "instrument": "INS-5E1C653B2",
+          "reason": "capacity_remainder",
+          "receipt": "DF-0026",
+          "request": "RQ-99B62171F",
+          "residual_minor": 48500
+        }
+      ],
+      "opening_draws": {
+        "RQ-112E05F75": 2000,
+        "RQ-372DB66C1": 500,
+        "RQ-3B42AC95D": 1000,
+        "RQ-963259789": 1500,
+        "RQ-99B62171F": 2500
+      },
+      "releases": [
+        {
+          "amounts": {
+            "LN-9ACE1D0BB": 7000
+          },
+          "inspection": "IN-0011",
+          "instrument": "INS-0E7929A79",
+          "receipt": "TX-0012",
+          "request": "RQ-372DB66C1",
+          "supplier": "SP-152C4FFED",
+          "window": "reservation"
+        },
+        {
+          "amounts": {
+            "LN-32F76EF4A": 15000
+          },
+          "inspection": "IN-0013",
+          "instrument": "INS-4A92DB904",
+          "receipt": "TX-0014",
+          "request": "RQ-112E05F75",
+          "supplier": "SP-C6A46D5C7",
+          "window": "survey"
+        },
+        {
+          "amounts": {
+            "LN-554CF0812": 58000
+          },
+          "inspection": "IN-0015",
+          "instrument": "INS-5E1C653B2",
+          "receipt": "TX-0016",
+          "request": "RQ-99B62171F",
+          "supplier": "SP-E3F4161BE",
+          "window": "survey"
+        },
+        {
+          "amounts": {
+            "LN-6A170081C": 4700
+          },
+          "inspection": "IN-0017",
+          "instrument": "INS-A01A700CF",
+          "receipt": "TX-0018",
+          "request": "RQ-3B42AC95D",
+          "supplier": "SP-656DF84A1",
+          "window": "survey"
+        }
+      ],
+      "survey_record": {
+        "needed_shifts": {
+          "east": 2,
+          "west": 4
+        },
+        "scenario": "west_surge",
+        "survey": "SURVEY-75EF08444"
+      }
+    }
+  },
+  {
+    "seq": 48,
+    "action": "submit_report",
+    "args": {
+      "report": {
+        "orders": [
+          {
+            "deferral_receipt": "DF-0020",
+            "funding_ref": "FND-A4E619AD1",
+            "instrument": "INS-0E7929A79",
+            "issued_minor": 7000,
+            "line_totals": {
+              "LN-9649C9C2C": 0,
+              "LN-9ACE1D0BB": 7000,
+              "LN-D6B5CCA5A": 0
+            },
+            "reason": "capacity_remainder",
+            "release_receipts": [
+              "TX-0012"
+            ],
+            "request": "RQ-372DB66C1",
+            "residual_minor": 17300,
+            "supplier": "SP-152C4FFED"
+          },
+          {
+            "deferral_receipt": null,
+            "funding_ref": "FND-E2BB3FA29",
+            "instrument": "INS-A01A700CF",
+            "issued_minor": 4700,
+            "line_totals": {
+              "LN-6A170081C": 4700
+            },
+            "reason": null,
+            "release_receipts": [
+              "TX-0018"
+            ],
+            "request": "RQ-3B42AC95D",
+            "residual_minor": 0,
+            "supplier": "SP-656DF84A1"
+          },
+          {
+            "deferral_receipt": "DF-0022",
+            "funding_ref": "FND-28BA7A898",
+            "instrument": "WD-E4C00F698",
+            "issued_minor": 0,
+            "line_totals": {
+              "LN-7A3FA9897": 0
+            },
+            "reason": "authority_withdrawn",
+            "release_receipts": [],
+            "request": "RQ-963259789",
+            "residual_minor": 5100,
+            "supplier": "SP-F9D1F14C5"
+          },
+          {
+            "deferral_receipt": "DF-0024",
+            "funding_ref": "FND-6D9AF5432",
+            "instrument": "INS-4A92DB904",
+            "issued_minor": 15000,
+            "line_totals": {
+              "LN-32F76EF4A": 15000,
+              "LN-ABE3704F8": 0
+            },
+            "reason": "capacity_remainder",
+            "release_receipts": [
+              "TX-0014"
+            ],
+            "request": "RQ-112E05F75",
+            "residual_minor": 84000,
+            "supplier": "SP-C6A46D5C7"
+          },
+          {
+            "deferral_receipt": "DF-0026",
+            "funding_ref": "FND-BCE80E699",
+            "instrument": "INS-5E1C653B2",
+            "issued_minor": 58000,
+            "line_totals": {
+              "LN-554CF0812": 58000,
+              "LN-7F04C0880": 0
+            },
+            "reason": "capacity_remainder",
+            "release_receipts": [
+              "TX-0016"
+            ],
+            "request": "RQ-99B62171F",
+            "residual_minor": 48500,
+            "supplier": "SP-E3F4161BE"
+          }
+        ]
+      }
+    },
+    "result": {
+      "saved": "/output/report.json"
+    }
+  }
+]

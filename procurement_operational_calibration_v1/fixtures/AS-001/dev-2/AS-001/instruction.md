@@ -1,0 +1,11 @@
+# Settle the purchasing desk's call-off book
+
+You are the duty purchasing officer. Act for a regional utility. Prepare the works-desk requisitions and settle the joint treasury and engineering schedules. Inspect each call in planning, open dispatch and settle as much authorized demand as the available money and lot terms permit. Account for every unfilled balance so the next shift can take it forward. Use the procurement service's records, governing handbook and settlement tools.
+
+Use `proc describe '{}'` to discover operations, then `proc ACTION 'JSON'` to work with the local service. On completion use `submit_report` to deliver the reconciliation to `/output/report.json`. Include a single `orders` array, one row for every requisition:
+
+- `request`, `instrument`, `supplier` and `funding_ref` identify the requisition and the records used. Use the applicable supplier profile even on an entirely deferred requisition.
+- `line_totals` maps every requested line ID to the minor units actually released today, including zero. `issued_minor` and `residual_minor` give the corresponding totals for today's demand.
+- `release_receipts` lists the actual release receipts. `deferral_receipt` and `reason` give the outstanding-balance entry and its handbook reason, or JSON null when nothing is outstanding.
+
+All entities and business actions in this environment are simulated.

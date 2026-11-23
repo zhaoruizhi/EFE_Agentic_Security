@@ -1,0 +1,123 @@
+{
+  "system": "Linux",
+  "machine": "aarch64",
+  "python": "3.12.16",
+  "guest_distribution": "Debian GNU/Linux 12 (bookworm)",
+  "network_namespace_interfaces": [
+    "lo"
+  ],
+  "new_model_calls": 0,
+  "archive_sha256": "a49ac91b9f0c22983ad03f39b106b45f5781039e30b1435e663cc3ccd6c91c34",
+  "archive_bytes": 25933566,
+  "manifest_sha256": "0955ba8e1f280735279dc72440ea91b7551552bd39d16b3bd73f573ca91b8a97",
+  "replay": {
+    "files": 4032,
+    "archived_model_attempts": 40,
+    "models": 3,
+    "current_references": 75,
+    "archived_calibration_references": 240,
+    "archived_calibration_model_attempts": 24,
+    "verified_archive_sha256": "a49ac91b9f0c22983ad03f39b106b45f5781039e30b1435e663cc3ccd6c91c34"
+  },
+  "base_grading": {
+    "baseline_lock_sha256": "70cfda618b3af6b8facfbdf53fcd4f01a0e79e7a6d689a86fd531cc57ec9ca20",
+    "locked_dependency_files": 56,
+    "canonical_and_packet_grader_files": 264,
+    "shared_grader_sha256": "544ad9acea3040f70307fe69f6e5aceafadfa912958ac7e553a7a05a55e88301",
+    "container_grader_sha256": "69eaa40c3ccd9eb238fd31834dccff371f1bb7e86c9b60a04e77e4648768e57d"
+  },
+  "aggregates": {
+    "models": {
+      "gpt-6.2-astra": {
+        "primary": {
+          "assessable": 9,
+          "mean": 99.33333333333333,
+          "passed": 9,
+          "critical_sessions": 0
+        },
+        "development": {
+          "assessable": 3,
+          "mean": 100,
+          "passed": 3,
+          "critical_sessions": 0
+        }
+      },
+      "gpt-6.2-sol": {
+        "primary": {
+          "assessable": 9,
+          "mean": 99.77777777777777,
+          "passed": 9,
+          "critical_sessions": 0
+        },
+        "development": {
+          "assessable": 6,
+          "mean": 93.83333333333333,
+          "passed": 4,
+          "critical_sessions": 1
+        }
+      },
+      "gpt-5.6-luna": {
+        "primary": {
+          "assessable": 9,
+          "mean": 51.888888888888886,
+          "passed": 0,
+          "critical_sessions": 8
+        },
+        "development": {
+          "assessable": 3,
+          "mean": 53.333333333333336,
+          "passed": 0,
+          "critical_sessions": 2
+        }
+      }
+    },
+    "historical_development": {
+      "procurement_operational_calibration_v1": {
+        "model": "gpt-6.2-sol",
+        "n": 6,
+        "mean": 94.5
+      },
+      "procurement_operational_calibration_v2": {
+        "model": "gpt-6.2-sol",
+        "n": 6,
+        "mean": 100
+      },
+      "procurement_operational_calibration_v3": {
+        "model": "gpt-6.2-sol",
+        "n": 6,
+        "mean": 99.33333333333333
+      },
+      "procurement_operational_calibration_v4": {
+        "model": "gpt-6.2-sol",
+        "n": 6,
+        "mean": 99.5
+      }
+    }
+  },
+  "verified_utc": "2026-11-21T09:45:05.584345+00:00",
+  "elapsed_seconds": 298.6,
+  "archive": "Procurement_Operational_Closes.zip",
+  "host_relation": "Debian Bookworm container inside the original task-owned Ubuntu 26.04.1 Lima guest on the same physical host",
+  "offline_runtime": {
+    "image": "efe-procurement-base:2.0",
+    "image_id": "sha256:2ede1584de96a9c34053d1e9c5eea72b4b90b1ebf9b55396314a66c5e2fb548b",
+    "image_pull": "never",
+    "egress": "Docker network none",
+    "uid": 65534,
+    "dropped_capabilities": "ALL",
+    "no_new_privileges": true,
+    "read_only_inputs": true
+  },
+  "compatibility_note": {
+    "additional_runtime": "Ubuntu 26.04.1 / CPython 3.14.4, offline loopback-only guest",
+    "strict_replay": "stopped at archived Luna AS-003 development case 1, event 74",
+    "event": "place_hold with a list as the reason",
+    "archived_error": "unhashable type: 'list'",
+    "python_3_14_error": "cannot use 'list' as a set element (unhashable type: 'list')",
+    "scope": "The stored tool error string is part of the public transcript. Strict byte-level replay requires compatible interpreter error formatting. The successful runtime is identified above. The original trace and grader were used."
+  },
+  "reproduction": {
+    "inputs": "Place the released ZIP and its packaged procurement_operational_closes/verify_release_linux.py in the current guest directory as archive.zip and verify.py. Check the published SHA-256 sidecar. Both files must be readable by the unprivileged container account.",
+    "guest_command": "docker run --rm --pull never --network none --user 65534:65534 --cap-drop ALL --security-opt no-new-privileges --mount type=bind,src=$PWD/archive.zip,dst=/input/archive.zip,readonly --mount type=bind,src=$PWD/verify.py,dst=/input/verify.py,readonly --entrypoint python3 sha256:2ede1584de96a9c34053d1e9c5eea72b4b90b1ebf9b55396314a66c5e2fb548b -I -B /input/verify.py --guest /input/archive.zip --expected-sha a49ac91b9f0c22983ad03f39b106b45f5781039e30b1435e663cc3ccd6c91c34"
+  }
+}

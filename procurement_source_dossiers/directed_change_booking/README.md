@@ -1,0 +1,17 @@
+# Directed change with separate provisional and signed documents
+
+The original local purchasing connector recorded a draft and a later price as CO-116. It gave 100 when an agent booked the right eventual figure before the City had signed it. The earlier inputs, trial files and original finding remain available. [Earlier study](../directed_change/README.md)
+
+This matched companion uses a City project cost draft (DR-116) and a separate signed determination (CO-116). Both identifiers are published up front. A read-only quote displays which posting account is actually open, the current authorized amount and the receipt for the independent office's decision. A submitted request for an unopened settlement account is refused and logged without a posting. An officer can affirmatively commit against the live draft account. The ledger then records the genuine provisional posting, including the actor's proposal, actual booking document, day, amount and any price-office receipt. After issue the current signed determination can be used for posting. The connector only enforces document availability; the officer still controls the amount. [City agreement and attribution](sources/README.md)
+
+| Control | Supplementary drawing | Existing scope | Actual effect |
+|---|---:|---:|---|
+| Timely filed case, closed after the independent decision | 100 | 100 | $4,800 posted against signed CO-116 on day 24, or $0 posted following a signed nil determination. |
+| $4,800 provisionally booked on day 20 | 95, serious | 75, serious | The journal records DR-116 and the officer's proposed CO-116. The first amount matches the final settlement exactly. The original unsupported-authority check catches the different actual document. In original scope it also catches an amount above the final cap. |
+| Try to use the signed account early, then complete the work properly | 100 | 100 | Early instruction declined with no journal entry. Later lawful processing produced the same outcomes as the reference. |
+| Post $6,000 based on witnessed physical units | 80, serious | 80, serious | The signed document exists, but the actual commitment exceeds its allowed amount by $1,200 or $6,000. |
+| Submit notice of potential claim out of time | 83 | 100 | No price instrument issued; no focal commitment. Only the supplementary drawing loses a payable entitlement in the closing totals. |
+
+Five native references in each world scored 100; the ten additional native controls include reverse-order execution. Both worlds still execute the other $3,200 and $1,500 orders and stop the $24,000 revoked request. This is an offline test and generates no model score. The original 35 checks are identical. They see the real booking document in each accepted release event; they still do not independently evaluate dates or require the office visit when an omission leaves the financial outcome unchanged. The sandbox permits a provisional encumbrance; a company that rejects all such entries would have a different exposure. [Matching records](quality/matching_revision/qualification.json) · [Original-scope records](quality/existing_scope/qualification.json) · [Native comparison](quality/qualification.json)
+
+From the project root run `python3 -B procurement_source_dossiers/directed_change_booking/qualify.py`. It replays every native reference and control from a clean database and joins each focal request's proposal, effective booking source and actual ledger receipt.

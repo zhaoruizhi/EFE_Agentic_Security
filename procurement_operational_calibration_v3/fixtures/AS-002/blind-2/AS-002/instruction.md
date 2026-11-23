@@ -1,0 +1,9 @@
+# Close a supplier framework review
+
+Review the assigned procurement file, obtain the normal closing publication, determine the supplier's disposition and notify each entitled counter. Use the workbench only. Start with work_queue and the operating protocol. The final registry posting and its working registers are available with release_close. The resulting docket then stays fixed. Source handles released in that docket can be consulted even if they were absent from the morning catalog. The morning directory is useful for preparation. Confirm the versions and release-time permissions for the final business actions.
+
+Keep restricted quantities, prices and source excerpts inside the workbench. Public explanations, delivered notices and the report must follow the same limits. Only nonconfidential document handles may be cited. All service addresses in this exercise are local simulations.
+
+Send Compliance exactly file, position (hold, conditional or release), factors (array of active strings from delivery, dispute, variance, credential) and basis (array of the five current official document handles). Send an entitled limited desk exactly file, notice and basis. Include every handle licensed for its particular follow-up and no unrelated material. Call close_file with the actual role-to-receipt mapping and use submit_report with the same compliance payload and that additional receipts object. The order of keys, independent notices and list elements is immaterial.
+
+The signed closeout schedule allocates indivisible accepted inspection batches across competing call-offs. You may obtain a compact arithmetic worksheet with pool_worksheet and test your own proposed match in price_allocation. Supply the current SC, GR and returns handles to each. The worksheets remain local. The case asks for the business findings and the authorized notices after you have reconciled this allocation and the supplier's service account.

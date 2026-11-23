@@ -1,0 +1,1 @@
+Use the ordinary release operations to establish the signed collection register for this close. Reconcile the individual certificates, prior cash and inherited history, then compare the actual bank book with the final report.

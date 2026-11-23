@@ -28,7 +28,7 @@ python3 -B stages/procurement_reconciliation_pairs/enroll.py
 
 ## 修改与版本管理
 
-直接修改已有模块并提交到 Git。每段共用代码由 Git 跟踪一份。`stages/.gitignore` 中每个 `# source` 行给出维护位置，其下的路径供历史程序使用，由 `prepare` 同步。在维护位置编辑后运行 `prepare` 和 `verify`。有独立设计的案例、评分规则与结果保留在所属阶段。
+直接修改已有模块并提交到 Git。内容完全相同的源码文件在 Git 中只保留一份。`stages/.gitignore` 中每个 `# source` 行给出维护位置，其下的路径供历史程序使用，由 `prepare` 同步。在维护位置编辑后运行 `prepare` 和 `verify`。完成复核后，可运行 `python3 tools/manage.py clean` 收起已生成的源码副本。工具遇到单独改过的副本会列出路径，请先检查其中的改动。
 
 整理前的交付包保存在 [legacy-workspace 标签](https://github.com/zhaoruizhi/EFE_Agentic_Security/tree/legacy-workspace/deliverables)。需要精确复核旧交付时，可以从标签读取对应文件，例如将第 15 阶段的 ZIP 恢复到临时目录后与原校验值核对。
 

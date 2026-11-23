@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare or check stage-local source files listed in stages/.gitignore."""
+"""Prepare, verify or clean stage-local source files listed in stages/.gitignore."""
 from __future__ import annotations
 
 import argparse
@@ -148,12 +148,42 @@ def desired_version(record, forced_mode):
     return checksum, forced_mode if forced_mode is not None else int(mode, 8)
 
 
+def clean_files(stages, removals):
+    """Park verified paths until every removal succeeds, then discard the copies."""
+    if not removals:
+        return
+    folder = Path(tempfile.mkdtemp(dir=stages, prefix=".shared-code-clean-"))
+    parked = []
+    try:
+        for path, before in removals:
+            if signature_at(path) != before:
+                raise ValueError(f"File changed during clean: {path}")
+            backup = folder / path.relative_to(stages)
+            backup.parent.mkdir(parents=True, exist_ok=True)
+            path.rename(backup)
+            parked.append((path, backup, before))
+        for path, backup, before in parked:
+            if (signature_at(backup) != before or backup.lstat().st_nlink != 1
+                    or signature_at(path) is not None):
+                raise ValueError(f"File changed during clean: {path}")
+    except BaseException:
+        for path, backup, _ in reversed(parked):
+            # Preserve both versions if a writer recreated a parked path.
+            if signature_at(path) is None:
+                backup.rename(path)
+        if any(backup.exists() or backup.is_symlink() for _, backup, _ in parked):
+            raise ValueError(f"Some paths changed concurrently. Recovery copies retained in {folder}")
+        shutil.rmtree(folder)
+        raise
+    shutil.rmtree(folder)
+
+
 def run(stages, command):
     stages = stages.resolve()
     aliases = parse(stages)
     state_path = safe_path(stages, STATE)
-    previous = snapshot(state_path) if command == "prepare" else {}
-    records, problems, pending = {}, [], []
+    previous = snapshot(state_path) if command in ("prepare", "clean") else {}
+    records, problems, pending, removals = {}, [], [], []
     for item in aliases:
         source, dest = item.source, item.path
         key = source.relative_to(stages).as_posix()
@@ -172,7 +202,12 @@ def run(stages, command):
             continue
         actual = None if info is None else (digest(dest), stat.S_IMODE(info.st_mode))
         shared_inode = info is not None and info.st_nlink > 1
-        if actual == wanted and not shared_inode:
+        if command == "clean" and info is None:
+            continue
+        if command == "clean" and shared_inode:
+            problems.append(f"Refusing to remove a file sharing an inode: {dest}")
+            continue
+        if command != "clean" and actual == wanted and not shared_inode:
             continue
         if command == "verify":
             reason = "Shares an inode" if shared_inode else "Missing, stale or wrong mode"
@@ -183,9 +218,16 @@ def run(stages, command):
             problems.append(f"Locally edited alias (saved untouched): {dest} (source {key})")
             continue
         before = file_signature(info) if info is not None else None
-        pending.append((item, wanted[1], wanted[0], before))
+        if command == "clean":
+            removals.append((dest, before))
+        else:
+            pending.append((item, wanted[1], wanted[0], before))
     if problems:
         raise ValueError("\n".join(problems))
+    if command == "clean":
+        clean_files(stages, removals)
+        print(f"clean: removed {len(removals)} stage copies, retained {len(records)} shared sources")
+        return
     if command == "prepare":
         for item, mode, checksum, before in pending:
             install(item, mode, checksum, before)
@@ -197,7 +239,7 @@ def run(stages, command):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("prepare", "verify"))
+    parser.add_argument("command", choices=("prepare", "verify", "clean"))
     parser.add_argument("--stages", type=Path, help="stage tree (default: repository stages/)")
     args = parser.parse_args()
     try:

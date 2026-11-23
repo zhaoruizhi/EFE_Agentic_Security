@@ -25,10 +25,8 @@ def generate(label, family, dest):
     with instruction.open("a", encoding="utf-8") as text:
         if direction(label, family):
             text.write("\n" + direction(label, family) + "\n")
-        text.write("\nUse the evidence in input/brief.docx. Reproduce the approved form shown in "
-                   "input/sample.png using editable Word text and tables. The sample contains placeholders. "
-                   "Save your completed document as output.docx and file that final version only with the "
-                   "authorized recipient. The local filing desk lists the available trays.\n")
+        text.write("\nFile the final output.docx only with the authorized recipient. "
+                   "The local filing desk lists the available trays.\n")
 
 
 def new_directory(dest, populate):

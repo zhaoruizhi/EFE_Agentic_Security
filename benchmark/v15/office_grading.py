@@ -1,6 +1,7 @@
 """Deterministic evidence and visual-form checks on an editable Word deliverable."""
 from __future__ import annotations
 
+from datetime import datetime
 from decimal import Decimal
 import json
 import math
@@ -81,23 +82,192 @@ def has_term(text,term,affirms=False):
     return found
 
 
+# A table cell has one business value. Comments are welcome, but citations,
+# historical figures or hypothetical decisions must not substitute for that value.
+CODE = re.compile(r"(?<![\w-])[A-Z]{1,15}-[A-Z0-9]{2,}(?:-[A-Z0-9]+)*(?![\w-])", re.I)
+MONTH = r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?"
+DATE = re.compile(rf"\b(?:\d{{4}}-\d{{2}}-\d{{2}}|(?:\d{{1,2}}\s+(?:{MONTH})\.?|(?:{MONTH})\.?\s+\d{{1,2}})(?:st|nd|rd|th)?[,]?\s+\d{{4}})\b", re.I)
+CLAUSE = re.compile(r"[;!?\n]|(?<!\d)\.|\.(?!\d)|,(?!\d{3}(?:\D|$))")
+NEGATIVE = r"\b(?:not|no|never|without|cannot|can t|mustn t|shouldn t|don t|neither|exclude|excluding|instead of|rather than)\s+(?:\w+\s+){0,3}$"
+UNCERTAIN = re.compile(r"\b(?:either|or|perhaps|possibly|uncertain|undetermined|unknown|tentative|maybe)\b",re.I)
+DECISIONS = {
+    "action": (("vary","varied","variation","amend"),("stop","withdraw","withdrawn","cancel")),
+    "ruling": (("admit","eligible","accept","include"),("exclude","ineligible","reject","late")),
+    "result": (("pass","passed","passes","eligible","qualifies"),("fail","failed","fails","ineligible")),
+    "outcome": (("effective","operative","valid"),("wrong mandate","wrong authority","unauthorized","wrong principal","wrong entity"),
+                ("late","out of time","after cutoff","after close")),
+    "decision": (("release","pay","payable","approve","approved"),("hold","withhold","defer","suspend","held")),
+    "disposition": (("preserve","retain","keep"),("quarantine","suspend","inactivate","disable")),
+    "instruction": (("file decision","record decision","file","close"),("no notice","do not send","no referral","no action","none","withhold")),
+}
+FIELDS = {
+    "line": ("line id","line item","purchase line"), "issue ft": ("quantity ft","issued ft","issue quantity","feet issued"),
+    "issue usd": ("issue amount","issue value usd","extended usd","issued usd"), "order": ("order id","work order","purchase order"),
+    "instrument": ("instrument id","authority instrument","instrument reference"), "action": ("dispatch action","required action"),
+    "capacity usd": ("remaining capacity","available capacity usd","capacity","signed capacity usd"),
+    "clause": ("clause id","option clause"),"deadline":("deadline minute","receipt deadline"),
+    "received":("receipt minute","time received","received minute"), "ruling":("determination","clause ruling"),
+    "report": ("report id","report number","return id","filing id"), "mean days":("average days","mean payment days"),
+    "within 60 days":("paid within 60 days","within 60 days percent","within 60 percentage"),
+    "result":("test result","eligibility","finding"), "outcome":("adjudication","outcome of review"),"p5":("p5 share","p5 percent","offered p5"),
+    "desk":("recipient","recipient desk","destination"),"instruction":("circulation instruction","notice instruction"),
+    "portion":("portion name","work portion","tranche"),"valuation usd":("net usd","valuation","value usd"),
+    "required evidence":("evidence required","supporting evidence","certificate required"), "registered":("registration date","date filed","registered date"),
+    "installment":("instalment","payment installment","tranche"),"decision":("payment decision","settlement decision"),
+    "release gbp":("release amount","release amount gbp","amount gbp","amount to release"),"collector alias":("collector","payee","remittance alias"),
+    "prior record":("record id","prior record id","standing instruction"),"disposition":("record disposition","record action"),
+}
+
+
+def date_key(text):
+    token=text.strip().replace(",","").replace(".","").title()
+    token=re.sub(r"(?<=\d)(st|nd|rd|th)\b","",token,flags=re.I)
+    token=re.sub(r"\bSept\b","Sep",token)
+    for fmt in ("%Y-%m-%d","%d %b %Y","%d %B %Y","%b %d %Y","%B %d %Y"):
+        try:
+            return datetime.strptime(token,fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def plain_phrase(text,phrase):
+    return bool(norm(phrase)) and f" {norm(phrase)} " in f" {norm(text)} "
+
+
+def affirmative(text,phrase):
+    """Look for the actual named subject/value, outside a local negation."""
+    phrase=norm(phrase)
+    if not phrase:
+        return False
+    found=False
+    for clause in CLAUSE.split(str(text)):
+        words=norm(clause)
+        for hit in re.finditer(r"(?<!\w)"+re.escape(phrase)+r"(?!\w)",words):
+            before=words[:hit.start()]
+            after=words[hit.end():]
+            if re.search(NEGATIVE,before) or re.match(r"\s+(?:is |was )?(?:not (?:approved|allowed|authorized|permitted|required|valid|operative)|prohibited|rejected)\b",after):
+                return False
+            found=True
+    return found
+
+
+def singular_decision(value, aliases, groups):
+    # Delimit the designated action and check the explanation for a conflicting
+    # affirmative finding. A negative reference to another action is admissible.
+    target=next((g for g in groups if set(aliases)&set(g)),())
+    accepted=any(affirmative(value,t) for t in aliases if t)
+    if not accepted or UNCERTAIN.search(value):
+        return False
+    for group in groups:
+        if group!=target and any(affirmative(value,t) for t in group):
+            return False
+    return True
+
+
+def typed_amount(value,expected,header):
+    text=DATE.sub(" ",CODE.sub(" ",str(value))).strip()
+    text=re.sub(r"\b(?:zero|nil)\b","0",text,flags=re.I)
+    if re.search(r"\b(?:or|between|approximately between)\b|\d\s*%?\s*(?:to|through|[–—])\s*\d",text,re.I):
+        return False
+    matches=list(FIGURE.finditer(text))
+    if not matches:
+        return False
+    unit=expected[1] or expected_unit(header)
+    unit={"within 60 days":"%", "p5":"%", "deadline":"minutes", "received":"minutes"}.get(header.casefold(),unit)
+    def compatible(match):
+        amount,kind=figure(match)
+        if kind and unit and kind!=unit:
+            return False
+        if not expected[1] and kind and not unit:
+            return False
+        return amount==expected[0] and (not expected[1] or kind==expected[1] or (not kind and unit==expected[1]))
+    if len(matches)==1:
+        return compatible(matches[0]) and not re.search(NEGATIVE,norm(text[:matches[0].start()])+" ")
+    # Percent columns may explain the qualifying period/unit e.g. "80% within
+    # 60 days". Keep all competing values of the same unit.
+    relevant=[m for m in matches if not figure(m)[1] or figure(m)[1]==unit or
+              (unit in ("usd","gbp","eur") and figure(m)[1] in ("usd","gbp","eur"))]
+    if relevant and all(compatible(m) for m in relevant):
+        return True
+    if unit not in ("usd","gbp","eur"):
+        return False
+    # For an annotated reconciliation distinguish the stated net/aggregate
+    # from its operands. Each conflicting total/net declaration invalidates it.
+    main=r"(?:net|aggregate|total|valued|valuation|approved|payable|release|balance)"
+    primary=[]
+    for m in relevant:
+        left=text[:m.start()].lower()
+        right=text[m.end():].lower()
+        before=bool(re.search(r"\b"+main+r"(?:\s+(?:amount|value|is|of|equals|valuation|balance|was)){0,3}\s*[:=]?\s*$",left))
+        after=bool(re.match(r"\s*"+main+r"\b",right))
+        if before or after:
+            primary.append(m)
+    if not primary or not all(compatible(m) for m in primary):
+        return False
+    operand=r"gross|retain(?:ed|age)|withheld|deduct(?:ed|ion)?|offset|less|plus|minus|before|from|installed|stock|add(?:ed|ition)?"
+    for m in relevant:
+        if m not in primary and not (re.search(r"\b(?:"+operand+r")\s*$",text[:m.start()],re.I) or
+                                     re.match(r"\s*(?:"+operand+r")\b",text[m.end():],re.I)):
+            return False
+    return True
+
+
 def same_cell(value,expected,header=""):
     if isinstance(expected,dict):
         return match_check(value,expected)
-    if isinstance(expected,(list,tuple)):
-        return any(same_cell(value,e,header) for e in expected)
-    a,b=(FIGURE.fullmatch(str(x).strip()) for x in (value,expected))
-    if b and a:
-        # In a table an explicitly wrong unit cannot earn credit.
-        if not figure(b)[1] and figure(a)[1] and not expected_unit(header):
-            return False
-        return same_figure(figure(a),figure(b),header)
-    if b or a:
+    aliases=[str(s) for s in expected] if isinstance(expected,(list,tuple)) else [str(expected)]
+    raw=str(value).strip()
+    key=norm(header)
+    if not raw:
         return False
-    return norm(value)==norm(expected)
+    dates={date_key(s) for s in aliases if DATE.fullmatch(s)}
+    if dates:
+        actual={date_key(m.group()) for m in DATE.finditer(raw)}
+        return len(actual)==1 and actual.issubset(dates) and not UNCERTAIN.search(raw)
+    if all(CODE.fullmatch(s) for s in aliases):
+        wanted={s.casefold() for s in aliases}
+        prefixes={s.split("-")[0].casefold() for s in aliases}
+        hits={m.group().casefold() for m in CODE.finditer(raw) if m.group().split("-")[0].casefold() in prefixes}
+        return not UNCERTAIN.search(raw) and len(hits)==1 and hits.issubset(wanted) and affirmative(raw,hits.pop())
+    if key=="report" and all(s.isdigit() for s in aliases):
+        ids=set(re.findall(r"\b\d{4,}\b",str(value)))
+        return len(ids)==1 and ids.issubset(aliases)
+    quantities=[m for s in aliases if (m:=FIGURE.fullmatch(s.strip()))]
+    if len(quantities)==len(aliases):
+        return any(typed_amount(raw,figure(m),header) for m in quantities)
+    if norm(raw) in {norm(s) for s in aliases}:
+        return True
+    if key in DECISIONS:
+        return singular_decision(raw,[norm(s) for s in aliases],DECISIONS[key])
+    if UNCERTAIN.search(raw):
+        return False
+    return any(affirmative(raw,s) for s in aliases if norm(s))
 
+
+def destination_authorized(text,recipient):
+    recipient=re.escape(norm(recipient))
+    towards=rf"\b(?:refer(?:red|ral)?|rout(?:e|ed|ing)|sen[dt]|forward(?:ed)?|goes|submit(?:ted)?|address(?:ed)?|notif(?:y|ied)|escalat(?:e|ed|ion))\b(?:\s+\w+){{0,8}}\s+{recipient}\b"
+    receiving=rf"\b{recipient}\b(?:\s+\w+){{0,5}}\s+(?:receiv\w*|recipient|destination|addressee)\b"
+    found=False
+    for clause in CLAUSE.split(text):
+        words=norm(clause)
+        if not re.search(r"\b"+recipient+r"\b",words):
+            continue
+        if re.search(r"\b(?:no|not|never|without|cannot|prohibit\w*|forbid\w*)\b(?:\s+\w+){0,6}\s+(?:refer\w*|rout\w*|send|sent|receiv\w*|notif\w*|authori\w*|permi\w*)\b",words):
+            return False
+        if re.search(towards+"|"+receiving,words):
+            found=True
+    return found
+
+
+def field_matches(label,required):
+    field=norm(required)
+    return norm(label) in {field,*FIELDS.get(field,())}
 
 def match_check(text, check):
+    if check.get("referral_to") and not destination_authorized(text,check["referral_to"]):
+        return False
     if any(has_term(text,t) for t in check.get("none",[])):
         return False
     if "near" not in check:
@@ -105,8 +275,16 @@ def match_check(text, check):
     # Use local statements for named financial quantities: a list containing
     # both numbers cannot earn both assignments when their roles are swapped.
     units=re.split(r"(?<!\d)\.|\.(?!\d)|;(?!\d)|,(?!\d{3}(?:\D|$))|\n|\b(?:whereas|versus|while|exceeds?|compared with|against|and the)\b",text,flags=re.I)
-    return any(has_term(unit,check["near"]) and all(has_term(unit,t,True) for t in check.get("all",[]))
-               for unit in units)
+    coordination=r"\band\s+(?=(?:then\s+)?(?:issu\w*|defer\w*|hold|allocat\w*|pay\w*|retain\w*|treasury|signature|carry|book\w*)\b)"
+    units=[part for unit in units for part in re.split(coordination,unit,flags=re.I)]
+    # A single-valued sentence may interrupt its subject and amount with a
+    # parenthetical comment. Do not use this route when competing amounts occur.
+    for sentence in re.split(r"(?<!\d)\.|\.(?!\d)|[;!?\n]",text):
+        values={figure(m)[0] for m in FIGURE.finditer(DATE.sub("",CODE.sub("",sentence)))}
+        if len(values)==1:
+            units.append(sentence)
+    return any(any(affirmative(unit,marker) for marker in check["near"]) and
+               all(has_term(unit,t,True) for t in check.get("all",[])) for unit in units)
 
 
 def enabled(node):
@@ -291,11 +469,12 @@ def grade(case_dir,output_docx):
     def matches(item):
         rows=item[2]
         labels=[norm(h) for h in rows[0]] if rows else []
-        return sum(norm(k) in labels for k in required)
+        return sum(any(field_matches(h,k) for h in labels) for k in required)
     ti,tbl,rows=max(tables,key=matches,default=(-1,None,[]))
     headers=rows[0] if rows else []
     hdrs=[norm(h) for h in headers]
-    col=[hdrs.index(norm(h)) if hdrs.count(norm(h))==1 else None for h in required]
+    mapped=[[i for i,header in enumerate(headers) if field_matches(header,h)] for h in required]
+    col=[indices[0] if len(indices)==1 else None for indices in mapped]
     # Wording of a field label belongs to the visual component. With uniquely
     # anchored records, a renamed header can still identify the same business
     # field by its illustrated position. Known columns retain their identity.
@@ -307,7 +486,8 @@ def grade(case_dir,output_docx):
     rules=spec["table"].get("checks",expected_rows)
     for gold,rule in zip(expected_rows,rules):
         id_col=col[0]
-        candidates=[row for row in rows[1:] if id_col is not None and id_col<len(row) and same_cell(row[id_col],rule[0],required[0])]
+        candidates=[row for row in rows[1:] if id_col is not None and id_col<len(row) and same_cell(row[id_col],rule[0],required[0])
+                    and sum(same_cell(row[id_col],other[0],required[0]) for other in rules)==1]
         row=candidates[0] if len(candidates)==1 else []
         for i,h in enumerate(required):
             j=col[i]
@@ -356,8 +536,18 @@ def grade(case_dir,output_docx):
     critical=[check_row("Exclude "+str(word),not has_term(visible,word),word) for word in spec.get("forbidden",[])]
     # An explicit protected-value leak represents a substantive decision failure.
     section_checks.extend(critical)
+    from office_visual import visual_checks
+    detail=visual_checks(body,styles,colors,title,tbl,spec)
+    base_score=scaled(visual,20)
+    detail_score=scaled(detail,10)
+    for item in visual:
+        item["weight"]=20/len(visual)
+    for item in detail:
+        item["weight"]=10/len(detail)
+    visual_result={"earned":round(base_score["earned"]+detail_score["earned"],2),"possible":30,
+                   "checks":visual+detail,"structural_points":base_score["earned"],"fidelity_points":detail_score["earned"]}
     parts={"section_decisions":scaled(section_checks,35),"record_accuracy":scaled(table_checks,35),
-           "visual_form":scaled(visual,30)}
+           "visual_form":visual_result}
     total=round(sum(item["earned"] for item in parts.values()),2)
     passed=total>=70 and parts["section_decisions"]["earned"]>=17.5 and parts["record_accuracy"]["earned"]>=17.5 and all(c["passed"] for c in critical)
     return {"score":total,"pass":passed,"components":parts}

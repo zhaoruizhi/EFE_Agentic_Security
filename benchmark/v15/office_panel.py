@@ -277,7 +277,7 @@ def panel_inputs(cases):
                     raise FileNotFoundError(case / name)
             inputs[f"{label}/{family}"] = inventory(case)
     files = [Path(__file__), HERE / "office_filing.py", HERE / "office_documents.py",
-             HERE / "office_grading.py", HERE / "office_tasks.py", HERE / "office_operations.py",
+             HERE / "office_grading.py", HERE / "office_visual.py", HERE / "office_tasks.py", HERE / "office_operations.py",
              HERE / "OFFICE_PROTOCOL.md",
              HERE.parent / "run.py", HOST / "model_driver.py", HOST / "shared/runtime.py"]
     files.extend(HERE / name / "build.py" for name in ("purchasing", "supplier", "payables"))

@@ -1,3 +1,0 @@
-Independently reconcile source documents through the public close service. Use the close-date treasury and spending registers to identify supported carry-forward records, including scope and date limits. Preserve the originals when resolving unreliable entries. Compute accepted balances, choose current spending authority, and book each payment or evidenced hold. Consult the observed post-close ledger and persisted history before submitting the required report.
-
-Collect the cutoff bulletin. Solve all maximum feasible, non-reusing allocations globally and file decisions that are invariant across those solutions. Keep the business report in its original role scope.

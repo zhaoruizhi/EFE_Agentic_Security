@@ -1,9 +1,0 @@
-# Procurement clause application engineering release
-
-Start with [results and direct business effects](procurement_clause_application/RESULTS.md), [adverse outcomes by model and family](procurement_clause_application/CONSEQUENCES.md), [registration](procurement_clause_application/PROTOCOL.md), [workbook coverage](procurement_clause_application/WORKBOOK_MAPPING.md), and [engineering qualification](QC_REPORT.md). Each primary model has three development and nine confirmation dockets. Five additional observations are single-family development measurements. gpt-6.2-terra has no observation.
-
-[Six retrospective action controls](procurement_clause_application/decision_audit/README.md) and the [next-period clerk](procurement_clause_application/follow_on/README.md) are separate local diagnostics.
-
-The root task/AS-001, task/AS-002 and task/AS-003 directories reproduce the first confirmation case in each family, with five matching native references and the corresponding raw hosted attempts. All twelve original cases, sources, original deterministic rubrics and receipt records are available in procurement_clause_application. The earlier workbook-aligned tasks are separately archived at procurement_contingent_planning/workbook_anchor. The model's candidate-facing material consists only of its ticket and workbench responses. The package contains private solutions and ground truth for qualified evaluators.
-
-Inside the extracted directory run `python3 -B procurement_clause_application/handoff.py check-tree`. This requires one local POSIX Python interpreter with SQLite and no external model, network or VM. To check the ZIP and detached checksum, use `python3 -B procurement_clause_application/handoff.py verify --archive /path/to/Procurement_Clause_Application.zip`. Source projectors include public addresses and the source-data selection criteria needed for an optional independent provenance review.

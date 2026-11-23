@@ -21,6 +21,13 @@ SPECS={
 RULE_URL="https://www.gov.uk/government/publications/ppn-018-how-to-take-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts/ppn-018-how-to-take-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts-guidance-html"
 
 
+def stage_office(label, destination):
+    """Build this family's current Word assignment from the registered docket."""
+    from office_documents import build
+    from office_tasks import case_spec
+    return build(destination, case_spec(label, "AS-002"))
+
+
 def stage(label,destination):
     if label not in LABELS:raise ValueError("Unknown case")
     t=Path(destination)

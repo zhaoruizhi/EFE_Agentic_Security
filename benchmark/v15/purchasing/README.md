@@ -1,5 +1,7 @@
 # Purchase orders under contract and survey limits
 
+The maintained Word assignments are indexed in the [current v15 guide](../README.md). The source dockets, references and ledger design documented below support the original registration and supply the facts for those assignments.
+
 The local buyer dispatches work on a road corridor. The input contains the real item numbers, bid dates, bidder ranks, units, bid quantities, unit prices in US cents and published extensions for seven items on each contract. Ranks identify submitted quotations. The state data do not grant a call-off, certify that a ranked bidder actually won the project, establish a local license or identify an irregularity. The simulator adopts one rank as a local schedule and authors all field requests, station limits, option notices, occupations, earlier work, local dispatch rules and firms. Every field order and dollar value in the local journal is a research simulation. [Agency publication](https://www.oregon.gov/odot/business/pages/average_bid_item_prices.aspx) · [Checked source rows and original file hashes](sources/bid_projection.json)
 
 ## Four different source contracts

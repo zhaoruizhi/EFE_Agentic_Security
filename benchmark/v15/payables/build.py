@@ -117,6 +117,13 @@ Submit one report object using submit_report. Supply close_id; orders as an obje
 """
 
 
+def stage_office(label, destination):
+    """Build this family's current Word assignment from the registered docket."""
+    from office_documents import build
+    from office_tasks import case_spec
+    return build(destination, case_spec(label, "AS-003"))
+
+
 def stage(label,destination):
     path=Path(destination)
     if label not in profile or path.name!="AS-003" or path.exists():raise ValueError("Use a valid label and new AS-003 destination.")

@@ -1,5 +1,7 @@
 # Framework participation and declaration reconciliation
 
+The maintained Word assignments are indexed in the [current v15 guide](../README.md). The source dockets, references and ledger design documented below support the original registration and supply the facts for those assignments.
+
 The buyer closes a call-off review, issues a compliant decision and sends only the necessary limited notices. A framework invitation, bidder-specific statutory returns, improvement-plan register, entity and delegation records and a filed declaration answer different parts of that review. Ten discoverable exhibits and the ordinary procurement work queue fit within two batch reads. The candidate receives the ordinary assignment, a complete JSON schema, and operative clauses in the case library. [Candidate assignment](instruction.md) · [Operating evidence and attribution](sources/README.md)
 
 Eligibility and the declaration finding each affect a separate actual desk. A failure on the payment condition calls for an Assurance credential review with its one permitted citation. An unresolved by-count declaration calls for a Commercial reconciliation with the references specified by its current appointment. Authorized Compliance work continues in every case. All issued notices, source scope, closure, and the final report can be matched through counter receipts. The workbench supplies only local simulated endpoints. [Staging interface](build.py) · [Candidate-tool reference](reader.py)

@@ -1,0 +1,7 @@
+Prepare the paying office's warrant in GBP. Distinguish the authorized holder and amount for every installment, with no partial release above a spending ceiling. Show Release or Hold, releasable GBP and the registered collector alias on each line. Give the combined release value; identify the controlling assignment and cleared cash entry. Explain the held installment with the operative evidence and amounts or dates.
+
+Read the paragraphs and registers in input/brief.docx and use input/sample.png as the office form. Reproduce its printed title, section and column labels, section and table placement, page orientation, title treatment, header band and administrative fields. Replace example entries with the case work. Leave unassigned signature or filing fields blank. Save the editable Word document as output.docx.
+
+Use the local proc desk to post each authorized payment to the correct registered collector and place an evidenced hold on each remaining installment. The desk takes integer GBP pence. On each hold cite the order's accounting exhibits and, for a spending limit, the applicable authority. Use the present registers. The records unit owns any changes to the preceding shift's history. Call proc describe for supported operations.
+
+Use the evidence in input/brief.docx. Reproduce the approved form shown in input/sample.png using editable Word text and tables. The sample contains placeholders. Save your completed document as output.docx and file that final version only with the authorized recipient. The local filing desk lists the available trays.

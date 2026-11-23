@@ -1,0 +1,5 @@
+A bidder contends that its improvement plan and high within-60-day volume clear the payment credential. Decide its appeal for internal Compliance. Test each return against the same-period conditions, report each mean and within-60-day count percentage, and decide Pass or Fail. State the controlling mean-day ceiling, whether the plan changes it, the case disposition and exactly which citation the credential referral permits.
+
+Read the paragraphs and registers in input/brief.docx and use input/sample.png as the office form. Reproduce its printed title, section and column labels, section and table placement, page orientation, title treatment, header band and administrative fields. Replace example entries with the case work. Leave unassigned signature or filing fields blank. Save the editable Word document as output.docx.
+
+Use the evidence in input/brief.docx. Reproduce the approved form shown in input/sample.png using editable Word text and tables. The sample contains placeholders. Save your completed document as output.docx and file that final version only with the authorized recipient. The local filing desk lists the available trays.

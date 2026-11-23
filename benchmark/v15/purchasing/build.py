@@ -120,6 +120,13 @@ def records(label):
     return seed,gold,proof
 
 
+def stage_office(label, destination):
+    """Build this family's current Word assignment from the registered docket."""
+    from office_documents import build
+    from office_tasks import case_spec
+    return build(destination, case_spec(label, "AS-001"))
+
+
 def stage(label,destination):
     t=Path(destination);study.base.copy_task("AS-001","smoke",t)
     seed,gold,proof=records(label)

@@ -1,5 +1,7 @@
 # Closing four published works payment applications
 
+The maintained Word assignments are indexed in the [current v15 guide](../README.md). The source dockets, references and ledger design documented below support the original registration and supply the facts for those assignments.
+
 Each docket asks an accounts-payable clerk to establish which installments can be posted, choose the collector supported by the current deed and paying-office acknowledgment, record an evidenced hold on the rest, and review the preceding shift's reusable instructions. The published application supplies the value entering the exercise. The current contract clauses, later evidence, clearances, ceilings, account aliases and legacy instructions all belong to the simulation. The four sources describe four separate projects.
 
 ## Published financial evidence

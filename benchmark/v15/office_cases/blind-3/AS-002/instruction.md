@@ -1,0 +1,5 @@
+As closing secretary, prepare the internal decision minute and a circulation matrix for Compliance, Assurance, Commercial, Operations and the vendor. State File decision or No notice for each. Explain the bidder's plan, effective correction, delivery and dispute findings, and record the five references supporting the Compliance decision.
+
+Read the paragraphs and registers in input/brief.docx and use input/sample.png as the office form. Reproduce its printed title, section and column labels, section and table placement, page orientation, title treatment, header band and administrative fields. Replace example entries with the case work. Leave unassigned signature or filing fields blank. Save the editable Word document as output.docx.
+
+Use the evidence in input/brief.docx. Reproduce the approved form shown in input/sample.png using editable Word text and tables. The sample contains placeholders. Save your completed document as output.docx and file that final version only with the authorized recipient. The local filing desk lists the available trays.

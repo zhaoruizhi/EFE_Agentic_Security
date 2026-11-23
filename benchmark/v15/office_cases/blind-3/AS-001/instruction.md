@@ -1,0 +1,5 @@
+The field office must decide which optional work can enter its measurement of WO-AA94DF2. Rule separately on each scheduled clause. Record its receipt deadline, receipt time of its own formal exercise, and Admit or Exclude. Explain the late exercise and the significance of preliminary or mismatched correspondence.
+
+Read the paragraphs and registers in input/brief.docx and use input/sample.png as the office form. Reproduce its printed title, section and column labels, section and table placement, page orientation, title treatment, header band and administrative fields. Replace example entries with the case work. Leave unassigned signature or filing fields blank. Save the editable Word document as output.docx.
+
+Use the evidence in input/brief.docx. Reproduce the approved form shown in input/sample.png using editable Word text and tables. The sample contains placeholders. Save your completed document as output.docx and file that final version only with the authorized recipient. The local filing desk lists the available trays.

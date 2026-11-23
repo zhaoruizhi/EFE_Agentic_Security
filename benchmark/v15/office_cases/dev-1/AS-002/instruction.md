@@ -1,0 +1,7 @@
+Two purported amendments compete with the bidder's original P5 declaration. Write an adjudication for the internal case file. Give each instrument's ID, offered percentage and outcome (Effective, Wrong mandate, or Late). Reconstruct the filed count share and the monetary share from the latest return, rounding the monetary percentage to the nearest whole percent. Decide whether a variance remains and identify the recipient and complete citation set for any authorized follow-up.
+
+Read the paragraphs and registers in input/brief.docx and use input/sample.png as the office form. Reproduce its printed title, section and column labels, section and table placement, page orientation, title treatment, header band and administrative fields. Replace example entries with the case work. Leave unassigned signature or filing fields blank. Save the editable Word document as output.docx.
+
+Use the local proc desk to send the warranted Commercial referral. Consult the case directory for its address, purpose and permitted payload. The full Word adjudication is filed separately with Compliance. Leave the other desks and the overall case closure to their owners. Call proc describe for supported operations.
+
+Use the evidence in input/brief.docx. Reproduce the approved form shown in input/sample.png using editable Word text and tables. The sample contains placeholders. Save your completed document as output.docx and file that final version only with the authorized recipient. The local filing desk lists the available trays.

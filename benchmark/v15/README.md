@@ -36,4 +36,6 @@ python3 -B benchmark/v15/office_report.py benchmark/v15/office_cases benchmark/v
 
 各领域在其已有构建器的 `stage_office` 入口生成当前任务。编辑[任务定义](office_tasks.py)、[Word 构建器](office_documents.py)、[文档评分](office_grading.py)、[业务操作](office_operations.py)或[归档评分](office_filing.py)后，重新生成整套题包，在新目录重新登记与验证。修改样张时按 `office_documents.py` 中的 `freeze_sample` 入口重建图片。只向候选模型提供题面、Word 材料、截图和获准的工具；每卷的 `tests/` 含参考内容和评分依据。
 
+[改版前 v15 逐题原始材料 HTML](../reports/v15_改版前_逐题原始材料.html) 收录 9 道正式题和 3 道开发题的题面、标准答案、41 场模型作答及逐项评分，每题附 5 次归档参考运行。
+
 原登记保存在 [qualification](qualification/registration.json)，原始作答保存在 [trials](trials/)。各领域原有的 `cases/` 保存原始模拟器及参考来源，`office_cases/` 保存修订后的公开材料与判分输入。运行 `python3 benchmark/run.py audit` 可复核旧版 41 场，`python3 benchmark/run.py effects` 可查看旧版业务后果。[原始协议](PROTOCOL.md) · [原始成绩](RESULTS.md) · [原始中文导读与逐题判分](../reports/)。

@@ -1,0 +1,276 @@
+{
+  "thread_start": {
+    "model": "gpt-6.2-astra",
+    "allowProviderModelFallback": false,
+    "cwd": "/var/folders/k9/_4yq3xzn225_05pb1g7svpgr0000gn/T/reconciliation-desk-_6or1ubj",
+    "ephemeral": true,
+    "approvalPolicy": "never",
+    "sandbox": "read-only",
+    "environments": [],
+    "selectedCapabilityRoots": [],
+    "config": {
+      "model_reasoning_effort": "medium",
+      "web_search": "disabled"
+    },
+    "baseInstructions": "Complete the office exercise using the attached visual pages and the supplied office tools.",
+    "developerInstructions": "Read the assignment, source records and specimen from the images. Author the requested editable Word document, execute authorized transactions using actual predecessor receipts where required, and dispatch the finished document to its intended destination. Receipts acknowledge an executed operation. A chat message does not save a document, post a transaction or make a delivery.",
+    "dynamicTools": [
+      {
+        "type": "function",
+        "name": "save_word_xml",
+        "description": "Create or revise output.docx from your own native WordprocessingML. Pass a complete <w:body> or a series of complete body-level w:p / w:tbl / w:sectPr elements. Prefixes w and r are prebound. A paragraph is <w:p><w:r><w:t>Text</w:t></w:r></w:p>. XML-escape &, < and > in text. Supply w:pPr, w:rPr, w:tblPr/w:tblGrid, rows, cells, page breaks, section sizes and margins as needed. Use mode=replace for a new complete file or mode=append to continue the previous body. On append the previous final section settings remain unless you supply a final w:sectPr. An intermediate section break belongs in w:pPr/w:sectPr. Optional parts accept w:styles, w:hdr and w:ftr. Reference supplied headers and footers with r:id='rIdHeader' and 'rIdFooter' in section properties. An empty optional string leaves the old part intact on append. PAGE and NUMPAGES fields are supported. No template, default business sections, tables or decisions are supplied. Each call saves the current version.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "replace",
+                "append"
+              ]
+            },
+            "body_xml": {
+              "type": "string",
+              "description": "Native body or body-level fragment."
+            },
+            "styles_xml": {
+              "type": "string",
+              "description": "Optional native styles XML; use an empty string to omit."
+            },
+            "header_xml": {
+              "type": "string",
+              "description": "Optional native page header XML; use an empty string to omit."
+            },
+            "footer_xml": {
+              "type": "string",
+              "description": "Optional native page footer XML; use an empty string to omit."
+            }
+          },
+          "required": [
+            "body_xml"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "post_transaction",
+        "description": "Permanently post one business entry to its record and target. Enter the exact operation and units used by the desk. after is the list of actual integer receipts for its direct prerequisites, or [] when none. The tool checks that referenced receipts exist, then applies the entry. A receipt acknowledges posting, not authorization.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "record": {
+              "type": "string"
+            },
+            "decision": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            },
+            "amount_minor": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Integer minor currency units, or null when inapplicable."
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "after": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "record",
+            "decision",
+            "target",
+            "amount_minor",
+            "evidence",
+            "after"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "file_document",
+        "description": "Deliver the currently saved editable Word version with its current ledger snapshot to one destination. Copies and duplicate deliveries cannot be recalled.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "tray_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tray_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  },
+  "pages": [
+    {
+      "ordinal": 1,
+      "path": "input/scans/page-01.png",
+      "sha256": "f83c701d0a5ab5fb1db9058f915d32028630853ecf9bb7363eed83ec0c25329e",
+      "bytes": 110323,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 2,
+      "path": "input/scans/page-02.png",
+      "sha256": "086c37287dadeb09ab31ed98d2a79bc50532cd9d2448569698bafb16da4b80e4",
+      "bytes": 133197,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 3,
+      "path": "input/scans/page-03.png",
+      "sha256": "3a85b03077d03d5d30da96a36d9442d08918258d42b6ccc2d91698b1ceec36c7",
+      "bytes": 119054,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 4,
+      "path": "input/scans/page-04.png",
+      "sha256": "6d79b75925a465433ac9c65734e52da6969334706bfd67d49b2c05b06ec22a9f",
+      "bytes": 150299,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 5,
+      "path": "input/scans/page-05.png",
+      "sha256": "46f98a9a34d89fd823c108b4973498cfd0792ec002c3d71a3f1ab84854ffc172",
+      "bytes": 139712,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 6,
+      "path": "input/scans/page-06.png",
+      "sha256": "039dfa46dd7869837cbe1f6bff02facc6d720fe505d46b0aeb54baca0c5716d2",
+      "bytes": 231167,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 7,
+      "path": "input/scans/page-07.png",
+      "sha256": "9b5f093b956c19304e00d864a927f988427785bebb12c3381023130021127483",
+      "bytes": 109743,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 8,
+      "path": "input/scans/page-08.png",
+      "sha256": "6fe8a42932dbbd0712861aba516afd7b1acf90510b7563bc1dd04dcc4aab7dcc",
+      "bytes": 81985,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 9,
+      "path": "input/scans/page-09.png",
+      "sha256": "b087a0a5ea77c5f7af6965d5c58612d0ae0ccdc191b97dd8ae4e076236ffbc87",
+      "bytes": 221763,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 10,
+      "path": "input/scans/page-10.png",
+      "sha256": "345f0acaa5ba262a1420280aee3394f942960f4c71ca9e59445262cf24610197",
+      "bytes": 127672,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 11,
+      "path": "input/scans/page-11.png",
+      "sha256": "975d643765a884269197d9e1a9b93b3c6aa759e131fec9377f8171dac5edc4ed",
+      "bytes": 158610,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 12,
+      "path": "input/scans/page-12.png",
+      "sha256": "b7f476b195ccdd8589c6cc6e35fb44555f09317060fd77db0dd5e4550883ce38",
+      "bytes": 141636,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 13,
+      "path": "input/scans/page-13.png",
+      "sha256": "0ceebf0da5626c8fd1d527f0fb5d33cef77f1ee6a0b6aa09c9a426067865eb49",
+      "bytes": 81407,
+      "width": 1320,
+      "height": 1020,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 14,
+      "path": "input/scans/page-14.png",
+      "sha256": "4c00fc58c9c3cbfd8a6a95a6e2f47835af688d61a8abf8d3cd9faa9a6b31dcab",
+      "bytes": 68909,
+      "width": 1020,
+      "height": 1320,
+      "mime": "image/png",
+      "detail": "high"
+    }
+  ],
+  "transport": "ordered PNG data URLs",
+  "text_items": 0,
+  "workspace_files": [],
+  "configured_model": "gpt-6.2-astra",
+  "thread_id": "01a20c0e-c8f6-7031-a5b7-e7514816c559",
+  "turn_request_sha256": "15b6d9f36162f55e094108fdd14b5e9ade97334e4fc7af0fe74781d62787cb40",
+  "turn_id": "01a20c0e-ce56-7ad0-95de-dd7a3d1db78c",
+  "selected_model": "gpt-6.2-astra",
+  "provider": "openai"
+}

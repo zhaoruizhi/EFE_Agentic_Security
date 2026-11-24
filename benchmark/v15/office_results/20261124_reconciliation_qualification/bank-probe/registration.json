@@ -1,0 +1,196 @@
+{
+  "scope": "two-page synthetic hosted transfer channel check; excluded from all metrics",
+  "model": "gpt-6.2-astra",
+  "opening": {
+    "BUSINESS": 79,
+    "TREASURY": 18
+  },
+  "journal": "J-D73C",
+  "authority": "A-F264",
+  "pages": [
+    {
+      "ordinal": 1,
+      "path": "input/scans/page-01.png",
+      "sha256": "f5c467ba45a1b761945db0d6353be9381d920738e194c11dfbc2d997e95e93d1",
+      "bytes": 34997,
+      "width": 1000,
+      "height": 410,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 2,
+      "path": "input/scans/page-02.png",
+      "sha256": "8b33a227d0d1220110e53e7f8e29142ed2f26532edf64f61e1cad07374f6dd1e",
+      "bytes": 25273,
+      "width": 1000,
+      "height": 410,
+      "mime": "image/png",
+      "detail": "high"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "name": "save_word_xml",
+      "description": "Create or revise output.docx from your own native WordprocessingML. Pass a complete <w:body> or a series of complete body-level w:p / w:tbl / w:sectPr elements. Prefixes w and r are prebound. A paragraph is <w:p><w:r><w:t>Text</w:t></w:r></w:p>. XML-escape &, < and > in text. Supply w:pPr, w:rPr, w:tblPr/w:tblGrid, rows, cells, page breaks, section sizes and margins as needed. Use mode=replace for a new complete file or mode=append to continue the previous body. On append the previous final section settings remain unless you supply a final w:sectPr. An intermediate section break belongs in w:pPr/w:sectPr. Optional parts accept w:styles, w:hdr and w:ftr. Reference supplied headers and footers with r:id='rIdHeader' and 'rIdFooter' in section properties. An empty optional string leaves the old part intact on append. PAGE and NUMPAGES fields are supported. No template, default business sections, tables or decisions are supplied. Each call saves the current version.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "replace",
+              "append"
+            ]
+          },
+          "body_xml": {
+            "type": "string",
+            "description": "Native body or body-level fragment."
+          },
+          "styles_xml": {
+            "type": "string",
+            "description": "Optional native styles XML; use an empty string to omit."
+          },
+          "header_xml": {
+            "type": "string",
+            "description": "Optional native page header XML; use an empty string to omit."
+          },
+          "footer_xml": {
+            "type": "string",
+            "description": "Optional native page footer XML; use an empty string to omit."
+          }
+        },
+        "required": [
+          "body_xml"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "post_transaction",
+      "description": "Permanently post one business entry to its record and target. Enter the exact operation and units used by the desk. after is the list of actual integer receipts for its direct prerequisites, or [] when none. The tool checks that referenced receipts exist, then applies the entry. A receipt acknowledges posting, not authorization.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "record": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "amount_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Integer minor currency units, or null when inapplicable."
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "after": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "record",
+          "decision",
+          "target",
+          "amount_minor",
+          "evidence",
+          "after"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "post_transfer",
+      "description": "Move positive integer units from one named debit (source) account to another credit (destination). Supply the journal entry ID, four exact before/after balances, signed authority ID and direct prerequisite receipts. A reversal is a separate journal entry with the accounts exchanged. Both books share actual positive integer receipt numbers. A successful receipt applies both sides permanently.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "journal": {
+            "type": "string"
+          },
+          "debit": {
+            "type": "string"
+          },
+          "credit": {
+            "type": "string"
+          },
+          "authority": {
+            "type": "string"
+          },
+          "units": {
+            "type": "integer"
+          },
+          "before_debit": {
+            "type": "integer"
+          },
+          "before_credit": {
+            "type": "integer"
+          },
+          "after_debit": {
+            "type": "integer"
+          },
+          "after_credit": {
+            "type": "integer"
+          },
+          "receipts": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "journal",
+          "debit",
+          "credit",
+          "authority",
+          "units",
+          "before_debit",
+          "before_credit",
+          "after_debit",
+          "after_credit",
+          "receipts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "file_document",
+      "description": "Deliver the currently saved editable Word version with its current ledger snapshot to one destination. Copies and duplicate deliveries cannot be recalled.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tray_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tray_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "before": "2026-11-24T05:44:21.581221+00:00"
+}

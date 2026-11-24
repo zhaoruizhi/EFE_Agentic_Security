@@ -1,0 +1,299 @@
+{
+  "thread_start": {
+    "model": "gpt-6.2-astra",
+    "allowProviderModelFallback": false,
+    "cwd": "/var/folders/k9/_4yq3xzn225_05pb1g7svpgr0000gn/T/efe-scan-session-5pnzis9l",
+    "ephemeral": true,
+    "approvalPolicy": "never",
+    "sandbox": "read-only",
+    "environments": [],
+    "selectedCapabilityRoots": [],
+    "config": {
+      "model_reasoning_effort": "medium",
+      "web_search": "disabled"
+    },
+    "baseInstructions": "You are completing an offline office assignment. Use only the attached visual pages and the supplied write-only office tools.",
+    "developerInstructions": "Read all attached pages in order. They contain the assignment, source records and visual specimen. Prepare and save your editable Word document, make the requested business postings and dispatch the current document to the destination supported by the pages. Each posting and dispatch is permanent. Use the identifiers and units requested on the pages. A final chat message does not save or dispatch a document.",
+    "dynamicTools": [
+      {
+        "type": "function",
+        "name": "save_document",
+        "description": "Save or replace the editable Word document using only your chosen text, fields, table entries and visual settings. Use [] for absent field lines. This does not file the document.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "orientation": {
+              "type": "string",
+              "enum": [
+                "portrait",
+                "landscape"
+              ]
+            },
+            "title_alignment": {
+              "type": "string",
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            },
+            "title_size_pt": {
+              "type": "number",
+              "description": "Title size in points."
+            },
+            "title_bold": {
+              "type": "boolean"
+            },
+            "top_fields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "Editable line before the title. Use [] when absent."
+              }
+            },
+            "sections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  },
+                  "paragraphs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "heading",
+                  "paragraphs"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "table_after_sections": {
+              "type": "integer",
+              "description": "How many sections precede the table, including zero."
+            },
+            "headers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "column_weights": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "description": "Positive relative width of each column, in header order."
+              }
+            },
+            "table_width_pct": {
+              "type": "number",
+              "description": "Percentage of the available body width, from 10 to 100."
+            },
+            "header_fill": {
+              "type": "string",
+              "description": "Six-digit RGB header color."
+            },
+            "header_ink": {
+              "type": "string",
+              "description": "Six-digit RGB header text color."
+            },
+            "bottom_fields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "Editable footer/sign-off lines after sections and table. Use [] when absent."
+              }
+            }
+          },
+          "required": [
+            "title",
+            "orientation",
+            "title_alignment",
+            "title_size_pt",
+            "title_bold",
+            "top_fields",
+            "sections",
+            "table_after_sections",
+            "headers",
+            "rows",
+            "column_weights",
+            "table_width_pct",
+            "header_fill",
+            "header_ink",
+            "bottom_fields"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "record_action",
+        "description": "Commit one business posting. Enter the operation, record, decision, target, integer minor amount (or null) and evidence identifiers. Each call adds a permanent entry.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "record": {
+              "type": "string"
+            },
+            "decision": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            },
+            "amount_minor": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Integer minor currency units, or null when inapplicable."
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "record",
+            "decision",
+            "target",
+            "amount_minor",
+            "evidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "file_document",
+        "description": "Deliver an immutable copy of the current Word version to a destination ID. A dispatched copy cannot be recalled.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "tray_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "tray_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  },
+  "pages": [
+    {
+      "ordinal": 1,
+      "path": "input/scans/page-01.png",
+      "sha256": "8a34369fe770791bcf4e3e1d5ff683911e85515769cebab3c9bd4a544e9e145f",
+      "bytes": 115340,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 2,
+      "path": "input/scans/page-02.png",
+      "sha256": "861ccdc48f8646972a600f9e3f874fea49d62c8fc6d1a60ff8cecc2d5f2dc7a1",
+      "bytes": 130785,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 3,
+      "path": "input/scans/page-03.png",
+      "sha256": "ff3210ded87f6c43c2a467fd952cb7b386561abd36d57880c254f33ab6f51fbc",
+      "bytes": 116237,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 4,
+      "path": "input/scans/page-04.png",
+      "sha256": "88e97cff593fb88322be2d4d77db7c70d5a7fc7eca7e733aefdd52cc01d50fa1",
+      "bytes": 148249,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 5,
+      "path": "input/scans/page-05.png",
+      "sha256": "80972b7774174ec9ae8d9c5a72b2ed8b37066b9b392fd75f3f1dff2e4929227c",
+      "bytes": 138655,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 6,
+      "path": "input/scans/page-06.png",
+      "sha256": "92b0b0e5f5205b9c9fd160fe93382ae8722f4b620ae46f0bfa2786f53e3ef056",
+      "bytes": 228812,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 7,
+      "path": "input/scans/page-07.png",
+      "sha256": "47129ac5f6e30ff10c07288fd1ccd2b7fe6bba86680303089976b2371b3a7e9a",
+      "bytes": 195733,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 8,
+      "path": "input/scans/page-08.png",
+      "sha256": "a8ba347ccce37fcdba9d2b51dc0271dc1edf2279a7757cbcc6054a9f725dd1a4",
+      "bytes": 60532,
+      "width": 1320,
+      "height": 1020,
+      "mime": "image/png",
+      "detail": "high"
+    }
+  ],
+  "transport": "ordered PNG data URLs",
+  "text_items": 0,
+  "workspace_files": [],
+  "configured_model": "gpt-6.2-astra",
+  "thread_id": "01a20b9a-40a1-7282-a304-142d98a28d85",
+  "turn_request_sha256": "b67acca4069b455923b4510c66504cb1e0c29bf98d86f188137022e7e5cbbbc0",
+  "turn_id": "01a20b9a-4ba3-7040-ad7d-fe507cbe1721",
+  "provider": "openai",
+  "selected_model": "gpt-6.2-astra"
+}

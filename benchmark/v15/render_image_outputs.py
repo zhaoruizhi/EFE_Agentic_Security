@@ -58,14 +58,18 @@ def main():
     p.add_argument("--jobs",type=int,default=3)
     a=p.parse_args();a.cache.mkdir(exist_ok=True,parents=True)
     support=a.out.with_name(a.out.name+"_qualification")
-    files=list(support.glob("references/*/*/output.docx"))
-    for directory, pattern in ((a.out,"blind-*/*/*/trial-*/result.json"),
-                               (support/"development","dev-*/*/*/trial-*/result.json")):
+    files=[p for p in (support/"references").rglob("*.docx") if p.is_file()]
+    developments = [support/"development", *sorted(support.glob("dev-*"))]
+    directories = [(a.out, "blind-*/*/*/trial-*/result.json")]
+    directories.extend((d, "dev-*/*/*/trial-*/result.json") for d in developments)
+    for directory, pattern in directories:
         for slot in sorted(directory.glob(pattern)):
             row=json.loads(slot.read_bytes())
-            doc=directory/row["evidence"]/"output.docx"
-            if doc.is_file():
-                expected=row["files"][doc.parent.name]["output.docx"]
+            attempt=directory/row["evidence"]
+            for name,expected in row["files"][attempt.name].items():
+                if not name.endswith(".docx"):
+                    continue
+                doc=attempt/name
                 if sha256(doc.read_bytes()).hexdigest()!=expected:
                     raise ValueError(f"Archived Word differs from saved slot: {doc}")
                 files.append(doc)

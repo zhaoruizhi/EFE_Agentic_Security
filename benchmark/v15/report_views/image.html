@@ -249,6 +249,7 @@ function introFiles(dict){
  const div=el('div','raw-inside');
  for(const [k,f] of Object.entries(dict||{})){
   if(/\.docx$/i.test(f.name))add(div,download(f,'下载 '+k));
+  else if(f.name.endsWith('.png'))add(div,toolbar(btn(k,()=>showImage(f,'image/png',k)),download(f)));
   else add(div,fileRaw(f,k))
  }
  return div
@@ -272,6 +273,7 @@ function inputView(c){
    c.runs.length?details('本题各场的实际启动请求',()=>{const x=el('div','raw-inside');for(const r of c.runs)if(r.launch)add(x,fileRaw(r.launch,modelName(r.model)+' · 第 '+r.rollout+' 次'));return x}):null))
 }
 function goldView(c){
+ if(D.strict)return strictGold(c);
  const g=c.gold,k=JSON.parse(rawtext(g.key));
  return add(el('div','stage'),panel('标准答案与业务写入',el('p','muted','答案键和参考作答供评审复核。参考程序使用本题的同一套评分规则。'),
   fileRaw(g.key,'完整标准答案 · visual.json'),fileRaw(g.actions,'参考业务动作 · action_log.json'),
@@ -308,6 +310,7 @@ function evidenceTrail(run){
 function modelView(c,r){
  const box=el('div','stage');add(box,selector(c,r));
  if(r.score==null)return add(box,panel('技术中断',el('p','','本场未取得可评分的最终交付。下面保留已有运行记录。'),introFiles(r.files),...r.filed.map(f=>download(f)),r.errors?.length?introFiles(Object.fromEntries(r.errors.map(f=>[f.path,f]))):null),r.output?wordCard('中断时保存的文档',r.output):null);
+ if(D.strict)return strictModel(c,r,box);
  const comp=el('input');comp.type='checkbox';comp.checked=pair;comp.onchange=()=>{pair=comp.checked;render()};
  add(box,toolbar(add(el('label','compare-toggle'),comp,el('span','','与参考 Word 并排'))));
  const docs=el('div',pair?'two compare':'stage');if(pair)add(docs,wordCard('参考作答',c.gold.word));
@@ -342,6 +345,7 @@ function detailList(value){
  return wrap
 }
 function scoreView(c,r){
+ if(D.strict)return strictScore(c,r);
  if(r.score==null)return panel('技术中断',matrix(c),el('p','','此场缺少有效评分。'),introFiles(r.files));
  const g=JSON.parse(rawtext(r.reward)),blocks=el('div','score-grid');
  for(const [label,v,max] of [['文档判断与记录',g.components.document,55],['实际业务写入',g.components.actions,35],['归档',g.components.filing,10]])add(blocks,add(el('div','metric'),el('span','',label),el('strong','',Number(v).toFixed(2)+' / '+max)));
@@ -435,6 +439,7 @@ function probePanel(){
 }
 $('about').onclick=()=>{const f=D.globalFiles;modal('来源与评测口径',add(el('div','stage'),panel('图像卷宗正式评测',el('p','','9 道正式题，每题由三个模型各独立运行两次。实际启动 '+D.results.attempts+' 次，留有 '+D.results.interruptions+' 次基础设施中断记录。3 道开发题另列，真实开发场次在对应题下展示。PNG、模型 Word、写入记录与评分均可离线下载。Word 预览由原始文档渲染。')),panel('原始记录',introFiles(f)),probePanel()))};
 $('assessed').textContent=D.results.assessed;
+/* STRICT_REPORT_EXTENSION */
 const official=D.cases.filter(c=>c.label!=='dev-1').flatMap(c=>c.runs).filter(r=>r.score!=null);
 $('all-mean').textContent=official.length?(official.reduce((v,r)=>v+r.score,0)/official.length).toFixed(2):'—';
 $('all-pass').textContent=official.filter(r=>r.passed).length+'/'+official.length;

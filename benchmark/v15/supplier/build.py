@@ -22,10 +22,9 @@ RULE_URL="https://www.gov.uk/government/publications/ppn-018-how-to-take-account
 
 
 def stage_office(label, destination):
-    """Build this family's current Word assignment from the registered docket."""
-    from office_documents import build
-    from office_tasks import case_spec
-    return build(destination, case_spec(label, "AS-002"))
+    """Build the current image-only assignment from this family's docket."""
+    from visual_case import build
+    return build(destination, label, "AS-002")
 
 
 def stage(label,destination):

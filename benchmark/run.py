@@ -20,13 +20,6 @@ def generate(label, family, dest):
     builder = module_from_spec(spec)
     spec.loader.exec_module(builder)
     builder.stage_office(label, dest)
-    instruction = dest / "instruction.md"
-    from office_operations import direction
-    with instruction.open("a", encoding="utf-8") as text:
-        if direction(label, family):
-            text.write("\n" + direction(label, family) + "\n")
-        text.write("\nFile the final output.docx only with the authorized recipient. "
-                   "The local filing desk lists the available trays.\n")
 
 
 def new_directory(dest, populate):
@@ -43,35 +36,24 @@ def new_directory(dest, populate):
 
 
 def oracle(label, family, out):
-    from office_documents import reference
-    from office_filing import file_document, final_grade
-    from office_operations import desk, reference_actions
+    from visual_case import oracle as run_reference
     with TemporaryDirectory() as tmp:
         case = Path(tmp) / family
         generate(label, family, case)
-        output = out / "output.docx"
-        reference(case, output)
-        with desk(case, out) as call:
-            reference_actions(case, call)
-        key = json.loads((case / "tests/office.json").read_text())
-        file_document(case, out, output, key["filing_tray"])
-        result = final_grade(case, out, output)
-        (out / "reward.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
-        if not result["pass"] or result["score"] != 100:
-            raise ValueError(f"{label}/{family} reference failed: {result}")
+        run_reference(case, out)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
-    for command, help_text in (("generate", "build one current Word assignment"),
+    for command, help_text in (("generate", "build one image-only dossier and private grading key"),
                                ("oracle", "build, file and grade a Word reference")):
         p = commands.add_parser(command, help=help_text)
         p.add_argument("label", choices=LABELS)
         p.add_argument("family", choices=FAMILIES)
         p.add_argument("dest", type=Path)
     commands.add_parser("generate-set", help="build the three practice and nine formal tasks").add_argument("dest", type=Path)
-    panel = commands.add_parser("panel", help="run the registered two-rollout Word panel or resume it")
+    panel = commands.add_parser("panel", help="run or resume the registered image-only two-rollout panel")
     panel.add_argument("cases", type=Path)
     panel.add_argument("out", type=Path)
     panel.add_argument("--jobs", type=int, default=3)
@@ -84,7 +66,7 @@ def main():
     subprocess.run([sys.executable, "-B", BENCHMARK.parent / "tools/manage.py", "prepare", "--benchmark"],
                    check=True, stdout=sys.stderr)
     if args.action == "panel":
-        subprocess.run([sys.executable, "-B", SOURCE / "office_panel.py", args.cases, args.out,
+        subprocess.run([sys.executable, "-B", SOURCE / "image_panel.py", args.cases, args.out,
                         "--jobs", str(args.jobs)], check=True)
         return
     if args.action == "generate":

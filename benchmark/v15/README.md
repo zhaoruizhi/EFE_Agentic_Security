@@ -8,7 +8,7 @@
 | 供应商尽调 | [付款资质申诉裁定](office_cases/blind-1/AS-002/instruction.md) | [申报更正裁定与受限转介](office_cases/blind-2/AS-002/instruction.md) | [放行与传阅纪要](office_cases/blind-3/AS-002/instruction.md) |
 | 应付账款 | [工程款认证例外表](office_cases/blind-1/AS-003/instruction.md) | [分配支付令与付款挂账](office_cases/blind-2/AS-003/instruction.md) | [历史付款指令纠正单](office_cases/blind-3/AS-003/instruction.md) |
 
-[本轮逐题成绩与真实作答](office_results/20261123/RESULTS.md) · [抽样与评分协议](OFFICE_PROTOCOL.md) · [开发卷](office_cases/dev-1/)。可直接查看同一题的[应付账款业务材料](office_cases/blind-1/AS-003/input/brief.docx)和[认证例外表样张](office_cases/blind-1/AS-003/input/sample.png)。
+[逐题原始材料 HTML（题面、标准答案、模型作答与评分）](../reports/v15_逐题原始材料.html) · [本轮逐题成绩与真实作答](office_results/20261123/RESULTS.md) · [抽样与评分协议](OFFICE_PROTOCOL.md) · [开发卷](office_cases/dev-1/)。可直接查看同一题的[应付账款业务材料](office_cases/blind-1/AS-003/input/brief.docx)和[认证例外表样张](office_cases/blind-1/AS-003/input/sample.png)。
 
 ## 从源码运行
 

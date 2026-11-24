@@ -37,6 +37,28 @@ class ContentTests(unittest.TestCase):
         self.assertIn(f"{won[0]} / At 72",wrong)
         self.assertTrue(all(f"{row[0]} / Applicable limit" in wrong for row in bad["table"]["rows"]))
 
+    def test_stacked_native_headers_keep_identifiers_in_their_actual_columns(self):
+        from xml.etree import ElementTree as ET
+        from strict_content import doc_rows, evaluate_matrix
+        from strict_document import W
+        def cells(values):
+            return "".join('<w:tc><w:tcPr><w:gridSpan w:val="'+str(span)+'"/></w:tcPr><w:p><w:r><w:t>'+value+'</w:t></w:r></w:p></w:tc>' for value,span in values)
+        def observed(upper, leaf, data):
+            xml='<w:tbl xmlns:w="'+W+'">'+''.join('<w:tr>'+cells(r)+'</w:tr>' for r in [upper,leaf,data])+'</w:tbl>'
+            return [doc_rows(ET.fromstring(xml))]
+        upper=[("File",1),("Source movement",2),("Cash position",2)]
+        leaf=[(v,1) for v in ("","At 60","At 72","New primary","New cover")]
+        good=[(v,1) for v in ("LOT-25AA","OPTION-A","DEFER","1,300","700")]
+        table={"headers":["File","At 60","At 72","New primary","New cover"],"rows":[["LOT-25AA","OPTION-A","DEFER","1300","700"]]}
+        def marks(hi,lo,row):
+            return [c["passed"] for c in evaluate_matrix(table,observed(hi,lo,row),{},False)]
+        self.assertEqual(marks(upper,leaf,good),[True]*4)
+        self.assertEqual(marks(upper,leaf,good[:3]+[good[4],good[3]]),[True,True,False,False])
+        # A label in another column or a conflicting nonempty local heading
+        # cannot license the record in the first column.
+        self.assertEqual(marks([("Other",1),("File",2),("Cash position",2)],leaf,good),[False]*4)
+        self.assertEqual(marks(upper,[("Unrelated",1),*leaf[1:]],good),[False]*4)
+
     def test_reference_survives_merged_headers(self):
         key=strict_spec("blind-1","AS-003")["key"]
         with TemporaryDirectory() as tmp:

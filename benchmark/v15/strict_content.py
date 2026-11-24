@@ -96,7 +96,15 @@ def entries(table, tables):
     for rows in tables:
         headers = []
         for i, row in enumerate(rows):
-            cols = [next((j for j, cell in enumerate(row) if word.field_matches(cell, h)), None) for h in labels]
+            header = row
+            # Some editable forms place an identifier above a blank leaf cell in
+            # the same column. Neighboring leaf labels establish the header band.
+            # A nonempty leaf, a data row or another table cannot supply its label.
+            if i and len(rows[i-1]) == len(row) and sum(any(word.field_matches(cell,h) for h in labels) for cell in row) >= 2:
+                upper = rows[i-1]
+                if not any(word.norm(cell) in keys for cell in upper):
+                    header = [cell if cell.strip() else upper[j] for j,cell in enumerate(row)]
+            cols = [next((j for j, cell in enumerate(header) if word.field_matches(cell, h)), None) for h in labels]
             if cols[0] is not None and sum(x is not None for x in cols) >= max(2, len(labels)//2+1):
                 headers.append((i, cols))
         for idx, (start, cols) in enumerate(headers):

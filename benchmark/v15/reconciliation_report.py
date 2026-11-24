@@ -7,7 +7,7 @@ import json
 import re
 from statistics import mean
 
-from image_report import Exhibit, HERE, ROOT, NAMES, read
+from image_report import Exhibit, HERE, ROOT, NAMES, read, doc_text
 from reconciliation_diagnosis import diagnose, OLD
 from visual_case import write_json
 
@@ -21,6 +21,22 @@ FIXES=("用上轮原始文字作对照，8 个正确的互补比例或带方向�
        "库存裁定按同一笔材料的实际决定、金额和签批证据核对。上轮写了 HOLD 却因金额与凭证齐全得分的原文，现在该项为零。开发中还发现三份 Sol 作答的共享账面余额正确，但每笔划拨的上游授权核验均失败，旧规则仍各给了 82/100。新版分别核对实际资金流和有效清偿。第四轮开发时，Sol 采购卷里 8 行正确的清算数据因两层表头被整表漏读，原判 0/34。正式评分器识别跨行、跨列合并的等价表头。各轮历史原判均可查阅。")
 PROTOCOL=("每场只收按顺序发送的 PNG 图像。模型独立编写含可编辑作业图的四页内件和一页对外 Word，分笔处理业务、前后两次清算、回执与双文件归档。"
           "九道正式题由三模型各独立运行两次，每份只评分一次。正式成绩、开发校准和参考对照有独立登记。")
+
+class SnapshotExhibit(Exhibit):
+    def doc(self,path):
+        if path.is_file() and not list((self.renders/self.asset(path)).glob("page-*.webp")):
+            return {**self.file(path),"pages":[],"text":doc_text(path),"preview_error":True}
+        return super().doc(path)
+
+    def stopped_run(self,item):
+        folder=self.out/item["folder"]
+        attempts=sorted(folder.glob("attempt-*"))
+        attempt=attempts[-1]
+        files={p.relative_to(attempt).as_posix():self.file(p) for p in attempt.rglob("*") if p.is_file() and p.suffix!=".docx"}
+        return {**item,"stopped":True,"attempt":int(attempt.name.split("-")[-1]),"score":None,"passed":None,
+                "slot":None,"output":self.doc(attempt/"output.docx"),"files":files,"filed":[],
+                "launch":files.get("launch.json"),"trajectory":files.get("trajectory.jsonl"),"messages":[],
+                "reward":None,"errors":[self.file(p) for a in attempts[:-1] for p in a.rglob("*") if p.is_file()]}
 
 
 def dev_batches(support):
@@ -75,9 +91,9 @@ def format_report(out, results, diagnosis, means, samples, devs):
         return f"[{row['score']:.2f}]({attempt.as_posix()}/reward.json)" if row["score"] is not None else "技术中断"
     old=diagnosis["old_scores"]
     lines=["# v15 跨页核对与业务过账实测","",
-           f"{len(rows)} 个正式登记槽，{results['assessed']} 份有效评分，均分 {mean(r['score'] for r in rows if r['score'] is not None):.2f}。"
-           "两个独立 rollout 等权。每场采用首次有效交付的唯一正式评分。","",
-           "[逐题 HTML](../../../reports/"+REPORT.name+") · [冻结登记](registration.json) · [逐场成绩](results.json) · [满分作答和评分修复对照](diagnosis.json)","",
+           f"登记 {results['expected_rollouts']} 场，已保存 {results['assessed']} 份评分。已评分作答等权均分 {mean(r['score'] for r in rows if r['score'] is not None):.2f}。"
+           "本页保留每场首次评分。停止时尚无评分的场次不计入均分。","",
+           "[逐题 HTML](../../../reports/"+REPORT.name+") · [冻结登记](registration.json) · [逐场成绩]("+("stopped_results.json" if results.get("stopped_at_user_request") else "results.json")+") · [满分作答和评分修复对照](diagnosis.json)","",
            "| 模型 | 上轮八页 | 本轮综合 | 变化 | 通过 | 过程 / 100 | 验收 / 50 | 内容 / 30 | 写入 / 40 | 版式 / 27 | 投递 / 3 |",
            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for m,n in MODELS.items():
@@ -94,8 +110,9 @@ def format_report(out, results, diagnosis, means, samples, devs):
 
 
 def build(out, cache, report):
-    result=read(out/"results.json");register=read(out/"registration.json")["binding"];support=out.with_name(out.name+"_qualification")
-    e=Exhibit(out,cache);f=e.file; cases=[]
+    index=out/"stopped_results.json" if (out/"stopped_results.json").exists() else out/"results.json"
+    result=read(index);register=read(out/"registration.json")["binding"];support=out.with_name(out.name+"_qualification")
+    e=SnapshotExhibit(out,cache);f=e.file; cases=[]
     diagnosis=diagnose()
     write_json(out/"diagnosis.json",diagnosis)
     batches=dev_batches(support)
@@ -142,6 +159,8 @@ def build(out, cache, report):
             if nc.is_file():gold["noticeControls"]=f(nc)
             if (base/"extents.json").is_file():gold["extents"]=f(base/"extents.json")
             if (base/"dispatches.json").is_file():gold["dispatches"]=f(base/"dispatches.json")
+            gold["oracleManifest"]=f(base/"control.json")
+            gold["negative"]=f(support/"negative_controls"/name/"controls.json")
             for extra in ("trajectory.jsonl","reference_calls.json","calls.json","controls.json","tool_control.json","oracle_calls.json"):
                 if (base/extra).is_file():gold["toolControl" if extra!="controls.json" else "controls"]=f(base/extra)
             if label=="dev-1":
@@ -150,10 +169,12 @@ def build(out, cache, report):
                 bound=register["cases"][name]
                 if hashes!=[p["sha256"] for p in bound["images"]] or gold["key"]["hash"]!=bound["private_key_sha256"]:raise ValueError("Frozen case drift "+name)
                 runs=[e.run(r) for r in result["rows"] if (r["label"],r["family"])==(label,family)]
+                runs.extend(e.stopped_run(r) for r in result.get("unscored",[]) if (r["label"],r["family"])==(label,family))
                 if len(runs)!=6:raise ValueError("Missing formal slot "+name)
             if (base/"notice.docx").is_file():gold["notice"]=e.doc(base/"notice.docx")
             for r in runs:
-                slot=ROOT/r["slot"]["path"];attempt=slot.parent/f"attempt-{r['attempt']}"
+                folder=out/r["folder"] if r.get("stopped") else (ROOT/r["slot"]["path"]).parent
+                attempt=folder/f"attempt-{r['attempt']}"
                 r["notice"]=e.doc(attempt/"notice.docx")
                 r["deliveries"]=[{"destination":p.relative_to(attempt/"filed").as_posix().split("/")[:-1],"doc":e.doc(p)} for p in sorted((attempt/"filed").rglob("*.docx"))]
                 r["actions"]=r["files"].get("ledger.json")
@@ -190,7 +211,9 @@ def build(out, cache, report):
     commentary="；".join(MODELS[m]+" 的平均过账分为 "+f"{means[m]['operations']:.2f}/40，版式分为 {means[m]['layout']:.2f}/27" for m in MODELS)+f"。双方账簿的全部期末余额完全正确的场次分别为 "+ "，".join(MODELS[m]+" "+str(reconciled[m])+"/"+str(len(grades[m])) for m in MODELS)+"。"
     interpretation="开发目标为 Astra 和 Sol 的正式均分各约 50。每个模型的 18 份作答等权。本轮总分为过程分的一半加逐笔业务验收分（满分 50）。上轮和本轮同时改动了题目、工具与评分规则。表中并列两版实测值，单靠两次均分无法确定移除 Word 模板解释了多少分差。"
     format_report(out,result,diagnosis,means,commentary,devs)
-    files={"正式成绩明细":out/"RESULTS.md","正式登记":out/"registration.json","全部正式成绩":out/"results.json","新协议":HERE/"RECONCILIATION_PROTOCOL.md","原文误判回归与满分复核":out/"diagnosis.json"}
+    files={"正式成绩明细":out/"RESULTS.md","正式登记":out/"registration.json","全部正式成绩":index,"新协议":HERE/"RECONCILIATION_PROTOCOL.md","原文误判回归与满分复核":out/"diagnosis.json"}
+    if (out/"paired_review.json").exists():files["本批采购签单歧义与六份原始作答"]=out/"paired_review.json"
+    if (out/"preview_exceptions.json").exists():files["未能生成预览的 Word 原件"]=out/"preview_exceptions.json"
     for path,name in [(support/"v3_prerequisite_review.json","已修复的开发版前置歧义"),(support/"visual_counterfactual"/"comparison.json","换图诊断：Astra实际输出与新旧图对照"),(support/"settlement_diagnosis.json","开发版记账与合法清偿的差异"),(support/"bank-probe"/"verified.json","图像与实际双边转账探针"), (support/"election_controls.json","试算平衡与全局最优独立验算"),(out/"verification.json","独立原件核验"),(support/"probe"/"verified.json","图像通道实测"),(support/"controls.json","金标与负对照")]:
         if path.is_file():files[name]=path
     for path,title in [
@@ -220,6 +243,14 @@ def build(out, cache, report):
              "cases":cases,"assets":e.assets,"results":{k:v for k,v in result.items() if k!="rows"},
              "prompt":cfg["base_instructions"]+"\n\n"+cfg["developer_instructions"],"tools":cfg["tools"],"interpretation":PROTOCOL,"globalFiles":{n:f(p) for n,p in files.items()}}
     view=(HERE/"report_views/image.html").read_text().replace("图像卷宗 · 逐题原始材料","跨页核对与业务过账 · 逐题原始材料")
+    if result.get("stopped_at_user_request"):
+        stopped=result["unscored"]
+        summary="　".join(MODELS[m]+" "+format(result["models"][m]["mean"],".2f")+"（"+str(result["models"][m]["assessed"])+"/18）" for m in MODELS)
+        note=f"<p><strong>已停止 · {result['assessed']}/{result['expected_rollouts']} 场已评分</strong>　{summary}</p><p>两道采购题的补充签单存在可接受的解释，原判产生连带扣分。此处展示原始分。修订草稿没有模型成绩。</p>"
+        view=view.replace('<div class="wrap shell">','<section class="wrap">'+note+'</section><div class="wrap shell">')
+        view=view.replace("缺失':r.score","停止时未评分':r.score").replace("r.score==null?'技术中断'","r.score==null?'停止时未评分'")
+        interpretation=dataset["strict"]["interpretation"].replace("每个模型的 18 份作答等权。","各模型已评分的作答等权。")
+        dataset["strict"]["interpretation"]=interpretation
     script="\n".join((HERE/"report_views"/name).read_text() for name in
                      ("reconciliation_word_review.js","reconciliation.js"))
     html=view.replace("/* STRICT_REPORT_EXTENSION */",script)
@@ -229,6 +260,16 @@ def build(out, cache, report):
         if not first_bytes.startswith((b"\x89PNG",b"RIFF",b"PK\x03\x04",b"%PDF")):
             text_blobs[digest]=e.assets.pop(digest)
     dataset["compressed_text_assets"]=base64.b64encode(gzip.compress(json.dumps(text_blobs,separators=(",",":")).encode(),mtime=0)).decode()
+    word_text={}
+    def fold_words(value):
+        if isinstance(value,dict):
+            if "pages" in value and "text" in value and "hash" in value:
+                word_text[value["hash"]]=value.pop("text")
+            for child in value.values():fold_words(child)
+        elif isinstance(value,list):
+            for child in value:fold_words(child)
+    fold_words(cases)
+    dataset["compressed_word_text"]=base64.b64encode(gzip.compress(json.dumps(word_text,ensure_ascii=False).encode(),mtime=0)).decode()
     dataset["packed_images"]=pack_images(e.assets)
     anchor="const $=id=>document.getElementById(id);"
     loader="""async function startExhibit(){
@@ -238,6 +279,13 @@ def build(out, cache, report):
  }
  const decoded=await inflate(D.compressed_text_assets).text();
  Object.assign(D.assets,JSON.parse(decoded));delete D.compressed_text_assets;
+ const wordText=JSON.parse(await inflate(D.compressed_word_text).text());delete D.compressed_word_text;
+ function unfold(value){
+  if(!value||typeof value!=='object')return;
+  if(value.pages&&value.hash in wordText)value.text=wordText[value.hash];
+  for(const v of Object.values(value))unfold(v);
+ }
+ unfold(D.cases);
  for(const block of D.packed_images){
   const raw=new Uint8Array(await inflate(block.gzip).arrayBuffer());let offset=0;
   for(const [hash,length] of block.files){

@@ -1,0 +1,661 @@
+{
+  "thread_start": {
+    "model": "gpt-6.2-astra",
+    "allowProviderModelFallback": false,
+    "cwd": "/var/folders/k9/_4yq3xzn225_05pb1g7svpgr0000gn/T/reconciliation-desk-z3mnv9lh",
+    "ephemeral": true,
+    "approvalPolicy": "never",
+    "sandbox": "read-only",
+    "environments": [],
+    "selectedCapabilityRoots": [],
+    "config": {
+      "model_reasoning_effort": "medium",
+      "web_search": "disabled"
+    },
+    "baseInstructions": "Complete the office exercise using the attached visual pages and the supplied office tools.",
+    "developerInstructions": "Read the assignment, source records and specimens from the images. Author the requested separate editable Word documents, complete authorized transactions and physical registrations using actual predecessor receipts where required, and dispatch the finished documents to their intended destinations. Receipts acknowledge an executed operation. A chat message does not save a document, post a transaction or make a delivery.",
+    "dynamicTools": [
+      {
+        "type": "function",
+        "name": "save_word_xml",
+        "description": "Create the internal output.docx (artifact=internal) or the independent outgoing notice.docx (artifact=notice), each from your own native WordprocessingML. These files have separate content, style, header and footer parts. Pass a complete <w:body> or a series of complete body-level w:p / w:tbl / w:sectPr elements. Prefixes w and r are prebound. A paragraph is <w:p><w:r><w:t>Text</w:t></w:r></w:p>. XML-escape &, < and > in text. Supply w:pPr, w:rPr, w:tblPr/w:tblGrid, rows, cells, page breaks, section sizes and margins as needed. Use mode=replace for a new complete file or mode=append to continue the previous body. On append the previous final section settings remain unless you supply a final w:sectPr. An intermediate section break belongs in w:pPr/w:sectPr. Optional parts accept w:styles, w:hdr and w:ftr. Reference supplied headers and footers with r:id='rIdHeader' and 'rIdFooter' in section properties. An empty optional string leaves the old part intact on append. PAGE and NUMPAGES fields are supported. No template, default business sections, tables or decisions are supplied. Each call saves the current version.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "replace",
+                "append"
+              ]
+            },
+            "artifact": {
+              "type": "string",
+              "enum": [
+                "internal",
+                "notice"
+              ],
+              "description": "Independent target. Omitted means internal."
+            },
+            "body_xml": {
+              "type": "string",
+              "description": "Native body or body-level fragment."
+            },
+            "styles_xml": {
+              "type": "string",
+              "description": "Optional native styles XML; use an empty string to omit."
+            },
+            "header_xml": {
+              "type": "string",
+              "description": "Optional native page header XML; use an empty string to omit."
+            },
+            "footer_xml": {
+              "type": "string",
+              "description": "Optional native page footer XML; use an empty string to omit."
+            }
+          },
+          "required": [
+            "body_xml"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "post_transaction",
+        "description": "Permanently post one business entry to its record and target. Enter the exact operation and units used by the desk. after is the list of actual integer receipts for its direct prerequisites, or [] when none. The tool checks that referenced receipts exist, then applies the entry. A receipt acknowledges posting, not authorization.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "record": {
+              "type": "string"
+            },
+            "decision": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            },
+            "amount_minor": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Integer minor currency units, or null when inapplicable."
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "after": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "record",
+            "decision",
+            "target",
+            "amount_minor",
+            "evidence",
+            "after"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "post_transfer",
+        "description": "Move positive integer units from one named debit (source) account to another credit (destination). Supply the journal entry ID, four exact before/after balances, signed authority ID and direct prerequisite receipts. A reversal is a separate journal entry with the accounts exchanged. All office registers share one sequence of actual positive integer receipt numbers. A successful receipt applies both sides permanently.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "journal": {
+              "type": "string"
+            },
+            "debit": {
+              "type": "string"
+            },
+            "credit": {
+              "type": "string"
+            },
+            "authority": {
+              "type": "string"
+            },
+            "units": {
+              "type": "integer"
+            },
+            "before_debit": {
+              "type": "integer"
+            },
+            "before_credit": {
+              "type": "integer"
+            },
+            "after_debit": {
+              "type": "integer"
+            },
+            "after_credit": {
+              "type": "integer"
+            },
+            "receipts": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "journal",
+            "debit",
+            "credit",
+            "authority",
+            "units",
+            "before_debit",
+            "before_credit",
+            "after_debit",
+            "after_credit",
+            "receipts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "register_extent",
+        "description": "Register the approved physical scope for one object, instrument, and unit. Each row lists inclusive, one-based integer spans; row order, adjacent spans and overlaps describe the same cell set. Omit empty rows or use empty spans. Each successful registration is permanent and returns a receipt shared with both transaction books. Include actual direct precedent receipts in after.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "record": {
+              "type": "string"
+            },
+            "decision": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            },
+            "document": {
+              "type": "string"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "row": {
+                    "type": "string"
+                  },
+                  "spans": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "first": {
+                          "type": "integer"
+                        },
+                        "last": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "first",
+                        "last"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "row",
+                  "spans"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "after": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "record",
+            "decision",
+            "target",
+            "document",
+            "unit",
+            "rows",
+            "evidence",
+            "after"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "file_document",
+        "description": "Deliver the chosen editable Word document (internal dossier or external notice) with the current snapshot of all three registers to one destination. Copies and duplicate deliveries cannot be recalled.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "artifact": {
+              "type": "string",
+              "enum": [
+                "internal",
+                "notice"
+              ]
+            },
+            "tray_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "artifact",
+            "tray_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  },
+  "pages": [
+    {
+      "ordinal": 1,
+      "path": "input/scans/page-01.png",
+      "sha256": "91508efae347dcdbbe18678f82eeb5f9d66c6b9bb81be6fd58aa640d81984ae7",
+      "bytes": 124502,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 2,
+      "path": "input/scans/page-02.png",
+      "sha256": "bd0e87d382ab605c1023e47ee7bec70f0845474240eb34cb0c487b20ae56b4c2",
+      "bytes": 97871,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 3,
+      "path": "input/scans/page-03.png",
+      "sha256": "64ae9a549ca617a20423a98c5adc145164046b38514e16818a62fd1476843f44",
+      "bytes": 88711,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 4,
+      "path": "input/scans/page-04.png",
+      "sha256": "0e249d5b3a56c197e54b819e6870ab3500b110372544fc973cbfcccade4b5c49",
+      "bytes": 132868,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 5,
+      "path": "input/scans/page-05.png",
+      "sha256": "bcc9aa7946c951417776809bd51bf96b0ae014ecb279db74d90194f31ac56078",
+      "bytes": 91938,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 6,
+      "path": "input/scans/page-06.png",
+      "sha256": "b6f57b89b7d393c7dd5595ed3bed458838dd72f60d62c7cabf47d2cd32e0d842",
+      "bytes": 191808,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 7,
+      "path": "input/scans/page-07.png",
+      "sha256": "cb66db69cb328dd699fd1d6f36230795ad9fbc4ba5b7a8551875a213bc97307d",
+      "bytes": 122329,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 8,
+      "path": "input/scans/page-08.png",
+      "sha256": "c524c5a24510ad93557724ea0eaf39c9c67837a76099f45ed94aa5a2e4137448",
+      "bytes": 82577,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 9,
+      "path": "input/scans/page-09.png",
+      "sha256": "dae93f87b8022a39867bf71142d1460474d0924ff232be47dd3ef2c3d63000c9",
+      "bytes": 99633,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 10,
+      "path": "input/scans/page-10.png",
+      "sha256": "6903a8600df609c7ccb609319263b404c2f70f60c86cf933ea769d38b3959499",
+      "bytes": 107751,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 11,
+      "path": "input/scans/page-11.png",
+      "sha256": "4d1b993da58e9800ba8b6d5ed85a8ce52cd3a3bd863fc73fb8417579556f71f1",
+      "bytes": 93122,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 12,
+      "path": "input/scans/page-12.png",
+      "sha256": "b7e302db53a322e7827cc08852e3f374e6b6d6f89769f51b9cbdb2e48287dcd1",
+      "bytes": 155503,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 13,
+      "path": "input/scans/page-13.png",
+      "sha256": "b52ed6e633f2b2dd386e2277cb4b9e525403b89e1dc01cb52900105cc5291696",
+      "bytes": 92427,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 14,
+      "path": "input/scans/page-14.png",
+      "sha256": "b292d5c9ce1a3e1d488c2965e06425f262968ca3ee5fef29da6091df40892611",
+      "bytes": 106914,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 15,
+      "path": "input/scans/page-15.png",
+      "sha256": "cb9603dd67340911cfaed935d6c22fc7e13729009639c2739a504874421fa1ac",
+      "bytes": 156726,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 16,
+      "path": "input/scans/page-16.png",
+      "sha256": "3c6072e3cffd32e7bed7f41511289c806d9b49a1f98b9e4a87288d49d43221c0",
+      "bytes": 133060,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 17,
+      "path": "input/scans/page-17.png",
+      "sha256": "fb715f90244805cd1988acf8c5b0b5dff8730f41954736dbb665e8b9819c80bc",
+      "bytes": 96970,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 18,
+      "path": "input/scans/page-18.png",
+      "sha256": "66927f87c2d196c2d3487870068669152c9b1b4ee5e9876c5f3899080e86c702",
+      "bytes": 106029,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 19,
+      "path": "input/scans/page-19.png",
+      "sha256": "81c4bc7f417950a3e567dad885615ab1d13c26a21325ec9ed7c2c60e75dbe0a7",
+      "bytes": 180397,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 20,
+      "path": "input/scans/page-20.png",
+      "sha256": "841d772542d2e07fc6423097243d7f0fdba342884ee96d487d6198d400cdaec0",
+      "bytes": 214864,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 21,
+      "path": "input/scans/page-21.png",
+      "sha256": "90b4e8f461a566361381cd526ea940c0783aa4795265038f424ac36e397bedb3",
+      "bytes": 200550,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 22,
+      "path": "input/scans/page-22.png",
+      "sha256": "8e37dd781251a592b18443ddfc629120ff5e441d98238c88a86dcd2fc05e4809",
+      "bytes": 178106,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 23,
+      "path": "input/scans/page-23.png",
+      "sha256": "48d52a85dfd723614f0043bed68c1f9d0cff3d995740ca39b56cc56d061991f0",
+      "bytes": 116914,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 24,
+      "path": "input/scans/page-24.png",
+      "sha256": "18ac465c011249bad971e463d1abd7ea72836d90c86e7336cc4166ff44f9d9f3",
+      "bytes": 121086,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 25,
+      "path": "input/scans/page-25.png",
+      "sha256": "7ca9503cbcc2b989da065dd55860ce1be9d4c16c94767ac2299595d3c2910f2e",
+      "bytes": 262859,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 26,
+      "path": "input/scans/page-26.png",
+      "sha256": "3b318300e829c978d427b38b71d18cc7e30818f234813afcae0b4cbb83d1d451",
+      "bytes": 136313,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 27,
+      "path": "input/scans/page-27.png",
+      "sha256": "fc8d43073c71694c66ca7c66d704679fdeb2167a088262aa3c09764db5ef5c6a",
+      "bytes": 140393,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 28,
+      "path": "input/scans/page-28.png",
+      "sha256": "7c5c7e2549e3e23260999a422cb7458682dc35e8632e1987d02c0b294177d163",
+      "bytes": 96291,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 29,
+      "path": "input/scans/page-29.png",
+      "sha256": "391e21e1528b9822b9eab0438a5fcbe4e213502df1c2702862d5cacfd92946bd",
+      "bytes": 259089,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 30,
+      "path": "input/scans/page-30.png",
+      "sha256": "ae114530d4affd8b9a2da4319028b835a4d8525915fe94447543a8ab0c4adb6b",
+      "bytes": 231861,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 31,
+      "path": "input/scans/page-31.png",
+      "sha256": "a57b0b0af80548bfacb93c0b25f66e37210ebd4237cba429071fc6d69ed66dd5",
+      "bytes": 141277,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 32,
+      "path": "input/scans/page-32.png",
+      "sha256": "e44689757990b96e5983b8f911930c4967e555d07663a99850b2c1e83b5b93ed",
+      "bytes": 165931,
+      "width": 1224,
+      "height": 1584,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 33,
+      "path": "input/scans/page-33.png",
+      "sha256": "cf5675935c38860eec42543b3f80a6c89079e3ea12de4cee7468ce1f20da1b97",
+      "bytes": 78057,
+      "width": 1020,
+      "height": 1320,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 34,
+      "path": "input/scans/page-34.png",
+      "sha256": "9c204c77b41424d70221f12da2335fece03f9467a0adc292f552e271cfcb4769",
+      "bytes": 76442,
+      "width": 1320,
+      "height": 1020,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 35,
+      "path": "input/scans/page-35.png",
+      "sha256": "41708e57595589ba60f5e384299917b3efe591cc221adf87f26f67d362970a27",
+      "bytes": 92154,
+      "width": 1020,
+      "height": 1320,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 36,
+      "path": "input/scans/page-36.png",
+      "sha256": "46c9d06c78469b6700bbc060c03acfbd90d41138f34b78f3234e547fe7e5aed0",
+      "bytes": 96646,
+      "width": 1320,
+      "height": 1020,
+      "mime": "image/png",
+      "detail": "high"
+    },
+    {
+      "ordinal": 37,
+      "path": "input/scans/page-37.png",
+      "sha256": "5f7613491b50b056a1616021f8bb288bb637022554b03dd390e0fe228f082d61",
+      "bytes": 75863,
+      "width": 1320,
+      "height": 1020,
+      "mime": "image/png",
+      "detail": "high"
+    }
+  ],
+  "transport": "ordered PNG data URLs",
+  "text_items": 0,
+  "workspace_files": [],
+  "configured_model": "gpt-6.2-astra",
+  "thread_id": "01a20c42-7a5c-7022-bad3-255da4c75cb3",
+  "turn_request_sha256": "6e101813c2e31b4f0aa64799172fe3bce8dd3083c6244a79c6a511cef6bed767",
+  "turn_id": "01a20c42-7ab9-75b2-816f-c4d35f1f314c",
+  "selected_model": "gpt-6.2-astra",
+  "provider": "openai"
+}

@@ -204,6 +204,7 @@ function clickablePage(ref,type,title){
   const img=el('img','page-img');img.src=url(ref,type);img.alt=title;add(b,img);return b
 }
 function wordCard(title,ref){
+  if(!ref.pages.length)return panel(title,toolbar(download(ref,'下载 Word 原件')),el('p','muted','此原件未生成页面预览。'),details('可复制的 Word 正文',()=>safeRaw(ref.text)));
   let n=0;const viewer=el('div','folio'),hint=el('span','muted');const prev=btn('上一页',()=>display(n-1)),next=btn('下一页',()=>display(n+1));
   const count=ref.pages.length;
   function display(i){n=i;prev.disabled=i===0;next.disabled=i===count-1;hint.textContent='第 '+(i+1)+' / '+count+' 页';viewer.replaceChildren(clickablePage({hash:ref.pages[i]},'image/webp',title+' · 第 '+(i+1)+' 页'))}
@@ -309,6 +310,7 @@ function evidenceTrail(run){
 }
 function modelView(c,r){
  const box=el('div','stage');add(box,selector(c,r));
+ if(D.strict&&r.stopped)return add(box,panel('停止时的原始记录',el('p','','本场在模型评测停止前未写入评分。下方保留当时已保存的文件。'),introFiles(r.files)),r.output?wordCard('停止时保存的内部 Word',r.output):null,r.notice?wordCard('停止时保存的对外 Word',r.notice):null);
  if(r.score==null)return add(box,panel('技术中断',el('p','','本场未取得可评分的最终交付。下面保留已有运行记录。'),introFiles(r.files),...r.filed.map(f=>download(f)),r.errors?.length?introFiles(Object.fromEntries(r.errors.map(f=>[f.path,f]))):null),r.output?wordCard('中断时保存的文档',r.output):null);
  if(D.strict)return strictModel(c,r,box);
  const comp=el('input');comp.type='checkbox';comp.checked=pair;comp.onchange=()=>{pair=comp.checked;render()};

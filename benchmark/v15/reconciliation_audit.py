@@ -19,9 +19,10 @@ def require(ok, msg):
 
 def audit(cases, out):
     binding=read(out/"registration.json")["binding"]
-    results=read(out/"results.json");rows=results["rows"]
+    results=read(out/("stopped_results.json" if (out/"stopped_results.json").exists() else "results.json"));rows=results["rows"]
     expected={tuple(r) for r in binding["cells"]}
-    require(len(rows)==len(expected)==54,"Formal registration must cover 54 distinct slots")
+    pending={tuple(r[k] for k in ("label","family","model","rollout")) for r in results.get("unscored",[])}
+    require(len(rows)+len(pending)==len(expected)==54 and pending<=expected,"Registration and stopped slots differ")
     sessions=set();turns=set();observed=set();notes=[]
     counts=Counter();models=Counter();images={}
     for row in rows:
@@ -79,9 +80,12 @@ def audit(cases, out):
         require(sum(treasury["opening"].values())==sum(treasury["balances"].values()),"Account conservation failed")
         notes.append({"case":case,"model":row["model"],"rollout":row["rollout"],"thread":row["thread_id"],"score":row["score"],
                       "input_count":len(images[case]),"score_sha256":digest((attempt/"reward.json").read_bytes())})
-    require(set(models.values())=={18} and len(models)==3,"Unbalanced models")
+    require(observed==expected-pending and len(models)==3,"Completed or stopped slot identity differs")
+    for label,family,model,rollout in pending:
+        folder=out/label/family/model/f"trial-{rollout}"
+        require(not any(folder.glob("attempt-*/reward.json")) and not (folder/"result.json").exists(),"Stopped slot has a persisted grade")
     return {"method":"Independent reconstruction of native PNG requests, fingerprints, scores and identities. No grading invoked.",
-            "counts":dict(counts),"user_text_items":0,"distinct_threads":len(sessions),"distinct_turns":len(turns),"models":dict(models),"slots":notes}
+            "counts":dict(counts),"unscored":len(pending),"user_text_items":0,"distinct_threads":len(sessions),"distinct_turns":len(turns),"models":dict(models),"slots":notes}
 
 
 if __name__=="__main__":

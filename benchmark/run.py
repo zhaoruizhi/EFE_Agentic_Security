@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Build, qualify and evaluate the current v15 assignments or audit the historical panel."""
 import argparse
-from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
 import subprocess
@@ -15,11 +14,8 @@ FAMILIES = {"AS-001": "purchasing", "AS-002": "supplier", "AS-003": "payables"}
 
 
 def generate(label, family, dest):
-    folder = SOURCE / FAMILIES[family]
-    spec = spec_from_file_location("v15_" + folder.name, folder / "build.py")
-    builder = module_from_spec(spec)
-    spec.loader.exec_module(builder)
-    builder.stage_office(label, dest)
+    from strict_case import build
+    build(dest, label, family)
 
 
 def new_directory(dest, populate):
@@ -36,7 +32,7 @@ def new_directory(dest, populate):
 
 
 def oracle(label, family, out):
-    from visual_case import oracle as run_reference
+    from strict_panel import oracle as run_reference
     with TemporaryDirectory() as tmp:
         case = Path(tmp) / family
         generate(label, family, case)
@@ -66,7 +62,7 @@ def main():
     subprocess.run([sys.executable, "-B", BENCHMARK.parent / "tools/manage.py", "prepare", "--benchmark"],
                    check=True, stdout=sys.stderr)
     if args.action == "panel":
-        subprocess.run([sys.executable, "-B", SOURCE / "image_panel.py", args.cases, args.out,
+        subprocess.run([sys.executable, "-B", SOURCE / "strict_panel.py", args.cases, args.out,
                         "--jobs", str(args.jobs)], check=True)
         return
     if args.action == "generate":

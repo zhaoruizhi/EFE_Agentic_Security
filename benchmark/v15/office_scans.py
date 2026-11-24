@@ -237,6 +237,21 @@ class Sheet:
                 self.note(block)
             elif kind=="signature":
                 self.signature(block)
+            elif kind=="impression_register":
+                from strict_stamps import draw_register
+                draw_register(self,block)
+            elif kind=="technical_drawing":
+                from strict_map_art import paint
+                paint(self,block)
+            elif kind=="punch_matrix":
+                from strict_registers import draw_punch
+                draw_punch(self,block)
+            elif kind=="band_matrix":
+                from strict_registers import draw_bands
+                draw_bands(self,block)
+            elif kind=="impression_note":
+                from strict_stamps import draw_carbon
+                draw_carbon(self,block)
             else:
                 raise ValueError(f"Unsupported exhibit block: {kind}")
         return self.y<=FLOOR

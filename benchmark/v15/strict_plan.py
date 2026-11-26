@@ -5,6 +5,7 @@ import unicodedata
 from zipfile import BadZipFile
 from xml.etree import ElementTree as ET
 
+import strict_word_policy
 from strict_document import element_text, native_parts
 from strict_layout import heading_match, measure
 
@@ -28,8 +29,8 @@ def choose_fill(page,x,y):
     return rect[4]
 
 
-def legend(page,classes):
-    palette={};aliases={};custom={}
+def legend(page,classes,review=False):
+    palette={};aliases={};custom={};symbols={}
     for s in classes:
         code=s['state'];rgb=s['fill'].lstrip('#')
         palette[code]=[tuple(int(rgb[i:i+2],16)/255 for i in (0,2,4))]
@@ -48,8 +49,16 @@ def legend(page,classes):
         for w in near:
             token=w[0].strip(' :=–—').casefold()
             if len(token)==1 and token not in ('/','|'):
+                if review:symbols.setdefault(token,set()).add(code)
                 aliases.setdefault(token,code)
                 break
+    if review:
+        canonical={str(c['state']).casefold():c['state'] for c in classes}
+        for token,codes in symbols.items():
+            if len(codes)>1 or (token in canonical and canonical[token] not in codes):
+                # This visible legend explicitly gives the printed symbol two
+                # incompatible meanings. A nearby fill cannot cure that conflict.
+                aliases[token]=None
     for code,color in custom.items():
         if all(dist(color,other)>.045 for item,other in custom.items() if item!=code):
             palette[code]=[color]
@@ -61,6 +70,20 @@ def fill_state(fill,palette):
     colors=sorted((min(dist(fill,p) for p in colors),code) for code,colors in palette.items())
     if len(colors)>1 and colors[1][0]-colors[0][0]<.026:return None
     return colors[0][1] if colors[0][0]<.22 else None
+
+
+def tint_state(fill,palette):
+    """Identify dark or pale variants on the same path from legend ink to white."""
+    if fill is None or dist(fill,[1,1,1])<.075:return None
+    def shade_distance(base):
+        ray=[1-c for c in base];den=sum(v*v for v in ray)
+        if den<.001:return float('inf')
+        weight=sum((1-f)*v for f,v in zip(fill,ray))/den
+        if not .30<=weight<=1.32:return float('inf')
+        return dist(fill,[1-weight*v for v in ray])
+    distances=sorted((min(shade_distance(p) for p in swatches),code) for code,swatches in palette.items())
+    if distances[0][0]>.07 or len(distances)>1 and distances[1][0]-distances[0][0]<.025:return None
+    return distances[0][1]
 
 
 def readable_word(page,word):
@@ -120,7 +143,7 @@ def panel_area(page,anchor,others):
     return max(0,x-.055*width),y-1,right,bottom
 
 
-def native_cell_state(page,nearby,x,y,spacing,palette,aliases):
+def native_cell_state(page,nearby,x,y,spacing,palette,aliases,review=False):
     # Printed edges are common to separately drawn cells and true merged Word
     # cells. A single symbol can explicitly describe a contiguous merged span.
     vertical=[(a+c)/2 for a,b,c,d in page['edges'] if abs(a-c)<=1.6 and b-1<=y<=d+1 and d-b>=5]
@@ -138,13 +161,15 @@ def native_cell_state(page,nearby,x,y,spacing,palette,aliases):
             # spatially separate single symbols at the registered axis ticks.
             matches=[aliases[w[0].casefold()] for w in group if abs(center_x(w)-x)<spacing*.48 and w[0].casefold() in aliases]
             observed.update(matches)
+    if review and None in observed:return None
     fg=next(iter(observed)) if len(observed)==1 else None
-    bg=fill_state(choose_fill(page,x,y),palette)
+    fill=choose_fill(page,x,y)
+    bg=tint_state(fill,palette) if review else fill_state(fill,palette)
     if len(observed)>1 or (fg and bg and fg!=bg):return None
     return fg or bg
 
 
-def read_panel(page,all_anchors,panel,palette,aliases):
+def read_panel(page,all_anchors,panel,palette,aliases,review=False):
     xs,ys=panel['x_labels'],panel['y_labels']
     cells=[[None for _ in xs] for _ in ys]
     anchor=all_anchors.get(panel['record'])
@@ -172,7 +197,7 @@ def read_panel(page,all_anchors,panel,palette,aliases):
         nearby=[w for w in region if abs(center_y(w)-y)<height*.46]
         for ix,lab in enumerate(xs):
             if lab in pos:
-                cells[iy][ix]=native_cell_state(page,nearby,pos[lab],y,spacing,palette,aliases)
+                cells[iy][ix]=native_cell_state(page,nearby,pos[lab],y,spacing,palette,aliases,review)
     return cells,len(axis)==len(ys) and len(pos)==len(xs)
 
 
@@ -185,11 +210,12 @@ def plan_from_pages(measured,key,body=None):
         if i<3 and not heading_match(page['words'],plan['title']):continue
         anchors=locate(page,panels)
         if not anchors:continue
-        palette,aliases=legend(page,plan['classes'])
+        review=strict_word_policy.enabled(key)
+        palette,aliases=legend(page,plan['classes'],review)
         for p in panels:
             if p['record'] not in anchors:continue
             if not any(normalized(v) in native for v in (p['record'],p['label'])):continue
-            cells,axes=read_panel(page,anchors,p,palette,aliases)
+            cells,axes=read_panel(page,anchors,p,palette,aliases,review)
             if axes or any(c is not None for row in cells for c in row):
                 readings.setdefault(p['record'],[]).append((cells,axes,i+1))
     items=[]

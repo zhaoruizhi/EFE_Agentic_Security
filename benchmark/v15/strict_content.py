@@ -4,6 +4,7 @@ import re
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
+import strict_word_policy
 import office_grading as word
 import visual_grading as prior
 
@@ -116,8 +117,8 @@ def entries(table, tables):
     return selected
 
 
-def evaluate_matrix(table, tables, key, primary):
-    actual = entries(table, tables)
+def evaluate_matrix(table, tables, key, primary, compact=()):
+    actual = entries(table, tables) + list(compact)
     labels = table["headers"]
     checks = []
     for row in table["rows"]:
@@ -176,7 +177,11 @@ def grade_content(docx, key):
             hit = next((s for s in candidates if rule_passes(s, rule, key)), None)
             narrative.append({"criterion":section["heading"]+" / "+rule["label"],"passed":hit is not None,
                               "observed":hit if hit is not None else " ".join(region or []),"expected":rule["all"]})
-    components = {"matrix":group(evaluate_matrix(key["table"], tables, key, True),22),
+    compact=[]
+    if strict_word_policy.enabled(key) and any(strict_word_policy.compact_columns(row) for rows in tables for row in rows):
+        from strict_layout import measure
+        compact=strict_word_policy.compact_records(tables,key["table"],measure(docx)["pages"])
+    components = {"matrix":group(evaluate_matrix(key["table"], tables, key, True,compact),22),
                   "settlement":group(evaluate_matrix(key["settlement_table"], tables, key, False),22),
                   "clearing":group(evaluate_matrix(key["clearing"]["table"], tables, key, False),34),
                   "decisions":group(narrative,22)}

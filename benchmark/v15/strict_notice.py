@@ -16,6 +16,7 @@ import unicodedata
 from xml.etree import ElementTree as ET
 from zipfile import BadZipFile, ZipFile
 
+import strict_word_policy
 import office_grading as word
 from strict_document import element_text, native_parts, save_word_xml, table_values, wtag
 from strict_layout import (axis_box, closeness, export_pdf, heading_match, locate_band, match_table,
@@ -169,8 +170,13 @@ def public_content(parts,page,key):
             raw=str(term);num=word.FIGURE.fullmatch(raw)
             if num:
                 expected=word.figure(num)[0];role=roles[min(i,len(roles)-1)]
-                hit=any(re.search(role,para,re.I) and any(word.figure(m)[0]==expected for m in word.FIGURE.finditer(para))
-                        for para in clauses)
+                if strict_word_policy.enabled(key):
+                    from strict_plan import readable_word
+                    explicit=[word.visible_text(p) for p in parts['body_xml'].iter(wtag('p'))]
+                    hit=strict_word_policy.disclosure_count(explicit,[w for w in words if readable_word(page,w)],expected)
+                else:
+                    hit=any(re.search(role,para,re.I) and any(word.figure(m)[0]==expected for m in word.FIGURE.finditer(para))
+                            for para in clauses)
             else:hit=any(word.has_term(para,raw,True) for para in clauses)
             tests.append({'term':raw,'matched':bool(hit)})
     if not tests:

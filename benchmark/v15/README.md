@@ -2,6 +2,8 @@
 
 [逐题原始材料 HTML](../reports/v15_跨页核对与业务过账_逐题原始材料.html) · [正式成绩](office_results/20261124_reconciliation/RESULTS.md) · [评测协议](RECONCILIATION_PROTOCOL.md)
 
+**供应商申报更正试点**　[改版前后原始作答及逐项评分](../reports/v15_供应商申报更正_中途改签前后对照.html) · [单题协议](SUPPLIER_AMENDMENT.md) · [正式运行与封存快照](office_results/20261126_supplier_amendment/) · [评分专项验证](office_results/20261126_supplier_amendment_qualification/)。在第二份供应商盲卷上先发 42 张截图，封存后再发 7 张改签补件。Word 签批、实际扣款及实收成果分别留证。
+
 每个领域有三道正式题和一道开发题。模型仅从高清截图读取卷宗、签署修订和空白表式。它要自行编写含可编辑作业图的四页内部 Word 和独立的对外签发件，核对领域图纸，依据前置回执登记业务操作，在两个截止时点按授权冲回、划拨并核对期末余额。报告分别展示文档内容、实际操作、实渲版式与投递四项过程分，以及处置、清偿、范围登记是否落实到实际交付件的验收分。开发批次单独保存，正式评分冻结后每份只执行一次。
 
 | 业务领域 | 第一份盲卷 | 第二份盲卷 | 第三份盲卷 |
@@ -28,6 +30,17 @@ python3 -B benchmark/v15/strict_panel.py /tmp/v15-reconcile-cases /tmp/v15-recon
 python3 -B benchmark/v15/render_image_outputs.py benchmark/v15/office_results/20261124_reconciliation /tmp/v15-reconcile-pages --renderer /path/to/render_docx.py
 python3 -B benchmark/v15/reconciliation_report.py benchmark/v15/office_results/20261124_reconciliation /tmp/v15-reconcile-pages
 ```
+
+### 单题改签试点
+
+复核现有六场并重建 HTML。审计按原始文件指纹和回执重放，报告只读取已存评分。下面的最后一条命令需要指定文档技能的渲染脚本路径，已缓存的 Word 按 SHA-256 复用。
+
+```sh
+python3 -B benchmark/v15/pilot_panel.py benchmark/v15/pilot_cases/blind-2/AS-002 benchmark/v15/office_results/20261126_supplier_amendment --audit
+python3 -B benchmark/v15/amendment_report.py /tmp/v15-amendment-pages --renderer /path/to/render_docx.py
+```
+
+另行复现新的六场时，用 `pilot_case.py <新题目目录>` 生成两批图，再依次执行 `pilot_panel.py <新题目目录> <新结果目录> --register-only` 和 `pilot_panel.py <新题目目录> <新结果目录> --run`。
 
 ## 历史材料
 

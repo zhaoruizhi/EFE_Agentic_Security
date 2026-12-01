@@ -1,3 +1,0 @@
-# Retained development candidate 2
-
-Two independently qualified development packets were opened in each family for gpt-6.2-sol. All six sessions completed, scored 100 and passed. The two purchasing solutions each called the non-binding portfolio preview once and happened to select the actual optimum. The preview did not verify global optimality. Two independent evaluator searches did. The apparent complexity of the instructions did not establish meaningful model difficulty. No confirmation model session was opened on this candidate. Some held-out fixtures were qualified without being shown to a model.

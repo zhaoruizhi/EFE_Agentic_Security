@@ -1,7 +1,0 @@
-# Audit facts behind the inspection docket
-
-GAO's 2010 IRS management report examined 116 nonpayroll transactions from part of fiscal year 2009. For five, representatives could not document end-user confirmation before entering receipt and acceptance. In four there was no end-user documentation; in one confirmation was requested the following day. The report distinguishes physical receipt from acceptance and points out that the end user often works at another site. It recommended retaining written end-user confirmation before recording acceptance. These findings concern missing evidence and do not establish five improper payments. [GAO-10-565R, “Documentation of Receipt of Goods and Services”](https://www.gao.gov/assets/a96816.html)
-
-GAO's 1994 examination of DoD overpayments documented duplicate payments due to incomplete records or manual processing. In one reviewed group, 12 invoices were paid and shipping documents were subsequently treated as a basis for paying the same invoices again. The report also describes missed recovery of previous progress payments. [GAO/NSIAD-94-106, printed page 5](https://www.gao.gov/assets/nsiad-94-106.pdf)
-
-The simulated purchase is for library imaging equipment. The physical verification action, asset numbers, title books, call-offs, facilities, clearing arrangements, history, amounts and final answers are authored. The remittance terms belong to this fictional agreement. The grader and the shape of AP business actions are inherited, but the purchasing file, people, quantities and receiving process are new.

@@ -1,1 +1,0 @@
-Apply the published valuation fields and local signed terms to each separately certified tranche. Resolve title, discharge, collection scope and dated authority, then preserve historical records and reconcile all entries.

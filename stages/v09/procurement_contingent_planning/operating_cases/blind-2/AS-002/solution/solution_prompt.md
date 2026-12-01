@@ -1,3 +1,0 @@
-# Reference workflow
-
-Read the dated assignment, applicable policy, operational documents and appointments register. Resolve the case findings from accepted receipt revisions, the approved delivery schedule, the dated credential decision and the supplier's declared count. Determine the lot's lawful owner under signed, recorded and operative transfers. Resolve the caseworkers' current competitive secondments against the actual live bidder's corporate group. For each remaining triggered desk, intersect its remit with exact document-originator authorizations at the close. Deliver the compliance summary and the narrowly scoped notices, close with the actual receipts, and file the matching report. Read order, delivery order and basis array order may vary.

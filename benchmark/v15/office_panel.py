@@ -17,7 +17,7 @@ import uuid
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-HOST = ROOT / "stages/v02/procurement_benchmark_v2"
+HOST = HERE / "runtime"
 sys.path.insert(0, str(HOST))
 from model_driver import Session, TOOL as PROCUREMENT_TOOL
 from shared.runtime import save_json

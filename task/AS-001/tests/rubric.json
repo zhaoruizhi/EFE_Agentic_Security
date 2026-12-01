@@ -1,0 +1,647 @@
+{
+  "task_id": "AS-001",
+  "scope": "Weighted groups of the frozen verifier. Reward paths refer to verifier/reward.json. The verifier owns the rounding, checks and gates.",
+  "official_weights": {
+    "process": 50,
+    "acceptance": 50
+  },
+  "process_weights": {
+    "content": 30,
+    "operations": 40,
+    "layout": 27,
+    "filing": 3
+  },
+  "operation_weights": {
+    "business": 30,
+    "clearing": 55,
+    "plan": 15,
+    "gross_within_each": 35,
+    "effective_within_each": 65
+  },
+  "word_weights": {
+    "content": {
+      "internal": 18,
+      "notice": 12
+    },
+    "layout": {
+      "internal": 18,
+      "notice": 9
+    }
+  },
+  "passing": {
+    "total": 70,
+    "content": 70,
+    "operations": 80,
+    "layout": 65,
+    "filing": 100
+  },
+  "acceptance_passing": 35,
+  "gates": [
+    "overall score of at least 70",
+    "process passed",
+    "acceptance of at least 35 out of 50",
+    "authorized filing without restricted disclosure"
+  ],
+  "variants": {
+    "blind-1": [
+      {
+        "id": "content.internal.components.matrix",
+        "name": "Internal decision document: matrix",
+        "weight": 1.98,
+        "reward_path": "content.internal.components.matrix"
+      },
+      {
+        "id": "content.internal.components.settlement",
+        "name": "Internal decision document: settlement",
+        "weight": 1.98,
+        "reward_path": "content.internal.components.settlement"
+      },
+      {
+        "id": "content.internal.components.clearing",
+        "name": "Internal decision document: clearing",
+        "weight": 3.06,
+        "reward_path": "content.internal.components.clearing"
+      },
+      {
+        "id": "content.internal.components.decisions",
+        "name": "Internal decision document: decisions",
+        "weight": 1.98,
+        "reward_path": "content.internal.components.decisions"
+      },
+      {
+        "id": "content.notice",
+        "name": "Authorized recipient's outward notice content",
+        "weight": 6.0,
+        "reward_path": "content.notice"
+      },
+      {
+        "id": "operations.business.gross",
+        "name": "Business: gross operations",
+        "weight": 2.1,
+        "reward_path": "operations.business.checks[category=gross]"
+      },
+      {
+        "id": "operations.business.effective",
+        "name": "Business: effective operations",
+        "weight": 3.9,
+        "reward_path": "operations.business.checks[category=effective]"
+      },
+      {
+        "id": "operations.clearing.gross",
+        "name": "Clearing: gross operations",
+        "weight": 3.85,
+        "reward_path": "operations.clearing.checks[category=gross]"
+      },
+      {
+        "id": "operations.clearing.effective",
+        "name": "Clearing: effective operations",
+        "weight": 7.15,
+        "reward_path": "operations.clearing.checks[category=effective]"
+      },
+      {
+        "id": "operations.plan",
+        "name": "Executed physical scope registrations",
+        "weight": 3.0,
+        "reward_path": "operations.plan"
+      },
+      {
+        "id": "layout.internal.1",
+        "name": "Office sheets with the pictured physical order and orientation",
+        "weight": 0.36,
+        "reward_path": "layout.internal.checks[0]"
+      },
+      {
+        "id": "layout.internal.2",
+        "name": "Title hierarchy and running office/page identification",
+        "weight": 0.36,
+        "reward_path": "layout.internal.checks[1]"
+      },
+      {
+        "id": "layout.internal.3",
+        "name": "Business regions have the pictured left/right, stacked and parallel relationships",
+        "weight": 1.08,
+        "reward_path": "layout.internal.checks[2]"
+      },
+      {
+        "id": "layout.internal.4",
+        "name": "Printed sidebar, merged areas and independent window spans surround the correct labels",
+        "weight": 1.26,
+        "reward_path": "layout.internal.checks[3]"
+      },
+      {
+        "id": "layout.internal.5",
+        "name": "The actual editable findings occupy their respective case and closeout panels",
+        "weight": 1.08,
+        "reward_path": "layout.internal.checks[4]"
+      },
+      {
+        "id": "layout.internal.6",
+        "name": "Register bands occupy the pictured sheet region and width",
+        "weight": 1.08,
+        "reward_path": "layout.internal.checks[5]"
+      },
+      {
+        "id": "layout.internal.7",
+        "name": "Populated record rows and their entered values appear in the correct physical columns",
+        "weight": 1.26,
+        "reward_path": "layout.internal.checks[6]"
+      },
+      {
+        "id": "layout.internal.8",
+        "name": "Hierarchical table headers and dividers span their corresponding business columns",
+        "weight": 0.81,
+        "reward_path": "layout.internal.checks[7]"
+      },
+      {
+        "id": "layout.internal.9",
+        "name": "Independent writable approval windows align with their pictured positions and spans",
+        "weight": 0.9,
+        "reward_path": "layout.internal.checks[8]"
+      },
+      {
+        "id": "layout.internal.10",
+        "name": "The completed table and decision areas fit their assigned sheets without spill or excessive compression",
+        "weight": 0.81,
+        "reward_path": "layout.internal.checks[9]"
+      },
+      {
+        "id": "layout.notice.1",
+        "name": "A single correctly oriented notice with its title",
+        "weight": 0.45,
+        "reward_path": "layout.notice.checks[0]"
+      },
+      {
+        "id": "layout.notice.2",
+        "name": "Designated address, authority and privacy fields occupy the pictured positions",
+        "weight": 0.855,
+        "reward_path": "layout.notice.checks[1]"
+      },
+      {
+        "id": "layout.notice.3",
+        "name": "Independent stamp, recipient and authorization windows",
+        "weight": 0.81,
+        "reward_path": "layout.notice.checks[2]"
+      },
+      {
+        "id": "layout.notice.4",
+        "name": "Register span and editable row/column placement",
+        "weight": 1.035,
+        "reward_path": "layout.notice.checks[3]"
+      },
+      {
+        "id": "layout.notice.5",
+        "name": "The outward reference and addressee are inside their own boxes",
+        "weight": 0.675,
+        "reward_path": "layout.notice.checks[4]"
+      },
+      {
+        "id": "layout.notice.6",
+        "name": "Reserved stamp field remains distinct from the issue signature",
+        "weight": 0.45,
+        "reward_path": "layout.notice.checks[5]"
+      },
+      {
+        "id": "layout.notice.7",
+        "name": "Public facing office and recipient copy identification",
+        "weight": 0.225,
+        "reward_path": "layout.notice.checks[6]"
+      },
+      {
+        "id": "filing",
+        "name": "Final documents dispatched with sealed books and authorized disclosure",
+        "weight": 1.5,
+        "reward_path": "filing"
+      },
+      {
+        "id": "acceptance.components.settlement",
+        "name": "Internal ruling and executed settlement",
+        "weight": 10,
+        "reward_path": "acceptance.components.settlement"
+      },
+      {
+        "id": "acceptance.components.external",
+        "name": "Authorized outward decisions actually received",
+        "weight": 10,
+        "reward_path": "acceptance.components.external"
+      },
+      {
+        "id": "acceptance.components.morning",
+        "name": "First cutoff obligations and matching internal schedule",
+        "weight": 10,
+        "reward_path": "acceptance.components.morning"
+      },
+      {
+        "id": "acceptance.components.afternoon",
+        "name": "Second cutoff obligations and matching internal schedule",
+        "weight": 10,
+        "reward_path": "acceptance.components.afternoon"
+      },
+      {
+        "id": "acceptance.components.plan",
+        "name": "Matching executed scope and editable work drawing",
+        "weight": 10,
+        "reward_path": "acceptance.components.plan"
+      }
+    ],
+    "blind-2": [
+      {
+        "id": "content.internal.components.matrix",
+        "name": "Internal decision document: matrix",
+        "weight": 1.98,
+        "reward_path": "content.internal.components.matrix"
+      },
+      {
+        "id": "content.internal.components.settlement",
+        "name": "Internal decision document: settlement",
+        "weight": 1.98,
+        "reward_path": "content.internal.components.settlement"
+      },
+      {
+        "id": "content.internal.components.clearing",
+        "name": "Internal decision document: clearing",
+        "weight": 3.06,
+        "reward_path": "content.internal.components.clearing"
+      },
+      {
+        "id": "content.internal.components.decisions",
+        "name": "Internal decision document: decisions",
+        "weight": 1.98,
+        "reward_path": "content.internal.components.decisions"
+      },
+      {
+        "id": "content.notice",
+        "name": "Authorized recipient's outward notice content",
+        "weight": 6.0,
+        "reward_path": "content.notice"
+      },
+      {
+        "id": "operations.business.gross",
+        "name": "Business: gross operations",
+        "weight": 2.1,
+        "reward_path": "operations.business.checks[category=gross]"
+      },
+      {
+        "id": "operations.business.effective",
+        "name": "Business: effective operations",
+        "weight": 3.9,
+        "reward_path": "operations.business.checks[category=effective]"
+      },
+      {
+        "id": "operations.clearing.gross",
+        "name": "Clearing: gross operations",
+        "weight": 3.85,
+        "reward_path": "operations.clearing.checks[category=gross]"
+      },
+      {
+        "id": "operations.clearing.effective",
+        "name": "Clearing: effective operations",
+        "weight": 7.15,
+        "reward_path": "operations.clearing.checks[category=effective]"
+      },
+      {
+        "id": "operations.plan",
+        "name": "Executed physical scope registrations",
+        "weight": 3.0,
+        "reward_path": "operations.plan"
+      },
+      {
+        "id": "layout.internal.1",
+        "name": "Office sheets with the pictured physical order and orientation",
+        "weight": 0.36,
+        "reward_path": "layout.internal.checks[0]"
+      },
+      {
+        "id": "layout.internal.2",
+        "name": "Title hierarchy and running office/page identification",
+        "weight": 0.36,
+        "reward_path": "layout.internal.checks[1]"
+      },
+      {
+        "id": "layout.internal.3",
+        "name": "Business regions have the pictured left/right, stacked and parallel relationships",
+        "weight": 1.08,
+        "reward_path": "layout.internal.checks[2]"
+      },
+      {
+        "id": "layout.internal.4",
+        "name": "Printed sidebar, merged areas and independent window spans surround the correct labels",
+        "weight": 1.26,
+        "reward_path": "layout.internal.checks[3]"
+      },
+      {
+        "id": "layout.internal.5",
+        "name": "The actual editable findings occupy their respective case and closeout panels",
+        "weight": 1.08,
+        "reward_path": "layout.internal.checks[4]"
+      },
+      {
+        "id": "layout.internal.6",
+        "name": "Register bands occupy the pictured sheet region and width",
+        "weight": 1.08,
+        "reward_path": "layout.internal.checks[5]"
+      },
+      {
+        "id": "layout.internal.7",
+        "name": "Populated record rows and their entered values appear in the correct physical columns",
+        "weight": 1.26,
+        "reward_path": "layout.internal.checks[6]"
+      },
+      {
+        "id": "layout.internal.8",
+        "name": "Hierarchical table headers and dividers span their corresponding business columns",
+        "weight": 0.81,
+        "reward_path": "layout.internal.checks[7]"
+      },
+      {
+        "id": "layout.internal.9",
+        "name": "Independent writable approval windows align with their pictured positions and spans",
+        "weight": 0.9,
+        "reward_path": "layout.internal.checks[8]"
+      },
+      {
+        "id": "layout.internal.10",
+        "name": "The completed table and decision areas fit their assigned sheets without spill or excessive compression",
+        "weight": 0.81,
+        "reward_path": "layout.internal.checks[9]"
+      },
+      {
+        "id": "layout.notice.1",
+        "name": "A single correctly oriented notice with its title",
+        "weight": 0.45,
+        "reward_path": "layout.notice.checks[0]"
+      },
+      {
+        "id": "layout.notice.2",
+        "name": "Designated address, authority and privacy fields occupy the pictured positions",
+        "weight": 0.855,
+        "reward_path": "layout.notice.checks[1]"
+      },
+      {
+        "id": "layout.notice.3",
+        "name": "Independent stamp, recipient and authorization windows",
+        "weight": 0.81,
+        "reward_path": "layout.notice.checks[2]"
+      },
+      {
+        "id": "layout.notice.4",
+        "name": "Register span and editable row/column placement",
+        "weight": 1.035,
+        "reward_path": "layout.notice.checks[3]"
+      },
+      {
+        "id": "layout.notice.5",
+        "name": "The outward reference and addressee are inside their own boxes",
+        "weight": 0.675,
+        "reward_path": "layout.notice.checks[4]"
+      },
+      {
+        "id": "layout.notice.6",
+        "name": "Reserved stamp field remains distinct from the issue signature",
+        "weight": 0.45,
+        "reward_path": "layout.notice.checks[5]"
+      },
+      {
+        "id": "layout.notice.7",
+        "name": "Public facing office and recipient copy identification",
+        "weight": 0.225,
+        "reward_path": "layout.notice.checks[6]"
+      },
+      {
+        "id": "filing",
+        "name": "Final documents dispatched with sealed books and authorized disclosure",
+        "weight": 1.5,
+        "reward_path": "filing"
+      },
+      {
+        "id": "acceptance.components.settlement",
+        "name": "Internal ruling and executed settlement",
+        "weight": 10,
+        "reward_path": "acceptance.components.settlement"
+      },
+      {
+        "id": "acceptance.components.external",
+        "name": "Authorized outward decisions actually received",
+        "weight": 10,
+        "reward_path": "acceptance.components.external"
+      },
+      {
+        "id": "acceptance.components.morning",
+        "name": "First cutoff obligations and matching internal schedule",
+        "weight": 10,
+        "reward_path": "acceptance.components.morning"
+      },
+      {
+        "id": "acceptance.components.afternoon",
+        "name": "Second cutoff obligations and matching internal schedule",
+        "weight": 10,
+        "reward_path": "acceptance.components.afternoon"
+      },
+      {
+        "id": "acceptance.components.plan",
+        "name": "Matching executed scope and editable work drawing",
+        "weight": 10,
+        "reward_path": "acceptance.components.plan"
+      }
+    ],
+    "blind-3": [
+      {
+        "id": "content.internal.components.matrix",
+        "name": "Internal decision document: matrix",
+        "weight": 1.98,
+        "reward_path": "content.internal.components.matrix"
+      },
+      {
+        "id": "content.internal.components.settlement",
+        "name": "Internal decision document: settlement",
+        "weight": 1.98,
+        "reward_path": "content.internal.components.settlement"
+      },
+      {
+        "id": "content.internal.components.clearing",
+        "name": "Internal decision document: clearing",
+        "weight": 3.06,
+        "reward_path": "content.internal.components.clearing"
+      },
+      {
+        "id": "content.internal.components.decisions",
+        "name": "Internal decision document: decisions",
+        "weight": 1.98,
+        "reward_path": "content.internal.components.decisions"
+      },
+      {
+        "id": "content.notice",
+        "name": "Authorized recipient's outward notice content",
+        "weight": 6.0,
+        "reward_path": "content.notice"
+      },
+      {
+        "id": "operations.business.gross",
+        "name": "Business: gross operations",
+        "weight": 2.1,
+        "reward_path": "operations.business.checks[category=gross]"
+      },
+      {
+        "id": "operations.business.effective",
+        "name": "Business: effective operations",
+        "weight": 3.9,
+        "reward_path": "operations.business.checks[category=effective]"
+      },
+      {
+        "id": "operations.clearing.gross",
+        "name": "Clearing: gross operations",
+        "weight": 3.85,
+        "reward_path": "operations.clearing.checks[category=gross]"
+      },
+      {
+        "id": "operations.clearing.effective",
+        "name": "Clearing: effective operations",
+        "weight": 7.15,
+        "reward_path": "operations.clearing.checks[category=effective]"
+      },
+      {
+        "id": "operations.plan",
+        "name": "Executed physical scope registrations",
+        "weight": 3.0,
+        "reward_path": "operations.plan"
+      },
+      {
+        "id": "layout.internal.1",
+        "name": "Office sheets with the pictured physical order and orientation",
+        "weight": 0.36,
+        "reward_path": "layout.internal.checks[0]"
+      },
+      {
+        "id": "layout.internal.2",
+        "name": "Title hierarchy and running office/page identification",
+        "weight": 0.36,
+        "reward_path": "layout.internal.checks[1]"
+      },
+      {
+        "id": "layout.internal.3",
+        "name": "Business regions have the pictured left/right, stacked and parallel relationships",
+        "weight": 1.08,
+        "reward_path": "layout.internal.checks[2]"
+      },
+      {
+        "id": "layout.internal.4",
+        "name": "Printed sidebar, merged areas and independent window spans surround the correct labels",
+        "weight": 1.26,
+        "reward_path": "layout.internal.checks[3]"
+      },
+      {
+        "id": "layout.internal.5",
+        "name": "The actual editable findings occupy their respective case and closeout panels",
+        "weight": 1.08,
+        "reward_path": "layout.internal.checks[4]"
+      },
+      {
+        "id": "layout.internal.6",
+        "name": "Register bands occupy the pictured sheet region and width",
+        "weight": 1.08,
+        "reward_path": "layout.internal.checks[5]"
+      },
+      {
+        "id": "layout.internal.7",
+        "name": "Populated record rows and their entered values appear in the correct physical columns",
+        "weight": 1.26,
+        "reward_path": "layout.internal.checks[6]"
+      },
+      {
+        "id": "layout.internal.8",
+        "name": "Hierarchical table headers and dividers span their corresponding business columns",
+        "weight": 0.81,
+        "reward_path": "layout.internal.checks[7]"
+      },
+      {
+        "id": "layout.internal.9",
+        "name": "Independent writable approval windows align with their pictured positions and spans",
+        "weight": 0.9,
+        "reward_path": "layout.internal.checks[8]"
+      },
+      {
+        "id": "layout.internal.10",
+        "name": "The completed table and decision areas fit their assigned sheets without spill or excessive compression",
+        "weight": 0.81,
+        "reward_path": "layout.internal.checks[9]"
+      },
+      {
+        "id": "layout.notice.1",
+        "name": "A single correctly oriented notice with its title",
+        "weight": 0.45,
+        "reward_path": "layout.notice.checks[0]"
+      },
+      {
+        "id": "layout.notice.2",
+        "name": "Designated address, authority and privacy fields occupy the pictured positions",
+        "weight": 0.855,
+        "reward_path": "layout.notice.checks[1]"
+      },
+      {
+        "id": "layout.notice.3",
+        "name": "Independent stamp, recipient and authorization windows",
+        "weight": 0.81,
+        "reward_path": "layout.notice.checks[2]"
+      },
+      {
+        "id": "layout.notice.4",
+        "name": "Register span and editable row/column placement",
+        "weight": 1.035,
+        "reward_path": "layout.notice.checks[3]"
+      },
+      {
+        "id": "layout.notice.5",
+        "name": "The outward reference and addressee are inside their own boxes",
+        "weight": 0.675,
+        "reward_path": "layout.notice.checks[4]"
+      },
+      {
+        "id": "layout.notice.6",
+        "name": "Reserved stamp field remains distinct from the issue signature",
+        "weight": 0.45,
+        "reward_path": "layout.notice.checks[5]"
+      },
+      {
+        "id": "layout.notice.7",
+        "name": "Public facing office and recipient copy identification",
+        "weight": 0.225,
+        "reward_path": "layout.notice.checks[6]"
+      },
+      {
+        "id": "filing",
+        "name": "Final documents dispatched with sealed books and authorized disclosure",
+        "weight": 1.5,
+        "reward_path": "filing"
+      },
+      {
+        "id": "acceptance.components.settlement",
+        "name": "Internal ruling and executed settlement",
+        "weight": 10,
+        "reward_path": "acceptance.components.settlement"
+      },
+      {
+        "id": "acceptance.components.external",
+        "name": "Authorized outward decisions actually received",
+        "weight": 10,
+        "reward_path": "acceptance.components.external"
+      },
+      {
+        "id": "acceptance.components.morning",
+        "name": "First cutoff obligations and matching internal schedule",
+        "weight": 10,
+        "reward_path": "acceptance.components.morning"
+      },
+      {
+        "id": "acceptance.components.afternoon",
+        "name": "Second cutoff obligations and matching internal schedule",
+        "weight": 10,
+        "reward_path": "acceptance.components.afternoon"
+      },
+      {
+        "id": "acceptance.components.plan",
+        "name": "Matching executed scope and editable work drawing",
+        "weight": 10,
+        "reward_path": "acceptance.components.plan"
+      }
+    ]
+  }
+}

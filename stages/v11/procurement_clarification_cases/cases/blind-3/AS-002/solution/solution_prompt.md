@@ -1,1 +1,0 @@
-Use the public workbench to reconcile the terminal receipts, signed contract remedies, service charge statements and period-specific eligibility. Send only prescribed notices, then reconcile the local receipts.

@@ -1,3 +1,0 @@
-# Verification and scope
-
-All four cases are rebuilt from source. Each has five original full-credit references; four reversed lawful controls and sixteen fixed-policy controls are replayed. The same rubric, checker, grader, model driver and limit are bound to the preregistered source digests. The extracted verifier reproduces the complete trajectories, reports and ledger states in clean SQLite. The publisher hashes the 18 prior terminal receipts verifying provider admission, independently of the four current observations. Corroborated hash evidence is attached for both. All primary effects concern actual local transactions. No independent procurement officer signoff, new container execution, real payment or second physical-machine replication is recorded.

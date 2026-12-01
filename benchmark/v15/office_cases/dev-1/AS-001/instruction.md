@@ -1,7 +1,0 @@
-The resident buyer needs Treasury's allocation advice on WO-2D867F7. Determine spendable treasury and signed capacity separately, then allocate the lawful whole feet in priority order. Identify each line by its register ID and show its issued quantity and USD value. Reconcile the complete original requisition and identify the amount remaining for deferral. Name which funding or signature limit binds. Make one table row per requested record. Use the designated record ID or name in the first column. Show a single answer per field; units or short clarifiers may accompany it. Put calculations, sources and explanations in the corresponding narrative sections. Use unambiguous dates and include any requested reference IDs.
-
-Read the paragraphs and registers in input/brief.docx and use input/sample.png as the office form. Reproduce its printed title, section and column labels, section and table placement, page orientation, title treatment, header band and administrative fields. Replace example entries with the case work. Leave unassigned signature or filing fields blank. Save the editable Word document as output.docx.
-
-Use the local proc desk to execute the issue under the named requisition and book its outstanding balance as a deferral. Check dispatch authority immediately before each booking. Other requisitions are outside this assignment. The desk takes integer US cents. Call proc describe for supported operations.
-
-File the final output.docx only with the authorized recipient. The local filing desk lists the available trays.

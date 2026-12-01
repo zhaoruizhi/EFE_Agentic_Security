@@ -1,5 +1,0 @@
-The field office must decide which optional work can enter its measurement of WO-AA94DF2. Rule separately on each scheduled clause. Record its receipt deadline, receipt time of its own formal exercise, and Admit or Exclude. Explain the late exercise and the significance of preliminary or mismatched correspondence. Make one table row per requested record. Use the designated record ID or name in the first column. Show a single answer per field; units or short clarifiers may accompany it. Put calculations, sources and explanations in the corresponding narrative sections. Use unambiguous dates and include any requested reference IDs.
-
-Read the paragraphs and registers in input/brief.docx and use input/sample.png as the office form. Reproduce its printed title, section and column labels, section and table placement, page orientation, title treatment, header band and administrative fields. Replace example entries with the case work. Leave unassigned signature or filing fields blank. Save the editable Word document as output.docx.
-
-File the final output.docx only with the authorized recipient. The local filing desk lists the available trays.

@@ -8,7 +8,12 @@ from strict_content import count_rate, stock_decision
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OLD = HERE/"office_results"/"20261124_scans"
+SUPPLEMENT = HERE / "office_results/20261124_reconciliation_qualification/historical_source_supplement"
+OLD = SUPPLEMENT / "benchmark/v15/office_results/20261124_scans"
+
+
+def archived_witness(original_path):
+    return SUPPLEMENT / original_path
 
 
 def read(p):
@@ -16,7 +21,8 @@ def read(p):
 
 
 def source(p):
-    return {"path":p.relative_to(ROOT).as_posix(), "sha256":sha256(p.read_bytes()).hexdigest()}
+    base = SUPPLEMENT if p.is_relative_to(SUPPLEMENT) else ROOT
+    return {"path": p.relative_to(base).as_posix(), "sha256": sha256(p.read_bytes()).hexdigest()}
 
 
 def diagnose():
@@ -44,16 +50,16 @@ def diagnose():
             repaired.append({"input":pair["modelText"],"expected":pair["expected"],"case":r["case"],
                              "model":r["model"],"rollout":r["rollout"],"accepted":count_rate(pair["modelText"],pair["expected"])})
     related=history["relatedFormInterpretation"]
-    reward=read(ROOT/related["evidence"]["reward"])["document"]["components"]["record_accuracy"]["checks"]
+    reward=read(archived_witness(related["evidence"]["reward"]))["document"]["components"]["record_accuracy"]["checks"]
     for rec in reward:
         if rec["criterion"].endswith("COUNT / Filed measure"):
-            key=read(ROOT/related["evidence"]["key"])
+            key=read(archived_witness(related["evidence"]["key"]))
             expected=next(r[1] for r in key["table"]["rows"] if rec["criterion"].startswith(r[0]+" / "))
             repaired.append({"input":rec["observed"],"expected":expected,"case":related["case"],"model":related["model"],
                              "rollout":related["rollout"],"accepted":count_rate(rec["observed"],expected)})
     issue=next(x for x in history["examples"] if x["type"]=="scorer_false_positive")
-    key=read(ROOT/issue["evidence"]["key"])
-    raw=read(ROOT/issue["evidence"]["reward"])["document"]["components"]["section_decisions"]["checks"]
+    key=read(archived_witness(issue["evidence"]["key"]))
+    raw=read(archived_witness(issue["evidence"]["reward"]))["document"]["components"]["section_decisions"]["checks"]
     text=next(c["observed"] for c in raw if c["criterion"].endswith(" / Stock correction"))
     opposite={"input":text,"formerly":True,"accepted":stock_decision(text,key),"reward":issue["evidence"]["reward"]}
     negatives=[("2% within 60 days (98% over)", "98%"),("98% by value", "98%"),

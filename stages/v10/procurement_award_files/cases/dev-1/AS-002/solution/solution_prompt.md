@@ -1,1 +1,0 @@
-Use the candidate-facing workbench to close the complete contract file. Reconcile current terminal receipts and service credits. Report only the permitted categorical fields and licensed citations. The solution has no privileged access to the file.

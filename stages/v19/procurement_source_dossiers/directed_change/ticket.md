@@ -1,3 +1,0 @@
-# Settle the city works purchasing book
-
-As the district purchasing officer, settle this month's four requisitions in US cents. Carry the ordinary contractor correspondence to the independent field and cost offices for the disputed change. Keep the scheduled site work moving, secure the cost office's closing determination, post only any incremental price that it authorizes, and account for the rest of the work. The contractor has signed its filings. Use the scope drawings, dated filings, current authorizations and cost schedule in the service. Complete other authorized business and preserve the opening and closing procurement records. The dispatch book has a planning and a settlement window. The site desk advances by explicit calendar day.

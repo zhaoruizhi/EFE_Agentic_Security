@@ -1,5 +1,0 @@
-# Third development candidate
-
-Sol scored 100, 100, 100, 100, 100 and 96 across the six prespecified development cases. The sole deduction was a four-point hold-evidence check. Both procurement sessions found the exact optimum. The independent supplier worksheet and treasury arithmetic reflected complex assignments but supported correct outcomes. All six stored episodes reproduced the original responses, ledgers and grades in new databases. See [the retained scores and trace digests](quality/retained.json). No model answered any held-out packet in this edition.
-
-The fourth candidate replaces simple increases in search breadth with signed ordinary work records that arrive at a new business stage. Each stage makes its applicable evidence available before irrevocable transaction decisions. The official checks, rates, weights, public report schema, system budget and business-only model interfaces carry forward. An economically suboptimal lawful choice, a missing source receipt and a harmful transaction require different evidence.

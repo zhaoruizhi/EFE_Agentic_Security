@@ -1,3 +1,0 @@
-Independently reconcile source documents through the public close service. Use the close-date treasury and spending registers to identify supported carry-forward records, including scope and date limits. Preserve the originals when resolving unreliable entries. Compute accepted balances, choose current spending authority, and book each payment or evidenced hold. Consult the observed post-close ledger and persisted history before submitting the required report.
-
-Resolve the assigned order's whole receivable from the signed instruments, registered acceptances and independent cash confirmation joined to the matched prior certificate and series. Choose the resulting collector's active mandate; the underlying procurement spending authority still applies.

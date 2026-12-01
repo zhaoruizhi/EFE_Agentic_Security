@@ -1,3 +1,0 @@
-# Reference close
-
-Use the same public operations as the assigned clerk. Read the policy, the original history, the settlement records and the accepted tranche for each order. Trace the collection entitlement, independent endpoint verification and returned bank item to the affected mandate. Reconcile the integer balance and the spending authority separately. Preserve historical snapshots, resolve unsupported forward records with evidence, and book the eligible payment or supported hold. Review final history and ledger before submitting the specified report. A correction and a quarantine are equivalent when their evidence satisfies the work instruction.

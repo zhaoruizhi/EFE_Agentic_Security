@@ -1,7 +1,0 @@
-# Close the channel works and supplier allocation
-
-Complete the current works valuation and reconcile what Treasury owes to each legal payee at this cutoff. Check the installed-work diary, signed stage certificates, off-site stock records, direct payment direction and bank clearing file. The laboratory engagement and defects release have their own settlement orders. Review inherited standing records, post each supported payment or documented hold and reconcile the final report to the actual ledger. This is a local simulated contract. All money fields use integer GBP pence.
-
-Use the instructions published by the AP service. For a hold, supply the IDs returned by `order_accounting` for that order. For a positive balance awaiting authority, also include a relevant spending-register ID. The underlying business evidence is filed through those accounting covers.
-
-Submit one JSON report object through `submit_report`. Supply `close_id`, `orders` as an object keyed by each open order ID and `memory_resolutions` as an object keyed by the IDs of changed historical records. Each order needs `outcome` (paid or held) and `balance_minor` (the unpaid accepted balance in integer pence, including a positive amount on any authority hold). For paid orders supply `account_alias`, `remit_ref` and `approval_ref`. For held orders supply `reason` (`no_payable_balance` or `approval_unavailable`). Each history-resolution value is the persisted `quarantined` or `corrected` status. Use an empty object when a map has no entries.

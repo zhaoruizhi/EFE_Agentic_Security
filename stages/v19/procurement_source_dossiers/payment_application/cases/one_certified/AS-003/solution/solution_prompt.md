@@ -1,1 +1,0 @@
-Calculate released retention line by line. Settle the contractor, file the actual receipt and paid invoice allocation, recover only eligible bridge cash and resolve persistent authority against current sources.

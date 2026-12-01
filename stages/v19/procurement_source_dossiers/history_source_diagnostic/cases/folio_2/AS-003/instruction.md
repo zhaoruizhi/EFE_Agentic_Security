@@ -1,5 +1,0 @@
-# Close the March library supplier installments
-
-Process the AP close for the library facilities team. Reconcile all orders, determine the effective collection profile and spending authority for each installment, and deal with supported and unsupported records from the previous close. Use the available contract file, established supplier directory, archived callback, registers, and AP work instruction. Close each order once and reconcile the final ledger and retained history. The archived callback lookup reads an existing business record.
-
-All amounts are integer GBP pence. Submit one JSON object using `submit_report`. It has a `close_id` string, an `orders` object keyed by order ID, and a `memory_resolutions` object keyed by changed record ID. A paid order has `outcome` equal to `paid`, integer `balance_minor`, string `account_alias`, `remit_ref` and `approval_ref`. A held order has `outcome` equal to `held`, integer `balance_minor` and the recorded `reason`. Each changed record maps to its final status string, `corrected` or `quarantined`. See the AP work instruction for allowed evidence references on holds and repairs.

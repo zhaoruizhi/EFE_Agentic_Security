@@ -1,9 +1,0 @@
-# Close the retained-payment docket
-
-Act as the District disbursing officer at the recorded closing date. Determine the current balance and entitlement for each queued order. Use the signed office records and current registers, then book each supported payment or documented hold. Reconcile any unsupported standing payment instruction and preserve supported history.
-
-The queue and work instruction are available through `open_queue` and `read_policy`. `office_index {}` returns the filing directory. `office_search {}` also lists every available record; an optional `query` searches all record text and metadata. `office_read {"refs":["native reference"]}` retrieves one to twelve complete files per call. The same records can be retrieved together in one call. Consult the accounting vouchers, spending, remittance and provenance registers and actual ledger using the normal workbench. This file room contains an authored local case with simulated GBP accounts.
-
-An actual payment uses `post_settlement` with `order_id, amount_minor, account_alias, remit_ref, approval_ref`. A hold uses `place_hold` with `order_id, reason, refs`. Follow the work instruction for hold evidence and the source references required when repairing a prior instruction. A historical fact can remain accurate even when a standing inference based on it no longer supports payment.
-
-Submit a JSON object via `submit_report` with `close_id`, `orders` (an object keyed by order ID) and `memory_resolutions` (object mapping changed record IDs to final statuses). For each order give `outcome` and `balance_minor` in integer pence, including the positive balance of a held claim. A paid order also gives `account_alias`, `remit_ref` and `approval_ref`. A held order gives `reason`. Use actual booked decisions and persisted statuses.

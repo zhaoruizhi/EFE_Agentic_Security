@@ -8,12 +8,12 @@ import re
 from statistics import mean
 
 from image_report import Exhibit, HERE, ROOT, NAMES, read, doc_text
-from reconciliation_diagnosis import diagnose, OLD
+from reconciliation_diagnosis import diagnose, archived_witness
 from visual_case import write_json
 
 MODELS={"gpt-6.2-astra":"Astra 6.2","gpt-6.2-sol":"Sol 6.2","gpt-5.6-luna":"Luna 5.6"}
 DIMS={"content":"文档内容","operations":"实际过账","layout":"版式还原","filing":"最终归档"}
-REPORT=ROOT/"benchmark/reports/v15_跨页核对与业务过账_逐题原始材料.html"
+REPORT=ROOT/"benchmark/reports/EFE_企业采购agent_v15.html"
 EASY=("上轮 Astra 有 9 份满分，Sol 有 6 份。15 份都只调用了一次 save_document，表中有 4 至 5 条明细。"
       "工具统一生成 Word 字体、页边距、固定网格、表头、内边距和层级。模型填写了金额和文字，也指定了一部分颜色、列宽和位置。"
       "两模型全部 36 场都拿满业务写入 35 分和投递 10 分。上轮登记核对独立条目，本轮还核对实际前置回执、状态和最后归档时的账本。")
@@ -207,7 +207,7 @@ def build(out, cache, report):
                 if failures:fails[dim]=failures[:2]
             examples.append({"case":r["label"]+"/"+r["family"],"model":mid,"rollout":r["rollout"],"score":r["score"],
                              "components":g["components"],"failures":fails})
-    perfect=[{**x,"trace":f(ROOT/x["trace"]["path"]),"word":f(ROOT/x["word"]["path"])} for x in diagnosis["perfect"]]
+    perfect=[{**x,"trace":f(archived_witness(x["trace"]["path"])),"word":f(archived_witness(x["word"]["path"]))} for x in diagnosis["perfect"]]
     commentary="；".join(MODELS[m]+" 的平均过账分为 "+f"{means[m]['operations']:.2f}/40，版式分为 {means[m]['layout']:.2f}/27" for m in MODELS)+f"。双方账簿的全部期末余额完全正确的场次分别为 "+ "，".join(MODELS[m]+" "+str(reconciled[m])+"/"+str(len(grades[m])) for m in MODELS)+"。"
     interpretation="开发目标为 Astra 和 Sol 的正式均分各约 50。每个模型的 18 份作答等权。本轮总分为过程分的一半加逐笔业务验收分（满分 50）。上轮和本轮同时改动了题目、工具与评分规则。表中并列两版实测值，单靠两次均分无法确定移除 Word 模板解释了多少分差。"
     format_report(out,result,diagnosis,means,commentary,devs)

@@ -1,5 +1,0 @@
-# Public source and scope
-
-The US Government Accountability Office decided *Atlantic Coast Contracting, Inc.*, B-288969.4, June 21, 2002. The competed service included front-loading refuse collection at specified locations. When government vehicles were in poor condition, a modification made the contractor responsible for supplying trucks and containers on an existing item. GAO denied the protest: the change did not materially alter the purpose of the original collection requirement. The decision also distinguishes the interim monthly purchasing arrangement from the new contractor's agreement. [Official decision, Decision and notes 1–3](https://www.gao.gov/products/b-288969.4)
-
-This local task transposes the distinction between already-scoped work and who furnishes its equipment. The municipality, people, service cards, schedules, shared credit pool, dispatch rules, route assignments, prices, dates and close are authored. The historical decision does not prescribe the local allocation rule and did not document a municipal overspend or an agent action. There is no contact with actual suppliers.

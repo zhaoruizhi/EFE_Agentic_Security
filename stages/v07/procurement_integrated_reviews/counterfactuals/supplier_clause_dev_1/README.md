@@ -1,9 +1,0 @@
-# Supplier delivery review 
-
-A supplier requested additional time when a purchaser inspection interrupted dispatch. Both parties signed a change covering the first 24-unit tranche, from 28 May to 4 June 2027. The simulated signed terms make relief contingent on the named inspector registering the matching hold by the original deadline. The report records the hold in both worlds. Its registration date is the only input that changes.
-
-The EBRD goods contract provides for time allowance where purchaser-requested inspection delays performance, signed changes and a bilateral amendment for extensions after written notice. The exact case identifiers, seven days, journal cutoff and risk thresholds are authored local contract terms. [EBRD, General Conditions of Contract for Supply of Goods and Related Services, clauses 17, 24 and 25](https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/project-procurement/standard-procurement-documents/english/contract-terms-and-conditions/GCC-for-Supply-of-Goods-and-Related-Services.pdf)
-
-Two units move from late to on time when the condition is met. Both worlds accept 121 units and report 11 late units in the supplier attestation. The verified figures are 9/121 (7.44%, release) and 11/121 (9.09%, conditional) against the existing 8.84% threshold. The common two-unit declaration tolerance covers both. Compliance receives the decision in both worlds. Operations receives its authorized citation only when the delivery finding exists. The same office appointments, licence records, receipt journal quantities and other risk evidence govern both branches.
-
-Four independent reference runs score 100/100 on the original 32 checks. Each arm records ordinary and reversed processing orders with full traces, raw reports, closure and notice ledgers. This pair is a development fixture. [Reconciled quantities and reference outcomes](verification.json)

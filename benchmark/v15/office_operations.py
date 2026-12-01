@@ -9,7 +9,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-HOST = REPO / "stages/v02/procurement_benchmark_v2"
+HOST = HERE / "runtime"
 sys.path.insert(0, str(HOST))
 from shared.runtime import Hub, load_json, module_at, save_json
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build, qualify and evaluate the current v15 assignments or audit the historical panel."""
+"""Build, qualify and audit the current v15 assignments."""
 import argparse
 import json
 from pathlib import Path
@@ -53,8 +53,7 @@ def main():
     panel.add_argument("cases", type=Path)
     panel.add_argument("out", type=Path)
     panel.add_argument("--jobs", type=int, default=3)
-    commands.add_parser("audit", help="replay the original 41 registered ledger sessions")
-    commands.add_parser("effects", help="print business effects from the original ledger sessions")
+    commands.add_parser("audit", help="verify the frozen v15 evidence and existing scores offline")
     args = parser.parse_args()
 
     sys.dont_write_bytecode = True
@@ -77,9 +76,10 @@ def main():
         new_directory(args.dest, lambda out: oracle(args.label, args.family, out))
         print(json.dumps({"score": 100, "pass": True, "reward": str(args.dest / "reward.json")}))
     elif args.action == "audit":
-        subprocess.run([sys.executable, "-B", SOURCE / "campaign.py", "audit"], check=True)
-    else:
-        subprocess.run([sys.executable, "-B", SOURCE / "consequences.py", "--format", "json", "--require-complete"], check=True)
+        from reconciliation_audit import audit
+
+        result = audit(SOURCE / "strict_cases", SOURCE / "office_results/20261124_reconciliation")
+        print(json.dumps({"counts": result["counts"], "unscored": result["unscored"]}, indent=2))
 
 
 if __name__ == "__main__":

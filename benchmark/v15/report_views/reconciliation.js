@@ -67,8 +67,7 @@ function strictCompare(){
  const cases=spot?JSON.parse(rawtext(spot)).samples:[];
  const perfect=el('div','raw-inside');
  for(const x of d.perfect)add(perfect,details(modelName(x.model)+' · '+x.case+' · 第 '+x.rollout+' 次',()=>add(el('div','raw-inside'),safeRaw(x.tool_order.join(' → ')),fileRaw(x.trace,'满分作答完整轨迹'),download(x.word,'下载当时的满分 Word'))));
- const old=el('a','btn','打开上轮八页版原始材料');old.href='v15_图像卷宗_逐题原始材料.html';old.target='_blank';old.rel='noopener';
- return add(el('div','stage'),panel('与上轮八页卷宗对照',tableFor(['模型','上轮','本轮','分差','本轮通过','过程 / 100','验收 / 50','内容 / 30','过账 / 40','版式 / 27','归档 / 3'],rows),el('p','muted',d.interpretation),old),
+ return add(el('div','stage'),panel('与上轮八页卷宗对照',tableFor(['模型','上轮','本轮','分差','本轮通过','过程 / 100','验收 / 50','内容 / 30','过账 / 40','版式 / 27','归档 / 3'],rows),el('p','muted',d.interpretation)),
   panel('本批已发现的扣分争议',el('p','','两道采购题中，补充单确实签署于本项，题面又要求遵守封闭凭证索引。原评分器把有依据的额外引用判为未授权，并连带扣清算分。相关场次的旧分保持原样。应付题的签署发生在另一截止时点，另列核查。'),fileRaw(D.globalFiles['本批采购签单歧义与六份原始作答'],'对照原始页面、模型参数及逐项评分')),
   panel('上轮满分作答中的工具分工',el('p','',d.easy),el('p','','将 Astra 采购满分卷的实际参数交回旧工具，重建的 Word 与原件逐字节相同。模型交了 4 行数据和 5 个表头。工具生成 5 行 25 格的表、6 条边框规则、页边距以及 34 段的对齐和段距。把相同 34 段正文交给新版工具而不指定表格，生成的文书有 0 张表。'),fileRaw(D.globalFiles['同一满分作答的 Word 工具结构对照'],'两种工具的原生结构与可复现实验'),toolbar(download(D.globalFiles['旧工具按原参数重建的满分文书'],'旧工具重建的满分 Word'),download(D.globalFiles['新工具仅写入相同正文的结构对照'],'新工具只写同样正文的 Word')),details('核对 15 份满分作答的原始轨迹和 Word',()=>perfect)),
   panel('正式作答中，哪些步骤能完整做对',tableFor(['模型','场次','总分 ≥95','总分 <50','全部业务获授权','全部清算获认可','范围登记全对','图示与实操一致且内件已归档','对外逐行通过验收'],steps),el('p','muted','每格统计独立场数。完整做对要求该项全部记录均符合。各步骤在正式评分中也保留逐条部分分。')),

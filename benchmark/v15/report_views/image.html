@@ -161,7 +161,7 @@ const modelIDs=['gpt-6.2-sol','gpt-6.2-astra','gpt-5.6-luna'];
 const modelNames=['Sol 6.2','Astra 6.2','Luna 5.6'];
 const views={input:'题目输入',gold:'标准答案',model:'模型作答',score:'评分输出'};
 const urls=new Map(), txtCache=new Map(); let pair=false;
-const defaultState={id:'blind-1/AS-001',view:'input',model:modelIDs[0],rollout:1};
+const defaultState={id:'blind-1/AS-001',view:'input',model:modelIDs[0],rollout:1,...D.defaultState};
 let state;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n}
 function add(parent,...nodes){for(const n of nodes)if(n)parent.appendChild(n);return parent}
@@ -216,7 +216,7 @@ function modelName(id){return modelNames[modelIDs.indexOf(id)]}
 function parseState(){
   const [label,family,view,model,r]=location.hash.slice(1).split('/');
   const id=label+'/'+family;
-  return {id:D.cases.some(c=>c.id===id)?id:defaultState.id,view:Object.keys(views).includes(view)?view:'input',
+  return {id:D.cases.some(c=>c.id===id)?id:defaultState.id,view:Object.keys(views).includes(view)?view:defaultState.view,
     model:modelIDs.includes(model)?model:modelIDs[0],rollout:r==='2'?2:1}
 }
 function loc(s){return '#'+s.id+'/'+s.view+'/'+s.model+'/'+s.rollout}
@@ -230,6 +230,7 @@ function nav(c){
   const region=$('case-nav');const devWasOpen=region.querySelector('.devNav')?.open;region.replaceChildren();
   const heading=el('h2','navGroupName','正式题');region.appendChild(heading);
   for(const [id,name] of Object.entries(familyNames)){
+    if(!D.cases.some(k=>k.family===id&&k.label!=='dev-1'))continue;
     const group=add(el('div','navGroup'),el('h3','navGroupName',name));
     for(const k of D.cases.filter(x=>x.family===id&&x.label!=='dev-1')){
       const a=link(k.name,{id:k.id},k.id===c.id,'navItem');a.title=k.id+' · '+k.title;add(group,a)
@@ -239,7 +240,7 @@ function nav(c){
   const dev=add(el('details','devNav'),el('summary','','开发题 · 3'));
   dev.open=c.label==='dev-1'||Boolean(devWasOpen);
   for(const k of D.cases.filter(x=>x.label==='dev-1'))add(dev,link(familyNames[k.family]+' · '+k.name,{id:k.id},k.id===c.id,'navItem'));
-  add(region,dev);
+  if(D.cases.some(k=>k.label==='dev-1'))add(region,dev);
   region.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
     document.querySelector('aside').classList.remove('open');$('mobile-menu').setAttribute('aria-expanded','false');$('mobile-menu').textContent='展开题目目录';
     if(window.matchMedia('(max-width:760px)').matches)document.getElementById('main').scrollIntoView({block:'start'})
@@ -366,6 +367,7 @@ function practiceEmpty(c){
   return panel('开发题',el('p','','本题用于开发和参考校验，未登记模型场次。可在前两个页签核查图像输入和标准答案。'),
     toolbar(link('查看标准答案',{view:'gold'},false,'btn')))
 }
+const reportViews={input:inputView,gold:goldView,model:modelView,score:scoreView};
 function render(){
   state=parseState();const c=D.cases.find(item=>item.id===state.id);
   const r=c.runs.find(x=>x.model===state.model&&x.rollout===state.rollout)||c.runs[0];
@@ -375,7 +377,8 @@ function render(){
   $('case-info').replaceChildren(el('p','caseMeta',familyNames[c.family]+'　/　'+(c.label==='dev-1'?'开发题':'正式题')+'　·　'+c.id),
     el('h2','caseTitle',c.name),el('p','caseEn',c.title));
   const tabs=$('tabs');tabs.replaceChildren();for(const [id,title] of Object.entries(views))add(tabs,link(title,{view:id},state.view===id,'tab'));
-  const body=state.view==='input'?inputView(c):state.view==='gold'?goldView(c):!r?practiceEmpty(c):state.view==='model'?modelView(c,r):scoreView(c,r);
+  const needsRun=state.view==='model'||state.view==='score';
+  const body=needsRun&&!r?practiceEmpty(c):reportViews[state.view](c,r);
   $('content').replaceChildren(body)
 }
 const kinds={business_error:'业务错误',scorer_false_negative:'评分误扣',scorer_false_positive:'评分误给',verified_success:'正确处理'};

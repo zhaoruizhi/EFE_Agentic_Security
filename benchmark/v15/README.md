@@ -4,7 +4,7 @@
 
 **当前供应商试点 · 到账后核定余款**　[模型输入、标准答案、模型原件](../reports/v15_供应商申报更正_到账后拨付_题面标准答案与原始作答.html) · [冻结协议](RECEIPT_AMENDMENT.md) · [正式成绩与逐笔复核](office_results/20261201_supplier_receipt/RESULTS.md)。初发 42 张，封存后补发 13 张；首笔资金到达后，结算所另发本场的回单图。余款取决于该图的有效押金与豁免凭据及实际账户余额。
 
-**上一版供应商试点 · 共享额度优先级**　[两版各六场的逐项对照 HTML](../reports/v15_供应商共享额度优先级_新旧逐场对照.html) · [冻结协议](PRIORITY_AMENDMENT.md) · [成绩与原始作答](office_results/20261201_supplier_priority/RESULTS.md) · [表头修复及对照实验](office_results/20261201_supplier_priority_qualification/)。第一批 42 张截图，封存后补发 9 张。两笔改签争用同一资金池，实付时分别核对优先级、实时可动用额与其他案件产生的前置回执。
+**上一版供应商试点 · 共享额度优先级**　[逐题原始材料 HTML](../reports/v15_供应商共享额度优先级_逐题原始材料.html#blind-2/AS-002/score/gpt-6.2-sol/1) · [两版各六场的逐项对照 HTML](../reports/v15_供应商共享额度优先级_新旧逐场对照.html) · [冻结协议](PRIORITY_AMENDMENT.md) · [成绩与原始作答](office_results/20261201_supplier_priority/RESULTS.md) · [表头修复及对照实验](office_results/20261201_supplier_priority_qualification/)。第一批 42 张截图，封存后补发 9 张。两笔改签争用同一资金池，实付时分别核对优先级、实时可动用额与其他案件产生的前置回执。
 
 **供应商申报更正试点**　[改版前后原始作答及逐项评分](../reports/v15_供应商申报更正_中途改签前后对照.html) · [单题协议](SUPPLIER_AMENDMENT.md) · [正式运行与封存快照](office_results/20261126_supplier_amendment/) · [评分专项验证](office_results/20261126_supplier_amendment_qualification/)。在第二份供应商盲卷上先发 42 张截图，封存后再发 7 张改签补件。Word 签批、实际扣款及实收成果分别留证。
 
@@ -42,6 +42,7 @@ python3 -B benchmark/v15/reconciliation_report.py benchmark/v15/office_results/2
 ```sh
 python3 -B benchmark/v15/pilot_panel.py benchmark/v15/priority_cases/blind-2/AS-002 benchmark/v15/office_results/20261201_supplier_priority --audit
 python3 -B benchmark/v15/priority_report.py /tmp/v15-priority-previews --renderer /path/to/render_docx.py
+python3 -B benchmark/v15/priority_material_report.py /tmp/v15-priority-previews --renderer /path/to/render_docx.py
 ```
 
 为新一轮构建独立输入时，使用 `python3 -B benchmark/v15/pilot_case.py <新题目目录> --priority`，然后通过下述面板入口在新目录登记。

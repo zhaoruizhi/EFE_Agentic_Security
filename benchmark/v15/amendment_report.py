@@ -115,7 +115,7 @@ def build(cache, renderer, target):
     encoded = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).replace("<", r"\u003c")
     html = (HERE / "report_views/amendment.html").read_text()
     css = re.search(r"<style>(.*?)</style>", previous, re.S)[1]
-    html = html.replace("__ARCHIVE_STYLE__", css).replace("__APP__", (HERE / "report_views/amendment.js").read_text())
+    html = html.replace("__ARCHIVE_STYLE__", css).replace("__APP__", (HERE / "report_views/amendment.js").read_text().replace("/*__ARCHIVE_UI__*/\n", (HERE / "report_views/archive_ui.js").read_text()))
     target.write_text(html.replace("__PAYLOAD__", encoded))
     print(f"{len(latest) + len(old)} submissions, {len(archive.assets)} original files and render images, {target.stat().st_size:,} bytes: {target}")
 

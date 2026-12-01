@@ -4,6 +4,7 @@
 
 | 入口 | 内容 |
 |---|---|
+| [供应商申报更正 · 共享余额优先级试点](benchmark/reports/v15_供应商共享额度优先级_新旧逐场对照.html) | 两版各六场作答逐一对照，核查签署裁定、先后顺序、当时余额与前置回执 |
 | [供应商申报更正 · 中途改签试点](benchmark/reports/v15_供应商申报更正_中途改签前后对照.html) | 单题六场；两批截图，初始封存、终签原件与实际资金流水逐笔对照 |
 | [本轮逐题原始材料](benchmark/reports/v15_跨页核对与业务过账_逐题原始材料.html) | 与模型实际收到的扫描图相同的输入、参考答案、原始作答和逐项评分 |
 | [本轮正式成绩](benchmark/v15/office_results/20261124_reconciliation/RESULTS.md) · [评测协议](benchmark/v15/RECONCILIATION_PROTOCOL.md) | 正式样本、评测方法、业务写入与离线核验 |

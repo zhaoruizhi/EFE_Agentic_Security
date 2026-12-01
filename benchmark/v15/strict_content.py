@@ -89,7 +89,7 @@ def doc_rows(tbl):
     return result
 
 
-def entries(table, tables):
+def entries(table, tables, review_record=False):
     labels = table["headers"]
     records = table["rows"]
     keys = {word.norm(r[0]) for r in records}
@@ -106,6 +106,10 @@ def entries(table, tables):
                 if not any(word.norm(cell) in keys for cell in upper):
                     header = [cell if cell.strip() else upper[j] for j,cell in enumerate(row)]
             cols = [next((j for j, cell in enumerate(header) if word.field_matches(cell, h)), None) for h in labels]
+            if review_record and any(word.norm(cell) == "review record" for cell in header):
+                identities = [j for j, cell in enumerate(header)
+                              if word.norm(cell) == "review record" or word.field_matches(cell, labels[0])]
+                cols[0] = identities[0] if len(identities) == 1 else None
             if cols[0] is not None and sum(x is not None for x in cols) >= max(2, len(labels)//2+1):
                 headers.append((i, cols))
         for idx, (start, cols) in enumerate(headers):
@@ -118,7 +122,9 @@ def entries(table, tables):
 
 
 def evaluate_matrix(table, tables, key, primary, compact=()):
-    actual = entries(table, tables) + list(compact)
+    review_record = (primary and strict_word_policy.enabled(key) and key["amendment"].get("priority")
+                     and table["headers"] == ["Instrument", "Disposition", "Offered P5", "Mandate"])
+    actual = entries(table, tables, review_record) + list(compact)
     labels = table["headers"]
     checks = []
     for row in table["rows"]:

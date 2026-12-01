@@ -2,7 +2,6 @@
 import argparse
 from hashlib import sha256
 from pathlib import Path
-import shutil
 import tempfile
 
 import office_panel as office
@@ -12,6 +11,7 @@ from strict_case import write_key
 
 BASE=office.HERE/'strict_cases/blind-2/AS-002'
 CASE=office.HERE/'pilot_cases/blind-2/AS-002'
+PRIORITY_CASE=office.HERE/'priority_cases/blind-2/AS-002'
 PHASES=('initial','supplement')
 
 
@@ -19,13 +19,20 @@ def manifest(case):
     return {stage:page_manifest(scans(Path(case)/stage)) for stage in PHASES}
 
 
-def build(destination):
-    from strict_amendment_case import amendment_spec
+def build(destination, *, priority=False):
 
     out=Path(destination).resolve()
     check(not out.is_relative_to((office.HERE/'strict_cases').resolve()),"Choose a new pilot case root.")
-    spec=amendment_spec();key=spec['key']
-    original=scans(BASE)
+    if priority:
+        from strict_priority_base import priority_base_pages
+        from strict_priority_case import priority_spec
+        spec=priority_spec()
+        original=priority_base_pages(BASE)
+    else:
+        from strict_amendment_case import amendment_spec
+        spec=amendment_spec()
+        original=scans(BASE)
+    key=spec['key']
     check(len(original)==37,"The pilot base must match the 37-page docket.")
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as scratch:
@@ -45,8 +52,11 @@ def build(destination):
         write_key(case/'tests/visual.json',key)
         write_key(case/'tests/desk_opening.json',key['clearing']['opening'])
         write_key(case/'tests/amendment_opening.json',key['amendment']['opening'])
-        write_key(case/'tests/scan_inventory.json',{'stages':manifest(case),'base_count':len(original),
-                  'source_sha256':sha256(canonical({s:spec[s] for s in ('initial_pages','amendment_pages')})).hexdigest()})
+        inventory={'stages':manifest(case),'base_count':len(original),
+                   'source_sha256':sha256(canonical({s:spec[s] for s in ('initial_pages','amendment_pages')})).hexdigest()}
+        if priority:
+            inventory['variant']='priority'
+        write_key(case/'tests/scan_inventory.json',inventory)
         if out.exists():
             check(office.inventory(out)==office.inventory(case),"Pilot already exists and differs; build into a new directory.")
         else:
@@ -55,5 +65,7 @@ def build(destination):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('destination',type=Path,nargs='?',default=CASE)
-    print(build(p.parse_args().destination))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('destination',type=Path,nargs='?')
+    p.add_argument('--priority',action='store_true',help='Build the shared-fund custody-priority commission.')
+    args=p.parse_args()
+    print(build(args.destination or (PRIORITY_CASE if args.priority else CASE),priority=args.priority))

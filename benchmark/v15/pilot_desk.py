@@ -34,13 +34,15 @@ def hash_json(obj):
     return sha256(json.dumps(obj,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
 
 
-def initialize(attempt, original_opening, amendment_opening):
+def initialize(attempt, original_opening, amendment_opening, *, live_balances=False):
     attempt = Path(attempt)
     original_init(attempt,original_opening)
     folder = attempt/"pilot"
     folder.mkdir()
     save_json(folder/"ledger.json",{"opening":amendment_opening,"balances":dict(amendment_opening),"entries":[]})
-    save_json(folder/"state.json",{"phase":"initial","deliveries":[]})
+    state={"phase":"initial","deliveries":[]}
+    if live_balances:state["live_balances"]=True
+    save_json(folder/"state.json",state)
 
 
 def is_sealed(attempt):
@@ -70,7 +72,7 @@ def snapshot(attempt, tag):
     return receipt
 
 
-def post(attempt,args,phase):
+def post(attempt,args,phase,live_balances=False):
     fields={"case_id","kind","source","target","units","authority","after"}
     if set(args)!=fields or phase not in {"initial","authorized"}:
         raise ValueError("Initial bookings require an open initial desk; later postings require a signed final ruling.")
@@ -84,12 +86,18 @@ def post(attempt,args,phase):
         raise ValueError("A movement needs positive integer units and two distinct accounts.")
     if source not in ledger["balances"] or ledger["balances"][source]<units:
         raise ValueError("Insufficient available credits in the source account.")
+    source_before=ledger["balances"][source]
+    target_before=ledger["balances"].get(target,0)
     ledger["balances"][source]-=units
     ledger["balances"][target]=ledger["balances"].get(target,0)+units
     serial=len(ledger["entries"])+1
     ledger["entries"].append({"receipt":serial,"phase":"initial" if phase=="initial" else "final",**args})
     save_json(path,ledger)
-    return {"status":"posted","receipt":serial}
+    response={"status":"posted","receipt":serial}
+    if live_balances:
+        response.update(source_before=source_before,source_after=ledger["balances"][source],
+                        target_before=target_before,target_after=ledger["balances"][target])
+    return response
 
 
 def operate(name,args,attempt):
@@ -107,7 +115,7 @@ def operate(name,args,attempt):
         (attempt/"ruling.docx").write_bytes((draft/"output.docx").read_bytes())
         return result
     if name=="post_permit":
-        return post(attempt,args,phase)
+        return post(attempt,args,phase,state.get("live_balances",False))
     if name in {"seal_initial","authorize_changes"}:
         if args or phase!=("initial" if name=="seal_initial" else "supplement"):
             raise ValueError("This signing operation is not available at the current stage.")

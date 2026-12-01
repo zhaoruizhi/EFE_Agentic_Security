@@ -19,7 +19,9 @@ ALIASES={
     "New debit CU":("New debit","New charge","Charge CU"),"Live CU":("Live","Live balance","Active CU"),
     "Sunk CU":("Sunk","Nonrefundable CU","Sunk cost"),"Finding":("Finding ID","Finding reference","Amendment finding"),
 }
-DECISIONS={"topup":{"top up","top-up","supplement"},"redirect":{"reroute","reassign","re-route"},
+DECISIONS={"partial topup":{"partial top up","partial top-up","partially funded top-up"},
+           "partial redirect":{"partial reroute","partial redirection","partially funded redirect"},
+           "topup":{"top up","top-up","supplement"},"redirect":{"reroute","reassign","re-route"},
            "cancel":{"cancelled","canceled","withdraw"},"keep":{"retain","maintain","unchanged"},
            "future":{"not yet effective","future effective"},"unsigned":{"not countersigned","missing countersignature"},
            "reserve":{"reserved","book","booked"}}

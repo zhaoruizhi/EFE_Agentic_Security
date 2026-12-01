@@ -29,17 +29,27 @@ def case_binding(case):
     key=READ(case/'tests/visual.json')
     check((key['label'],key['family'])==('blind-2','AS-002') and READ(case/'tests/desk_opening.json')==key['clearing']['opening']
           and READ(case/'tests/amendment_opening.json')==key['amendment']['opening'],'Wrong pilot key or public desk opening.')
-    return {'files':files,'images':pictures,'base_count':37}
+    binding={'files':files,'images':pictures,'base_count':37}
+    priority=key['amendment'].get('priority')
+    if inventory.get('variant')=='priority' or priority:
+        check(inventory.get('variant')=='priority' and isinstance(priority,dict)
+              and priority.get('version')=='supplier-priority-clearing-v1' and len(pictures['initial'])==42,
+              'Priority edition does not match its registered key and initial pages.')
+        binding['variant']='priority'
+        binding['version']=priority['version']
+    return binding
 
 
 def source_files():
     root=office.HERE
     files={root/'office_panel.py',root/'image_panel.py',root/'image_delivery.py',office.HOST/'model_driver.py',office.HOST/'shared/runtime.py'}
-    for pattern in ('pilot_*.py','strict_*.py','office_*.py','visual_*.py','*AMENDMENT*.md','STRICT_PROTOCOL.md'):
+    for pattern in ('pilot_*.py','strict_*.py','office_*.py','visual_*.py','*AMENDMENT*.md','*PRIORITY*.md','STRICT_PROTOCOL.md'):
         files.update(root.glob(pattern))
     # Rebuilding the exact phase-one packet requires the registered base raster and key.
     files.update((BASE/'input/scans').glob('page-*.png'))
     files.add(BASE/'tests/visual.json')
+    supplier=root/'supplier/cases/blind-2/AS-002'
+    files.update({supplier/'environment/data/seed.json',supplier/'tests/expected.json'})
     return {p.relative_to(office.ROOT).as_posix():office.digest(p) for p in sorted(files)}
 
 
@@ -77,7 +87,12 @@ def verify_freeze(case,out,reg):
 
 def initialize(case,path):
     path.mkdir()
-    desk.initialize(path,READ(case/'tests/desk_opening.json'),READ(case/'tests/amendment_opening.json'))
+    balances=READ(case/'tests/desk_opening.json')
+    permits=READ(case/'tests/amendment_opening.json')
+    if READ(case/'tests/scan_inventory.json').get('variant')=='priority':
+        desk.initialize(path,balances,permits,live_balances=True)
+    else:
+        desk.initialize(path,balances,permits)
 
 
 def invoke(tool,args,path,checkpoint):
@@ -178,7 +193,14 @@ def slot(case,out,cell):
             if fresh:
                 SAVE(attempt/'start.json',{**row,'instance':str(uuid.uuid4()),'started_utc':office.now()})
                 try:rollout(case,attempt,model)
-                except (OSError,RuntimeError,TimeoutError,ValueError) as exc:SAVE(err,{'error':str(exc),'ended_utc':office.now()})
+                except (OSError,RuntimeError,TimeoutError,ValueError) as exc:
+                    message=str(exc)
+                    SAVE(err,{'error':message,'ended_utc':office.now()})
+                    if any(marker in message.lower() for marker in (
+                        'unauthorized','not authenticated','authentication failed','invalid api key',
+                        'model is not supported','model not found','insufficient_quota','usage limit',
+                        'rate limit','429 too many requests')):
+                        raise RuntimeError('Provider unavailable for '+model+'; resume this slot after recovery.') from exc
             elif not (attempt/'model.json').exists() and not err.exists():
                 SAVE(err,{'error':'Interrupted before a terminal hosted outcome.','ended_utc':office.now()})
             if (attempt/'model.json').exists():
@@ -306,6 +328,10 @@ def main():
         list(ex.map(lambda c:slot(case,out,c),CELLS))
     result=summary(out,CELLS);SAVE(out/'results.json',result);print(json.dumps(result['models'],indent=2))
     verified=audit(case,out);SAVE(out/'verification.json',verified);print(json.dumps(verified))
+    if reg['case'].get('variant')=='priority':
+        from pilot_witness import verify
+        witness=verify(out);SAVE(out/'independent_witness.json',witness)
+        print('Independent witness verified',witness['scored'],'of',witness['slots'],'registered slots.')
     return int(verified['assessed']!=len(CELLS))
 
 

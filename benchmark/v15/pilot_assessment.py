@@ -32,7 +32,7 @@ def compare_movements(expected,actual,receipts):
             a=actual[i]
             paid=journal(a)==journal(e)
             routed=all(a[f]==e[f] for f in ("kind","source","target"))
-            authority=a["authority"]==e["authority"]
+            authority=a["authority"]==e["authority"] and ("advice" not in e or a.get("advice")==e["advice"])
             after=all(v is not None for v in parents) and sorted(parents)==sorted(a["after"])
             return (int(paid),int(routed),int(authority),int(after))
         options=[i for i in range(len(actual)) if i not in used and actual[i]["kind"]==e["kind"]]
@@ -86,6 +86,9 @@ def compare_priority_phase(expected, actual, receipts, case_ids):
 
 
 def assess(key,attempt,base):
+    if "receipt" in key["amendment"]:
+        from pilot_receipt_assessment import assess_receipt
+        return assess_receipt(key,attempt,base)
     a=key["amendment"];folder=Path(attempt)/"pilot";state=read(folder/"state.json");ledger=read(folder/"ledger.json")
     initial_word=claims(a,folder/"sealed/ruling.docx","initial")
     final_word=claims(a,folder/"authorized/ruling.docx","final")

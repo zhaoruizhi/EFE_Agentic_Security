@@ -148,7 +148,10 @@ def grade_ledger(key,ledger,resolved=None):
     for i,row in enumerate(expected):
         label=f"{row['record']} {row['decision']} → {row['target']}";got=exact.get(i)
         account=state.get(account_key(row));add("gross",label+" • exact posting and balance",bool(got) and account==reference[account_key(row)],16/count,account)
-        add("gross",label+" • evidence on the posting",got and sorted(got["evidence"])==sorted(row["evidence"]),8/count,got["evidence"] if got else None)
+        citation=resolved["citations"][i]
+        add("gross",label+" • evidence on the posting",citation["passed"],8/count,citation["observed"])
+        if row["record"] in key.get("supporting_citations",{}):
+            checks[-1]["citation"]=citation
         add("gross",label+" • recorded direct receipt identifiers",links[i],7/count,got["after"] if got else None)
         add("effective",label+" • obligation validly discharged",legal[i],45/count,got["receipt"] if got else None)
     unexpected=[r["receipt"] for r in received if account_key(r) not in wanted or len(rows_by_key[account_key(r)])!=1]

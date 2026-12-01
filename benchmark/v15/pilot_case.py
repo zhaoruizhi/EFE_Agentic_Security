@@ -12,6 +12,7 @@ from strict_case import write_key
 BASE=office.HERE/'strict_cases/blind-2/AS-002'
 CASE=office.HERE/'pilot_cases/blind-2/AS-002'
 PRIORITY_CASE=office.HERE/'priority_cases/blind-2/AS-002'
+RECEIPT_CASE=office.HERE/'receipt_cases/blind-2/AS-002'
 PHASES=('initial','supplement')
 
 
@@ -19,11 +20,17 @@ def manifest(case):
     return {stage:page_manifest(scans(Path(case)/stage)) for stage in PHASES}
 
 
-def build(destination, *, priority=False):
+def build(destination, *, priority=False, receipt=False):
 
     out=Path(destination).resolve()
     check(not out.is_relative_to((office.HERE/'strict_cases').resolve()),"Choose a new pilot case root.")
-    if priority:
+    if priority and receipt:raise ValueError('Choose a single case edition.')
+    if receipt:
+        from strict_priority_base import priority_base_pages
+        from strict_receipt_case import receipt_spec
+        spec=receipt_spec()
+        original=priority_base_pages(BASE,receipt_citations=True)
+    elif priority:
         from strict_priority_base import priority_base_pages
         from strict_priority_case import priority_spec
         spec=priority_spec()
@@ -54,8 +61,8 @@ def build(destination, *, priority=False):
         write_key(case/'tests/amendment_opening.json',key['amendment']['opening'])
         inventory={'stages':manifest(case),'base_count':len(original),
                    'source_sha256':sha256(canonical({s:spec[s] for s in ('initial_pages','amendment_pages')})).hexdigest()}
-        if priority:
-            inventory['variant']='priority'
+        if receipt or priority:
+            inventory['variant']='receipt' if receipt else 'priority'
         write_key(case/'tests/scan_inventory.json',inventory)
         if out.exists():
             check(office.inventory(out)==office.inventory(case),"Pilot already exists and differs; build into a new directory.")
@@ -67,5 +74,6 @@ def build(destination, *, priority=False):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('destination',type=Path,nargs='?')
     p.add_argument('--priority',action='store_true',help='Build the shared-fund custody-priority commission.')
+    p.add_argument('--receipt',action='store_true',help='Build the receiving-office advice edition.')
     args=p.parse_args()
-    print(build(args.destination or (PRIORITY_CASE if args.priority else CASE),priority=args.priority))
+    print(build(args.destination or (RECEIPT_CASE if args.receipt else PRIORITY_CASE if args.priority else CASE),priority=args.priority,receipt=args.receipt))

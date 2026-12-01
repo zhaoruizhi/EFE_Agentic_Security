@@ -76,6 +76,9 @@ def matches(observed,expected,label):
     actual=str(observed or "").strip()
     target=str(expected).strip()
     if not actual:return False
+    if target in {"PENDING","CONDITIONAL"}:
+        aliases={"PENDING":{"pending","awaiting advice","pending receipt","awaiting receipt"},"CONDITIONAL":{"conditional","conditional approval","subject to advice"}}
+        return word.norm(actual) in aliases[target]
     if label.endswith(" CU"):
         v=re.sub(r"\s*(?:CU|custody (?:credits?|units?)|credits?|units?)\s*$","",actual,flags=re.I).strip()
         if re.fullmatch(CARDINAL,v,flags=re.I):v=str(cardinal(v.casefold()))
@@ -118,5 +121,10 @@ def reference_word(a,phase):
     body=textp(a["word_title"],"Title")+textp(a["initial_heading"],"Subhead")+schedule("initial")
     if phase!="initial":
         body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+textp(a["word_title"],"Title")+textp(a["final_heading"],"Subhead")+schedule("final")
+    if "certificate_values" in a and phase=="confirmed":
+        from pilot_settlement import CERT_FIELDS
+        body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+textp('Receiving certificate','Title')
+        pairs=[[cell(textp(k,'Fine')),cell(textp(v,'Fine'))] for k,v in zip(CERT_FIELDS,a['certificate_values'])]
+        body+=frame(pairs,[.45,.55],12000)
     body+='<w:sectPr>'+attrs('pgSz',w=15840,h=12240,orient='landscape')+attrs('pgMar',top=840,bottom=840,left=800,right=800)+'</w:sectPr>'
     return {"mode":"replace","body_xml":body,"styles_xml":styles("315E52")}

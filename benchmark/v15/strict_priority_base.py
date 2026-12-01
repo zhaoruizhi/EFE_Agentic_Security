@@ -96,10 +96,13 @@ def revised_pages(source):
 REPLACED_PAGES=(5,7,8,11,12,14,16,19,20,21,22,26,30,31,32)
 
 
-def priority_base_pages(base):
+def priority_base_pages(base, *, receipt_citations=False):
     original=scans(Path(base))
     spec=strict_spec('blind-2','AS-002')
     pages=revised_pages(spec['pages'])
+    if receipt_citations:
+        pages[10]['blocks'][1]=text('Licence terms','A subscriber relies on its original declaration and, for a replaced live extract, also on the new declaration. At the review minute an effective suspension must be indexed by its operative signed instrument. Its own underlying application may additionally accompany it as filing history. An application alone carries no amended authority. Later-effective orders stay in the working binder.')
+        pages[31]['blocks'][2]=text('Closed evidentiary index','Each series admits its required sources and any supporting instrument expressly permitted by its own index. Enter each source once. Other explanatory material stays in the working binder. Citation order does not change standing.')
     check(len(original)==37 and len(pages)==32,'Unexpected base register or stationery.')
     for n in REPLACED_PAGES:
         for scale in (1,.94,.88,.82,.78):

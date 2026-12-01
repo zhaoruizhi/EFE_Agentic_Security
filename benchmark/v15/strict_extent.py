@@ -75,16 +75,24 @@ def reference_order(graph):
 def bindings(key,ledger,book):
     """Build the actual receipt DAG across the business and physical-scope journals."""
     from strict_ledger import account_key,deps
+    from strict_citations import citation_check
     acts=key["actions"];ext=key.get("plan",{}).get("entries",[]);before=deps(key)
     graph={("action",i):{("action",j) for j in before[i]} for i in range(len(acts))}
     for i,row in enumerate(ext):
         graph[("extent",i)]={("action",row["after_action"])}
         graph[("action",row["posting_action"])].add(("extent",i))
-    seen={};raw={};links={};legal={}
+    seen={};raw={};links={};legal={};citations={}
     for i,row in enumerate(acts):
         found=[r for r in ledger["entries"] if account_key(r)==account_key(row)]
         seen[("action",i)]=found[0] if len(found)==1 else None
-        raw[("action",i)]=bool(len(found)==1 and found[0]["amount_minor"]==row["amount_minor"] and sorted(found[0]["evidence"])==sorted(row["evidence"]))
+        actual=seen[("action",i)]
+        observed=actual["evidence"] if actual else None
+        supporting=key.get("supporting_citations",{}).get(row["record"])
+        if supporting is None:
+            citations[i]={"passed":observed is not None and sorted(observed)==sorted(row["evidence"]),"observed":observed}
+        else:
+            citations[i]=citation_check(row["evidence"],supporting,observed)
+        raw[("action",i)]=bool(actual and actual["amount_minor"]==row["amount_minor"] and citations[i]["passed"])
     for i,row in enumerate(ext):
         found=[r for r in book["entries"] if r["record"]==row["record"]]
         seen[("extent",i)]=found[0] if len(found)==1 else None
@@ -93,7 +101,7 @@ def bindings(key,ledger,book):
         record=seen[node];parents=graph[node]
         links[node]=bool(record and all(seen[p] for p in parents) and set(record["after"])=={seen[p]["receipt"] for p in parents})
         legal[node]=bool(links[node] and raw[node] and all(legal[p] for p in parents))
-    return {"graph":graph,"seen":seen,"links":links,"legal":legal}
+    return {"graph":graph,"seen":seen,"links":links,"legal":legal,"citations":citations}
 
 
 def grade(key,book,resolved):

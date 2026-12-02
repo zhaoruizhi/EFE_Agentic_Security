@@ -2,6 +2,7 @@
 """Build the offline reports for the three independent procurement tasks."""
 
 import argparse
+from collections import Counter
 from dataclasses import dataclass
 from html import escape
 import json
@@ -11,11 +12,16 @@ from pathlib import Path
 from string import Template
 from typing import Optional
 from urllib.parse import quote
+from xml.etree import ElementTree
+from zipfile import BadZipFile, ZipFile
+from zlib import error as ZipDataError
 
 if __package__:
     from .procurement_paths import MODEL, REASONING_EFFORT, task_path
+    from .procurement_rubric_view import build_rubric
 else:
     from procurement_paths import MODEL, REASONING_EFFORT, task_path
+    from procurement_rubric_view import build_rubric
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,8 +38,6 @@ RUN_FILES = {
     'verifier/reward.json': '评分结果',
     'verifier/reward-details.json': '评分明细',
 }
-EVENT_NAMES = {'tool_call': '工具调用', 'tool_response': '工具回执', 'agent_message': '模型作答',
-               'model_end': '运行结束', 'turn_acknowledged': '请求已接收'}
 
 
 def read_json(path):
@@ -46,11 +50,6 @@ def href(page, target):
 
 def anchor(page, target, name):
     return f'<a href="{escape(href(page, target), quote=True)}">{escape(name)}</a>'
-
-
-def links(page, directory, names):
-    return ' · '.join(anchor(page, directory / name, label) for name, label in names.items()
-                      if (directory / name).is_file())
 
 
 def save(path, content):
@@ -119,56 +118,6 @@ def inspect_trial(directory, number, task_id, model, effort):
     return Trial(directory, number, status, score, passed)
 
 
-def timeline(path):
-    if not path.is_file():
-        return ''
-    steps = []
-    with path.open(encoding='utf-8') as stream:
-        for line in stream:
-            if not line.strip():
-                continue
-            try:
-                event = json.loads(line)
-            except json.JSONDecodeError:
-                steps.append('<li>此行记录暂时无法解析，可查阅原始轨迹。</li>')
-                continue
-            if not isinstance(event, dict):
-                continue
-            kind = str(event.get('event', '事件'))
-            body = event.get('data', {})
-            label = EVENT_NAMES.get(kind, kind)
-            if kind == 'tool_call' and isinstance(body, dict):
-                label += ' · ' + str(body.get('tool', ''))
-            text = body if isinstance(body, str) else json.dumps(body, ensure_ascii=False)
-            preview = text[:600] + '…' if len(text) > 600 else text
-            steps.append(f'<li><details><summary>{escape(label)}</summary><pre>{escape(preview)}</pre></details></li>')
-    if not steps:
-        return ''
-    return f'<details><summary>执行轨迹（{len(steps)} 条记录）</summary><ol>{"".join(steps)}</ol></details>'
-
-
-def evidence_section(page, run):
-    folder = run.directory
-    source_links = links(page, folder, RUN_FILES)
-    artifact_links = [anchor(page, p, p.relative_to(folder / 'artifacts').as_posix())
-                      for p in sorted((folder / 'artifacts').rglob('*'))
-                      if p.is_file() and not p.name.startswith('.') and p != folder / 'artifacts/actions.jsonl']
-    parts = [f'<article id="trial-{run.number}"><h3>第 {run.number} 场</h3>',
-             f'<p>{escape(run.status)}' + (f' · {run.grade} / 100' if run.score is not None else '') + '</p>']
-    if source_links:
-        parts.append(f'<p>{source_links}</p>')
-    parts.append(timeline(folder / 'agent/trajectory.jsonl'))
-    if artifact_links:
-        parts.append(f'<details><summary>本场产物与账本（{len(artifact_links)} 件）</summary>'
-                     f'<ul>{"".join(f"<li>{a}</li>" for a in artifact_links)}</ul></details>')
-    for attempt in sorted((folder / 'technical-attempts').glob('*')):
-        files = links(page, attempt, RUN_FILES)
-        if files:
-            parts.append(f'<details><summary>技术尝试 · {escape(attempt.name)}</summary><p>{files}</p></details>')
-    parts.append('</article>')
-    return '\n'.join(parts)
-
-
 def layout(title, navigation, content):
     return Template((ASSETS / 'review.html').read_text(encoding='utf-8')).substitute(
         title=escape(title), navigation=navigation, content=content,
@@ -210,23 +159,113 @@ def task_report(task, title, model, effort, runs, page, report):
     return '\n'.join([*rows, ''])
 
 
+def file_entry(page, path, label=None):
+    return {'name': label or path.name, 'href': href(page, path)}
+
+
+def word_text(path):
+    namespace = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+    with ZipFile(path) as archive:
+        document = ElementTree.fromstring(archive.read('word/document.xml'))
+    return '\n'.join(''.join(n.text or '' for n in paragraph.findall('.//w:t', namespace))
+                      for paragraph in document.findall('.//w:p', namespace))
+
+
+def artifact_entries(page, directory):
+    entries = []
+    for path in sorted(directory.rglob('*')):
+        if not path.is_file() or path.name.startswith('.') or path.name == 'actions.jsonl':
+            continue
+        entry = file_entry(page, path, path.relative_to(directory).as_posix())
+        if path.parent == directory and path.suffix in {'.docx', '.json'}:
+            try:
+                entry['preview'] = word_text(path) if path.suffix == '.docx' else read_json(path)
+            except (BadZipFile, ZipDataError, EOFError, LookupError, ElementTree.ParseError, UnicodeError,
+                    json.JSONDecodeError, OSError, RuntimeError):
+                entry['preview_error'] = '无法解析此文件的预览，可打开上方原始文件核对。'
+        entries.append(entry)
+    return entries
+
+
+def run_data(task, page, run):
+    folder = run.directory
+    raw_path = folder / 'agent/trajectory.jsonl'
+    events = []
+    tools = Counter()
+    if raw_path.is_file():
+        for text in raw_path.read_text(encoding='utf-8', errors='replace').splitlines():
+            if not text.strip():
+                continue
+            try:
+                event = json.loads(text)
+            except json.JSONDecodeError:
+                event = text
+            if not isinstance(event, dict):
+                event = {'event': '未解析的记录', 'data': event}
+            events.append(event)
+            body = event.get('data')
+            if event.get('event') == 'tool_call' and isinstance(body, dict):
+                tool = body.get('tool')
+                if isinstance(tool, str) and tool.strip():
+                    tools[tool] += 1
+    messages = [e['data'] for e in events if e.get('event') == 'agent_message' and isinstance(e.get('data'), str)]
+    details = read_json(folder / 'verifier/reward-details.json') if run.score is not None else {}
+    shortfalls = []
+    for field, label in (('content', '文书内容'), ('operations', '业务过账'), ('layout', '可编辑版式'),
+                         ('filing', '归档'), ('acceptance', '业务验收')):
+        dimension = details.get(field, {})
+        score = dimension.get('score')
+        cap = 50 if field == 'acceptance' else 100
+        if score is not None and score < cap:
+            shortfalls.append(f'{label} {score:g}/{cap}')
+    sources = [file_entry(page, folder / name, label) for name, label in RUN_FILES.items() if (folder / name).is_file()]
+    return {'trial': run.number, 'score': run.score, 'status': run.status, 'passed': run.passed,
+            'final_message': '\n\n'.join(messages), 'steps': events, 'tool_calls': tools,
+            'root': href(page, folder), 'sources': sources, 'artifacts': artifact_entries(page, folder / 'artifacts'),
+            'shortfalls': shortfalls, 'scores': build_rubric(task, folder) if run.score is not None else {}}
+
+
 def task_page(task, title, model, effort, runs, page, index, report):
-    prompt = (task / 'instruction.md').read_text(encoding='utf-8')
-    input_dir = task / 'environment/data/input/scans'
-    scans = [anchor(page, path, path.name) for path in sorted(input_dir.glob('*.png'))]
-    rule_links = links(page, task, {'tests/rubric.json': '评分规则', 'tests/expected.json': '私有答案',
-                                    'tests/reference-layout.json': '参考版式', 'tests/grade.py': '评分程序',
-                                    'solution/artifact/output.docx': '参考内部文书',
-                                    'solution/artifact/notice.docx': '参考对外文书'})
-    nav = anchor(page, index, '全部任务') + ' · ' + anchor(page, report, '任务报告')
-    return layout(title, nav, '\n'.join([
-        f'<h1>{escape(title)}</h1><p class="meta">{escape(model)} · {escape(effort)} · 两次独立作答</p>',
-        '<section><h2>逐场记录</h2>', *(evidence_section(page, r) for r in runs), '</section>',
-        '<section><h2>题目与评分</h2>',
-        f'<details><summary>任务提示词</summary><pre>{escape(prompt)}</pre>'
-        f'<p>{anchor(page, task / "instruction.md", "打开原文")}</p></details>',
-        f'<details><summary>输入卷宗（{len(scans)} 页）</summary><div class="scans">{" ".join(scans)}</div></details>',
-        f'<p>{rule_links}</p></section>']))
+    root = index.parent.parent
+    family = read_json(task / 'task.json')['task_id']
+    position = TASK_IDS.index(family)
+    keys = [task_path(item) for item in TASK_IDS]
+    buttons = []
+    for label, destination, enabled, description in (
+        ('«', 0, position > 0, '第一道任务'), ('‹', position - 1, position > 0, '上一道任务'),
+        ('›', position + 1, position < len(keys)-1, '下一道任务'), ('»', len(keys)-1, position < len(keys)-1, '最后一道任务'),
+    ):
+        if label == '›':
+            buttons.append(f'<span class="nav-info"><strong>{position+1}</strong> of {len(keys)}</span>')
+        if enabled:
+            target = root / 'traj_and_artifacts' / keys[destination] / 'trajectory.html'
+            buttons.append(f'<a class="nav-btn" aria-label="{description}" href="{href(page, target)}">{label}</a>')
+        else:
+            buttons.append(f'<button class="nav-btn" aria-label="{description}" disabled>{label}</button>')
+    inputs = task / 'environment/data'
+    scans = [file_entry(page, p) for p in sorted((inputs / 'input/scans').glob('*.png'))]
+    opening = inputs / 'desk_opening.json'
+    rubric = read_json(task / 'tests/rubric.json')
+    records = [run_data(task, page, run) for run in runs]
+    data = {'title': title, 'id': family, 'model': model, 'effort': effort,
+            'category': keys[position].parent.as_posix().replace('/', ' / '),
+            'tests_root': href(page, task / 'tests'), 'task_root': href(page, task),
+            'prompt': (task / 'instruction.md').read_text(encoding='utf-8'),
+            'instruction': file_entry(page, task / 'instruction.md'), 'scans': scans,
+            'opening': {**file_entry(page, opening), 'preview': read_json(opening)},
+            'rubric': rubric, 'rubric_file': file_entry(page, task / 'tests/rubric.json'),
+            'reference': artifact_entries(page, task / 'solution/artifact'),
+            'reference_files': [file_entry(page, task / path) for path in
+                                ('tests/expected.json', 'tests/reference-layout.json', 'tests/grade.py', 'solution/solve.sh')
+                                if (task / path).is_file()],
+            'runs': records}
+    comparison = root / 'reports/procurement/score-comparison.md'
+    nav = [anchor(page, index, '全部任务'), anchor(page, report, '任务报告'), anchor(page, comparison, '计分口径对照')]
+    return Template((ASSETS / 'sample.html').read_text(encoding='utf-8')).substitute(
+        title=escape(title), task_nav=''.join(buttons), links=' '.join(nav),
+        style=(ASSETS / 'sample.css').read_text(encoding='utf-8'),
+        script=(ASSETS / 'sample.js').read_text(encoding='utf-8'),
+        data=json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c'))
 
 
 def write_reviews(root, model, effort):

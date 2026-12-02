@@ -7,6 +7,5 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && /opt/efe-verifier/bin/pip install --no-cache-dir pdfplumber==0.11.9
 ENV PATH="/opt/efe-verifier/bin:${PATH}"
 WORKDIR /tests
-COPY desk.py grade.py test.sh /tests/
+COPY desk.py grade.py test.sh expected.json /tests/
 COPY runtime/ /tests/runtime/
-COPY cases/ /tests/cases/

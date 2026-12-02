@@ -3,6 +3,9 @@
 from pathlib import Path
 
 
+MODEL = "gpt-6.2-sol"
+REASONING_EFFORT = "high"
+
 _TASK_NAMES = {
     "AS-001": ("purchase-orders", "v15-order-settlement"),
     "AS-002": ("supplier-due-diligence", "v15-supplier-clearance"),

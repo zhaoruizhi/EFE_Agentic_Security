@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -13,20 +12,15 @@ from strict_assessment import final_grade
 from strict_pass import FINAL_PASS_RULE
 
 
-BLINDS = ("blind-1", "blind-2", "blind-3")
 HERE = Path(__file__).resolve().parent
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", choices=BLINDS, default=os.environ.get("EFE_CASE", "blind-1"))
     parser.add_argument("--journal", type=Path, default=Path("/logs/artifacts") / JOURNAL)
     parser.add_argument("--out", type=Path, default=Path("/logs/verifier"))
     args = parser.parse_args()
-    if args.case not in BLINDS:
-        parser.error("unregistered case")
-    case = HERE / "cases" / args.case
-    opening = read_json(case / "tests/desk_opening.json")
+    key = read_json(HERE / "expected.json")
     try:
         actions = read_actions(args.journal)
     except SubmissionError as error:
@@ -34,8 +28,8 @@ def main():
     else:
         with TemporaryDirectory() as directory:
             state = Path(directory)
-            replay(actions, opening, state)
-            result = final_grade(case, state)
+            replay(actions, key["clearing"]["opening"], state)
+            result = final_grade(key, state)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "reward-details.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     reward = {"reward": result["score"] / 100, "passed": float(result["pass"])}

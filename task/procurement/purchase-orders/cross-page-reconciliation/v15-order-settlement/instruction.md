@@ -1,53 +1,53 @@
-# 采购订单裁定、资金结转与现场放行
+# Allocate funding for two purchase orders and issue the field frontage release
 
-你负责采购办的结案。依据本卷有效的订单、签批及修订，判断哪些事项可执行，哪些应暂停，并把裁定落实到业务登记、资金账户和给承包商的现场放行通知。合同、订单或现场记录上的编号用于不同环节，按卷内对照表核实它们的对应关系。
+You are the purchasing officer closing two work orders. Establish what can be issued against the available funds, what must carry forward, and who is entitled to collect the net remittance. File the internal funding advice and issue a separate frontage release schedule to the resident contractor.
 
-## 输入与提交
+## Inputs and submission
 
-作答目录为 `/workspace`。按文件名页码阅读 `/inputs/input/scans/page-*.png`，前 32 页含本卷委托、原始记录、修订及图纸。第 33–36 页是四张内卷表样，第 37 页是对外文书表样。`/inputs/desk_opening.json` 给出工作台账户的期初余额。以此起账，每笔操作另核对卷内签批的对象、范围和时点。记录编号、单位、时点、签批和两处收件地址均以本卷为准。
+Work in `/workspace`. Read the numbered PNGs in `/inputs/input/scans/` in page order. Pages 1–32 contain the commission, records, amendments, drawings and posting instructions. Pages 33–36 show the four internal form sheets. Page 37 shows the outward form. The account balances in `/inputs/desk_opening.json` are your opening position. Establish authority for each entry separately from the signed records, their scope and their effective time.
 
-通过 `procure` 完成业务过账、范围登记、制作 Word 和送达。它把调用按顺序写入 `/logs/artifacts/actions.jsonl`。评分器从本卷期初状态回放这份日志，以实际形成的两份可编辑 Word、三本登记簿及签收副本验收。
+Use `procure` to make each posting, save the two editable Word files and deliver them to the two destinations named in the dossier. The desk records these calls in `/logs/artifacts/actions.jsonl`. The verifier replays the journal from the opening balances and checks the resulting books, Word documents and copies actually delivered.
 
-## 办理本卷
+## Work to complete
 
-1. 先把订单行与控制凭证、签批人、适用范围和生效时间对应起来。根据本卷委托，处理双订单的资金分配与结转、调度授权的继承与停单，或期权通知与现场计量。将获准金额、扣留或暂缓原因、指定去向和凭据编号填入对应记录。
-2. 在卷宗的第 60 分钟办理首次清算，第 72 分钟办理调整。这是两次业务裁定的先后时点，无需等待现实时间经过。比较方案时，在两个账户的保护余额、互斥条件及适用窗口内，选择可保障施工班组工作日总数最大的组合。同值时依本卷为该轮指定的次序裁定。两账户以美分划拨。先按当时有效的选项、两个账户的最低保留额和优先顺序完成首轮入账。再从实际首轮余额出发，按新指令办理解锁、退回、保留或改选以及新增支付。核对两本共享账户的期末余额。
-3. 以 CP-A、CP-B 对齐测量图和反向绘制的占用图，按所在路段逐项区分申请、既有工程、仍在占用和已经重开的范围。第四页在原图坐标中标明可放行、被阻和申请外的格位。范围登记只含可放行格位。
+1. Reconcile each order line against the operative authority, unit rate and available footage. Fill the **Funding allocation advice** with available feet, issued feet, issued USD and deferred USD. Explain the available funds and carry-forward amounts. For the **Security settlement**, trace each voucher to its lot, apply the appointment and hold rate in force at dispatch, and account for the service charge under the controlling signed record. Post the retained security and net remittance to their authorized destinations and reconcile the batch to the actual remittances.
+2. Close the two shared books at minute 60 and adjust them at minute 72. These are decision times in the records. The books track uncommitted works cash and performance cover in USD cents. At each close, maximize works crew-days protected subject to its valid options, protected balances, conflicts and applicable service windows. Apply the tie-breaks in the order printed for that close. Post the first round before calculating any recoveries. At the second close, start from the balances actually reached, process the prescribed release and recoveries, and book retained, changed or new elections under the operative authority.
+3. Align the resident survey and the reverse-reading utility strip at CP-A and CP-B. On the matching verge, distinguish requested frontage, prior work, active possessions and the extent reopened by an effective release. Use the original field direction on the internal plan, identify approved, blocked and outside-request cells, and register only the approved frontage for that item. Each required extent refers to its own prior business receipt. The corresponding drawing posting requires that prior receipt and the new extent receipt. Complete the outward issue posting with the direct predecessors named in the dossier.
 
-## 两份 Word
+## Documents and delivery
 
-**内部案卷**使用 `artifact=internal`（`output.docx`）。按四张内卷表样制作同一份四页文件，保留卷中指定的字段名称、分组表头、页向、页眉页脚和可填写的独立签字栏。用原生 Word 表格使各行可编辑，签字栏供后续签批，保持空白。
+Save the four-page internal binder as `artifact=internal` (`output.docx`). Follow the pictured page orientations, grouped headings, native editable tables, running headers and footers. Leave the independent endorsement fields open for signature.
 
-| 页 | 需填写的内容 |
+| Sheet | Required content |
 | --- | --- |
-| 1 | 业务主表及表样点名的两项结论。每项裁定对应原记录、金额或状态、适用依据。 |
-| 2 | 本卷的结算或处置表及结案说明。表中引用原始凭证编号，逐行对应实际办理结果。 |
-| 3 | 八个档案的两轮清算表。区分首轮与终局选项、本轮付款与退回款，列明两个期末余额、终局总收益、结账及追加授权编号，以及已办理退回的原选项编号。 |
-| 4 | 按表样为六个请求分别标出对象、坐标方向和图例。用可编辑表格标全各格状态，使图中对象和位置可与范围登记逐项核对。 |
+| 1 | The primary register and its two named findings. Tie each determination to its record, amount or status, and controlling source. |
+| 2 | The settlement register and closing finding. Use the requested source IDs in the table and reconcile each row to the entries actually posted. |
+| 3 | All eight files at both closes. Show the original and final elections and the new primary and cover amounts before offsetting recoveries. Give both closing balances, final benefit, the closeout and late authority IDs, and the earlier elections recovered. |
+| 4 | An editable plan for all six requests. Label each object, its axes and legend. Assign a state to every working cell so the marked locations can be checked against the registered extents. |
 
-**对外文书**使用 `artifact=notice`（`notice.docx`）。按最后一张对外表样另制一页，填写公开编号、指定收件人及获准公开的明细。按公开工区编号列出实测长度、准许长度、获准金额和放行状态，汇总准许长度和金额。内部单号、费率、控制图和内部去向留在内卷。
+Save a separate one-page **Field frontage release schedule** as `artifact=notice` (`notice.docx`). Use its own specimen, public reference and named recipient. For each public bay show surveyed feet, cleared feet, authorized USD and status. Give aggregate cleared feet and authorization. Keep internal control IDs, unit rates, routing and work plans in the internal binder.
 
-## 工作台与回执
+## Desk commands and receipts
 
-运行 `procure schema` 查看五项操作的字段。Harbor 作答时限为 1,200 秒，最多可向日志写入 150 次操作。查询 schema 不占次数，已写入的拒绝记录也占一次。调用时从标准输入传入一个 JSON 参数对象。下面的过账命令适用于已按本卷填好第一笔业务参数的 `/tmp/post.json`。先读取返回的实际回执，再为依赖它的动作填参。
+Run `procure schema` for the five operations and their JSON fields. Each call takes one arguments object on standard input. For example, after preparing the first authorized transaction in `/tmp/post.json`, the following command posts it and keeps the reply for its dependants.
 
 ```sh
 procure schema
 procure post_transaction < /tmp/post.json | tee /tmp/post-reply.json
 ```
 
-| 操作 | 填写与核对 |
+| Operation | Contract |
 | --- | --- |
-| `post_transaction` | 填操作、记录、决定、目标、`amount_minor` 和指定的凭据编号 `evidence`。金额使用规定的最小单位。无金额且卷内要求空值时填 JSON `null`。 |
-| `post_transfer` | 填流水号、签批依据、转出的 `debit`、转入的 `credit`、正整数单位和两账户的交易前后余额。冲回作为独立反向流水登记。 |
-| `register_extent` | 写明记录、决定、目标、文书、单位及逐行区间。列号从 1 起，`first` 和 `last` 均含端点。卷中要求登记的项目即使无符合格位，也要提交空范围取得回执。 |
-| `save_word_xml` | 用 `body_xml` 提交原生 WordprocessingML，指明 `internal` 或 `notice`。`replace` 写入整份文书，`append` 可续写。正文、表格、节设置、页眉与页脚依表样编排。 |
-| `file_document` | 传入 `artifact` 与本卷指定的 `tray_id`。签收时固定该版本 Word 与三本登记簿当时的状态。 |
+| `post_transaction` | Supply `kind`, `record`, `decision`, `target`, `amount_minor`, `evidence` and `after`. Use the specified integer minor units or JSON `null` for a non-valued posting. Cite the evidence IDs required for this entry. |
+| `post_transfer` | Give the journal ID, signed authority, source (`debit`), destination (`credit`), positive integer units, both accounts' balances before and after, and prerequisite `receipts`. Book authorized reversals separately with the accounts exchanged. |
+| `register_extent` | Give the record, decision, target, document, unit, evidence, direct prerequisites and rows. Column spans use one-based, inclusive `first` and `last`. An item with no eligible cells still needs its own empty extent registration. |
+| `save_word_xml` | Select `internal` or `notice` and provide native WordprocessingML in `body_xml`. Use `replace` for a complete version or `append` to continue the body. Native tables, sections, styles, headers and footers support the pictured forms. |
+| `file_document` | Supply the `artifact` and its exact `tray_id`. The filing fixes that Word version and a snapshot of the three registers at delivery. |
 
-三本登记簿共用回执序列。业务和范围操作用 `after`，转账用 `receipts`，只填本卷点名的直接前置操作实际返回的整数编号。没有直接前置时填 `[]`。检查每次返回的 `status`。收到回执表示操作已经入账，授权效力仍取决于凭据和前置链。过账及签收均不能撤回。
+Check each response's `status`. The three registers share a receipt sequence. For business and extent entries, put the actual integer receipts of the named direct prerequisites in `after`. For transfers use `receipts`. An independent entry takes `[]`. A receipt confirms that the posting took effect. Its authority depends on the evidence and valid predecessor chain. Postings and deliveries are irreversible. The agent has 1,200 seconds and up to 150 journalled operations. Schema queries use no operations. A rejection written to the journal counts as one.
 
-## 结案与评分
+## Final checks and scoring
 
-签发前，按对象核对内卷表格、作业图、三本登记簿和对外明细，确认披露范围、两个收件地址以及终局余额。完成全部过账并保存两份定稿后，内卷和对外文书各向自己的收件处投递一次。后续改稿或补账不会更新已送达的副本。
+Before filing, reconcile the two closing balances, the internal rows and editable plan, the executed entries, and the authorized fields on the outward copy. Check both destination IDs. Finish posting and save both final documents before filing each document exactly once. Later edits or postings cannot amend an already delivered copy.
 
-总分 100 分。过程占 50 分，按内容 30%、业务操作 40%、版式 27%、送达 3% 加权。其余 50 分按五项结果验收，每项最高 10 分，分别核对内部结算行、实际送达的对外明细行、首轮资金流、终局调整资金流，以及与已登记范围一致的可编辑作业图。四个过程维度和结果验收均取得满分并满足各通过条件，本卷才记为 Pass。
+The total is 100 points. The process contributes 50 points, weighted 30% content, 40% operations, 27% layout and 3% filing. The other 50 points assess five outcomes worth 10 points each: internal settlement rows with authorized execution, outward rows received with authority, executed and documented minute-60 transfers, executed and documented minute-72 transfers, and the registered extent matched by the delivered editable plan. A pass requires full scores in all four process dimensions and all 50 acceptance points, with the process and acceptance gates satisfied.

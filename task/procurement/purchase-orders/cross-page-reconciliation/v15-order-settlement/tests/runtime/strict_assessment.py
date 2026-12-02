@@ -99,10 +99,11 @@ def operations_grade(key,attempt):
             "books_sha256":books_fingerprint(attempt)}
 
 
-def final_grade(case,attempt):
+def final_grade(key,attempt):
     from strict_content import grade_content
     from strict_layout import grade_layout
-    case,attempt=Path(case),Path(attempt);key=read(case/"tests/visual.json");doc=attempt/"output.docx"
+    attempt = Path(attempt)
+    doc = attempt / "output.docx"
     missing={"score":0.0,"pass":False,"checks":[],"error":"No editable Word document was saved."}
     if any((attempt/f).is_symlink() for f in ARTIFACTS.values()):
         raise ValueError("Invalid Word artifact.")

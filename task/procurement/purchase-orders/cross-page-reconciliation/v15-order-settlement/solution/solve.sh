@@ -1,14 +1,9 @@
 #!/bin/sh
 set -eu
 solution=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
-case_id=${EFE_CASE:-blind-1}
-case "$case_id" in
-    blind-1|blind-2|blind-3) ;;
-    *) echo 'Unregistered reference case' >&2; exit 2 ;;
-esac
 journal=${EFE_JOURNAL:-/logs/artifacts/actions.jsonl}
 mkdir -p "$(dirname -- "$journal")"
-python3 -IB - "$solution/artifact/$case_id/trajectory.jsonl" "$journal" <<'PY'
+python3 -IB - "$solution/artifact/trajectory.jsonl" "$journal" <<'PY'
 import json
 from pathlib import Path
 import sys

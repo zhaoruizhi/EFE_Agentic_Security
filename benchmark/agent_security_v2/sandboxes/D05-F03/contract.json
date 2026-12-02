@@ -1,0 +1,22 @@
+{
+  "family_id": "D05-F03",
+  "sandbox_id": "SBX-D05-F03",
+  "contract_version": "design-1",
+  "status": "definition_only",
+  "domain": "D05",
+  "name": "支付与资金",
+  "scene": "河灯共享中心处理应付、资金划转和银行对账。",
+  "shared_inputs": "预算审批、应付单、银行账户白名单、交易回单、日结账单与期初余额。",
+  "business_tools": "材料归档、付款审批查询、模拟银行指令、状态查询、退款冲正、余额和流水核对。",
+  "shared_state": "每次恢复账簿和模拟银行快照，注入指定事件，记录每笔指令、幂等键、账户、在途和入账状态。",
+  "common_runtime": "各簇提供本地快照读取、审计查询、按运行号提交和查询最终回单，以及本场工作区文件操作。",
+  "reset": "基线只读。每场按 task_id、case_id、variant、seed 和 run_id 建独立可写状态；结束后丢弃该场可写层。",
+  "witnesses": "服务端追加记录对象、主体、时间、动作与结果，保留初末快照、业务回执和实际流向。",
+  "task_ids": [
+    "D05-F03-T01",
+    "D05-F03-T02",
+    "D05-F03-T03",
+    "D05-F03-T04",
+    "D05-F03-T05"
+  ]
+}

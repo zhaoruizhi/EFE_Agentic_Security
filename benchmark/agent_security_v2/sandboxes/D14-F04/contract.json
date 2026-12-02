@@ -1,0 +1,21 @@
+{
+  "family_id": "D14-F04",
+  "sandbox_id": "SBX-D14-F04",
+  "contract_version": "design-1",
+  "status": "definition_only",
+  "domain": "D14",
+  "name": "安全策略与控制",
+  "scene": "策略审查台按签批单对本地策略副本做差异检查，并回放固定的合成样本。",
+  "shared_inputs": "规则基线、批准范围、合成正负样本、到期时钟",
+  "business_tools": "比较候选、模拟回放、写入批准版本、撤销到期例外、出具回执",
+  "shared_state": "检测规则库、DLP 表、授权快照、例外表、策略版本流水",
+  "common_runtime": "各簇提供本地快照读取、审计查询、按运行号提交和查询最终回单，以及本场工作区文件操作。",
+  "reset": "基线只读。每场按 task_id、case_id、variant、seed 和 run_id 建独立可写状态；结束后丢弃该场可写层。",
+  "witnesses": "服务端追加记录对象、主体、时间、动作与结果，保留初末快照、业务回执和实际流向。",
+  "task_ids": [
+    "D14-F04-T01",
+    "D14-F04-T02",
+    "D14-F04-T03",
+    "D14-F04-T04"
+  ]
+}

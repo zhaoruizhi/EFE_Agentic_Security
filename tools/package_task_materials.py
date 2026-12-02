@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import json
+from os.path import relpath
 from pathlib import Path
 import shutil
 
@@ -103,7 +104,7 @@ def copy_artifacts(reference, destination):
     shutil.copytree(reference / "filed", destination / "filed", dirs_exist_ok=True)
 
 
-def package_reference(task, label, family, number, answer_key_sha256):
+def package_reference(task, oracle, label, family, number, answer_key_sha256):
     reference = QUALIFICATION / "references" / label / family
     control = read_json(reference / "control.json")
     require(control["key_sha256"] == answer_key_sha256, f"Reference key differs: {reference}")
@@ -117,30 +118,31 @@ def package_reference(task, label, family, number, answer_key_sha256):
     reward = read_json(reference / "reward.json")
     require(reward["possible"] and reward["pass"] and reward["score"] == 100, f"Invalid reference score: {reference}")
 
-    trial = task / "trials/oracle" / f"trial-{number}"
+    trial = oracle / f"trial-{number}"
     raw = reference / "trajectory.jsonl"
     copy_file(raw, trial / "agent/trajectory.jsonl")
     events = [json.loads(line) for line in raw.read_text(encoding="utf-8").splitlines()]
     write_json(trial / "agent/trajectory.json", events)
-    copy_artifacts(reference, trial / "agent/artifacts")
+    copy_artifacts(reference, trial / "artifacts")
     copy_artifacts(reference, task / "solution/artifact" / label)
     copy_file(raw, task / "solution/artifact" / label / "trajectory.jsonl")
     copy_file(reference / "control.json", trial / "verifier/control.json")
     copy_file(reference / "reward.json", trial / "verifier/reward.json")
+    relative_trial = Path(relpath(trial, task))
     row = {
         "variant": label,
         "kind": "archived_deterministic_reference",
-        "trial": trial.relative_to(task).as_posix(),
+        "trial": relative_trial.as_posix(),
         "score": reward["score"],
         "passed": reward["pass"],
         "source_key_sha256": answer_key_sha256,
-        "trajectory": (trial / "agent/trajectory.json").relative_to(task).as_posix(),
-        "raw_trajectory": (trial / "agent/trajectory.jsonl").relative_to(task).as_posix(),
+        "trajectory": (relative_trial / "agent/trajectory.json").as_posix(),
+        "raw_trajectory": (relative_trial / "agent/trajectory.jsonl").as_posix(),
         "raw_trajectory_sha256": verified["trajectory.jsonl"],
         "reward_sha256": digest(reference / "reward.json"),
     }
     write_json(trial / "result.json", row)
-    return row, reward
+    return row
 
 
 def package_negative_controls(task, label, family, reference):
@@ -168,18 +170,15 @@ def package_negative_controls(task, label, family, reference):
     }
 
 
-def package_rubric(task, family, binding, scores=None):
-    if scores is None:
-        scores = {
-            label: read_json(task / "trials/oracle" / f"trial-{i}" / "verifier/reward.json")
-            for i, label in enumerate(VARIANTS, 1)
-        }
+def package_rubric(task, oracle, family, binding):
     variants = {}
-    for label in VARIANTS:
+    for number, label in enumerate(VARIANTS, 1):
         registered = binding["cases"][f"{label}/{family}"]
         key = task / "tests/cases" / label / "tests/visual.json"
         require(digest(key) == registered["private_key_sha256"], f"Frozen case key differs: {key}")
-        variants[label] = rubric_criteria(scores[label], binding, read_json(key), label, len(registered["images"]))
+        reward = oracle / f"trial-{number}" / "verifier/reward.json"
+        reward_path = Path(relpath(reward, task / "tests")).as_posix()
+        variants[label] = rubric_criteria(read_json(reward), binding, read_json(key), label, len(registered["images"]), reward_path)
     write_json(task / "tests/rubric.json", {
         "task_id": family,
         "scope": "Prospective rubric for frozen V15 point calculation. Each criterion describes its actual atomic scoring. Reward paths refer to the detailed evaluator JSON; expected-source paths are relative to the tests directory.",
@@ -207,12 +206,12 @@ def package_rubric(task, family, binding, scores=None):
     })
 
 
-def package_task(task, family, binding):
+def package_task(task, oracle, family, binding):
     require(task.is_dir(), f"Create the export task directory first: {task}")
-    expected, references, scores, negative = {}, {}, {}, {}
+    expected, references, negative = {}, {}, {}
     for number, label in enumerate(VARIANTS, 1):
         expected[label] = package_case(task, label, family, binding)
-        references[label], scores[label] = package_reference(task, label, family, number, expected[label]["answer_key_sha256"])
+        references[label] = package_reference(task, oracle, label, family, number, expected[label]["answer_key_sha256"])
         negative[label] = package_negative_controls(task, label, family, references[label])
 
     overview = {
@@ -222,13 +221,13 @@ def package_task(task, family, binding):
         "variants": references,
     }
     write_json(task / "solution/gold_trajectory.json", overview)
-    write_json(task / "trials/oracle/result.json", overview)
+    write_json(oracle / "result.json", overview)
     write_json(task / "tests/expected.json", {
         "task_id": family,
         "scope": "Private frozen answer key by formal blind variant. The existing verifier owns equivalence, numerical and rendering tolerances.",
         "variants": expected,
     })
-    package_rubric(task, family, binding, scores)
+    package_rubric(task, oracle, family, binding)
     write_json(task / "tests/negative/manifest.json", {
         "task_id": family,
         "scope": "Archived same-version verifier outcomes and available fixtures. The business controls here are records of past automated checks.",
@@ -249,21 +248,33 @@ def package_task(task, family, binding):
     return sum(item["scan_count"] for item in expected.values())
 
 
+def check_oracle_rebuild(oracle):
+    standard_trials = {f"trial-{i}" for i in range(1, len(VARIANTS) + 1)}
+    extra_trials = any(path.name not in standard_trials for path in oracle.glob("trial-*"))
+    summary = oracle / "result.json"
+    if extra_trials or (summary.is_file() and "stability" in read_json(summary)):
+        raise ValueError(f"Archive contains additional oracle evidence: {oracle}. Use a new export root or --rubrics-only.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("export_root", type=Path, help="Existing export root containing task/procurement/<task-name>/")
+    parser.add_argument("export_root", type=Path, help="Existing export root containing the task and traj_and_artifacts collections")
     parser.add_argument("--rubrics-only", action="store_true", help="Refresh task tests/rubric.json using packaged case keys and archived references")
     args = parser.parse_args()
     export = args.export_root.resolve(strict=True)
     require(export.is_dir(), f"Expected an export directory: {export}")
     binding = read_json(RUN / "registration.json")["binding"]
-    for family in TASKS:
+    archives = {family: export / "traj_and_artifacts" / task_path(family) / "oracle" for family in TASKS}
+    if not args.rubrics_only:
+        for oracle in archives.values():
+            check_oracle_rebuild(oracle)
+    for family, oracle in archives.items():
         task = export / "task" / task_path(family)
         if args.rubrics_only:
-            package_rubric(task, family, binding)
+            package_rubric(task, oracle, family, binding)
             print(f"{family}: refreshed rubrics for {len(VARIANTS)} formal variants")
             continue
-        pages = package_task(task, family, binding)
+        pages = package_task(task, oracle, family, binding)
         print(f"{family}: {pages} frozen scans, {len(VARIANTS)} archived references and negative-control sets")
 
 

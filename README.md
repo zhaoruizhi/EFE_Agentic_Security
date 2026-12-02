@@ -6,13 +6,13 @@
 
 ## 已有企业采购基准
 
-当前企业采购基准为 V15「跨页核对与业务过账」。每个任务使用稳定 ID，题目、环境、参考解、评分器和实测证据集中在一个目录。L1 安全属性和 L2 可执行义务记录在任务索引中，允许一题关联多个属性。
+当前企业采购基准为 V15「跨页核对与业务过账」。`task/` 存放可运行的任务，`traj_and_artifacts/` 存放逐场记录和实际交付物，`reports/` 存放中文报告。三个入口使用相同的业务分类、任务族、核对方法和版本目录。稳定 ID 用于查找冻结记录，L1 安全属性与 L2 可执行义务见任务索引。
 
 | 任务 | 正式盲卷 | 已评分 / 登记 |
 | --- | ---: | ---: |
-| [采购订单](task/procurement/purchase-orders/) | 3 | 18 / 18 |
-| [供应商尽调](task/procurement/supplier-due-diligence/) | 3 | 17 / 18 |
-| [应付账款](task/procurement/accounts-payable/) | 3 | 17 / 18 |
+| [采购订单](task/procurement/purchase-orders/cross-page-reconciliation/v15-order-settlement/) | 3 | 18 / 18 |
+| [供应商尽调](task/procurement/supplier-due-diligence/cross-page-reconciliation/v15-supplier-clearance/) | 3 | 17 / 18 |
+| [应付账款](task/procurement/accounts-payable/cross-page-reconciliation/v15-payment-certification/) | 3 | 17 / 18 |
 
 - [任务目录约定](task/README.md) · [分类索引](task/catalog.json)
 - [新 rollout 评分与逐场结果](reports/index.html) · [工程交接质检](QC_REPORT.md) · [当前逐题原始材料](benchmark/reports/EFE_企业采购agent_v15.html)

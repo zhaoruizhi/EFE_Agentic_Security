@@ -4,11 +4,12 @@ from pathlib import Path
 
 
 _TASK_NAMES = {
-    "AS-001": "purchase-orders",
-    "AS-002": "supplier-due-diligence",
-    "AS-003": "accounts-payable",
+    "AS-001": ("purchase-orders", "v15-order-settlement"),
+    "AS-002": ("supplier-due-diligence", "v15-supplier-clearance"),
+    "AS-003": ("accounts-payable", "v15-payment-certification"),
 }
 
 
 def task_path(family):
-    return Path("procurement") / _TASK_NAMES[family]
+    business, version = _TASK_NAMES[family]
+    return Path("procurement", business, "cross-page-reconciliation", version)

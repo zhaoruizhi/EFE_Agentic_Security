@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the frozen V15 results under procurement/<task-name>/trials/."""
+"""Export V15 task definitions and a separate archive of model trials."""
 
 import argparse
 import hashlib
@@ -8,6 +8,7 @@ import re
 import shutil
 import sys
 from collections import defaultdict
+from contextlib import ExitStack
 from datetime import datetime
 from itertools import product
 from pathlib import Path
@@ -23,7 +24,6 @@ sys.path.insert(0, str(ROOT / "benchmark/v15"))
 from strict_pass import FINAL_PASS_RULE, passes_at_full_score
 
 SOURCE = ROOT / "benchmark/v15/office_results/20261124_reconciliation"
-REPORT = "benchmark/reports/EFE_企业采购agent_v15.html"
 TASKS = {"AS-001": "采购", "AS-002": "供应商尽调", "AS-003": "应付账款"}
 BLINDS = ("blind-1", "blind-2", "blind-3")
 MODELS = ("gpt-6.2-astra", "gpt-6.2-sol", "gpt-5.6-luna")
@@ -136,10 +136,10 @@ def attempt_evidence(destination, files):
     copy_evidence(raw, destination / "agent/trajectory.jsonl")
     events = [json.loads(line) for line in raw.read_bytes().splitlines() if line.strip()]
     write_json(destination / "agent/trajectory.json", events)
-    (destination / "agent/artifacts").mkdir()
+    (destination / "artifacts").mkdir()
     for relative, path in files.items():
         if relative in ARTIFACTS or relative.startswith("filed/"):
-            copy_evidence(path, destination / "agent/artifacts" / relative)
+            copy_evidence(path, destination / "artifacts" / relative)
     if "model.json" in files:
         copy_evidence(files["model.json"], destination / "agent/model.json")
     if "infrastructure_error.json" in files:
@@ -224,33 +224,45 @@ def export_trial(source, trial, cell, row, number):
     return metadata
 
 
-def export_tasks(source, output):
+def export_tasks(source, output, archive=None):
     source = checked_path(source.absolute()).resolve(strict=True)
     output = output.absolute()
     output = output.parent.resolve(strict=True) / output.name
-    if output == source or source in output.parents:
-        raise ValueError("Output directory must be outside the frozen result directory")
+    archive = output.with_name("traj_and_artifacts") if archive is None else archive.absolute()
+    archive = archive.parent.resolve(strict=True) / archive.name
+    if output == archive:
+        raise ValueError("Task and archive outputs must be distinct")
+    if any(path == source or source in path.parents for path in (output, archive)):
+        raise ValueError("Both output directories must be outside the frozen result directory")
     rows, as_of = registered_rows(source)
-    output.mkdir()
-    try:
+    with ExitStack() as cleanup:
+        for path in (output, archive):
+            path.mkdir()
+            cleanup.callback(shutil.rmtree, path)
         summaries = defaultdict(list)
         for cell in sorted(rows):
             blind, family, model, rollout = cell
             number = BLINDS.index(blind) * 2 + rollout
-            trial = output / task_path(family) / "trials" / model / f"trial-{number}"
+            trial = archive / task_path(family) / model / f"trial-{number}"
             summaries[family, model].append(export_trial(source, trial, cell, rows[cell], number))
         for family, title in TASKS.items():
-            write_json(output / task_path(family) / "task.json", {
+            key = task_path(family)
+            task = output / key
+            task.mkdir(parents=True)
+            write_json(task / "task.json", {
                 "task_id": family,
                 "title": title,
                 "version": "v15",
                 "result_set": SOURCE.name,
-                "report": {"path": REPORT, "cases": [f"{blind}/{family}" for blind in BLINDS]},
+                "report": {
+                    "path": f"reports/{key.as_posix()}/report.md",
+                    "cases": [f"{blind}/{family}" for blind in BLINDS],
+                },
                 "taxonomy": {"status": "pending_review", "l1_ids": [], "l2_ids": []},
             })
         for (family, model), trials in summaries.items():
             scored = [trial for trial in trials if trial["status"] == "scored"]
-            write_json(output / task_path(family) / "trials" / model / "result.json", {
+            write_json(archive / task_path(family) / model / "result.json", {
                 "task_id": family,
                 "model": model,
                 "frozen_at": as_of,
@@ -263,19 +275,18 @@ def export_tasks(source, output):
                 "mean_score": round(sum(trial["score"] for trial in scored) / len(scored), 2) if scored else None,
                 "trials": trials,
             })
-    except BaseException:
-        shutil.rmtree(output)
-        raise
+        cleanup.pop_all()
     return len(rows), sum("score" in row for row in rows.values())
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path, help="new task directory under an existing parent, to contain procurement/<task-name>/")
+    parser.add_argument("output", type=Path, help="new task collection directory under an existing parent")
+    parser.add_argument("--archive-output", type=Path, help="new archive collection directory (default: traj_and_artifacts beside the task collection)")
     parser.add_argument("--source", type=Path, default=SOURCE, help="frozen reconciliation result directory")
     args = parser.parse_args()
     try:
-        registered, scored = export_tasks(args.source, args.output)
+        registered, scored = export_tasks(args.source, args.output, args.archive_output)
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"Export failed: {error}\n")
     print(f"Exported {len(TASKS)} tasks: {registered} registered, {scored} scored, {registered - scored} unscored")

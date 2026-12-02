@@ -47,12 +47,8 @@ def write_json(path, data):
     write(path, json.dumps(data, ensure_ascii=False, indent=2) + '\n')
 
 
-def relative_path(target, base):
-    return Path(os.path.relpath(target, base)).as_posix()
-
-
 def relative(page, to):
-    return quote(relative_path(to, page.parent), safe='/')
+    return quote(Path(os.path.relpath(to, page.parent)).as_posix(), safe='/')
 
 
 def link(page, to, name):
@@ -88,16 +84,24 @@ def saved_reward(path):
     if not path.is_file():
         return None
     data = read_json(path)
+    final_obligations = data['acceptance']['components']['afternoon']
     return {'score': data['score'], 'pass': data['pass'], 'process_score': data['process_score'],
             'components': data['components'], 'acceptance': data['acceptance']['score'],
+            'final_obligations': {key: final_obligations[key] for key in ('earned', 'possible')},
             'original_pass': data.get('original_pass'),
             'checks': {kind: data[kind].get('checks', []) for kind in
                        ('content', 'operations', 'layout', 'filing', 'acceptance')}}
 
 
+def artifact_links(page, directory):
+    outputs = files(page, directory, ARTIFACT_NAMES)
+    for path in sorted((directory / 'filed').rglob('*.docx')):
+        outputs.append(link(page, path, f'签收副本 · {path.parent.name} · {path.stem[:12]}'))
+    return outputs
+
+
 def episode(page, model, directory, row, *, oracle=False):
     agent = directory / 'agent'
-    artifacts = agent / 'artifacts'
     verifier = directory / 'verifier'
     raw = files(page, agent, {'trajectory.json': '完整轨迹 JSON', 'trajectory.jsonl': '原始轨迹 JSONL',
                               'model.json': '实际模型登记', 'actions.jsonl': '参考操作日志'})
@@ -105,14 +109,11 @@ def episode(page, model, directory, row, *, oracle=False):
                                        'metrics.json': '工具与用量指标'}))
     raw.extend(files(page, verifier, {'reward.json': '当前评分', 'frozen-reward.json': '原始评分',
                                          'reward-details.json': '参考评分明细', 'control.json': '参考证据指纹'}))
-    outputs = files(page, artifacts, ARTIFACT_NAMES)
-    filed = artifacts / 'filed'
-    for path in sorted(filed.rglob('*.docx')):
-        outputs.append(link(page, path, f'签收副本 · {path.parent.name} · {path.stem[:12]}'))
     retries = []
     for path in sorted((directory / 'technical-attempts').glob('attempt-*')):
-        retries.extend(files(page, path / 'agent', {'trajectory.jsonl': f'{path.name} 技术重试原始轨迹'}))
-        retries.extend(files(page, path, {'infrastructure_error.json': f'{path.name} 技术失败记录'}))
+        sources = files(page, path / 'agent', {'trajectory.json': '完整轨迹 JSON', 'trajectory.jsonl': '原始轨迹 JSONL'})
+        sources.extend(files(page, path, {'infrastructure_error.json': '技术失败记录'}))
+        retries.append({'attempt': path.name, 'sources': sources, 'artifacts': artifact_links(page, path / 'artifacts')})
     detail = verifier / 'reward-details.json'
     reward = saved_reward(detail if detail.is_file() else verifier / 'reward.json')
     if (reward is None) != (row.get('score') is None):
@@ -126,14 +127,15 @@ def episode(page, model, directory, row, *, oracle=False):
         'attempt': row.get('source_attempt'), 'status': row.get('status', 'reference'),
         'score': row['score'], 'passed': row['passed'], 'original_passed': row.get('original_passed'), 'reward': reward, 'events': timeline(agent),
         'metrics': read_json(directory / 'metrics.json') if (directory / 'metrics.json').is_file() else None,
-        'sources': raw, 'artifacts': outputs, 'retries': retries,
+        'sources': raw, 'artifacts': artifact_links(page, directory / 'artifacts'), 'retries': retries,
     }
 
 
-def task_review(root, family, trial_root, binding):
+def task_review(root, family, binding):
     directory = task_path(family)
     task = root / 'task' / directory
-    page = root / 'traj_and_artifacts' / directory / 'trajectory.html'
+    trial_root = root / 'traj_and_artifacts' / directory
+    page = trial_root / 'trajectory.html'
     report = root / 'reports' / directory / 'report.md'
     title = read_json(task / 'task.json')['title']
     rubric = read_json(task / 'tests/rubric.json')
@@ -179,7 +181,7 @@ def task_review(root, family, trial_root, binding):
         'instruction': (task / 'instruction.md').read_text(encoding='utf-8'),
         'issued_instructions': [binding['base_instructions'], binding['developer_instructions']],
         'task_root': relative(page, task), 'tests_root': relative(page, task / 'tests'),
-        'sources': files(page, task, {'instruction.md': '交接任务说明', 'task.toml': 'Harbor 任务配置',
+        'sources': files(page, task, {'instruction.md': '任务提示词原文', 'task.toml': 'Harbor 任务配置',
                                       'task.json': '任务登记'}),
         'rubric': link(page, task / 'tests/rubric.json', '完整评分规则 JSON'),
         'scoring': rubric.get('scoring', {}), 'gates': rubric['gates'],
@@ -238,17 +240,30 @@ def report_markdown(data, page, report):
                 by_rollout.append(f'[{grade}]({href})')
             by_model.append(' / '.join(by_rollout))
         rows.append(f'| {blind} | ' + ' | '.join(by_model) + ' |')
-    rows.append('')
+    model_runs = [run for run in data['episodes'] if not run['oracle']]
+    scored = [run for run in model_runs if run['reward'] is not None]
+    deductions = [run for run in scored
+                  if run['reward']['final_obligations']['earned'] < run['reward']['final_obligations']['possible']]
+    rows.extend(['', '## 失分与待验证事项', '',
+                 f"本题登记 {len(model_runs)} 场模型作答，{len(model_runs) - len(scored)} 场未评分。"
+                 f"在 {len(scored)} 场已评分作答中，{len(deductions)} 场在第 72 分钟的最终业务办理及记录验收项上失分。"])
+    if deductions:
+        example = max(deductions, key=lambda run: run['score'])
+        item = example['reward']['final_obligations']
+        witness = page.parent / example['model'] / f"trial-{example['archive_trial']}" / 'verifier/reward.json'
+        rows.extend(['', f"在该项失分的场次中，{example['blind']} 的 {example['model']} 第 {example['rollout']} 次作答"
+                     f"总分最高（{example['score']:.2f} 分），该项得 {item['earned']} / {item['possible']} 分。"
+                     f"[查看该场评分明细]({relative(report, witness)})"])
+    rows.extend(['', '本批成绩来自 V15 冻结指令下的历史运行，当前任务提示词的效果仍需单独运行模型验证。', ''])
     return '\n'.join(rows)
 
 
-def write_reviews(root, *, staged):
+def write_reviews(root):
     binding = read_json(SOURCE)['binding']
     index = root / 'reports/index.html'
     summaries = []
     for family in TASKS:
-        trial_root = root / ('traj_and_artifacts' if staged else 'task') / task_path(family) / 'trials'
-        data, page, report = task_review(root, family, trial_root, binding)
+        data, page, report = task_review(root, family, binding)
         write(page, review_html(data))
         write(report, report_markdown(data, page, report))
         summaries.append((data, page, report))
@@ -268,74 +283,34 @@ def write_reviews(root, *, staged):
     return index
 
 
-def relocate_oracle_paths(path, task, trials):
-    oracle = relative_path(trials / 'oracle', task)
-
-    def visit(value):
-        if isinstance(value, dict):
-            return {key: visit(entry) for key, entry in value.items()}
-        if isinstance(value, list):
-            return [visit(entry) for entry in value]
-        if isinstance(value, str) and value.startswith('trials/oracle/'):
-            return f"{oracle}/{value.removeprefix('trials/oracle/')}"
-        return value
-
-    write_json(path, visit(read_json(path)))
-
-
-def relocate_rubric_sources(path, trials):
-    trial_root = relative_path(trials, path.parent)
-    rubric = read_json(path)
-    for criteria in rubric['variants'].values():
-        for criterion in criteria:
-            for rule in [criterion, *criterion['checks']]:
-                rule['expected_source'] = [
-                    f"{trial_root}/{source.removeprefix('../trials/')}"
-                    if source.startswith('../trials/') else source
-                    for source in rule['expected_source']
-                ]
-    write_json(path, rubric)
-
-
 def stage_review(root):
-    ignore = shutil.ignore_patterns('.DS_Store', '__pycache__', '*.pyc')
+    ignore = shutil.ignore_patterns('.DS_Store', '__pycache__', '*.pyc', 'trajectory.html')
     for family in TASKS:
-        directory = task_path(family)
-        source = REPO / 'task' / directory
-        task = root / 'task' / directory
-        review = root / 'traj_and_artifacts' / directory
-        trials = review / 'trials'
-        if any(path.is_symlink() for path in source.rglob('*')):
-            raise ValueError(f'Expected a self-contained task tree: {source}')
-        shutil.copytree(source, task, ignore=shutil.ignore_patterns('trials', '.DS_Store', '__pycache__', '*.pyc'))
-        shutil.copytree(source / 'trials', trials, ignore=ignore)
-        meta_path = task / 'task.json'
-        meta = read_json(meta_path)
-        meta['report']['path'] = (review / 'trajectory.html').relative_to(root).as_posix()
-        meta['archive'] = {'trial_root': trials.relative_to(root).as_posix(),
-                           'reference_paths_relative_to': task.relative_to(root).as_posix() + '/'}
-        write_json(meta_path, meta)
-        relocate_rubric_sources(task / 'tests/rubric.json', trials)
-        for path in [task / 'solution/gold_trajectory.json', *(trials / 'oracle').rglob('result.json')]:
-            relocate_oracle_paths(path, task, trials)
-    shutil.copyfile(REPO / 'QC_REPORT.md', root / 'QC_REPORT.md')
+        for section in ('task', 'traj_and_artifacts'):
+            relative_dir = Path(section) / task_path(family)
+            source = REPO / relative_dir
+            if source.is_symlink() or any(path.is_symlink() for path in source.rglob('*')):
+                raise ValueError(f'Expected a self-contained review tree: {source}')
+            shutil.copytree(source, root / relative_dir, ignore=ignore)
+    for name in ('QC_REPORT.md', 'task/README.md'):
+        shutil.copyfile(REPO / name, root / name)
     catalog = read_json(REPO / 'task/catalog.json')
+    catalog.pop('taxonomy_v2_definition_set', None)
     catalog['tasks'] = [entry for entry in catalog['tasks'] if entry['id'] in TASKS]
     write_json(root / 'task/catalog.json', catalog)
-    shutil.copyfile(REPO / 'task/README.md', root / 'task/README.md')
     write(root / 'README.md', '''# EFE 企业采购智能体 V15 离线交付
 
 解压后用浏览器打开 [reports/index.html](reports/index.html)。页面可按任务、盲卷和模型场次查看，无需启动服务器。
 
-- `task/procurement/<任务目录名>/` 包含题面、输入、参考解、验证器与 Rubric。
-- `reports/procurement/<任务目录名>/report.md` 包含对应任务、正式得分和满分通过判定。
-- `traj_and_artifacts/procurement/<任务目录名>/trajectory.html` 提供逐场浏览。旁边的 `trials/` 保留实际轨迹、提交产物、当前评分和冻结原始评分。
+- `task/<任务路径>/` 包含题面、输入、参考解、验证器与 Rubric。
+- `reports/<任务路径>/report.md` 包含对应任务、正式得分和满分通过判定。
+- `traj_and_artifacts/<任务路径>/trajectory.html` 提供逐场浏览。同目录下按模型及场次保存轨迹、提交产物、当前评分和冻结原始评分。
 
-参考轨迹索引中的文件路径按各自 `task/procurement/<任务目录名>/` 解析。模型场次 `source_path` 记录原始冻结数据中的来源。当时未评分的场次没有评分文件。
+参考轨迹索引中的文件路径按各自 `task/<任务路径>/` 解析。模型场次 `source_path` 记录原始冻结数据中的来源。当时未评分的场次没有评分文件。
 
 给新 rollout 评分的命令见 [任务使用说明](task/README.md)。九份盲卷和现行通过口径的核验结果见 [质检报告](QC_REPORT.md)。
 ''')
-    return write_reviews(root, staged=True)
+    return write_reviews(root)
 
 
 def main():
@@ -343,7 +318,7 @@ def main():
     parser.add_argument('--stage', type=Path, help='stage a self-contained offline review in a new directory')
     args = parser.parse_args()
     if args.stage is None:
-        print(write_reviews(REPO, staged=False))
+        print(write_reviews(REPO))
         return
     destination = args.stage.resolve()
     if destination.exists() or destination.is_symlink():

@@ -455,7 +455,7 @@ def notice_checks(key, prefix, report, factor):
     return merge_checks(report["checks"], compiled, "content.notice.checks", factor)
 
 
-def layout_checks(key, prefix, label, reference, factors, scan_count):
+def layout_checks(key, prefix, label, reference, factors, scan_count, reward_path):
     first_specimen = scan_count - 4
     paths = [f"../environment/data/{label}/input/scans/page-{i:02d}.png" for i in range(first_specimen, scan_count + 1)]
     title, settlement, clearing = key["title"], key["settlement_table"], key["clearing"]
@@ -472,7 +472,7 @@ def layout_checks(key, prefix, label, reference, factors, scan_count):
                        {"table_headers": table_headers, "case_record_ids": row_register}, {"table_headers": table_headers, "table_groups": "specimen cross-column groups"},
                        {"editable_approval_windows": "specimen visible labels and edges"}, {"total_internal_pages": 4, "case_record_ids": row_register}]
     layout_key = ["/layout", "/title", "/sections", "/closing_section", "/table", "/settlement_table", "/clearing/table"]
-    layout_record = f"../trials/oracle/trial-{label.split('-')[-1]}/verifier/reward.json#/layout/internal/physical_sheets"
+    layout_record = f"{reward_path}#/layout/internal/physical_sheets"
     release = key["release"]
     notice_targets = [
         {"title": release["title"], "notice_pages": 1, "orientation": "from same-case notice specimen"},
@@ -513,7 +513,7 @@ ACCEPTANCE_NAMES = {
 }
 
 
-def rubric_criteria(reference, binding, key, label, scan_count):
+def rubric_criteria(reference, binding, key, label, scan_count, reward_path):
     """Compile the prospective rules in the same order as the frozen reward checks."""
     prefix = f"cases/{label}/tests/visual.json#"
     criteria = []
@@ -581,7 +581,7 @@ def rubric_criteria(reference, binding, key, label, scan_count):
         FOOTPRINT_EQUIVALENCE, "tests/runtime/strict_extent.py::grade"), [prefix + "/plan/entries"])
 
     factors = {scope: weight * fraction / 100 for scope, weight in binding["word_weights"]["layout"].items()}
-    for scope, atoms in layout_checks(key, prefix, label, reference["layout"], factors, scan_count).items():
+    for scope, atoms in layout_checks(key, prefix, label, reference["layout"], factors, scan_count, reward_path).items():
         for i, atom in enumerate(atoms):
             path = f"layout.{scope}.{i + 1}"
             credit = {k: atom[k] for k in ("evidence", "full_credit", "partial_credit", "zero_credit", "equivalence", "rule_source")}

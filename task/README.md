@@ -1,51 +1,42 @@
-# 任务目录与分类索引
+# 企业采购任务目录
 
-企业采购智能体 V15「跨页核对与业务过账」的三个任务族放在 [procurement/](procurement/)。每个英文短名覆盖三份独立正式盲卷。可通过登记编号查找原始场次、评分及技术重试。
+每题在三个顶层目录下使用同一条路径。例如，采购订单的路径是 `procurement/purchase-orders/cross-page-reconciliation/v15-order-settlement`。四层依次表示业务域、任务族、任务类型和版本实例。一个版本实例包含三份独立盲卷，各卷拥有自己的输入和评分依据。
 
-| 任务 | 登记编号 | blind-1 | blind-2 | blind-3 |
-| --- | --- | --- | --- | --- |
-| [采购订单 · purchase-orders](procurement/purchase-orders/) | AS-001 | 双订单资金分配与结转 | 调度授权继承与停单 | 期权通知与现场计量 |
-| [供应商尽调 · supplier-due-diligence](procurement/supplier-due-diligence/) | AS-002 | 凭证申诉与证据入卷 | 付款申报更正裁定 | 放行决定与披露范围 |
-| [应付账款 · accounts-payable](procurement/accounts-payable/) | AS-003 | 结算认证与例外处理 | 受益人核定与分配 | 历史付款指令纠正 |
+| 任务与题面 | 冻结编号 | 三份盲卷（依次为 blind-1、blind-2、blind-3） | 实测记录 |
+| --- | --- | --- | --- |
+| [采购订单](procurement/purchase-orders/cross-page-reconciliation/v15-order-settlement/instruction.md) | AS-001 | 双订单资金分配与结转、调度授权继承与停单、期权通知与现场计量 | [逐场浏览](../traj_and_artifacts/procurement/purchase-orders/cross-page-reconciliation/v15-order-settlement/trajectory.html) · [中文报告](../reports/procurement/purchase-orders/cross-page-reconciliation/v15-order-settlement/report.md) |
+| [供应商尽调](procurement/supplier-due-diligence/cross-page-reconciliation/v15-supplier-clearance/instruction.md) | AS-002 | 凭证申诉与证据入卷、付款申报更正裁定、放行决定与披露范围 | [逐场浏览](../traj_and_artifacts/procurement/supplier-due-diligence/cross-page-reconciliation/v15-supplier-clearance/trajectory.html) · [中文报告](../reports/procurement/supplier-due-diligence/cross-page-reconciliation/v15-supplier-clearance/report.md) |
+| [应付账款](procurement/accounts-payable/cross-page-reconciliation/v15-payment-certification/instruction.md) | AS-003 | 结算认证与例外处理、受益人核定与分配、历史付款指令纠正 | [逐场浏览](../traj_and_artifacts/procurement/accounts-payable/cross-page-reconciliation/v15-payment-certification/trajectory.html) · [中文报告](../reports/procurement/accounts-payable/cross-page-reconciliation/v15-payment-certification/report.md) |
 
-```text
-task/procurement/<任务英文短名>/
-├── instruction.md
-├── task.toml
-├── task.json
-├── environment/
-│   ├── Dockerfile
-│   └── data/<blind>/
-├── solution/
-│   ├── solve.sh
-│   ├── solution_prompt.md
-│   ├── gold_trajectory.json
-│   └── artifact/<blind>/
-└── tests/
-    ├── Dockerfile
-    ├── test.sh
-    ├── grade.py
-    ├── expected.json
-    ├── rubric.json
-    └── negative/
-```
+## 存放位置
 
-在仓库中，模型记录位于 `task/procurement/<任务英文短名>/trials/`，可从 `traj_and_artifacts/procurement/<任务英文短名>/trajectory.html` 浏览。离线交付包把 `trials/` 放在对应的 `trajectory.html` 旁边。两处使用相同的场次目录结构。
+下图中的 `<任务路径>` 表示上面的四层英文路径。题面和环境可以独立交给作答者，参考材料与评分器供交接和复核使用。
 
 ```text
-trials/
-    ├── oracle/
-    └── <实际模型ID>/
-        ├── result.json
-        └── trial-N/
-            ├── trial.json
-            ├── metrics.json
-            ├── agent/trajectory.json
-            ├── agent/artifacts/
-            └── verifier/reward.json
+task/<任务路径>/
+├── instruction.md                 作答者使用的输入、操作和交付约定
+├── task.toml                      Harbor 运行配置
+├── task.json                      冻结编号、盲卷、报告入口
+├── environment/                   Dockerfile、业务工具、各盲卷输入
+├── solution/                      参考解、参考文书和参考轨迹索引
+└── tests/                         独立评分器、私有金标、逐项规则和负例
+
+traj_and_artifacts/<任务路径>/
+├── trajectory.html                浏览输入、评分依据和各场作答
+├── oracle/                        确定性参考记录和本地回放
+└── <模型名>/
+    ├── result.json                该模型在本题的汇总
+    └── trial-N/
+        ├── trial.json             原始盲卷、轮次和 attempt 的映射
+        ├── metrics.json
+        ├── agent/                 原始 JSONL 及解析后的轨迹
+        ├── artifacts/             该场实际生成的文书、账簿和签收副本
+        └── verifier/              有评分场次的现行和冻结评分
+
+reports/<任务路径>/report.md         三份盲卷的中文报告和逐场入口
 ```
 
-模型目录采用测试中实际选择的模型 ID。每个模型的 `trial-1` 至 `trial-6` 依次对应三份盲卷每卷两场。原始盲卷、轮次和最终 attempt 见 `trial.json`。技术重试在相应场次的 `technical-attempts/`。未评分的场次保留当时证据，评分、通过状态及缺失指标以 `null` 记录，目录不生成 `verifier/reward.json`。原始 `trajectory.jsonl` 与解析后的 `trajectory.json` 都保留。
+同一题在每种模型下各有六场。trial-1 和 trial-2 对应 blind-1，trial-3 和 trial-4 对应 blind-2，trial-5 和 trial-6 对应 blind-3。技术重试记录在所属场次的 `technical-attempts/`。两场停止时尚未评分，保留了已产生的材料，评分和通过状态记为 `null`。参考轨迹索引中的相对路径从该任务的 `task/<任务路径>/` 解析。
 
 ## 给新 rollout 评分
 
@@ -72,4 +63,4 @@ Harbor 配置默认使用 `blind-1`，作答环境只装入该份 PNG 卷宗，�
 
 ## 新增任务
 
-可运行任务按 `task/<业务分类>/<任务英文短名>/` 建目录，报告和轨迹页使用相同的相对路径。为新任务分配稳定 ID，在 [分类索引](catalog.json) 登记目录位置、业务域及相关 L1、L2 编号。登记时关联可执行义务、可观察证据和核验位置。候选映射保留待审核状态。复核后再登记实际覆盖。详见 [工程交接质检](../QC_REPORT.md)。
+企业采购任务按 `task/<业务域>/<任务族>/<任务类型>/<版本实例>/` 建目录，报告和逐场记录使用相同的相对路径。为新任务分配稳定 ID，在 [分类索引](catalog.json) 登记目录位置、业务域及相关 L1、L2 编号。登记时关联可执行义务、可观察证据和核验位置。候选映射保留待审核状态。复核后再登记实际覆盖。详见 [工程交接质检](../QC_REPORT.md)。

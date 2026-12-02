@@ -69,9 +69,9 @@ function line(cells) {
 }
 function inputPanel(current) {
   const scans = linkList(current.scans, 'scans');
-  return [card('评测实际输入', element('p', `${current.scans.length} 页 PNG，按发给模型的顺序排列。`, 'muted'), scans,
-               linkList([current.inventory]), collapsible('冻结评测通用指令', element('pre', data.issued_instructions.join('\n\n')), 'artifact')),
-          card('交接任务说明', element('pre', data.instruction), linkList(data.sources))];
+  return [card('当前任务提示词', element('pre', data.instruction), linkList(data.sources)),
+          card('V15 历史评测输入', element('p', `模型当时收到以下英文指令及 ${current.scans.length} 页卷宗，截图按投递顺序排列。`, 'muted'),
+               element('pre', data.issued_instructions.join('\n\n')), scans, linkList([current.inventory]))];
 }
 function rules(item) {
   const fields = {evidence: '评估证据', full_credit: '满分', partial_credit: '部分得分', zero_credit: '零分', equivalence: '等价判定'};
@@ -195,8 +195,9 @@ function trialPanel(blind, model, rollout) {
   const provenance = run.oracle ? '确定性参考，未计入模型成绩。'
     : `${blind} · 原第 ${run.rollout} 次 · 档案 trial-${run.archive_trial}${run.attempt ? ` · attempt-${run.attempt}` : ''}`;
   const label = run.oracle ? `Oracle · trial-${run.archive_trial}` : run.model;
-  const docs = card(label, element('p', provenance, 'muted'), linkList(run.sources), linkList(run.artifacts),
-                    run.retries.length ? linkList(run.retries) : null);
+  const retries = run.retries.map(retry => collapsible(`技术重试 · ${retry.attempt}`,
+    append(element('div'), linkList(retry.sources), linkList(retry.artifacts)), 'artifact'));
+  const docs = card(label, element('p', provenance, 'muted'), linkList(run.sources), linkList(run.artifacts), ...retries);
   return [mode, docs, append(element('div', null, 'columns'), timeline(run), rewardCard(run))];
 }
 function render() {

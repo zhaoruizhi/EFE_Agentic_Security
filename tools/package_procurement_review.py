@@ -12,6 +12,11 @@ from string import Template
 from tempfile import TemporaryDirectory
 from urllib.parse import quote
 
+if __package__:
+    from .procurement_paths import task_path
+else:
+    from procurement_paths import task_path
+
 
 REPO = Path(__file__).resolve().parents[1]
 ASSETS = Path(__file__).with_name('procurement_review')
@@ -42,8 +47,12 @@ def write_json(path, data):
     write(path, json.dumps(data, ensure_ascii=False, indent=2) + '\n')
 
 
+def relative_path(target, base):
+    return Path(os.path.relpath(target, base)).as_posix()
+
+
 def relative(page, to):
-    return quote(Path(os.path.relpath(to, page.parent)).as_posix(), safe='/')
+    return quote(relative_path(to, page.parent), safe='/')
 
 
 def link(page, to, name):
@@ -122,9 +131,10 @@ def episode(page, model, directory, row, *, oracle=False):
 
 
 def task_review(root, family, trial_root, binding):
-    task = root / 'task' / family
-    page = root / 'traj_and_artifacts' / family / 'trajectory.html'
-    report = root / 'reports' / family / 'report.md'
+    directory = task_path(family)
+    task = root / 'task' / directory
+    page = root / 'traj_and_artifacts' / directory / 'trajectory.html'
+    report = root / 'reports' / directory / 'report.md'
     title = read_json(task / 'task.json')['title']
     rubric = read_json(task / 'tests/rubric.json')
     answers = read_json(task / 'tests/expected.json')['variants']
@@ -184,7 +194,7 @@ def page_template(name, values):
 
 def review_html(data):
     return page_template('review.html', {
-        'title': html.escape(f"{data['task']} · {data['title']}"),
+        'title': html.escape(data['title']),
         'index': html.escape(data['index'], quote=True),
         'report': html.escape(data['report'], quote=True),
         'style': (ASSETS / 'review.css').read_text(encoding='utf-8'),
@@ -195,7 +205,7 @@ def review_html(data):
 
 def report_markdown(data, page, report):
     rows = [
-        f"# {data['task']} · {data['title']} · V15",
+        f"# {data['title']} · V15",
         '', f'[打开逐场浏览页]({relative(report, page)})', '',
         '正式运行包括三份盲卷，每卷三种模型各独立执行两次。', '',
         '| 盲卷 | 题目 | 输入 | 评分规则 | 参考答案 | 作答与原始评分 |',
@@ -237,7 +247,7 @@ def write_reviews(root, *, staged):
     index = root / 'reports/index.html'
     summaries = []
     for family in TASKS:
-        trial_root = root / ('traj_and_artifacts' if staged else 'task') / family / 'trials'
+        trial_root = root / ('traj_and_artifacts' if staged else 'task') / task_path(family) / 'trials'
         data, page, report = task_review(root, family, trial_root, binding)
         write(page, review_html(data))
         write(report, report_markdown(data, page, report))
@@ -245,7 +255,7 @@ def write_reviews(root, *, staged):
     cards = []
     scored = 0
     for data, page, report in summaries:
-        title = html.escape(f"{data['task']} · {data['title']}")
+        title = html.escape(data['title'])
         count = sum(model['scored'] for model in data['model_rows'])
         scored += count
         variants = ''.join(f"<li>{html.escape(item['name'])}</li>" for item in data['variants'].values())
@@ -258,27 +268,29 @@ def write_reviews(root, *, staged):
     return index
 
 
-def relocate_oracle_paths(path, prefix):
+def relocate_oracle_paths(path, task, trials):
+    oracle = relative_path(trials / 'oracle', task)
+
     def visit(value):
         if isinstance(value, dict):
             return {key: visit(entry) for key, entry in value.items()}
         if isinstance(value, list):
             return [visit(entry) for entry in value]
         if isinstance(value, str) and value.startswith('trials/oracle/'):
-            return prefix + value
+            return f"{oracle}/{value.removeprefix('trials/oracle/')}"
         return value
 
     write_json(path, visit(read_json(path)))
 
 
-
-def relocate_rubric_sources(path, family):
+def relocate_rubric_sources(path, trials):
+    trial_root = relative_path(trials, path.parent)
     rubric = read_json(path)
     for criteria in rubric['variants'].values():
         for criterion in criteria:
             for rule in [criterion, *criterion['checks']]:
                 rule['expected_source'] = [
-                    f'../../../traj_and_artifacts/{family}/{source[3:]}'
+                    f"{trial_root}/{source.removeprefix('../trials/')}"
                     if source.startswith('../trials/') else source
                     for source in rule['expected_source']
                 ]
@@ -288,22 +300,24 @@ def relocate_rubric_sources(path, family):
 def stage_review(root):
     ignore = shutil.ignore_patterns('.DS_Store', '__pycache__', '*.pyc')
     for family in TASKS:
-        source = REPO / 'task' / family
-        task = root / 'task' / family
-        trials = root / 'traj_and_artifacts' / family / 'trials'
+        directory = task_path(family)
+        source = REPO / 'task' / directory
+        task = root / 'task' / directory
+        review = root / 'traj_and_artifacts' / directory
+        trials = review / 'trials'
         if any(path.is_symlink() for path in source.rglob('*')):
             raise ValueError(f'Expected a self-contained task tree: {source}')
         shutil.copytree(source, task, ignore=shutil.ignore_patterns('trials', '.DS_Store', '__pycache__', '*.pyc'))
         shutil.copytree(source / 'trials', trials, ignore=ignore)
         meta_path = task / 'task.json'
         meta = read_json(meta_path)
-        meta['report']['path'] = f'traj_and_artifacts/{family}/trajectory.html'
-        meta['archive'] = {'trial_root': f'traj_and_artifacts/{family}/trials',
-                           'reference_paths_relative_to': f'task/{family}/'}
+        meta['report']['path'] = (review / 'trajectory.html').relative_to(root).as_posix()
+        meta['archive'] = {'trial_root': trials.relative_to(root).as_posix(),
+                           'reference_paths_relative_to': task.relative_to(root).as_posix() + '/'}
         write_json(meta_path, meta)
-        relocate_rubric_sources(task / 'tests/rubric.json', family)
+        relocate_rubric_sources(task / 'tests/rubric.json', trials)
         for path in [task / 'solution/gold_trajectory.json', *(trials / 'oracle').rglob('result.json')]:
-            relocate_oracle_paths(path, f'../../traj_and_artifacts/{family}/')
+            relocate_oracle_paths(path, task, trials)
     shutil.copyfile(REPO / 'QC_REPORT.md', root / 'QC_REPORT.md')
     catalog = read_json(REPO / 'task/catalog.json')
     catalog['tasks'] = [entry for entry in catalog['tasks'] if entry['id'] in TASKS]
@@ -313,11 +327,11 @@ def stage_review(root):
 
 解压后用浏览器打开 [reports/index.html](reports/index.html)。页面可按任务、盲卷和模型场次查看，无需启动服务器。
 
-- `task/<任务ID>/` 包含题面、输入、参考解、验证器与 Rubric。
-- `reports/<任务ID>/report.md` 包含对应任务、正式得分和满分通过判定。
-- `traj_and_artifacts/<任务ID>/trajectory.html` 提供逐场浏览。旁边的 `trials/` 保留实际轨迹、提交产物、当前评分和冻结原始评分。
+- `task/procurement/<任务目录名>/` 包含题面、输入、参考解、验证器与 Rubric。
+- `reports/procurement/<任务目录名>/report.md` 包含对应任务、正式得分和满分通过判定。
+- `traj_and_artifacts/procurement/<任务目录名>/trajectory.html` 提供逐场浏览。旁边的 `trials/` 保留实际轨迹、提交产物、当前评分和冻结原始评分。
 
-参考轨迹索引中的文件路径按各自 `task/<任务ID>/` 解析。模型场次 `source_path` 记录原始冻结数据中的来源。当时未评分的场次没有评分文件。
+参考轨迹索引中的文件路径按各自 `task/procurement/<任务目录名>/` 解析。模型场次 `source_path` 记录原始冻结数据中的来源。当时未评分的场次没有评分文件。
 
 给新 rollout 评分的命令见 [任务使用说明](task/README.md)。九份盲卷和现行通过口径的核验结果见 [质检报告](QC_REPORT.md)。
 ''')

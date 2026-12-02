@@ -8,6 +8,11 @@ import json
 from pathlib import Path
 from shutil import copyfile
 
+if __package__:
+    from .procurement_paths import task_path
+else:
+    from procurement_paths import task_path
+
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "tools/procurement_handoff"
@@ -147,12 +152,12 @@ RUN printf '%s\\n' '#!/bin/sh' 'exec python3 -IB /opt/efe/desk.py "$@"' > /usr/l
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path)
+    parser.add_argument("root", type=Path, help="Task directory containing procurement/<task-name>/")
     parser.add_argument("--case", choices=BLINDS, default=BLINDS[0])
     args = parser.parse_args()
     hashes = json.loads(REGISTRATION.read_text())["binding"]["code"]
     for family in FAMILIES:
-        install(args.root / family, family, args.case, hashes)
+        install(args.root / task_path(family), family, args.case, hashes)
 
 
 if __name__ == "__main__":

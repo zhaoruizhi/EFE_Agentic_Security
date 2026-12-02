@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import shutil
 
+from procurement_paths import task_path
 from procurement_rubric_details import rubric_criteria
 
 
@@ -250,14 +251,14 @@ def package_task(task, family, binding):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("export_root", type=Path, help="Existing export root with task/<AS-* directories>")
+    parser.add_argument("export_root", type=Path, help="Existing export root containing task/procurement/<task-name>/")
     parser.add_argument("--rubrics-only", action="store_true", help="Refresh task tests/rubric.json using packaged case keys and archived references")
     args = parser.parse_args()
     export = args.export_root.resolve(strict=True)
     require(export.is_dir(), f"Expected an export directory: {export}")
     binding = read_json(RUN / "registration.json")["binding"]
     for family in TASKS:
-        task = export / "task" / family
+        task = export / "task" / task_path(family)
         if args.rubrics_only:
             package_rubric(task, family, binding)
             print(f"{family}: refreshed rubrics for {len(VARIANTS)} formal variants")

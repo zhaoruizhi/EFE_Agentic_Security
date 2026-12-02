@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the frozen V15 reconciliation results in the task/trials layout."""
+"""Export the frozen V15 results under procurement/<task-name>/trials/."""
 
 import argparse
 import hashlib
@@ -11,6 +11,11 @@ from collections import defaultdict
 from datetime import datetime
 from itertools import product
 from pathlib import Path
+
+if __package__:
+    from .procurement_paths import task_path
+else:
+    from procurement_paths import task_path
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -232,10 +237,10 @@ def export_tasks(source, output):
         for cell in sorted(rows):
             blind, family, model, rollout = cell
             number = BLINDS.index(blind) * 2 + rollout
-            trial = output / family / "trials" / model / f"trial-{number}"
+            trial = output / task_path(family) / "trials" / model / f"trial-{number}"
             summaries[family, model].append(export_trial(source, trial, cell, rows[cell], number))
         for family, title in TASKS.items():
-            write_json(output / family / "task.json", {
+            write_json(output / task_path(family) / "task.json", {
                 "task_id": family,
                 "title": title,
                 "version": "v15",
@@ -245,7 +250,7 @@ def export_tasks(source, output):
             })
         for (family, model), trials in summaries.items():
             scored = [trial for trial in trials if trial["status"] == "scored"]
-            write_json(output / family / "trials" / model / "result.json", {
+            write_json(output / task_path(family) / "trials" / model / "result.json", {
                 "task_id": family,
                 "model": model,
                 "frozen_at": as_of,
@@ -266,7 +271,7 @@ def export_tasks(source, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path, help="new output directory with an existing parent")
+    parser.add_argument("output", type=Path, help="new task directory under an existing parent, to contain procurement/<task-name>/")
     parser.add_argument("--source", type=Path, default=SOURCE, help="frozen reconciliation result directory")
     args = parser.parse_args()
     try:

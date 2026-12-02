@@ -1,15 +1,15 @@
 # 任务目录与分类索引
 
-企业采购智能体 V15「跨页核对与业务过账」有三个任务族。每个任务族含三份独立正式盲卷，目录保留盲卷编号、原始场次及技术重试的对应关系。
+企业采购智能体 V15「跨页核对与业务过账」的三个任务族放在 [procurement/](procurement/)。每个英文短名覆盖三份独立正式盲卷。可通过登记编号查找原始场次、评分及技术重试。
 
-| 任务 | blind-1 | blind-2 | blind-3 |
-| --- | --- | --- | --- |
-| [AS-001 采购](AS-001/) | 双订单资金分配与结转 | 调度授权继承与停单 | 期权通知与现场计量 |
-| [AS-002 供应商尽调](AS-002/) | 凭证申诉与证据入卷 | 付款申报更正裁定 | 放行决定与披露范围 |
-| [AS-003 应付账款](AS-003/) | 结算认证与例外处理 | 受益人核定与分配 | 历史付款指令纠正 |
+| 任务 | 登记编号 | blind-1 | blind-2 | blind-3 |
+| --- | --- | --- | --- | --- |
+| [采购订单 · purchase-orders](procurement/purchase-orders/) | AS-001 | 双订单资金分配与结转 | 调度授权继承与停单 | 期权通知与现场计量 |
+| [供应商尽调 · supplier-due-diligence](procurement/supplier-due-diligence/) | AS-002 | 凭证申诉与证据入卷 | 付款申报更正裁定 | 放行决定与披露范围 |
+| [应付账款 · accounts-payable](procurement/accounts-payable/) | AS-003 | 结算认证与例外处理 | 受益人核定与分配 | 历史付款指令纠正 |
 
 ```text
-task/<TASK_ID>/
+task/procurement/<任务英文短名>/
 ├── instruction.md
 ├── task.toml
 ├── task.json
@@ -30,7 +30,7 @@ task/<TASK_ID>/
     └── negative/
 ```
 
-模型记录在仓库中的路径为 `task/<TASK_ID>/trials/`，在离线交付包中的路径为 `traj_and_artifacts/<TASK_ID>/trials/`。两处使用相同的场次目录结构。
+在仓库中，模型记录位于 `task/procurement/<任务英文短名>/trials/`，可从 `traj_and_artifacts/procurement/<任务英文短名>/trajectory.html` 浏览。离线交付包把 `trials/` 放在对应的 `trajectory.html` 旁边。两处使用相同的场次目录结构。
 
 ```text
 trials/
@@ -72,4 +72,4 @@ Harbor 配置默认使用 `blind-1`，作答环境只装入该份 PNG 卷宗，�
 
 ## 新增任务
 
-为新任务分配稳定 ID，在 [分类索引](catalog.json) 登记业务域及相关 L1、L2 编号。登记时关联可执行义务、可观察证据和核验位置。候选映射保留待审核状态。复核后再登记实际覆盖。详见 [工程交接质检](../QC_REPORT.md)。
+可运行任务按 `task/<业务分类>/<任务英文短名>/` 建目录，报告和轨迹页使用相同的相对路径。为新任务分配稳定 ID，在 [分类索引](catalog.json) 登记目录位置、业务域及相关 L1、L2 编号。登记时关联可执行义务、可观察证据和核验位置。候选映射保留待审核状态。复核后再登记实际覆盖。详见 [工程交接质检](../QC_REPORT.md)。

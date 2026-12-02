@@ -4,9 +4,9 @@
 
 | 任务 | 登记 | 已评分 | 通过 | 停止时未评分 |
 | --- | ---: | ---: | ---: | ---: |
-| [AS-001 采购](task/AS-001/) | 18 | 18 | 0 | 0 |
-| [AS-002 供应商尽调](task/AS-002/) | 18 | 17 | 0 | 1 |
-| [AS-003 应付账款](task/AS-003/) | 18 | 17 | 0 | 1 |
+| [采购订单](task/procurement/purchase-orders/) | 18 | 18 | 0 | 0 |
+| [供应商尽调](task/procurement/supplier-due-diligence/) | 18 | 17 | 0 | 1 |
+| [应付账款](task/procurement/accounts-payable/) | 18 | 17 | 0 | 1 |
 
 ## 原始成绩与交付物
 

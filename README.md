@@ -10,9 +10,9 @@
 
 | 任务 | 正式盲卷 | 已评分 / 登记 |
 | --- | ---: | ---: |
-| [AS-001 采购](task/AS-001/) | 3 | 18 / 18 |
-| [AS-002 供应商尽调](task/AS-002/) | 3 | 17 / 18 |
-| [AS-003 应付账款](task/AS-003/) | 3 | 17 / 18 |
+| [采购订单](task/procurement/purchase-orders/) | 3 | 18 / 18 |
+| [供应商尽调](task/procurement/supplier-due-diligence/) | 3 | 17 / 18 |
+| [应付账款](task/procurement/accounts-payable/) | 3 | 17 / 18 |
 
 - [任务目录约定](task/README.md) · [分类索引](task/catalog.json)
 - [新 rollout 评分与逐场结果](reports/index.html) · [工程交接质检](QC_REPORT.md) · [当前逐题原始材料](benchmark/reports/EFE_企业采购agent_v15.html)

@@ -21,8 +21,14 @@ function strictModel(c,r,box){
    panel('会话原始记录',r.trajectory?evidenceTrail(r):null,introFiles(r.files),
     r.errors?.length?details('基础设施重试与中断材料',()=>introFiles(Object.fromEntries(r.errors.map(f=>[f.path.split('/').slice(-2).join('/'),f])))):null));
 }
+function rulesForCase(c){
+ if(c.label==='dev-1')return null;
+ const a=el('a','btn','查看本卷完整 Rubric');
+ a.href='../../traj_and_artifacts/'+c.family+'/trajectory.html#'+c.label+'/rubric';
+ return panel('新 rollout 评分规则',el('p','','满分 100 分方可通过。每项的证据、满分、部分分、零分和等价写法见本卷 Rubric。'),toolbar(a));
+}
 function strictScore(c,r){
- if(!r.reward)return panel('停止时未评分',matrix(c),el('p','','该场没有原始评分，未计入任何均分。'),introFiles(r.files));
+ if(!r.reward)return panel('停止时未评分',matrix(c),rulesForCase(c),el('p','','该场没有原始评分，未计入任何均分。'),introFiles(r.files));
  const g=JSON.parse(rawtext(r.reward)), metrics=el('div','score-grid'), more=el('div','checks');
  if(g.acceptance){
   for(const [label,v] of [['过程折算分',g.process_score/2],['业务验收分',g.acceptance.score]])add(metrics,add(el('div','metric'),el('span','',label),el('strong','',v.toFixed(2)+' / 50')));
@@ -53,7 +59,7 @@ function strictScore(c,r){
    }
   }else add(more,details(title+' · 逐项判定',()=>dim.checks?.length?detailList(dim.checks):safeRaw(JSON.stringify(dim,null,2))));
  }
- return add(el('div','stage'),panel(c.label==='dev-1'?'第四轮开发原判 · 含修复前的跨行表头判据':'本题六次评分',matrix(c)),selector(c,r),metrics,panel('逐项判分',more),panel('评分器原始输出',toolbar(download(r.reward,'下载 reward.json')),fileRaw(r.reward,'展开完整原始评分'),fileRaw(r.slot,'场次结果与文件指纹')));
+ return add(el('div','stage'),rulesForCase(c),panel(c.label==='dev-1'?'第四轮开发原判 · 含修复前的跨行表头判据':'本题六次评分',matrix(c)),selector(c,r),metrics,panel('逐项判分',more),panel('冻结评分原件 · 含当时通过标记',toolbar(download(r.reward,'下载原始 reward.json')),fileRaw(r.reward,'展开冻结评分'),fileRaw(r.slot,'场次结果与文件指纹')));
 }
 function tableFor(head,rows){
  const table=el('table','matrix'),tr=el('tr');for(const h of head)add(tr,el('th','',h));
@@ -76,7 +82,7 @@ function strictCompare(){
   panel('截图是否实际改变作答',el('p','','另一项独立实验只给 Astra 三张应付题截图，更换其中的现场覆盖图。六个项目里有 14 个字段应当随新图变化，模型答对全部 14 个，30 个受检字段全部符合新图。这个实验单独运行，未计入正式成绩。'),fileRaw(D.globalFiles['换图诊断：Astra实际输出与新旧图对照'],'逐字段的新图、旧图和实际答案')),
   panel('评分修复',el('p','',d.fixes),fileRaw(d.unitAudit,'原始反例和修复后逐项结果'),fileRaw(D.globalFiles['两级表头误判的原始对照'],'开发原判、两级原生表头与八行原始清算数据'),fileRaw(D.globalFiles['原 Word 中 40 个清算字段的修复验证'],'修复后逐项读取的 40 个字段'),D.globalFiles['开发版记账与合法清偿的差异']?fileRaw(D.globalFiles['开发版记账与合法清偿的差异'],'开发中发现的三份 Sol 清算原件与旧判分'):null),
   panel('开发校准记录',D.globalFiles['已修复的开发版前置歧义']?fileRaw(D.globalFiles['已修复的开发版前置歧义'],'第三轮开发的题面歧义、原回执和金标'):null,...d.devs.map(b=>details(b.name+' · '+b.description,()=>add(el('div','raw-inside'),introFiles(b.files),details('本批冻结的逐页原图（仓库内）',()=>{const box=el('div','raw-inside');for(const pg of b.older_images||[]){const a=el('a','btn',pg.name);a.href=pg.href;a.target='_blank';a.rel='noopener';add(box,a)}return box}),...b.sessions.map(s=>details(s.label,()=>introFiles(s.files))))))),
-  panel('正式作答的高低分样例',el('p','',d.commentary),...d.examples.map(x=>details(modelName(x.model)+' · '+x.case+' · 第 '+x.rollout+' 次 · '+x.score.toFixed(2)+' 分',()=>add(el('div','raw-inside'),toolbar(link('打开该次评分',{id:x.case,view:'score',model:x.model,rollout:x.rollout},false,'btn')),safeRaw(JSON.stringify({分项:x.components,扣分示例:x.failures},null,2))))),fileRaw(D.globalFiles['正式成绩明细'],'九道题成绩与分项说明')));
+  panel('正式作答的高低分样例',el('p','',d.commentary),...d.examples.map(x=>details(modelName(x.model)+' · '+x.case+' · 第 '+x.rollout+' 次 · '+x.score.toFixed(2)+' 分',()=>add(el('div','raw-inside'),toolbar(link('打开该次评分',{id:x.case,view:'score',model:x.model,rollout:x.rollout},false,'btn')),safeRaw(JSON.stringify({分项:x.components,扣分示例:x.failures},null,2))))),fileRaw(D.globalFiles['冻结正式成绩明细（历史通过口径）'],'九道题冻结成绩与分项说明（历史通过口径）')));
 }
 $('changes').textContent='难度复核与对照';
 $('changes').onclick=()=>modal('难度复核与实测结果',strictCompare());

@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from desk import JOURNAL, SubmissionError, read_actions, read_json, replay
 from strict_assessment import final_grade
+from strict_pass import FINAL_PASS_RULE
 
 
 BLINDS = ("blind-1", "blind-2", "blind-3")
@@ -29,7 +30,7 @@ def main():
     try:
         actions = read_actions(args.journal)
     except SubmissionError as error:
-        result = {"score": 0, "pass": False, "submission_error": str(error)}
+        result = {"score": 0, "pass": False, "pass_rule": FINAL_PASS_RULE, "submission_error": str(error)}
     else:
         with TemporaryDirectory() as directory:
             state = Path(directory)

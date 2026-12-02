@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import shutil
+import sys
 from collections import defaultdict
 from datetime import datetime
 from itertools import product
@@ -13,6 +14,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "benchmark/v15"))
+from strict_pass import FINAL_PASS_RULE, passes_at_full_score
+
 SOURCE = ROOT / "benchmark/v15/office_results/20261124_reconciliation"
 REPORT = "benchmark/reports/EFE_企业采购agent_v15.html"
 TASKS = {"AS-001": "采购", "AS-002": "供应商尽调", "AS-003": "应付账款"}
@@ -122,7 +126,7 @@ def source_attempts(source, cell, row):
     return selected, attempts
 
 
-def attempt_evidence(destination, files, scored):
+def attempt_evidence(destination, files):
     raw = files["trajectory.jsonl"]
     copy_evidence(raw, destination / "agent/trajectory.jsonl")
     events = [json.loads(line) for line in raw.read_bytes().splitlines() if line.strip()]
@@ -133,8 +137,6 @@ def attempt_evidence(destination, files, scored):
             copy_evidence(path, destination / "agent/artifacts" / relative)
     if "model.json" in files:
         copy_evidence(files["model.json"], destination / "agent/model.json")
-    if scored:
-        copy_evidence(files["reward.json"], destination / "verifier/reward.json")
     if "infrastructure_error.json" in files:
         copy_evidence(files["infrastructure_error.json"], destination / "infrastructure_error.json")
     return events
@@ -174,14 +176,29 @@ def export_trial(source, trial, cell, row, number):
     selected, attempts = source_attempts(source, cell, row)
     files = attempts[selected]
     scored = "score" in row
+    current_pass = None
+    original_reward = None
+    original_reward_sha256 = None
     if scored:
         reward = read_json(files["reward.json"])
         if reward["score"] != row["score"] or reward["pass"] != row["passed"]:
             raise ValueError(f"Rubric differs from frozen result: {files['reward.json']}")
-    events = attempt_evidence(trial, files, scored)
+        original_reward = "verifier/frozen-reward.json"
+        original_reward_sha256 = row["files"][selected]["reward.json"]
+        copy_evidence(files["reward.json"], trial / original_reward)
+        current_pass = passes_at_full_score(reward)
+        write_json(trial / "verifier/reward.json", {
+            **reward,
+            "pass": current_pass,
+            "pass_rule": FINAL_PASS_RULE,
+            "original_pass": reward["pass"],
+            "original_reward": "frozen-reward.json",
+            "original_reward_sha256": original_reward_sha256,
+        })
+    events = attempt_evidence(trial, files)
     for attempt, retry_files in attempts.items():
         if attempt != selected:
-            attempt_evidence(trial / "technical-attempts" / attempt, retry_files, False)
+            attempt_evidence(trial / "technical-attempts" / attempt, retry_files)
     metadata = {
         "trial": number,
         "source_blind": blind,
@@ -190,7 +207,11 @@ def export_trial(source, trial, cell, row, number):
         "source_path": f"{blind}/{family}/{model}/trial-{rollout}/{selected}",
         "status": "scored" if scored else "unscored_at_stop",
         "score": row.get("score"),
-        "passed": row.get("passed"),
+        "passed": current_pass,
+        "pass_rule": FINAL_PASS_RULE,
+        "original_passed": row.get("passed"),
+        "original_reward": original_reward,
+        "original_reward_sha256": original_reward_sha256,
         "outcome": row.get("outcome"),
     }
     write_json(trial / "trial.json", metadata)
@@ -232,6 +253,8 @@ def export_tasks(source, output):
                 "scored": len(scored),
                 "unscored": len(trials) - len(scored),
                 "passed": sum(trial["passed"] for trial in scored),
+                "pass_rule": FINAL_PASS_RULE,
+                "original_passed": sum(trial["original_passed"] for trial in scored),
                 "mean_score": round(sum(trial["score"] for trial in scored) / len(scored), 2) if scored else None,
                 "trials": trials,
             })

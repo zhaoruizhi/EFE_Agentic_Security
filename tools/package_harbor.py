@@ -24,10 +24,11 @@ LEDGER = (
     "image_delivery", "strict_document", "strict_extent", "strict_ledger", "strict_transfer",
 )
 GRADING = (
-    "office_documents", "office_grading", "office_visual", "strict_acceptance", "strict_assessment",
+    "office_documents", "office_grading", "office_visual", "strict_acceptance",
     "strict_content", "strict_layout", "strict_layout_forms", "strict_layout_measure", "strict_notice",
     "strict_plan", "strict_plan_form", "strict_regions", "visual_grading",
 )
+ACTIVE_GRADING = ("strict_assessment.py", "strict_pass.py")
 
 VERIFIER_DOCKERFILE = """FROM ubuntu:24.04
 RUN apt-get update && apt-get install -y --no-install-recommends \\
@@ -140,6 +141,8 @@ RUN printf '%s\\n' '#!/bin/sh' 'exec python3 -IB /opt/efe/desk.py "$@"' > /usr/l
     write(tests / "negative/test.py", (TEMPLATES / "negative.py").read_text(encoding="utf-8"))
     install_runtime(environment / "runtime", LEDGER, hashes)
     install_runtime(tests / "runtime", LEDGER + GRADING, hashes)
+    for name in ACTIVE_GRADING:
+        copyfile(V15 / name, tests / "runtime" / name)
 
 
 def main():

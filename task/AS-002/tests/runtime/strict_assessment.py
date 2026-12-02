@@ -4,6 +4,7 @@ from pathlib import Path
 
 from office_panel import read
 from strict_ledger import ARTIFACTS, books_fingerprint, grade_ledger
+from strict_pass import FINAL_PASS_RULE, passes_at_full_score
 from strict_transfer import clearing_grade
 from strict_extent import bindings as scope_bindings, grade as grade_extent
 
@@ -123,5 +124,7 @@ def assessment_with_acceptance(dimensions,accepted):
     if type(raw) not in (int,float) or not 0<=raw<=50 or accepted["pass"]!=(raw>=35):
         raise ValueError("Invalid cross-artifact acceptance score.")
     points=round(dimensions["score"]/2,4);final=round(points+raw,2)
-    return {**dimensions,"score":final,"pass":final>=70 and dimensions["pass"] and accepted["pass"],
-            "process_score":dimensions["score"],"process_pass":dimensions["pass"],"process_points":points,"acceptance":accepted}
+    reward={**dimensions,"score":final,"pass_rule":FINAL_PASS_RULE,"process_score":dimensions["score"],
+            "process_pass":dimensions["pass"],"process_points":points,"acceptance":accepted}
+    reward["pass"]=passes_at_full_score(reward)
+    return reward

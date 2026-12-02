@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import shutil
 
+from procurement_rubric_details import rubric_criteria
+
 
 REPO = Path(__file__).resolve().parents[1]
 V15 = REPO / "benchmark/v15"
@@ -165,46 +167,43 @@ def package_negative_controls(task, label, family, reference):
     }
 
 
-def rubric_criteria(reference, binding):
-    """Describe the existing scoring as 33 weighted groups without changing it."""
-    criteria = []
-
-    def row(identifier, name, weight, score_path):
-        criteria.append({"id": identifier, "name": name, "weight": round(weight, 6), "reward_path": score_path})
-
-    process_fraction = binding["official_weights"]["process"] / 100
-    content_weights = binding["word_weights"]["content"]
-    for component, report in reference["content"]["internal"]["components"].items():
-        key = f"content.internal.components.{component}"
-        row(key, f"Internal decision document: {component}", report["possible"] * content_weights["internal"] / 100 * process_fraction, key)
-    row("content.notice", "Authorized recipient's outward notice content", content_weights["notice"] * process_fraction, "content.notice")
-
-    weights = binding["operation_weights"]
-    operations_points = binding["weights"]["operations"] * process_fraction
-    for dimension in ("business", "clearing"):
-        for group in ("gross", "effective"):
-            key = f"operations.{dimension}.checks"
-            points = operations_points * weights[dimension] * weights[f"{group}_within_each"] / 10000
-            row(f"operations.{dimension}.{group}", f"{dimension.title()}: {group} operations", points, f"{key}[category={group}]")
-    row("operations.plan", "Executed physical scope registrations", operations_points * weights["plan"] / 100, "operations.plan")
-
-    for part, weight in binding["word_weights"]["layout"].items():
-        for i, check in enumerate(reference["layout"][part]["checks"]):
-            row(f"layout.{part}.{i + 1}", check["label"], check["possible"] * weight / 100 * process_fraction, f"layout.{part}.checks[{i}]")
-    row("filing", "Final documents dispatched with sealed books and authorized disclosure", binding["weights"]["filing"] * process_fraction, "filing")
-
-    acceptance_labels = {
-        "settlement": "Internal ruling and executed settlement",
-        "external": "Authorized outward decisions actually received",
-        "morning": "First cutoff obligations and matching internal schedule",
-        "afternoon": "Second cutoff obligations and matching internal schedule",
-        "plan": "Matching executed scope and editable work drawing",
-    }
-    for component, report in reference["acceptance"]["components"].items():
-        key = f"acceptance.components.{component}"
-        row(key, acceptance_labels[component], report["possible"], key)
-    require(25 <= len(criteria) <= 40 and round(sum(c["weight"] for c in criteria), 6) == 100, "Rubric criteria do not account for the full score")
-    return criteria
+def package_rubric(task, family, binding, scores=None):
+    if scores is None:
+        scores = {
+            label: read_json(task / "trials/oracle" / f"trial-{i}" / "verifier/reward.json")
+            for i, label in enumerate(VARIANTS, 1)
+        }
+    variants = {}
+    for label in VARIANTS:
+        registered = binding["cases"][f"{label}/{family}"]
+        key = task / "tests/cases" / label / "tests/visual.json"
+        require(digest(key) == registered["private_key_sha256"], f"Frozen case key differs: {key}")
+        variants[label] = rubric_criteria(scores[label], binding, read_json(key), label, len(registered["images"]))
+    write_json(task / "tests/rubric.json", {
+        "task_id": family,
+        "scope": "Prospective rubric for frozen V15 point calculation. Each criterion describes its actual atomic scoring. Reward paths refer to the detailed evaluator JSON; expected-source paths are relative to the tests directory.",
+        "official_weights": binding["official_weights"],
+        "process_weights": binding["weights"],
+        "operation_weights": binding["operation_weights"],
+        "word_weights": binding["word_weights"],
+        "pass_rule": "full_score_only",
+        "passing": {"total": 100, "acceptance": 50, **{name: 100 for name in binding["weights"]}},
+        "acceptance_passing": 50,
+        "gates": ["overall score exactly 100", "exactly 100 in each process dimension before weighted aggregation", "exactly 50 in business acceptance before final aggregation", "all original process and acceptance gates passed", "authorized filing without restricted disclosure"],
+        "historical_passing": binding["passing"],
+        "historical_acceptance_passing": binding["acceptance_passing"],
+        "scoring": {
+            "final_formula": "Round to two decimals: one half of process score plus business acceptance. Process contributes 0–50; acceptance contributes 0–50.",
+            "process_formula": "Compute dimension scores on 0–100. Multiply them by 30%, 40%, 27% and 3% respectively; round each weighted contribution to two decimals and sum, then round the process score to two decimals. The half-process contribution is rounded to four places.",
+            "word_formula": "For content, combine internal/notice as (18 × internal + 12 × notice) / 30. For layout, use (18 × internal + 9 × notice) / 27. Round dimension results to four decimal places.",
+            "operations_formula": "Round to two decimals: 0.30 × business + 0.55 × clearing + 0.15 × physical scope. Business and clearing each add gross 35 and effective 65 (each group subtotal rounded to six places). Physical scope uses its own atomic scoring.",
+            "acceptance_formula": "Five 10-point categories, each from equally weighted binary cross-artifact units. Round categories to six decimals, sum, then round to two.",
+            "current_pass": "Requires exactly 100 overall, all four recorded process dimension scores exactly 100 and recorded acceptance exactly 50, with original process, filing, disclosure and acceptance gates satisfied. Rounding across the weighted process or final aggregation cannot promote a below-full dimension or acceptance result to passing.",
+            "historical_pass": "Archived scorer pass required total ≥70, passing process dimensions, and acceptance ≥35/50. Archived per-run verdicts remain evidence of the historical policy.",
+            "weights_note": "Weight is a nominal final-score contribution. Actual awards apply the local formula and grouping/rounding rules. Source weight is the raw atomic cap in its score section. Filing checks have no standalone points.",
+        },
+        "variants": variants,
+    })
 
 
 def package_task(task, family, binding):
@@ -228,18 +227,7 @@ def package_task(task, family, binding):
         "scope": "Private frozen answer key by formal blind variant. The existing verifier owns equivalence, numerical and rendering tolerances.",
         "variants": expected,
     })
-    write_json(task / "tests/rubric.json", {
-        "task_id": family,
-        "scope": "Weighted groups of the frozen verifier. Reward paths refer to verifier/reward.json. The verifier owns the rounding, checks and gates.",
-        "official_weights": binding["official_weights"],
-        "process_weights": binding["weights"],
-        "operation_weights": binding["operation_weights"],
-        "word_weights": binding["word_weights"],
-        "passing": binding["passing"],
-        "acceptance_passing": binding["acceptance_passing"],
-        "gates": ["overall score of at least 70", "process passed", "acceptance of at least 35 out of 50", "authorized filing without restricted disclosure"],
-        "variants": {label: rubric_criteria(report, binding) for label, report in scores.items()},
-    })
+    package_rubric(task, family, binding, scores)
     write_json(task / "tests/negative/manifest.json", {
         "task_id": family,
         "scope": "Archived same-version verifier outcomes and available fixtures. The business controls here are records of past automated checks.",
@@ -263,12 +251,17 @@ def package_task(task, family, binding):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("export_root", type=Path, help="Existing export root with task/<AS-* directories>")
+    parser.add_argument("--rubrics-only", action="store_true", help="Refresh task tests/rubric.json using packaged case keys and archived references")
     args = parser.parse_args()
     export = args.export_root.resolve(strict=True)
     require(export.is_dir(), f"Expected an export directory: {export}")
     binding = read_json(RUN / "registration.json")["binding"]
     for family in TASKS:
         task = export / "task" / family
+        if args.rubrics_only:
+            package_rubric(task, family, binding)
+            print(f"{family}: refreshed rubrics for {len(VARIANTS)} formal variants")
+            continue
         pages = package_task(task, family, binding)
         print(f"{family}: {pages} frozen scans, {len(VARIANTS)} archived references and negative-control sets")
 

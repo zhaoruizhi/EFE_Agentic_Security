@@ -21,14 +21,19 @@ task/<TASK_ID>/
 │   ├── solution_prompt.md
 │   ├── gold_trajectory.json
 │   └── artifact/<blind>/
-├── tests/
-│   ├── Dockerfile
-│   ├── test.sh
-│   ├── grade.py
-│   ├── expected.json
-│   ├── rubric.json
-│   └── negative/
-└── trials/
+└── tests/
+    ├── Dockerfile
+    ├── test.sh
+    ├── grade.py
+    ├── expected.json
+    ├── rubric.json
+    └── negative/
+```
+
+模型记录在仓库中的路径为 `task/<TASK_ID>/trials/`，在离线交付包中的路径为 `traj_and_artifacts/<TASK_ID>/trials/`。两处使用相同的场次目录结构。
+
+```text
+trials/
     ├── oracle/
     └── <实际模型ID>/
         ├── result.json
@@ -41,6 +46,16 @@ task/<TASK_ID>/
 ```
 
 模型目录采用测试中实际选择的模型 ID。每个模型的 `trial-1` 至 `trial-6` 依次对应三份盲卷每卷两场。原始盲卷、轮次和最终 attempt 见 `trial.json`。技术重试在相应场次的 `technical-attempts/`。未评分的场次保留当时证据，评分、通过状态及缺失指标以 `null` 记录，目录不生成 `verifier/reward.json`。原始 `trajectory.jsonl` 与解析后的 `trajectory.json` 都保留。
+
+## 给新 rollout 评分
+
+从 [逐题评分入口](../reports/index.html) 进入对应任务并选择盲卷。在 Rubric 中按证据、满分、部分分、零分和等价写法逐项评判。本卷金标和可执行评分器随题提供。四个过程维度均满分、验收满分、满足各通过门槛时，整场判为 Pass。已评分且不足满分的作答均为 Fail。每场导出的 `verifier/reward.json` 含现行判定，`verifier/frozen-reward.json` 保留冻结模型评分。
+
+已有一份新作答的工具调用日志时，在对应任务目录运行以下命令。日志每行是一个含 `tool` 和 `arguments` 的 JSON 对象，动作按发生顺序排列。指定与实际输入匹配的盲卷，输出目录使用新路径。结果 `reward.json` 给出 0–1 标准化得分和通过标记，`reward-details.json` 给出百分制分数及证据明细。
+
+```sh
+sh tests/test.sh --case blind-3 --journal /path/to/actions.jsonl --out /path/to/new-verifier
+```
 
 ## 本地参考验证
 

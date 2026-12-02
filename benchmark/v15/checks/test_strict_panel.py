@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from strict_assessment import combined, filing_result, operations_grade, release_result
+from strict_assessment import assessment_with_acceptance, combined, filing_result, operations_grade, release_result
 from strict_ledger import grade_ledger, init, post
 from strict_panel import call, cells, read
 from strict_transfer import clearing_grade
@@ -140,6 +140,20 @@ class ReconciliationDeskTests(unittest.TestCase):
         self.assertTrue(combined(dims)["pass"])
         dims["layout"]["score"]=63;self.assertFalse(combined(dims)["pass"])
         self.assertEqual(len(cells(True)),6);self.assertEqual(len(cells(False)),54)
+
+    def test_overall_pass_requires_full_points_before_aggregation_rounding(self):
+        dimensions = {name: {"score": 100, "pass": True} for name in ("content", "operations", "layout", "filing")}
+        full_acceptance = {"score": 50, "pass": True}
+        full_result = assessment_with_acceptance(combined(dimensions), full_acceptance)
+        self.assertEqual(full_result["score"], 100)
+        self.assertTrue(full_result["pass"])
+        near_full_process = {**dimensions, "layout": {"score": 99.9999, "pass": True}}
+        near_full_acceptance = {"score": 49.9999, "pass": True}
+        for process, acceptance in ((near_full_process, full_acceptance), (dimensions, near_full_acceptance)):
+            result = assessment_with_acceptance(combined(process), acceptance)
+            self.assertEqual(result["score"], 100)
+            self.assertTrue(result["process_pass"])
+            self.assertFalse(result["pass"])
 
 if __name__=="__main__":
     unittest.main()

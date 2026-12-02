@@ -16,6 +16,7 @@ import office_panel as office
 from image_panel import canonical, case_binding as scan_binding, check, page_manifest, scans, start_turn, summary
 from strict_assessment import PASSING, WEIGHTS, assessment_with_acceptance, combined, filing_result, final_grade
 from strict_ledger import ARTIFACTS, EXTENT, FILE, POST, TRANSFER, books_fingerprint, init, operate
+from strict_pass import FINAL_PASS_RULE, FULL_SCORE
 
 HERE, ROOT = office.HERE, office.ROOT
 read,save=office.read,office.save_json
@@ -155,7 +156,8 @@ def binding(cases,plan):
             "cells":[list(c) for c in plan],"tools":tools(),"base_instructions":BASE,"developer_instructions":HELP,
             "model_provider":"openai","exact_model":True,"reasoning_effort":"medium","image_detail":"high",
             "tool_limit":LIMIT,"episode_seconds":DEADLINE,"max_infrastructure_attempts":ATTEMPTS,"weights":WEIGHTS,"operation_weights":{"business":30,"clearing":55,"plan":15,"gross_within_each":35,"effective_within_each":65},
-            "official_weights":{"process":50,"acceptance":50},"acceptance_passing":35,"word_weights":{"content":{"internal":18,"notice":12},"layout":{"internal":18,"notice":9}},"passing":PASSING,
+            "official_weights":{"process":50,"acceptance":50},"acceptance_passing":35,"word_weights":{"content":{"internal":18,"notice":12},"layout":{"internal":18,"notice":9}},
+            "passing":{**PASSING,"total":FULL_SCORE},"process_passing":PASSING,"final_pass_rule":FINAL_PASS_RULE,
             "timeout_policy":"Once a Word, business transaction or physical registration has been saved, deadline ends a scored attempt; an empty technical timeout may retry."}
 
 

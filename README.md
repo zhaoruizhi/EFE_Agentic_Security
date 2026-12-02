@@ -9,7 +9,7 @@
 | [AS-003 应付账款](task/AS-003/) | 3 | 17 / 18 |
 
 - [任务目录约定](task/README.md) · [分类索引](task/catalog.json)
-- [工程交接质检](QC_REPORT.md) · [当前逐题原始材料](benchmark/reports/EFE_企业采购agent_v15.html)
+- [新 rollout 评分与逐场结果](reports/index.html) · [工程交接质检](QC_REPORT.md) · [当前逐题原始材料](benchmark/reports/EFE_企业采购agent_v15.html)
 - [V15 冻结证据、构建及审计](benchmark/v15/README.md)
 
 原始 54 场登记和 52 份正式评分以 V15 冻结记录为准。在仓库根目录运行 `python3 benchmark/run.py audit` 进行离线复核。任务目录内的本地参考验证采用单独记录。

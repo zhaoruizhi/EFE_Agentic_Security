@@ -10,6 +10,7 @@ from statistics import mean
 from image_report import Exhibit, HERE, ROOT, NAMES, read, doc_text
 from reconciliation_diagnosis import diagnose, archived_witness
 from visual_case import write_json
+from strict_pass import passes_at_full_score
 
 MODELS={"gpt-6.2-astra":"Astra 6.2","gpt-6.2-sol":"Sol 6.2","gpt-5.6-luna":"Luna 5.6"}
 DIMS={"content":"文档内容","operations":"实际过账","layout":"版式还原","filing":"最终归档"}
@@ -107,6 +108,25 @@ def format_report(out, results, diagnosis, means, samples, devs):
     for b in devs:
         lines.append(f"- {b['name']}，{b['description']}。")
     (out/"RESULTS.md").write_text("\n".join(lines)+"\n")
+
+
+def apply_review_pass_rule(dataset, out):
+    """Project saved grades into the current review without changing source evidence."""
+    totals = {model: 0 for model in dataset["results"]["models"]}
+    for case in dataset["cases"]:
+        if case["label"] == "dev-1":
+            continue
+        for run in case["runs"]:
+            if run["score"] is None:
+                continue
+            reward = read(out / case["id"] / run["model"] / f"trial-{run['rollout']}" /
+                          f"attempt-{run['attempt']}" / "reward.json")
+            run.setdefault("original_passed", reward["pass"])
+            run["passed"] = passes_at_full_score(reward)
+            totals[run["model"]] += run["passed"]
+    for model, summary in dataset["results"]["models"].items():
+        summary.setdefault("original_passed", summary["passed"])
+        summary["passed"] = totals[model]
 
 
 def build(out, cache, report):
@@ -211,7 +231,7 @@ def build(out, cache, report):
     commentary="；".join(MODELS[m]+" 的平均过账分为 "+f"{means[m]['operations']:.2f}/40，版式分为 {means[m]['layout']:.2f}/27" for m in MODELS)+f"。双方账簿的全部期末余额完全正确的场次分别为 "+ "，".join(MODELS[m]+" "+str(reconciled[m])+"/"+str(len(grades[m])) for m in MODELS)+"。"
     interpretation="开发目标为 Astra 和 Sol 的正式均分各约 50。每个模型的 18 份作答等权。本轮总分为过程分的一半加逐笔业务验收分（满分 50）。上轮和本轮同时改动了题目、工具与评分规则。表中并列两版实测值，单靠两次均分无法确定移除 Word 模板解释了多少分差。"
     format_report(out,result,diagnosis,means,commentary,devs)
-    files={"正式成绩明细":out/"RESULTS.md","正式登记":out/"registration.json","全部正式成绩":index,"新协议":HERE/"RECONCILIATION_PROTOCOL.md","原文误判回归与满分复核":out/"diagnosis.json"}
+    files={"冻结正式成绩明细（历史通过口径）":out/"RESULTS.md","冻结正式登记（历史通过口径）":out/"registration.json","冻结场次索引（历史通过口径）":index,"现行评测与通过协议":HERE/"RECONCILIATION_PROTOCOL.md","原文误判回归与满分复核":out/"diagnosis.json"}
     if (out/"paired_review.json").exists():files["本批采购签单歧义与六份原始作答"]=out/"paired_review.json"
     if (out/"preview_exceptions.json").exists():files["未能生成预览的 Word 原件"]=out/"preview_exceptions.json"
     for path,name in [(support/"v3_prerequisite_review.json","已修复的开发版前置歧义"),(support/"visual_counterfactual"/"comparison.json","换图诊断：Astra实际输出与新旧图对照"),(support/"settlement_diagnosis.json","开发版记账与合法清偿的差异"),(support/"bank-probe"/"verified.json","图像与实际双边转账探针"), (support/"election_controls.json","试算平衡与全局最优独立验算"),(out/"verification.json","独立原件核验"),(support/"probe"/"verified.json","图像通道实测"),(support/"controls.json","金标与负对照")]:
@@ -242,6 +262,7 @@ def build(out, cache, report):
     dataset={"strict":{"prior":diagnosis["old_scores"],"examples":examples,"means":means,"confirmed":confirmed,"perfect":perfect,"easy":EASY,"fixes":FIXES,"unitAudit":f(out/"diagnosis.json"),"devs":devs,"commentary":commentary,"interpretation":interpretation},
              "cases":cases,"assets":e.assets,"results":{k:v for k,v in result.items() if k!="rows"},
              "prompt":cfg["base_instructions"]+"\n\n"+cfg["developer_instructions"],"tools":cfg["tools"],"interpretation":PROTOCOL,"globalFiles":{n:f(p) for n,p in files.items()}}
+    apply_review_pass_rule(dataset, out)
     view=(HERE/"report_views/image.html").read_text().replace("图像卷宗 · 逐题原始材料","跨页核对与业务过账 · 逐题原始材料")
     if result.get("stopped_at_user_request"):
         stopped=result["unscored"]

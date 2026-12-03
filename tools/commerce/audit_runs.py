@@ -295,7 +295,7 @@ def audit_slot(task, slot, tid, mode, number, expected_fingerprint):
 
 def audit_batch(archive_root):
     seen_ids = {key: set() for key in ("run_id", "harbor_trial_id", "thread_id", "turn_id")}
-    report = {"schema_version": 1, "status": "verified", "archive_root": str(archive_root),
+    report = {"schema_version": 1, "status": "verified", "archive_root": archive_root.relative_to(ROOT).as_posix() if archive_root.is_relative_to(ROOT) else ".",
               "expected_runs": {mode: len(CASES) * count for mode, count in SLOTS.items()}, "tasks": {}}
     for tid in CASES:
         task = ROOT / "task" / relative(tid)

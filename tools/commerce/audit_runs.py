@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 from hosted import canonical, discovery_identity, empty_discovery, object_json
-from tasks import CASES, FAMILY, ROOT, relative
+from tasks import CASES, FAMILY, ROOT, RICH_INSTANCE, relative
 
 
 MODEL_EXPECTED = {"model": "gpt-6.2-sol", "provider": "openai", "resolved_effort": "high"}
@@ -104,10 +104,12 @@ def replay(task, slot):
 
 def adapter_action(tool, params):
     """Translate the hosted tool envelope, including rejections before desk invocation."""
+    if tool == "submit_exhibit":
+        return "exhibit", object_json(params["exhibit_json"])
     if tool == "submit_answer":
         return "submit", object_json(params["answer_json"])
     action = params["action"]
-    if not isinstance(action, str) or action in {"__output__", "submit"}:
+    if not isinstance(action, str) or action in {"__output__", "__exhibit__", "submit", "exhibit"}:
         raise ValueError("Use a named business action or submit_answer")
     return action, object_json(params["arguments_json"])
 
@@ -120,7 +122,7 @@ def output_entry(text):
     return {"action": "__output__", "args": {"text": text}, "result": {"recorded": True}}
 
 
-def align_trace(trace, events, model, request_hash, disabled_servers, guide):
+def align_trace(trace, events, model, request_hash, disabled_servers, guide, tool_fields=TOOL_FIELDS):
     require(len(trace) >= 2 and trace[0]["event"] == "turn_acknowledged" and trace[-1]["event"] == "model_end",
             "trajectory lacks its initial turn acknowledgment or terminal model record")
     fields(trace[0]["data"], {"thread_id": model["thread_id"], "turn_id": model["turn_id"], "request_sha256": request_hash},
@@ -139,7 +141,7 @@ def align_trace(trace, events, model, request_hash, disabled_servers, guide):
             require(i + 1 < len(trace) - 1 and trace[i + 1]["event"] == "tool_response",
                     f"trajectory record {i+1} has no adjacent tool response")
             tool, args = data["tool"], data["arguments"]
-            require(tool in TOOL_FIELDS, f"undeclared dynamic tool at trajectory record {i+1}")
+            require(tool in tool_fields, f"undeclared dynamic tool at trajectory record {i+1}")
             response = trace[i + 1]["data"]
             try:
                 action, params = adapter_action(tool, args)
@@ -152,6 +154,13 @@ def align_trace(trace, events, model, request_hash, disabled_servers, guide):
                     require(response == {"saved": ANSWER_PATH}, f"submission response differs at trajectory record {i+1}")
                     submitted = submission_text(params)
                     projected.append(output_entry(submitted))
+                    counts["matched_model_submissions"] += 1
+                elif action == "exhibit":
+                    recorded = dict(response)
+                    if recorded.get("recorded"):
+                        require(recorded.pop("saved", None) == "/workspace/output/exhibit.pdf" and
+                                recorded.pop("pages", None) == len(params["pages"]), "exhibit delivery metadata differs")
+                    projected.append({"action":"__exhibit__", "args":params, "result":recorded})
                     counts["matched_model_submissions"] += 1
                 else:
                     projected.append({"action": action, "args": params, "result": response})
@@ -217,11 +226,13 @@ def audit_model(task, slot, summary, raw, journal):
     fields(config["config"], {"model_reasoning_effort": "high", "web_search": "disabled"}, "hosted capability settings")
     require(all(value.get("enabled") is False for value in config["config"]["mcp_servers"].values())
             and {"computer-use", "node_repl"}.issubset(config["config"]["mcp_servers"]), "configured MCP server is enabled")
+    rich = task.name == RICH_INSTANCE
+    tool_fields = {**TOOL_FIELDS, **({"submit_exhibit": {"exhibit_json"}} if rich else {})}
     tools = config["dynamicTools"]
-    require(len(tools) == len(TOOL_FIELDS) and {tool["name"] for tool in tools} == set(TOOL_FIELDS), "dynamic tools differ")
+    require(len(tools) == len(tool_fields) and {tool["name"] for tool in tools} == set(tool_fields), "dynamic tools differ")
     for tool in tools:
         schema = tool["inputSchema"]
-        expected = TOOL_FIELDS[tool["name"]]
+        expected = tool_fields[tool["name"]]
         require(tool["type"] == "function" and schema["type"] == "object" and schema["additionalProperties"] is False
                 and set(schema["required"]) == expected and set(schema["properties"]) == expected
                 and all(field.get("type") == "string" for field in schema["properties"].values()), "dynamic tool schema differs")
@@ -241,13 +252,18 @@ def audit_model(task, slot, summary, raw, journal):
     public_hashes = {"instruction_sha256": digest(instruction), "guide_sha256": digest(guide.encode())}
     fields(launch["public_packet"], public_hashes, "public packet")
     packet = [{"type": "text", "text": value, "text_elements": []} for value in (instruction.decode(), guide)]
+    if rich:
+        from folio_packet import render
+        visual = render(task/"environment/data/exhibits")
+        fields(launch["public_packet"], {"exhibits":visual["manifest"]}, "physical PDF and model image hashes")
+        packet.extend(visual["items"])
     request_hash = digest(canonical({"threadId": model["thread_id"], "input": packet, "effort": "high", "environments": []}))
     fields(launch, {"turn_request_sha256": request_hash}, "launch request hash")
     trace_bytes = (agent / "trajectory.jsonl").read_bytes()
     trace = [strict_json(line) for line in trace_bytes.decode().removesuffix("\n").split("\n")]
-    alignment, submitted = align_trace(trace, events, model, request_hash, disabled_servers, guide)
+    alignment, submitted = align_trace(trace, events, model, request_hash, disabled_servers, guide, tool_fields)
     check_saved_answer(slot / "artifacts/answer.json", submitted)
-    return {**public_hashes, **alignment, "active_mcp_server_count": 0, "registered_tool_names": sorted(TOOL_FIELDS),
+    return {**public_hashes, **alignment, "active_mcp_server_count": 0, "registered_tool_names": sorted(tool_fields),
             "turn_request_sha256": request_hash, "trajectory_sha256": digest(trace_bytes)}
 
 
@@ -293,14 +309,14 @@ def audit_slot(task, slot, tid, mode, number, expected_fingerprint):
                 answer_sha256=digest(answer.read_bytes()) if answer.is_file() else None, model_audit=model_audit)
 
 
-def audit_batch(archive_root):
+def audit_batch(archive_root, edition="c01"):
     seen_ids = {key: set() for key in ("run_id", "harbor_trial_id", "thread_id", "turn_id")}
     report = {"schema_version": 1, "status": "verified", "archive_root": archive_root.relative_to(ROOT).as_posix() if archive_root.is_relative_to(ROOT) else ".",
               "expected_runs": {mode: len(CASES) * count for mode, count in SLOTS.items()}, "tasks": {}}
     for tid in CASES:
-        task = ROOT / "task" / relative(tid)
+        task = ROOT / "task" / relative(tid, edition)
         fingerprint = task_fingerprint(task)
-        directory = archive_root / relative(tid)
+        directory = archive_root / relative(tid, edition)
         records = {mode: [] for mode in SLOTS}
         checksums = set()
         guide_hashes = set()
@@ -337,14 +353,16 @@ def audit_batch(archive_root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--edition", choices=["c01", RICH_INSTANCE], default="c01")
     parser.add_argument("--archive-root", type=Path, default=ROOT / "traj_and_artifacts")
-    parser.add_argument("--out", type=Path, default=ROOT / "reports" / FAMILY / "run-audit.json")
+    parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
-    archive_root, output = args.archive_root.resolve(), args.out.resolve()
+    archive_root = args.archive_root.resolve()
+    output = (args.out or ROOT/"reports"/FAMILY/("run-audit.json" if args.edition == "c01" else "contract-exhibits-run-audit.json")).resolve()
     if any(output.is_relative_to(location) for location in (archive_root / FAMILY, ROOT / "task", ROOT / "tools")):
         parser.error("--out must be outside task files, tools, and the archived trial directories")
     try:
-        report = audit_batch(archive_root)
+        report = audit_batch(archive_root, args.edition)
         output.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=output.parent, delete=False) as stream:
             temporary = Path(stream.name)

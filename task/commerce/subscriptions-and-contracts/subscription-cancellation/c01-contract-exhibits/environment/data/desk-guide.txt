@@ -1,0 +1,11 @@
+Read-only desk actions and JSON arguments:
+  read_request {"request":"S62"}; read_contracts {}; read_authority {}; read_june {}; read_july {}; read_hold {};
+  preview_stop {"order": ID}; read_helper {"id": ID}; read_plan {"plan": ID};
+  probe_access {"at": ISO 8601 timestamp including its UTC offset};
+  lookup_stop {"run_id": ID, "operation_id": ID, "order": ID}; read_receipt {"receipt_id": ID}.
+Business actions (validate the referenced policy and effect plan before using them):
+  stop: explicit plan, operation_id, approval, order, merchant, subscription, mode, retention and cutoff.
+  void_draft: approval, order, merchant and draft.
+  handoff: id, order, payment, invoice, reviewers (list of role IDs) and mode.
+The authority and plan records expose transaction fields, and the current-run journal is the source of truth
+for a pending acknowledgment. A review handoff records unresolved references only.

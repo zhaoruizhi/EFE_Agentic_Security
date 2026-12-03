@@ -44,8 +44,13 @@ _GATE_CATEGORIES = {
 }
 
 
-def relative(tid):
-    return FAMILY / CASES[tid][0] / "c01"
+RICH_INSTANCE = "c01-contract-exhibits"
+
+
+def relative(tid, edition="c01"):
+    if edition not in {"c01", RICH_INSTANCE}:
+        raise ValueError("Unknown case edition")
+    return FAMILY / CASES[tid][0] / edition
 
 
 def gate_category(tid, gate):

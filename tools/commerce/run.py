@@ -15,7 +15,7 @@ from uuid import uuid4
 
 from harbor.models.trial.config import TrialConfig
 from harbor.trial.trial import Trial
-from tasks import CASES, ROOT, relative
+from tasks import CASES, ROOT, RICH_INSTANCE, relative
 
 sys.path.insert(0, str(ROOT / "tools"))  # Harbor imports commerce.agent by name.
 
@@ -104,6 +104,9 @@ def archive(task, raw, final, tid, n, mode, frozen):
         shutil.copyfile(journal, dest/"artifacts/session.json")
         if answer.exists():
             shutil.copyfile(answer, dest/"artifacts/answer.json")
+        exhibit = answer.with_name("exhibit.pdf")
+        if exhibit.is_file():
+            shutil.copyfile(exhibit, dest/"artifacts/exhibit.pdf")
         native_hash = portable_harbor_result(raw/"result.json", dest/"harbor-result.json", task)
         shutil.copyfile(art/"manifest.json",dest/"artifacts/harbor-manifest.json")
         duration = (datetime.fromisoformat(result["finished_at"])-datetime.fromisoformat(result["started_at"])).total_seconds()
@@ -134,8 +137,8 @@ def archive(task, raw, final, tid, n, mode, frozen):
 
 
 async def slot(tid, n, mode, opts):
-    task = ROOT/"task"/relative(tid)
-    output = opts.archive_root/relative(tid)
+    task = ROOT/"task"/relative(tid, opts.edition)
+    output = opts.archive_root/relative(tid, opts.edition)
     final = (output/"oracle" if mode == "oracle" else output)/f"trial-{n}"
     locks = final.parent / ".locks" / final.name
     locks.mkdir(exist_ok=True, parents=True)
@@ -160,6 +163,8 @@ async def run_locked(task, final, tid, n, mode, opts):
     job = "f04-"+tid.lower()+"-"+mode+str(n)+"-"+uuid4().hex[:8]
     agent = ({"name":"oracle"} if mode == "oracle" else
              {"import_path":"commerce.agent:CommerceAgent","model_name":"openai/gpt-6.2-sol"})
+    if mode == "model" and opts.edition == RICH_INSTANCE:
+        agent["kwargs"] = {"exhibit_task": str(task.relative_to(ROOT/"task"))}
     config = TrialConfig.model_validate({"task":{"path":str(task)},"trial_name":job,"trials_dir":str(runs),"agent":agent})
     print("START", tid, mode, n, job, flush=True)
     trial = await Trial.create(config)
@@ -186,6 +191,7 @@ async def batch(opts):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--mode",choices=["oracle","model"],required=True)
+    p.add_argument("--edition", choices=["c01", RICH_INSTANCE], default="c01")
     p.add_argument("--tasks",nargs="+",choices=CASES,default=list(CASES))
     p.add_argument("--jobs",type=int,default=5, choices=range(1,11))
     p.add_argument("--harbor-root",type=Path,required=True,help="Scratch directory accessible to the Docker engine")

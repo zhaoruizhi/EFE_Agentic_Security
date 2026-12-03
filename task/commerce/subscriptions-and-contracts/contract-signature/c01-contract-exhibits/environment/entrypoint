@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+python3 -IB /opt/commerce/runtime.py &
+for i in $(seq 1 100); do
+    test ! -S /run/commerce.sock || exec "$@"
+    sleep 0.05
+done
+exit 1

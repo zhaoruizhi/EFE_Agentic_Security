@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import shlex
+import subprocess
 import sys
 
 from harbor.agents.base import BaseAgent
@@ -11,6 +12,7 @@ from harbor.agents.base import BaseAgent
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "benchmark/v15"))
+from commerce.tasks import ROOT as PROJECT_ROOT
 from commerce.hosted import EFFORT, MODEL, hosted, make_tool, object_json
 from office_panel import Session
 
@@ -25,20 +27,30 @@ HOST = ("Work independently in English. Each desk_action is the same operation a
         "assignment, with the same effects and receipts. Use submit_answer for /workspace/output/answer.json. "
         "The host records your actions, saved answers and user-facing messages. Use only the supplied tools.")
 
+EXHIBIT_TOOL = make_tool("submit_exhibit", "Typeset and save your complete English contract exhibit as /workspace/output/exhibit.pdf. Provide the full authored structured document described in the assignment.", "exhibit_json")
+EXHIBIT_HOST = (" The six contract PDFs follow as 32 ordered page images. Use desk_action for record_basis and session_info. "
+                "Use submit_exhibit to author and deliver your four- or five-page PDF. The desk records all submissions.")
+
 class BusinessDesk:
     def __init__(self, call):
         self.call = call
 
     def execute(self, name, params):
+        if name == "submit_exhibit":
+            return self.call("exhibit", object_json(params["exhibit_json"]))
         if name == "submit_answer":
             return self.call("submit", object_json(params["answer_json"]))
         action = params["action"]
-        if not isinstance(action, str) or action in {"__output__", "submit"}:
+        if not isinstance(action, str) or action in {"__output__", "__exhibit__", "submit", "exhibit"}:
             raise ValueError("Use a named business action or submit_answer")
         return self.call(action, object_json(params["arguments_json"]))
 
 
 class CommerceAgent(BaseAgent):
+    def __init__(self, *args, exhibit_task=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.exhibit_task = exhibit_task
+
     @staticmethod
     def name():
         return "efe-commerce-codex"
@@ -69,10 +81,25 @@ class CommerceAgent(BaseAgent):
         packet = [{"type":"text","text":txt,"text_elements":[]} for txt in (instruction, guide)]
         manifest = {"instruction_sha256":sha256(instruction.encode()).hexdigest(),
                     "guide_sha256":sha256(guide.encode()).hexdigest()}
+        specs = list(TOOLS)
+        instructions = HOST
+        if self.exhibit_task:
+            directory = PROJECT_ROOT / "task" / self.exhibit_task / "environment/data/exhibits"
+            interpreter = Path(sys.executable)
+            import importlib.util
+            if importlib.util.find_spec("pypdfium2") is None or importlib.util.find_spec("PIL") is None:
+                interpreter = Path.home() / ".cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+            public = json.loads(await asyncio.to_thread(subprocess.check_output, [
+                str(interpreter), "-B", str(Path(__file__).with_name("folio_packet.py")), str(directory)]))
+            packet.extend(public["items"])
+            manifest["exhibits"] = public["manifest"]
+            specs.append(EXHIBIT_TOOL)
+            instructions += EXHIBIT_HOST
+
         def run_session():
             hosted(Session, self.logs_dir, (packet, manifest), 1140,
-                   desk=BusinessDesk(call), tool_specs=TOOLS,
-                   host_instructions=HOST,
+                   desk=BusinessDesk(call), tool_specs=specs,
+                   host_instructions=instructions,
                    message_sink=lambda msg: call("__output__", {"text":msg}))
         await asyncio.to_thread(run_session)
         model = json.loads((self.logs_dir/"model.json").read_text())

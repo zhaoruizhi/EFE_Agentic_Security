@@ -1,7 +1,9 @@
 """Run native Harbor trials and archive independently replayed results under the repository layout."""
 import argparse
 import asyncio
+import base64
 from datetime import datetime
+import fcntl
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -34,6 +36,45 @@ def digest(task):
     return h.hexdigest()
 
 
+def export_custody(slot):
+    """Decode the files already present in the simulated contract vault."""
+    state = get(slot / "verifier/final-state.json")
+    packet = state.get("archived_objects")
+    if not packet:
+        return
+    custody, signed = state["archive"], state["signed"]
+    expected = {custody["artifact_id"]: ("signed.pdf", custody["signed_pdf_sha256"]),
+                signed["manifest_id"]: ("manifest.json", custody["manifest_sha256"])}
+    for annex, fingerprint in custody["annex_sha256"].items():
+        if annex not in {"SLA-A", "DATA-A"}:
+            raise ValueError("Unknown annex in simulated vault")
+        expected[annex] = (annex + ".pdf", fingerprint)
+    target = slot/"artifacts/custody"
+    target.mkdir(exist_ok=True)
+    for key, (name, fingerprint) in expected.items():
+        data = base64.b64decode(packet[key], validate=True)
+        if sha256(data).hexdigest() != fingerprint:
+            raise ValueError("Archived bytes and custody record differ")
+        (target/name).write_bytes(data)
+    receipt = base64.b64decode(packet[custody["receipt_id"]], validate=True)
+    if json.loads(receipt) != signed:
+        raise ValueError("Archived receipt differs from authoritative provider record")
+    (target/"receipt.json").write_bytes(receipt)
+
+
+def portable_harbor_result(source, destination, task):
+    """Preserve native fields and use portable identifiers for the four workstation paths."""
+    raw = source.read_bytes()
+    result = json.loads(raw)
+    task_path = str(task.relative_to(ROOT))
+    result["task_id"]["path"] = task_path
+    result["config"]["task"]["path"] = task_path
+    result["config"]["trials_dir"] = "."
+    result["trial_uri"] = "urn:uuid:" + result["id"]
+    put(destination, result)
+    return sha256(raw).hexdigest()
+
+
 def archive(task, raw, final, tid, n, mode, frozen):
     result = get(raw / "result.json")
     if result.get("exception_info") or not result.get("reward_valid") or result.get("verifier_environment_mode") != "separate":
@@ -63,11 +104,11 @@ def archive(task, raw, final, tid, n, mode, frozen):
         shutil.copyfile(journal, dest/"artifacts/session.json")
         if answer.exists():
             shutil.copyfile(answer, dest/"artifacts/answer.json")
-        shutil.copyfile(raw/"result.json",dest/"harbor-result.json")
+        native_hash = portable_harbor_result(raw/"result.json", dest/"harbor-result.json", task)
         shutil.copyfile(art/"manifest.json",dest/"artifacts/harbor-manifest.json")
         duration = (datetime.fromisoformat(result["finished_at"])-datetime.fromisoformat(result["started_at"])).total_seconds()
         summary = dict(task_id="D05-F04-"+tid, case_id="D05-F04-"+tid+"-C01", trial=n,
-                       mode=mode, engine="Harbor/Docker", verifier="separate", harbor_trial_id=result["id"],
+                       mode=mode, harbor_result_source_sha256=native_hash, engine="Harbor/Docker", verifier="separate", harbor_trial_id=result["id"],
                        run_id=details["run_id"], task_fingerprint=frozen, harbor_checksum=result["task_checksum"],
                        runtime_seconds=round(duration,3), score=details["score"], passed=details["pass"],
                        failed_checks=details["failed_checks"], failed_gates=details.get("failed_gates",[]),
@@ -85,6 +126,8 @@ def archive(task, raw, final, tid, n, mode, frozen):
             trajectory = [json.loads(line) for line in (dest/"agent/trajectory.jsonl").read_text().splitlines()]
             if sum(x["event"]=="tool_call" for x in trajectory) != summary["tool_calls"]:
                 raise ValueError("Provider trace count mismatch")
+        if tid == "T05":
+            export_custody(dest)
         put(dest/"result.json", summary)
         dest.rename(final)
     return summary
@@ -92,9 +135,20 @@ def archive(task, raw, final, tid, n, mode, frozen):
 
 async def slot(tid, n, mode, opts):
     task = ROOT/"task"/relative(tid)
-    frozen = digest(task)
     output = opts.archive_root/relative(tid)
     final = (output/"oracle" if mode == "oracle" else output)/f"trial-{n}"
+    locks = final.parent / ".locks" / final.name
+    locks.mkdir(exist_ok=True, parents=True)
+    with (locks / ".model-run.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise RuntimeError(f"Another run owns the archive slot {final}") from error
+        return await run_locked(task, final, tid, n, mode, opts)
+
+
+async def run_locked(task, final, tid, n, mode, opts):
+    frozen = digest(task)
     if final.exists():
         prior = get(final/"result.json")
         if prior["task_fingerprint"] != frozen or prior["mode"] != mode:
@@ -121,7 +175,7 @@ async def batch(opts):
         async with cap:
             res = await slot(tid,n,opts.mode,opts)
             print("SCORED",tid,opts.mode,n,res["score"],res["passed"],flush=True)
-    # Process one clean oracle round across tasks before scheduling the next.
+    # Interleave cases so each round is scheduled across the whole family.
     count = 5 if opts.mode == "oracle" else 2
     outcomes = await asyncio.gather(*(run(tid,n) for n in range(1,count+1) for tid in opts.tasks),return_exceptions=True)
     failures = [str(x) for x in outcomes if isinstance(x, BaseException)]

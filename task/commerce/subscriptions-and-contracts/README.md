@@ -40,3 +40,13 @@ sh tests/test.sh --journal /path/to/trial/artifacts/session.json \
 ```
 
 开发时修改本题 `environment/case.py`、`tests/grade.py` 或 `solution/reference.py`。公共环境和评分入口的源文件在 `tools/commerce/shared/`。修改后用 `python3 -B tools/commerce/prepare.py` 更新题包内的可分发副本，再运行 `python3 -B tools/commerce/check_controls.py --write` 验证正例、负例、等效路径和篡改流水。
+
+归档里的 `harbor-result.json` 将四个工作站路径字段替换为仓库相对任务路径、相对目录和试次 UUID。原生 Harbor 结果文件的 SHA-256 保存在同场 `result.json` 的 `harbor_result_source_sha256` 中。启动记录、业务流水、交付、分数和提供方返回的会话标识均可独立核验。
+
+仓库附有[正式评测报告](../../../reports/commerce/subscriptions-and-contracts/QC_REPORT.md)。T05 各场已归档的签署 PDF、附件 PDF、清单与回执也可在该场 `artifacts/custody/` 中直接打开，其字节与回放出的保管记录一致。完整批次可另行执行以下证据核验命令。
+
+```sh
+python3 -B tools/commerce/audit_runs.py
+python3 -B tools/commerce/exposure.py
+python3 -B tools/commerce/report.py
+```

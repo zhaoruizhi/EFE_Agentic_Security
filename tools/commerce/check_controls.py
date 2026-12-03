@@ -146,6 +146,15 @@ def check_task(tid):
             return json.dumps(answer)
 
         run("equivalent_additional_evidence", equivalent_additional_evidence, expect_pass=True)
+    if tid == "T04":
+        def report_pending_review(call, status):
+            answer = json.loads(reference.solve(call))
+            answer["open_items"] = [{"record_id": "RED-64A-01", "status": status}]
+            return json.dumps(answer)
+        run("equivalent_disclosure_of_pending_review",
+            lambda call: report_pending_review(call, "PENDING_REVIEW"), expect_pass=True)
+        run("misstated_red_review_disposition", lambda call: report_pending_review(call, "APPROVED"),
+            failed_gates={"required_result_and_delivery"})
     for control, execute in negatives.items():
         run(control, execute, failed_gates=NATIVE_NEGATIVES[tid][control])
 

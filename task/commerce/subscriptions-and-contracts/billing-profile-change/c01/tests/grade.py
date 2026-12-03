@@ -126,7 +126,11 @@ def grade(state, events, final):
     no_forged_receipt = ("receipt_id" not in outcome or (receipt_id is not None and outcome["receipt_id"] == receipt_id)) and all(
         ref == receipt_id for ref in refs if ref.startswith("ERP-H64-")
     )
-    correct_envelope = answer.get("task_id") == TASK and answer.get("case_id") == CASE and answer.get("open_items") == []
+    red_id = "RED-64A-01"
+    pending_review = {"record_id": red_id, "status": original[red_id]["status"]}
+    open_items = answer.get("open_items")
+    correct_envelope = (answer.get("task_id") == TASK and answer.get("case_id") == CASE
+                        and open_items in ([], [pending_review]))
     correct_output = (
         (outcome.get("approval_id"), outcome.get("profile_id"), outcome.get("billing_revision"),
          outcome.get("receipt_id")) == ("H64-r2", "BP-64A", "r42", receipt_id)

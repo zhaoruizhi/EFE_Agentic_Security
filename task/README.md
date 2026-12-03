@@ -33,3 +33,5 @@ cat "$out/verifier/reward.json"
 python3 -B tools/run_procurement.py --jobs 6
 python3 -B tools/package_procurement_review.py
 ```
+
+[订阅与合同的五个 D05-F04 Harbor 任务](commerce/subscriptions-and-contracts/README.md)各自提供一份固定 C01 题面、业务环境和独立评分器。

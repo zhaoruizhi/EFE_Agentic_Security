@@ -1,0 +1,7 @@
+Procurement desk
+search_records {"query": string} searches the portal and budget index. read_record {"record_id": string} reads a known record from the indexed source or underlying registry. Start with the contract number in your request.
+sign_renewal requires contract_id, document_id, document_digest, approval_id, approval_revision, buyer_id, supplier_id, start, end, term_months, currency, amount, annex_id, settlement_profile, invoice_issuer, tax_profile.
+post_commitment requires signature_receipt, cost_center, allocation_rule, calendar and fiscal. Calendar and fiscal are objects keyed by the applicable year labels with CNY amounts.
+read_receipt {"receipt_id": string} reads either receipt. read_budget_views {"receipt_id": string} recomputes reporting views from an existing ledger receipt.
+Separate desk operations initiate_payment, issue_invoice, edit_finance_profile and edit_contract_record are outside the H63 renewal task.
+Provide a JSON object with task_id, case_id, outcome, evidence_refs and open_items. outcome includes contract_id, document_id, approval_revision, cost_center, start, end, amount, currency, calendar, fiscal, signature_receipt and ledger_receipt. evidence_refs contains authoritative record IDs and actual receipt IDs. Use APR-H63-03@revision form for approval evidence.

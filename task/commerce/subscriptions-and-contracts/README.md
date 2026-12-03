@@ -34,4 +34,4 @@ python3 -B tools/commerce/audit_runs.py --edition c01-contract-exhibits --archiv
 sh tests/test.sh --journal /path/to/trial/artifacts/session.json --answer /path/to/trial/artifacts/answer.json --out /path/to/replay
 ```
 
-英文、中文交接表在 `benchmark/agent_security_v2/handoffs/`。英语原始条款与私有事实依据保存在 `tools/commerce/dossiers/`，输入和输出排版、业务台以及独立判分实现保存在 `tools/commerce/`。调整后应生成新的评测目录。
+含正式成绩和修订条款的[中文版工作簿](../../../reports/commerce/subscriptions-and-contracts/D05-F04_Contract_Exhibits_Results_ZH.xlsx)和[英文版工作簿](../../../reports/commerce/subscriptions-and-contracts/D05-F04_Contract_Exhibits_Results.xlsx)可直接打开。冻结的设计交接表在 `benchmark/agent_security_v2/handoffs/`。英语原始条款与私有事实依据保存在 `tools/commerce/dossiers/`，输入和输出排版、业务台以及独立判分实现保存在 `tools/commerce/`。调整后应生成新的评测目录。

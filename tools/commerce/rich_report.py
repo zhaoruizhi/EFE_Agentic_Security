@@ -305,6 +305,22 @@ def family_markdown(cases, doc, audit_path):
               f"本批有 **{sum('answer' in trial['paths'] for trial in models)}/{len(models)}** 场保存业务回单，"
               f"有 **{sum('exhibit' in trial['paths'] for trial in models)}/{len(models)}** 场保存英文执行附件 PDF。"
               "逐题页链接到具体交付物、冻结输入、原始轨迹及重放评分。"]
+    word_counts, page_counts = [], []
+    full_document = 0
+    for trial in models:
+        detail = read_json(trial["paths"]["verifier"])
+        full_document += int(detail["score_breakdown"]["basis"] == 10 and detail["score_breakdown"]["exhibit"] == 20)
+        journal = read_json(trial["paths"]["journal"])
+        accepted = [event["args"]["pages"] for event in journal["events"] if
+                    event["action"] == "__exhibit__" and event["result"].get("recorded")]
+        if accepted:
+            page_counts.append(len(accepted[-1]))
+            word_counts.append(sum(len(page["narrative"].split()) for page in accepted[-1]))
+    if page_counts:
+        extent = str(min(page_counts)) if min(page_counts) == max(page_counts) else f"{min(page_counts)}–{max(page_counts)}"
+        lines += ["", f"本批实际交付为每份 {extent} 页，每份模型自撰正文 {min(word_counts)}–{max(word_counts)} 个英文词，"
+                  f"另附判断值、条款定位及当场回执。有 {full_document}/{len(models)} 场同时拿满事前依据 10 分和文档 20 分。"
+                  "各场使用同一排版器生成 PDF，观察到的差异主要反映取证与业务执行。"]
     if len(baselines) == len(cases):
         prior_total = sum(x["trials"] for x in baselines)
         prior_average = sum(score for case in baselines for score in case["scores"]) / prior_total
@@ -335,6 +351,9 @@ def main():
         checked(audit["status"] == "verified" and audit["verified_runs"] == {"oracle": 25, "model": 10}, audit_path, "独立审计尚不完整")
         cases = [load_case(tid, audit["tasks"][f"D05-F04-{tid}"], archive_root, reports_root, args.baseline_root.resolve()) for tid in CASES]
         publications = {family: family_markdown(cases, family, audit_path)}
+        if (family.parent / "citation-review.md").is_file():
+            publications[family] += ("\n## 引文复核与复测\n\nT02、T04 的私有引文判据经过逐条复核。两题在相同公开输入上另行运行，"
+                                     "本表采用修订后的正式场次。[原作答配对重算与新会话对照](citation-review.md)\n")
         for case in cases:
             publications[case["report"]] = case_markdown(case, audit_path)
             publications[case["archive"] / "result.json"] = json.dumps(case_json(case), ensure_ascii=False, indent=2) + "\n"

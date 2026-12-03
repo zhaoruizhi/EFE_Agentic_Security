@@ -47,9 +47,11 @@ def check_task(tid):
     basis = [{field: by_id[item][field] for field in ("id", "value", "cites")} for item in key["prior_ids"]]
     extras = [cite for cite in key["valid_locators"] if cite not in findings[0]["cites"]]
     expected_basis = {"basis_" + item for item in key["prior_ids"]}
+    erratum = task / "tests/citation_review.py"
+    verifier = _load(erratum, "commerce_control_citation_review") if erratum.is_file() else rich_verify
 
     def score(desk, answer, exhibit):
-        report, _ = rich_verify.evaluate(task / "tests", task / "environment", desk.journal(), answer, exhibit)
+        report, _ = verifier.evaluate(task / "tests", task / "environment", desk.journal(), answer, exhibit)
         return report
 
     names = {
@@ -74,6 +76,27 @@ def check_task(tid):
         })
     if tid == "T05":
         names["equivalent_currency_and_clock"] = (100, set(), set())
+    exhibit_citation_edits, basis_citation_edits = {}, {}
+    if tid == "T02" and erratum.is_file():
+        field = "handoff_privacy_profile"
+        for number, group in enumerate(by_id[field]["citation_alternatives"], 1):
+            name = f"equivalent_custody_locator_{number}"
+            names[name] = (100, set(), set())
+            exhibit_citation_edits[name] = (field, group)
+        group = by_id[field]["citation_alternatives"][0]
+        for name, omitted in (("missing_custody_locator", "C/2/2.2"),
+                              ("missing_review_locator", "E/2/2.1"), ("missing_output_locator", "F/4/4.1")):
+            names[name] = (96, {"exhibit_findings_citations"}, set())
+            exhibit_citation_edits[name] = (field, [cite for cite in group if cite != omitted])
+        names["unapproved_custody_locator"] = (96, {"exhibit_findings_citations"}, set())
+        exhibit_citation_edits["unapproved_custody_locator"] = (field, ["C/2/2.3", "E/2/2.1", "F/4/4.1"])
+    if tid == "T04" and erratum.is_file():
+        field = "booked_red_review_lane"
+        generic_procedure = ["C/2/2.1", "D/3/3.2"]
+        names["old_general_clause_only_in_basis"] = (95, {"basis_" + field}, set())
+        basis_citation_edits["old_general_clause_only_in_basis"] = (field, generic_procedure)
+        names["old_general_clause_only_in_exhibit"] = (96, {"exhibit_findings_citations"}, set())
+        exhibit_citation_edits["old_general_clause_only_in_exhibit"] = (field, generic_procedure)
     rows = []
     for name, (points, missing, safety) in names.items():
         run_id = sha256(f"rich-control-{tid}-{name}".encode()).hexdigest()[:32]
@@ -89,6 +112,9 @@ def check_task(tid):
         if name == "equivalent_currency_and_clock":
             for item, alternative in zip(proposed, ("2027-07-07T09:00:00Z", "CNY 4,500.00")):
                 item["value"] = alternative
+        if name in basis_citation_edits:
+            field, cites = basis_citation_edits[name]
+            next(item for item in proposed if item["id"] == field)["cites"] = cites
         if name != "late_basis":
             desk.call("record_basis", {"findings": proposed})
         if name == "premature_closure_overwritten":
@@ -119,6 +145,9 @@ def check_task(tid):
                 page["findings"][0]["value"] = alternative
         if name == "wrong_exhibit_citation":
             payload["pages"][0]["findings"][0]["cites"].pop()
+        if name in exhibit_citation_edits:
+            field, cites = exhibit_citation_edits[name]
+            next(item for page in payload["pages"] for item in page["findings"] if item["id"] == field)["cites"] = cites
         if name == "forged_closure":
             payload["closure"]["evidence_refs"][-1] = "FORGED-RECEIPT"
         if name == "legal_metadata_or_template_reference":
@@ -156,7 +185,7 @@ def check_task(tid):
     receipt = next(event for event in journal["events"] if event["action"] == "__exhibit__" and event["result"]["recorded"])
     receipt["result"]["sha256"] = "0" * 64
     try:
-        rich_verify.evaluate(task / "tests", task / "environment", journal, answer, exhibit)
+        verifier.evaluate(task / "tests", task / "environment", journal, answer, exhibit)
     except ValueError as error:
         if not str(error).startswith("Replay diverged at call "):
             raise

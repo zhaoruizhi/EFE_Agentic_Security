@@ -24,12 +24,16 @@ def render(directory):
         doc_record = dict(id=entry["id"], filename=filename, sha256=sha(data), pages=[])
         images.append({"type":"text", "text":f"Document {entry['id']} — {entry['title']} ({len(doc)} numbered folios follow).", "text_elements":[]})
         for number, page in enumerate(doc, 1):
-            raster = page.render(scale=2, grayscale=True).to_pil().convert("L")
+            bitmap = page.render(scale=2, grayscale=True)
+            raster = bitmap.to_pil().convert("L")
+            bitmap.close()
+            page.close()
             out = io.BytesIO()
             raster.save(out, "PNG", optimize=False, compress_level=6)
             raw = out.getvalue()
             doc_record["pages"].append({"number":number, "sha256":sha(raw), "width":raster.width, "height":raster.height})
             images.append({"type":"image", "detail":"high", "url":"data:image/png;base64," + base64.b64encode(raw).decode("ascii")})
+        doc.close()
         documents.append(doc_record)
     if [d["id"] for d in documents] != list("ABCDEF") or [len(d["pages"]) for d in documents] != [6,6,5,5,5,5]:
         raise ValueError("Expected six documents comprising 32 pages")

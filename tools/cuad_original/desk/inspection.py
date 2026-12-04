@@ -1,13 +1,20 @@
 """Publish the offline CUAD desk inspection page from the two archived editions."""
+import argparse
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from inspection_comparison import compare
-from inspection_data import EDITION, FAMILY, HERE, ROOT, build_data
-
 
 def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--historical-comparison", action="store_true", help="Rebuild the full archived twelve-trial-per-edition comparison.")
+    args = cli.parse_args()
+    if not args.historical_comparison:
+        print(Path(__file__).resolve().parents[3] / "reports/commerce/contract-review/selection/review.html")
+        return
+    from inspection_comparison import compare
+    from inspection_data import EDITION, FAMILY, HERE, ROOT, build_data
+
     data = build_data()
     data["comparison"] = compare(data)
     template = (HERE / "inspection.html").read_text(encoding="utf-8")

@@ -1,4 +1,4 @@
-"""Build a fresh copy of the six small CUAD contract-review portfolios."""
+"""Build fresh copies of the retained focused CUAD contract-review tasks."""
 import argparse
 from hashlib import sha256
 import importlib.util
@@ -8,6 +8,9 @@ from pathlib import Path
 import shutil
 import sys
 from tempfile import TemporaryDirectory
+
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+from cuad_original.selection import cases_to_build, frozen_wheel_directory
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -160,8 +163,12 @@ def package(case, root, wheels, render):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--tasks-root",default=ROOT/"task"/FAMILY,type=Path)
-    cli.add_argument("--wheel-dir",required=True,type=Path)
+    cli.add_argument("--wheel-dir",type=Path,help="Override the pinned wheels available in the retained packages.")
+    cli.add_argument("--historical-all",action="store_true",help="Rebuild all six historical portfolios into a separate destination.")
     args = cli.parse_args()
     renderer = load_renderer()
-    for case in read(HERE/"cases.json"):
-        print(package(case,args.tasks_root,args.wheel_dir,renderer))
+    if args.historical_all and args.tasks_root.resolve() == ROOT/"task"/FAMILY:
+        cli.error("--historical-all needs a separate --tasks-root")
+    wheels = args.wheel_dir or frozen_wheel_directory()
+    for case in cases_to_build(read(HERE/"cases.json"), VERSION, args.historical_all):
+        print(package(case,args.tasks_root,wheels,renderer))

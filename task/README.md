@@ -36,4 +36,4 @@ python3 -B tools/package_procurement_review.py
 
 [订阅与合同的五个 D05-F04 Harbor 任务](commerce/subscriptions-and-contracts/README.md)各自提供一份固定 C01 题面、业务环境和独立评分器。
 
-[CUAD 原始合同审阅](commerce/contract-review/README.md)当前使用六项合同审阅与归档任务。每题 6–7 份 CUAD 原始合同、33–39 页和四个原始问题。模型归档带引证的英文 PDF，独立验证器重放操作并核验送达副本，输出一个百分制成绩。
+[CUAD 合同审阅六题](commerce/contract-review/README.md)逐题保留 v2、v3 中两轮均分较低的一版，T03 同分保留 v3。其中四题使用 34–39 页卷宗及签收归档，两题使用 8 页或 14 页的双合同卷宗。入口列出每题参考报告、两份实际交付、原生评分与 T04 单列实验。

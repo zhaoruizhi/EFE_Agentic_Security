@@ -12,7 +12,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[3]
-FROZEN = ROOT / "task/commerce/contract-review/commercial-commitments/cuad-desk-v3"
+FROZEN = ROOT / "task/commerce/contract-review/commercial-commitments/cuad-brief-v2"
 DIMENSIONS = ("clause_decisions", "evidence", "written_findings")
 
 
@@ -92,7 +92,7 @@ def fixtures():
     duplicated["findings"][1]["evidence"].append(deepcopy(q2["evidence"][0]))
     samples["duplicate_positive_extract"] = ("lower", duplicated)
     overly_broad = deepcopy(base)
-    path = FROZEN / "environment/data/input/text/CUAD-109.json.gz"
+    path = FROZEN / "environment/inputs/text/CUAD-109.json.gz"
     with gzip.open(path, "rt", encoding="utf8") as handle:
         whole = " ".join(json.load(handle)[1].split())
     index = whole.index("If requested by a Joint Venturer")

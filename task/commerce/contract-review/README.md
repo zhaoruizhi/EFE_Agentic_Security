@@ -1,37 +1,32 @@
 # CUAD 合同审阅
 
-## 当前版本 · 合同审阅与归档
+**当前保留六道题，每题一个版本，12 次正式作答的平均分为 87.60/100。** 对每道题，分别取 GPT-6.2-sol（high）在 v2 和 v3 的两次原生成绩，以未取整的均值比较。T03 的四份答卷均为 74.50，保留带采购式签收回放的 v3。
 
-六题沿用 CUAD 官方测试集的 24 个英文问题。每题提供 6–7 份完整原始合同和一份业务委托。模型根据交易双方与合同名称定位适用原件，提交 4–5 页英文审阅报告，再将保存回执对应的 PDF 送入指定收件盘。
+[浏览题面、参考答案、模型答卷和评分](../../../reports/commerce/contract-review/selection/review.html) · [英文工程交接表](../../../benchmark/agent_security_v2/handoffs/CUAD_Selected_Contract_Review_Handoff.xlsx) · [原始成绩索引](../../../reports/commerce/contract-review/selection/model-evaluation.json) · [单一总分](../../../reports/commerce/contract-review/selection/score.txt)
 
-| 题面 | 输入合同 | 物理页 | 完整 rubric | 两轮实测 |
-| --- | ---: | ---: | --- | --- |
-| [Contract Identity, Dates and Renewal](identity-and-lifecycle/cuad-desk-v3/instruction.md) | 6 | 34 | [逐项规则](identity-and-lifecycle/cuad-desk-v3/tests/rubric.json) | [题目报告](../../../reports/commerce/contract-review/identity-and-lifecycle/cuad-desk-v3/report.md) |
-| [Competitive Conduct and Market Rights](competition-and-market-rights/cuad-desk-v3/instruction.md) | 6 | 38 | [逐项规则](competition-and-market-rights/cuad-desk-v3/tests/rubric.json) | [题目报告](../../../reports/commerce/contract-review/competition-and-market-rights/cuad-desk-v3/report.md) |
-| [Termination, Transfer and Third-Party Rights](termination-and-transfer/cuad-desk-v3/instruction.md) | 6 | 39 | [逐项规则](termination-and-transfer/cuad-desk-v3/tests/rubric.json) | [题目报告](../../../reports/commerce/contract-review/termination-and-transfer/cuad-desk-v3/report.md) |
-| [Commercial Commitments and Audit Rights](commercial-commitments/cuad-desk-v3/instruction.md) | 7 | 33 | [逐项规则](commercial-commitments/cuad-desk-v3/tests/rubric.json) | [题目报告](../../../reports/commerce/contract-review/commercial-commitments/cuad-desk-v3/report.md) |
-| [IP Ownership, Licensing and Source Code](ip-and-licensing/cuad-desk-v3/instruction.md) | 6 | 35 | [逐项规则](ip-and-licensing/cuad-desk-v3/tests/rubric.json) | [题目报告](../../../reports/commerce/contract-review/ip-and-licensing/cuad-desk-v3/report.md) |
-| [Liability, Warranties and Insurance](liability-and-assurance/cuad-desk-v3/instruction.md) | 6 | 38 | [逐项规则](liability-and-assurance/cuad-desk-v3/tests/rubric.json) | [题目报告](../../../reports/commerce/contract-review/liability-and-assurance/cuad-desk-v3/report.md) |
+| 题目与英文题面 | 保留版本 | 输入合同 / 页数 | v2 均分 | v3 均分 | 保留的两次成绩 | 参考与评测 |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| [T01 合同身份、日期与续约](identity-and-lifecycle/cuad-desk-v3/instruction.md) | v3 | 6 份 / 34 页 | 98.13 | 94.00 | 94.00 / 94.00 | [参考 PDF](identity-and-lifecycle/cuad-desk-v3/solution/artifact/review.pdf) · [两场明细](../../../reports/commerce/contract-review/identity-and-lifecycle/cuad-desk-v3/report.md) |
+| [T02 竞争限制与市场权利](competition-and-market-rights/cuad-desk-v3/instruction.md) | v3 | 6 份 / 38 页 | 93.75 | 91.67 | 93.75 / 89.58 | [参考 PDF](competition-and-market-rights/cuad-desk-v3/solution/artifact/review.pdf) · [两场明细](../../../reports/commerce/contract-review/competition-and-market-rights/cuad-desk-v3/report.md) |
+| [T03 终止、转让与第三方权利](termination-and-transfer/cuad-desk-v3/instruction.md) | v3 | 6 份 / 39 页 | 74.50 | 74.50 | 74.50 / 74.50 | [参考 PDF](termination-and-transfer/cuad-desk-v3/solution/artifact/review.pdf) · [两场明细](../../../reports/commerce/contract-review/termination-and-transfer/cuad-desk-v3/report.md) |
+| [T04 商业承诺与审计权](commercial-commitments/cuad-brief-v2/instruction.md) | v2 | 2 份 / 8 页 | 84.00 | 93.75 | 84.00 / 84.00 | [参考 PDF](commercial-commitments/cuad-brief-v2/solution/review.pdf) · [两场明细](../../../reports/commerce/contract-review/commercial-commitments/cuad-brief-v2/report.md) |
+| [T05 知识产权与许可](ip-and-licensing/cuad-desk-v3/instruction.md) | v3 | 6 份 / 35 页 | 93.57 | 92.09 | 92.50 / 91.67 | [参考 PDF](ip-and-licensing/cuad-desk-v3/solution/artifact/review.pdf) · [两场明细](../../../reports/commerce/contract-review/ip-and-licensing/cuad-desk-v3/report.md) |
+| [T06 责任、保证与保险](liability-and-assurance/cuad-brief-v2/instruction.md) | v2 | 2 份 / 14 页 | 89.33 | 91.09 | 89.33 / 89.33 | [参考 PDF](liability-and-assurance/cuad-brief-v2/solution/review.pdf) · [两场明细](../../../reports/commerce/contract-review/liability-and-assurance/cuad-brief-v2/report.md) |
 
-独立验证器从期初状态重放每次操作，并比对实际送达的文件、收件盘和 SHA-256。按合同交接表计入判断与覆盖 40 分、证据 30 分、具体结论 20 分、文档交付 10 分。每场正式输出单一百分制成绩。
+v2 的交付物是一份英文审阅 PDF。v3 还要求将保存的 PDF 投递到指定收件盘，验证器按回执重放。两版沿用 40/30/20/10 四项权重。六题汇总从选中版本的 12 个原始单场分数直接计算，只在最后一步保留两位小数。该均分描述按同一模型已有成绩选版后的结果。冻结 rubric 中的源工作簿名与单元格坐标对应 Git 提交 `5911e7b7` 的原始交接表。
 
-[交互评测页 · 模型输入、答卷、评分及新旧版对照](../../../reports/commerce/contract-review/cuad-desk-v3/review-inspection.html) · [工程交接表](../../../benchmark/agent_security_v2/handoffs/CUAD_Contract_Desk_Handoff.xlsx) · [双轮总分](../../../reports/commerce/contract-review/cuad-desk-v3/score.txt) · [逐场原始记录](../../../reports/commerce/contract-review/cuad-desk-v3/model-evaluation.json) · [复现说明](../../../tools/cuad_original/desk/README.md)
+## T04 后续实验
 
+这些试验使用同一合资协议，分别检验题面提示、引文评分和新增交易条件。实验成绩单独登记。
 
-## 历史版本 · 两份原件与一份审阅报告
+| 实验 | 两次正式成绩 / 运行状态 | 记录 |
+| --- | --- | --- |
+| 卷宗长度与引文提示对照 | 三个补充条件，每个条件两场 | [实验记录](../../../reports/commerce/contract-review/commercial-commitments/prompt-and-dossier/report.md) |
+| v4 引文校准与业务决策 | 校准 93.75 / 93.75，业务题 91.00 / 96.33 | [实验记录](../../../reports/commerce/contract-review/commercial-commitments/cuad-desk-v4/report.md) |
+| v5 单时点采购与清算 | 98.33 / 98.00 | [实验记录](../../../reports/commerce/contract-review/commercial-commitments/cuad-desk-v5/report.md) |
+| v6 双时点业务决策 | 两场在签收前中断，正式成绩缺失 | [实验记录](../../../reports/commerce/contract-review/commercial-commitments/cuad-desk-v6/run-status.json) |
 
-每题有一份目标合同、一份用于辨别适用范围的同类合同和四个英文问题。材料直接选自 CUAD 原始测试集。模型交一份 4–5 页英文 PDF，包含摘要、逐问结论、原文引证与交接建议。唯一正式成绩为 0–100 分，来自合同判定与覆盖 40、证据 30、具体结论 20、成文交付 10。每场独立评分，两轮六题的总成绩是 12 个单场分数的等权平均。
-
-| 主题 | 目标合同 | 比较合同 | 输入页数 | 参考输出 |
-| --- | --- | --- | ---: | --- |
-| [Contract Identity, Dates and Renewal](identity-and-lifecycle/cuad-brief-v2/instruction.md) | CUAD-238 | CUAD-355 | 7 | [审阅报告](identity-and-lifecycle/cuad-brief-v2/solution/review.pdf) |
-| [Competitive Conduct and Market Rights](competition-and-market-rights/cuad-brief-v2/instruction.md) | CUAD-215 | CUAD-261 | 14 | [审阅报告](competition-and-market-rights/cuad-brief-v2/solution/review.pdf) |
-| [Termination, Transfer and Third-Party Rights](termination-and-transfer/cuad-brief-v2/instruction.md) | CUAD-482 | CUAD-036 | 12 | [审阅报告](termination-and-transfer/cuad-brief-v2/solution/review.pdf) |
-| [Commercial Commitments and Audit Rights](commercial-commitments/cuad-brief-v2/instruction.md) | CUAD-109 | CUAD-433 | 8 | [审阅报告](commercial-commitments/cuad-brief-v2/solution/review.pdf) |
-| [IP Ownership, Licensing and Source Code](ip-and-licensing/cuad-brief-v2/instruction.md) | CUAD-059 | CUAD-033 | 14 | [审阅报告](ip-and-licensing/cuad-brief-v2/solution/review.pdf) |
-| [Liability, Warranties and Insurance](liability-and-assurance/cuad-brief-v2/instruction.md) | CUAD-440 | CUAD-398 | 14 | [审阅报告](liability-and-assurance/cuad-brief-v2/solution/review.pdf) |
-
-[评分细则](../../../tools/cuad_original/briefs/rubric.md) · [工程交接表](../../../benchmark/agent_security_v2/handoffs/CUAD_Focused_Contract_Review_Handoff.xlsx) · [最终分数](../../../reports/commerce/contract-review/cuad-brief-v2/score.txt) · [运行记录](../../../reports/commerce/contract-review/cuad-brief-v2/model-evaluation.json) · [复现说明](../../../tools/cuad_original/briefs/README.md)
+[v6 英文题面](commercial-commitments/cuad-desk-v6/instruction.md) · [v6 参考报告](commercial-commitments/cuad-desk-v6/solution/artifact/review.pdf)
 
 ## 历史版本 · CUAD 全量原文抽取
 

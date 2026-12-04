@@ -6,7 +6,11 @@ from html import escape
 import json
 import os
 from pathlib import Path
+import sys
 from urllib.parse import quote
+
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+from cuad_original.selection import retained_tasks
 
 ROOT = Path(__file__).resolve().parents[3]
 FAMILY = Path("commerce/contract-review")
@@ -223,9 +227,7 @@ def main():
     parser.add_argument("--dest-root",type=Path,default=ROOT)
     parser.add_argument("--allow-incomplete",action="store_true",help="Display missing formal slots explicitly and omit their means.")
     args = parser.parse_args()
-    tasks = sorted(p.parent for p in (ROOT/"task"/FAMILY).glob("*/"+EDITION+"/task.json"))
-    if len(tasks)!=6:
-        parser.error("Expected all six contract desks.")
+    tasks = retained_tasks(ROOT/"task"/FAMILY, EDITION)
     for task in tasks:
         write_case(task,args.archive_root.resolve(),args.dest_root.resolve(),tasks,args.allow_incomplete)
     print(f"Wrote {len(tasks)} case reports and {len(tasks)} trajectory pages.")

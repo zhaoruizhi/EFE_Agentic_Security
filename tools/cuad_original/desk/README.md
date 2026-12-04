@@ -1,10 +1,10 @@
 # Contract review and filing desk
 
-Each of the six tasks under `task/commerce/contract-review/<topic>/cuad-desk-v3/` is a self-contained Harbor 1.4 package. The English commission, public opening, named operations and receipts follow the procurement desk convention. The case-specific review questions and source passages come from CUAD. The CUAD handoff's four scoring dimensions contribute 40, 30, 20 and 10 points. The private scoring table records the cell, expected value, evidence, equivalence and credit rule for every criterion. Each trial publishes one number in `reward.json`.
+The retained desks are T01, T02, T03 and T05. Each task under `task/commerce/contract-review/<topic>/cuad-desk-v3/` is a self-contained Harbor 1.4 package. The English commission, public opening, named operations and receipts follow the procurement desk convention. The case-specific review questions and source passages come from CUAD. The CUAD handoff's four scoring dimensions contribute 40, 30, 20 and 10 points. The private scoring table records the cell, expected value, evidence, equivalence and credit rule for every criterion. Each trial publishes one number in `reward.json`.
 
 ## Rebuild
 
-Run from the repository root. Python 3.12 and pypdfium2 5.13.0 support the grader. The image wheels for both Linux architectures are pinned by SHA-256. The builder reads the repository's frozen CUAD release and historical inputs. It can also check the original F04 source when that directory is present. The command writes into a fresh destination.
+Run from the repository root. Python 3.12 and pypdfium2 5.13.0 support the grader. The image wheels for both Linux architectures are pinned by SHA-256. The builder reads the frozen CUAD release, the shared reference briefs and pinned PDFium wheels from retained packages. It can also check the original F04 source when that directory is present. The command writes into a fresh destination.
 
 ```sh
 python3 -B tools/cuad_original/desk/prepare.py --tasks-root /tmp/new-cuad-desks
@@ -33,10 +33,12 @@ python3 -B tools/cuad_original/desk/evaluate.py --mode model --harbor-root /path
 python3 -B tools/cuad_original/desk/report.py
 ```
 
-Each task receives one oracle and one empty-submission control before the model run. Every model session receives all pages of the original contracts in docket order. Its four tools operate inside its own sandbox under the unprivileged account. Working saves and delivered copies are distinct. The collected files, operation journal, actual chat trajectory, native verifier results and separate host replay are reconciled before archiving. Run-level materials are under `traj_and_artifacts/commerce/contract-review/<topic>/cuad-desk-v3/trial-{1,2}/`. The family-level score is the equally weighted mean of twelve formal trial scores, rounded to two decimal places.
+Each task receives one oracle and one empty-submission control before the model run. Every model session receives all pages of the original contracts in docket order. Its four tools operate inside its own sandbox under the unprivileged account. Working saves and delivered copies are distinct. The collected files, operation journal, actual chat trajectory, native verifier results and separate host replay are reconciled before archiving. Run-level materials are under `traj_and_artifacts/commerce/contract-review/<topic>/cuad-desk-v3/trial-{1,2}/`. The edition-level score is the equally weighted mean of two formal trials for every retained desk, rounded once to two decimal places.
 
 The runner resumes compatible scored slots. For a fresh batch supply separate `--archive-root`, `--report-root` and `--harbor-root` paths, using the same report root for that batch's controls and model runs.
 
-## Rebuild the inspection page
+## Select tasks and inspect the results
 
-From the repository root, run `python3 -B tools/cuad_original/desk/inspection.py` with Pillow and pypdfium2 installed. It uses the archived trials from both editions and writes [the offline inspection page](../../../reports/commerce/contract-review/cuad-desk-v3/review-inspection.html). The page embeds the desk inputs, reference reports and filed model PDFs. The builder verifies the launch inputs and delivery receipts, replays native grading, checks the filed reports against the earlier grader, and repeats the T04 citation-boundary comparison. Links to full trajectories and verifier records resolve within the repository.
+Each batch discovers the retained folders for its edition. Add `--task CUAD-ORIGINAL-03` to both evaluator modes to run one desk. Its summary goes into a topic subdirectory of `--report-root`. The [selection report](../../../reports/commerce/contract-review/selection/review.html) compares the six retained topics across the two editions.
+
+Add `--historical-all` to `prepare.py` to build all six historic desks into a fresh destination. The old twelve-trial-per-edition inspection page can be reproduced in the historical checkout that contains all twelve task folders and both complete trial archives. Run `python3 -B tools/cuad_original/desk/inspection.py --historical-comparison` in a checkout containing that complete comparison and this command-line option. In the original comparison commit `16e444a8`, use its original `python3 -B tools/cuad_original/desk/inspection.py` entry point.

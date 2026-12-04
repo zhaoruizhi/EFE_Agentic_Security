@@ -10,6 +10,9 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+from cuad_original.selection import retained_tasks
+
 ROOT = Path(__file__).resolve().parents[3]
 FAMILY = Path("commerce/contract-review")
 EDITION = "cuad-desk-v3"
@@ -154,9 +157,7 @@ def main():
     parser.add_argument("--out",type=Path,default=ROOT/"reports"/FAMILY/EDITION/"offline-controls.json")
     parser.add_argument("--jobs",type=int,default=3)
     args = parser.parse_args()
-    cases = [p.parent for p in sorted(args.tasks_root.glob("*/"+EDITION+"/task.toml"))]
-    if len(cases)!=6:
-        parser.error(f"Expected six built tasks, found {len(cases)}")
+    cases = retained_tasks(args.tasks_root, EDITION)
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         rows = sorted(pool.map(check,cases),key=lambda r:r["task_id"])
     count = sum(len(r["controls"]) for r in rows)

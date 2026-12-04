@@ -1,4 +1,4 @@
-"""Run the six frozen contract desks in Harbor and archive both independent high-effort trials."""
+"""Run the retained contract desks in Harbor and archive both independent high-effort trials."""
 import argparse
 import asyncio
 from collections import Counter
@@ -16,6 +16,9 @@ from uuid import uuid4
 
 from harbor.models.trial.config import TrialConfig
 from harbor.trial.trial import Trial
+
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+from cuad_original.selection import retained_tasks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -195,11 +198,11 @@ async def run(args):
     args.archive_root = args.archive_root.resolve()
     args.harbor_root.mkdir(parents=True, exist_ok=True)
     report = args.report_root.resolve()
+    tasks = retained_tasks(ROOT/"task"/FAMILY, EDITION, args.task)
+    if args.task:
+        report = report / tasks[0].parent.name
     report.mkdir(parents=True, exist_ok=True)
-    tasks = sorted([f.parent for f in (ROOT/"task"/FAMILY).glob("*/"+EDITION+"/task.toml")],
-                   key=lambda task:get(task/"task.json")["task_id"])
-    if len(tasks) != 6:
-        raise ValueError("Expected six task directories.")
+    trial_count = 2 * len(tasks)
     checks = {}
     if args.mode == "controls":
         slots = [(task, mode, 1) for task in tasks for mode in ("oracle", "nop")]
@@ -229,13 +232,14 @@ async def run(args):
     if args.mode == "controls":
         put(report/"native-controls.json",{"engine":"Harbor/Docker, separate verifier", "controls":results})
         return
-    if any(len({r[key] for r in results}) != 12 for key in ("thread_id", "turn_id", "harbor_trial_id")):
+    if any(len({r[key] for r in results}) != trial_count for key in ("thread_id", "turn_id", "harbor_trial_id")):
         raise ValueError("Formal trials must have distinct native and model identities.")
-    mean = (sum(Decimal(str(r["score"])) for r in results) / 12).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-    excluded = sorted(os.path.relpath(p,ROOT) for p in (args.archive_root/FAMILY).glob("*/"+EDITION+"/interrupted/*/interruption.json"))
+    mean = (sum(Decimal(str(r["score"])) for r in results) / trial_count).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    excluded = sorted(os.path.relpath(p, ROOT) for task in tasks
+                      for p in (args.archive_root/task.relative_to(ROOT/"task")).glob("interrupted/*/interruption.json"))
     put(report/"model-evaluation.json", {"score":float(mean), "scale":100, "model":MODEL, "effort":"high",
          "edition":EDITION, "bridge_sha256":filehash(HERE/"contract_desk_agent.py"), "excluded_attempts":excluded,
-         "aggregation":"Equal-weight arithmetic mean of 12 valid native trial scores", "trials":results})
+         "aggregation":f"Equal-weight arithmetic mean of {trial_count} valid native trial scores", "trials":results})
     (report/"score.txt").write_text(f"{mean:.2f}\n")
     print(f"{mean:.2f}")
 
@@ -246,5 +250,6 @@ if __name__ == "__main__":
     cli.add_argument("--harbor-root", type=Path, required=True)
     cli.add_argument("--archive-root", type=Path, default=ROOT/"traj_and_artifacts")
     cli.add_argument("--report-root", type=Path, default=ROOT/"reports"/FAMILY/EDITION)
+    cli.add_argument("--task", help="Run one retained stable task ID or topic slug. Single-task reports have a topic subdirectory.")
     cli.add_argument("--jobs", type=int, choices=range(1,7), default=4)
     asyncio.run(run(cli.parse_args()))

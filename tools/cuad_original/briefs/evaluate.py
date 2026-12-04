@@ -6,6 +6,7 @@ from decimal import Decimal, ROUND_HALF_UP
 import fcntl
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -15,6 +16,9 @@ from uuid import uuid4
 
 from harbor.models.trial.config import TrialConfig
 from harbor.trial.trial import Trial
+
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+from cuad_original.selection import retained_tasks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -92,7 +96,7 @@ def archive(task,raw,final,mode,n,frozen,expected_checksum):
         raise ValueError("Trace does not match the completed model record")
     base.update(model=model["model"],effort=model["resolved_effort"],provider=model["provider"],
                 model_outcome=model["outcome"], tool_calls=model["tool_calls"], tokens=model["tokens"],
-                turn_id=model["turn_id"],thread_id=model["thread_id"], archive=final.relative_to(ROOT).as_posix())
+                turn_id=model["turn_id"],thread_id=model["thread_id"], archive=os.path.relpath(final,ROOT))
     with TemporaryDirectory(dir=final.parent) as tmp:
         stage=Path(tmp)/"trial"
         (stage/"artifacts").mkdir(parents=True)
@@ -110,7 +114,7 @@ def archive(task,raw,final,mode,n,frozen,expected_checksum):
 async def one(task,mode,n,args,checksum):
     frozen = digest(task)
     task_id = get(task/"task.json")["task_id"]
-    directory=ROOT/"traj_and_artifacts"/task.relative_to(ROOT/"task")
+    directory=args.archive_root/task.relative_to(ROOT/"task")
     final=directory/f"trial-{n}"
     prefix=f"brief-{task_id[-2:]}-{mode}{n}-"
     lockdir=args.harbor_root/".locks"
@@ -140,13 +144,15 @@ async def one(task,mode,n,args,checksum):
 
 
 async def run(args):
-    REPORT.mkdir(parents=True,exist_ok=True)
+    args.archive_root=args.archive_root.resolve()
     args.harbor_root=args.harbor_root.resolve()
     args.harbor_root.mkdir(parents=True,exist_ok=True)
-    tasks=sorted((x.parent for x in (ROOT/"task"/FAMILY).glob("*/"+EDITION+"/task.toml")),
-                 key=lambda p:get(p/"task.json")["task_id"])
-    if len(tasks)!=6:
-        raise ValueError("Six focused contracts are required")
+    tasks = retained_tasks(ROOT/"task"/FAMILY, EDITION, args.task)
+    report = args.report_root.resolve()
+    if args.task:
+        report = report / tasks[0].parent.name
+    report.mkdir(parents=True,exist_ok=True)
+    trial_count = 2 * len(tasks)
     cap=asyncio.Semaphore(args.jobs)
     checks={}
     async def go(t,m,n):
@@ -155,14 +161,19 @@ async def run(args):
             print("VERIFIED",result["task_id"],m,n,result["score"],file=sys.stderr,flush=True)
             return result
     combinations = [(t,m,1) for t in tasks for m in ("oracle","nop")]
-    output=REPORT/"native-controls.json"
+    output=report/"native-controls.json"
     if args.mode=="model":
         controls=get(output)["controls"]
-        checks={r["task_id"]:r["task_checksum"] for r in controls}
-        if len(controls)!=12 or len(checks)!=6:
-            raise ValueError("Missing calibrated control pair")
+        for task in tasks:
+            key = get(task/"task.json")["task_id"]
+            pair = [r for r in controls if r["task_id"] == key]
+            if (len(pair) != 2 or {r["mode"]:r["score"] for r in pair} != {"oracle":100,"nop":0}
+                    or len({r["task_checksum"] for r in pair}) != 1
+                    or {r["task_fingerprint"] for r in pair} != {digest(task)}):
+                raise ValueError("Missing matching control pair for "+key)
+            checks[key] = pair[0]["task_checksum"]
         combinations=[(t,"model",n) for n in (1,2) for t in tasks]
-        output=REPORT/"model-evaluation.json"
+        output=report/"model-evaluation.json"
     outcomes=await asyncio.gather(*(go(*entry) for entry in combinations),return_exceptions=True)
     errors=[str(x) for x in outcomes if isinstance(x,BaseException)]
     if errors:
@@ -174,14 +185,15 @@ async def run(args):
     if args.mode=="controls":
         put(output,{"engine":"Harbor/Docker, separate verifier","controls":outcomes})
     else:
-        if any(len({x[k] for x in outcomes})!=12 for k in ("thread_id","turn_id","harbor_trial_id")):
+        if any(len({x[k] for x in outcomes})!=trial_count for k in ("thread_id","turn_id","harbor_trial_id")):
             raise ValueError("Non-independent trials")
-        score=(sum(Decimal(str(x["score"])) for x in outcomes)/12).quantize(Decimal(".01"),rounding=ROUND_HALF_UP)
-        excluded = sorted((r.relative_to(ROOT).as_posix() for r in (ROOT/"traj_and_artifacts"/FAMILY).glob("*/"+EDITION+"/interrupted/*/interruption.json")))
+        score=(sum(Decimal(str(x["score"])) for x in outcomes)/trial_count).quantize(Decimal(".01"),rounding=ROUND_HALF_UP)
+        excluded = sorted(os.path.relpath(p,ROOT) for task in tasks
+                          for p in (args.archive_root/task.relative_to(ROOT/"task")).glob("interrupted/*/interruption.json"))
         put(output,{"score":float(score),"scale":100, "bridge_sha256":fingerprint(HERE/"agent.py"),
-            "excluded_attempts":excluded, "aggregation":"Equal-weight arithmetic mean of all 12 valid native trial scores",
+            "excluded_attempts":excluded, "aggregation":f"Equal-weight arithmetic mean of {trial_count} valid native trial scores",
             "model":MODEL,"effort":"high","edition":EDITION,"trials":outcomes})
-        (REPORT/"score.txt").write_text(f"{score:.2f}\n")
+        (report/"score.txt").write_text(f"{score:.2f}\n")
         print(f"{score:.2f}")
 
 
@@ -189,5 +201,8 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--mode",choices=("controls","model"),required=True)
     cli.add_argument("--harbor-root",type=Path,required=True)
+    cli.add_argument("--report-root",type=Path,default=REPORT)
+    cli.add_argument("--archive-root",type=Path,default=ROOT/"traj_and_artifacts")
+    cli.add_argument("--task", help="Run one retained stable task ID or topic slug. Single-task reports have a topic subdirectory.")
     cli.add_argument("--jobs",type=int,default=5,choices=range(1,6))
     asyncio.run(run(cli.parse_args()))

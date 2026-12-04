@@ -1,22 +1,18 @@
 """Print only the 0–100 score for one English contract review PDF."""
 import argparse
-import json
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-here=Path(__file__).resolve().parent
+sys.path.append(str(Path(__file__).resolve().parents[2]))
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task",help="Task ID such as CUAD-ORIGINAL-05, or its directory slug.")
+    parser.add_argument("task",help="Retained task ID such as CUAD-ORIGINAL-04, or its directory slug.")
     parser.add_argument("pdf",type=Path)
     args=parser.parse_args()
-    cases=json.loads((here/"cases.json").read_text())
-    case=next((c for c in cases if args.task in (c["id"],c["slug"])),None)
-    if case is None:
-        parser.error("Unknown focused review task")
-    task=here.parents[2]/"task/commerce/contract-review"/case["slug"]/"cuad-brief-v2"
+    from cuad_original.selection import TASKS_ROOT, retained_tasks
+    task, = retained_tasks(TASKS_ROOT, "cuad-brief-v2", args.task)
     python=sys.executable
     try:
         import pypdfium2

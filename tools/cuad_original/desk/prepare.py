@@ -1,4 +1,4 @@
-"""Assemble a fresh set of six independent contract-review Harbor desks."""
+"""Assemble fresh copies of the retained contract-review Harbor desks."""
 import argparse
 import hashlib
 import json
@@ -12,6 +12,10 @@ from tempfile import TemporaryDirectory
 from instruction import instruction
 from packets import build_packet
 from rubric import build_rubric
+
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+from cuad_original.selection import cases_to_build, frozen_wheel_directory
+from cuad_original.briefs.prepare import reference
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -74,9 +78,8 @@ def entrypoint(path, lines):
     path.chmod(0o755)
 
 
-def assemble(case, assignment, final):
+def assemble(case, assignment, final, wheels):
     env, tests, solution = (final / n for n in ("environment", "tests", "solution"))
-    source = ROOT / "task" / FAMILY / case["slug"] / "cuad-brief-v2"
     for dest in (env / "runtime", tests / "runtime", solution):
         dest.mkdir(parents=True)
     data = env / "data"
@@ -92,7 +95,7 @@ def assemble(case, assignment, final):
         shutil.copyfile(ROOT / "tools/commerce/shared/document.py", dest / "runtime/folio_canvas.py")
         (dest / "wheels").mkdir()
         for name, sha in WHEELS.items():
-            wheel = (source / "environment/wheels" / name).read_bytes()
+            wheel = (wheels / name).read_bytes()
             if hashlib.sha256(wheel).hexdigest() != sha:
                 raise ValueError(f"Incorrect offline wheel {name}")
             (dest / "wheels" / name).write_bytes(wheel)
@@ -108,7 +111,7 @@ def assemble(case, assignment, final):
     put(tests / "rubric.json", build_rubric(case))
     entrypoint(tests / "test.sh", 'exec python3 -IB "$here/grade.py" --journal "${EFE_JOURNAL:-/workspace/output/actions.jsonl}" "$@"')
 
-    shutil.copyfile(source / "solution/reference-draft.json", solution / "reference-draft.json")
+    put(solution / "reference-draft.json", reference(case))
     shutil.copyfile(HERE / "solve.py", solution / "solve.py")
     entrypoint(solution / "solve.sh", 'exec python3 -IB "$here/solve.py"')
     artifacts = solution / "artifact"
@@ -157,16 +160,21 @@ timeout_sec = 180
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tasks-root", type=Path, default=ROOT / "task" / FAMILY)
+    parser.add_argument("--wheel-dir", type=Path, help="Override the pinned wheels available in the retained packages.")
+    parser.add_argument("--historical-all", action="store_true", help="Rebuild all six historical desks into a separate destination.")
     args = parser.parse_args()
+    if args.historical_all and args.tasks_root.resolve() == ROOT / "task" / FAMILY:
+        parser.error("--historical-all needs a separate --tasks-root")
+    wheels = args.wheel_dir or frozen_wheel_directory()
     assignments = read(HERE / "assignments.json")
-    for case in read(BRIEFS / "cases.json"):
+    for case in cases_to_build(read(BRIEFS / "cases.json"), EDITION, args.historical_all):
         final = args.tasks_root.resolve() / case["slug"] / EDITION
         if final.exists():
             raise FileExistsError(f"Build into a fresh directory: {final}")
         final.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=final.parent) as temp:
             stage = Path(temp) / EDITION
-            assemble(case, assignments[case["id"]], stage)
+            assemble(case, assignments[case["id"]], stage, wheels)
             stage.rename(final)
         print(final)
 

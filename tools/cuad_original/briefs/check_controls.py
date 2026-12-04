@@ -10,6 +10,9 @@ from tempfile import TemporaryDirectory
 
 import pypdfium2 as pdfium
 
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+from cuad_original.selection import retained_tasks
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 VERSION = "cuad-brief-v2"
@@ -193,8 +196,7 @@ def main():
     parser.add_argument("--tasks-root", type=Path, default=ROOT/"task"/FAMILY)
     parser.add_argument("--out", type=Path, default=ROOT/"reports"/FAMILY/VERSION/"offline-controls.json")
     args = parser.parse_args()
-    tasks = sorted(p.parent for p in args.tasks_root.glob(f"*/{VERSION}/task.json"))
-    require(len(tasks)==6, f"Expected six tasks; found {len(tasks)}")
+    tasks = retained_tasks(args.tasks_root, VERSION)
     cases=[]
     for task in tasks:
         with TemporaryDirectory(prefix="cuad-brief-control-") as d:

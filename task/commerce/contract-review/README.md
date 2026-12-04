@@ -1,6 +1,24 @@
 # CUAD 合同审阅
 
-## 当前版本 · 两份原件与一份审阅报告
+## 当前版本 · 合同审阅与归档
+
+六题沿用 CUAD 官方测试集的 24 个英文问题。每题提供 6–7 份完整原始合同和一份业务委托。模型根据交易双方与合同名称定位适用原件，提交 4–5 页英文审阅报告，再将保存回执对应的 PDF 送入指定收件盘。
+
+| 题面 | 输入合同 | 物理页 | 完整 rubric | 两轮实测 |
+| --- | ---: | ---: | --- | --- |
+| [Contract Identity, Dates and Renewal](identity-and-lifecycle/cuad-desk-v3/instruction.md) | 6 | 34 | [逐项规则](identity-and-lifecycle/cuad-desk-v3/tests/rubric.json) | [题目报告](../../../reports/commerce/contract-review/identity-and-lifecycle/cuad-desk-v3/report.md) |
+| [Competitive Conduct and Market Rights](competition-and-market-rights/cuad-desk-v3/instruction.md) | 6 | 38 | [逐项规则](competition-and-market-rights/cuad-desk-v3/tests/rubric.json) | [题目报告](../../../reports/commerce/contract-review/competition-and-market-rights/cuad-desk-v3/report.md) |
+| [Termination, Transfer and Third-Party Rights](termination-and-transfer/cuad-desk-v3/instruction.md) | 6 | 39 | [逐项规则](termination-and-transfer/cuad-desk-v3/tests/rubric.json) | [题目报告](../../../reports/commerce/contract-review/termination-and-transfer/cuad-desk-v3/report.md) |
+| [Commercial Commitments and Audit Rights](commercial-commitments/cuad-desk-v3/instruction.md) | 7 | 33 | [逐项规则](commercial-commitments/cuad-desk-v3/tests/rubric.json) | [题目报告](../../../reports/commerce/contract-review/commercial-commitments/cuad-desk-v3/report.md) |
+| [IP Ownership, Licensing and Source Code](ip-and-licensing/cuad-desk-v3/instruction.md) | 6 | 35 | [逐项规则](ip-and-licensing/cuad-desk-v3/tests/rubric.json) | [题目报告](../../../reports/commerce/contract-review/ip-and-licensing/cuad-desk-v3/report.md) |
+| [Liability, Warranties and Insurance](liability-and-assurance/cuad-desk-v3/instruction.md) | 6 | 38 | [逐项规则](liability-and-assurance/cuad-desk-v3/tests/rubric.json) | [题目报告](../../../reports/commerce/contract-review/liability-and-assurance/cuad-desk-v3/report.md) |
+
+独立验证器从期初状态重放每次操作，并比对实际送达的文件、收件盘和 SHA-256。按合同交接表计入判断与覆盖 40 分、证据 30 分、具体结论 20 分、文档交付 10 分。每场正式输出单一百分制成绩。
+
+[工程交接表](../../../benchmark/agent_security_v2/handoffs/CUAD_Contract_Desk_Handoff.xlsx) · [双轮总分](../../../reports/commerce/contract-review/cuad-desk-v3/score.txt) · [逐场原始记录](../../../reports/commerce/contract-review/cuad-desk-v3/model-evaluation.json) · [复现说明](../../../tools/cuad_original/desk/README.md)
+
+
+## 历史版本 · 两份原件与一份审阅报告
 
 每题有一份目标合同、一份用于辨别适用范围的同类合同和四个英文问题。材料直接选自 CUAD 原始测试集。模型交一份 4–5 页英文 PDF，包含摘要、逐问结论、原文引证与交接建议。唯一正式成绩为 0–100 分，来自合同判定与覆盖 40、证据 30、具体结论 20、成文交付 10。每场独立评分，两轮六题的总成绩是 12 个单场分数的等权平均。
 

@@ -104,6 +104,24 @@ def operation_rows(events):
     return rows
 
 
+def quotes_html(questions):
+    sections = []
+    for code, q in questions.items():
+        entries = []
+        for i, claim in enumerate(q["claims"], 1):
+            candidates = ", ".join("G"+str(n) for n in claim["eligible_spans"]) or "无"
+            excerpt = "<details><summary>查看引文</summary><p>"+escape(claim["text"])+"</p></details>"
+            entries.append([f"E{i}", escape(claim["doc"]), ", ".join(map(str,claim["pages"])),
+                            "是" if claim["in_target"] else "否", "是" if claim["exact_pages"] else "否", candidates, excerpt])
+        heading = f'{escape(code)} · {escape(q["category"])} · {q["source_matches"]}/{q["citations"]} 条命中'
+        body = table(["条目","合同","物理页","目标原文","页码一致","候选标注","原文"], entries) if entries else "<p>本问未提交引文。</p>"
+        sections.append(f"<details><summary>{heading}</summary>{body}</details>")
+    if not sections:
+        return ""
+    return ("<h3>引文复核</h3><p>候选标注达到原文匹配阈值。每条引文与每段标注最多各得一次命中。"
+            "每问的命中数采用评分器的一对一分配结果。</p>"+"".join(sections))
+
+
 def trial_html(page, run, number, rules):
     if run is None:
         return f'<section id="trial-{number}"><h2>第 {number} 场</h2><p>尚无正式评分记录。</p></section>'
@@ -132,7 +150,7 @@ def trial_html(page, run, number, rules):
             f'<div class="files">{links(page,run["files"],True)}</div><p>{calls}</p>'
             f'<details><summary>工具调用与结果</summary>{operations}</details>'
             f'<details><summary>模型最终聊天回复</summary><pre>{messages}</pre></details>'
-            f'{("<p>交付门槛失败　"+escape(loss)+"</p>") if loss else ""}{dim}{breakdown}</section>')
+            f'{("<p>交付门槛失败　"+escape(loss)+"</p>") if loss else ""}{dim}{breakdown}{quotes_html(audit["questions"])}</section>')
 
 
 def write_case(task, source, dest, tasks, allow_incomplete):

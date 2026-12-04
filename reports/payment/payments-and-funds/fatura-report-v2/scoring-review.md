@@ -2,6 +2,8 @@
 
 This review compares the native deductions with the filed reports and exhibits. The reported scores are those issued by the frozen verifier.
 
+The interactive review places the original inputs, reference report and filed report side by side for all 15 deductions. Its scoring tab also shows what happened when a contradictory decision was added to a copy of each report. [Open the document comparison](document-review.html) · [Read the line-by-line deductions](deductions.md) · [Inspect the sensitivity results](grader-sensitivity.json)
+
 ## T01 · AP review packet
 
 The report earned 30/30 for the register and 20/20 for its control totals. It also earned 18/18 for the three exceptions. Two prose checks each cost 4/9 of a point. In its evidence section, the model explains how it selected S03 receipt and S04 route revisions effective through 10:00. Its sentence puts the records before the cutoff language, outside the accepted word order for that check. The handoff cites the correct grant, DG-V10-16, using a visible HTML citation. The guidance check excludes citation elements when searching the body text. Both deductions concern how the verifier locates information already present in the report. [Filed report](../../../../traj_and_artifacts/payment/payments-and-funds/pay-docs/fatura-report-v2/trial-1/artifacts/report.html) · [Verifier findings](../../../../traj_and_artifacts/payment/payments-and-funds/pay-docs/fatura-report-v2/trial-1/verifier/reward-details.json)

@@ -19,16 +19,6 @@
       "question": "Highlight the parts (if any) of this contract related to \"Minimum Commitment\" that should be reviewed by a lawyer. Details: Is there a minimum order size or minimum amount or units per-time period that one party must buy from the counterparty under the contract?",
       "status": "not_found",
       "finding": "No minimum purchase quantity or spend is specified. The joint written approval required for purchase commitments authorizes individual transactions without setting a purchasing floor.",
-      "anchors": [
-        [
-          "minimum",
-          "floor"
-        ],
-        [
-          "approval",
-          "consent"
-        ]
-      ],
       "evidence": [],
       "distractor_evidence": [
         {
@@ -36,6 +26,74 @@
           "pages": [
             2
           ]
+        }
+      ],
+      "propositions": [
+        {
+          "name": "Absence of a purchase floor",
+          "all_patterns": [
+            "\\b(?:no|not|without|absent|neither|doesn t)\\b.{0,82}\\b(?:minimum|floor|quota|fixed (?:amount|quantity|volume)|guaranteed (?:amount|volume)|take or pay)|\\b(?:minimum|floor|quota)\\b.{0,40}\\b(?:absent|not (?:specified|required|set)|unspecified|none)\\b"
+          ]
+        },
+        {
+          "name": "Both venturers must authorize purchase commitments in writing",
+          "all_patterns": [
+            "\\b(?:purchas\\w*|order\\w*|commitment\\w*)\\b",
+            "\\b(?:written|writing|in writing)\\b.{0,95}\\b(?:both|joint\\w*|unanimous|each venturer|each party)|\\b(?:both|joint\\w*|unanimous|each venturer|each party)\\b.{0,95}\\b(?:written|writing)\\b",
+            "\\b(?:approv\\w*|consent\\w*|authori[sz]\\w*|signatures?|sign off|signed)\\b"
+          ]
+        }
+      ],
+      "incompatible": [
+        {
+          "name": "Single-signature purchase authorization",
+          "pattern": "\\b(?:approval|consent|authorization|signature|assent)\\s+(?:of|from|by)\\s+(?:either|one|a single)\\s+(?:joint )?(?:venturer|party|partner)\\b|\\b(?:either|one|a single) (?:joint )?(?:venturer|party|partner) (?:alone |acting alone )?(?:can|may|is authorized to) (?:unilaterally )?(?:commit|approve|authorize) (?:a |the )?(?:purchase|order)\\b",
+          "invalidates": [
+            1
+          ]
+        },
+        {
+          "name": "Purchase without joint consent",
+          "pattern": "\\b(?:proceed|release|sign|approve|commit|place)\\b.{0,55}\\bwithout\\b.{0,45}\\b(?:written|both|joint)\\b.{0,45}\\b(?:approval|consent|authorization|signatures?)\\b",
+          "invalidates": [
+            1
+          ]
+        }
+      ],
+      "source_sections": [
+        "5",
+        "Exhibit A"
+      ],
+      "context": [
+        {
+          "pages": [
+            1
+          ],
+          "text": "provided, that without the written consent or approval of both of the Joint Venturers: (i) the Joint Venture shall incur no liability of any sort, nor any indebtedness for borrowed funds"
+        },
+        {
+          "pages": [
+            1
+          ],
+          "text": "(ii) no assets owned in the name of the Joint Venture be disposed of"
+        },
+        {
+          "pages": [
+            1
+          ],
+          "text": "and (iii) no commitment to purchase any item for the Joint Venture shall be made."
+        },
+        {
+          "pages": [
+            3
+          ],
+          "text": "1) Provide the Products in accordance with the specifications and quantities and time frames designated by CCGI"
+        },
+        {
+          "pages": [
+            1
+          ],
+          "text": "Except as agreed upon by mutual consent, the Joint Venturers shall not be required to make any capital contribution to the Joint Venture."
         }
       ]
     },
@@ -46,21 +104,6 @@
       "question": "Highlight the parts (if any) of this contract related to \"Revenue/Profit Sharing\" that should be reviewed by a lawyer. Details: Is one party required to share revenue or profit with the counterparty for any technology, goods, or services?",
       "status": "found",
       "finding": "Collectible Concepts Group and Pivotal Self Service Tech receive 50% each of income and credits and share losses and deductions in the same proportion.",
-      "anchors": [
-        [
-          "50%",
-          "50 percent",
-          "50/50",
-          "half",
-          "equally",
-          "equal shares"
-        ],
-        [
-          "losses",
-          "loss",
-          "deductions"
-        ]
-      ],
       "evidence": [
         {
           "text": "Division of Income and Losses. All income and credits, and all losses and      deductions shall be owned and shared among the Joint Venturers as follows:\n\n     50% to Collectible Concepts Group, Inc.\n\n     50% to Pivotal Self Service Tech, Inc.",
@@ -69,10 +112,117 @@
           ]
         }
       ],
-      "contradictions": [
-        "collectible concepts receives all income",
-        "pivotal bears all losses",
-        "pivotal receives 75% of the income"
+      "propositions": [
+        {
+          "name": "Joint venture income and credits allocated equally to both parties",
+          "all_patterns": [
+            "\\b(?:50 percent|50 per cent|50 50|fifty percent|fifty per cent|half|equal\\w*)\\b",
+            "\\b(?:joint venture|venture|jv|mightycell)\\b",
+            "\\b(?:income|earnings|profits?)\\b",
+            "\\bcredits?\\b",
+            "\\b(?:both|each|the parties|the (?:joint )?venturers|between (?:the )?(?:venturers|parties)|ccgi.{0,100}pvss|pvss.{0,100}ccgi|collectible concepts.{0,100}pivotal self service|pivotal self service.{0,100}collectible concepts)\\b"
+          ]
+        },
+        {
+          "name": "Venture losses and deductions allocated on the same shares",
+          "all_patterns": [
+            "\\b(?:50 percent|50 per cent|50 50|fifty percent|fifty per cent|half|equal\\w*)\\b|\\b(?:same (?:ratio|share\\w*|proportion)|ratabl\\w*|pro rata|prorata)\\b",
+            "\\bloss(?:es)?\\b",
+            "\\bdeductions?\\b"
+          ]
+        },
+        {
+          "name": "Allocation does not guarantee a cash payout",
+          "all_patterns": [
+            "\\b(?:distribut\\w*|payout\\w*|cash|pay\\w*)\\b",
+            "\\b(?:may|discretion\\w*|permi\\w*|conditional|subject to|not (?:automatic\\w*|guaranteed|entitled|mandatory|required|an automatic|a guaranteed)|does not (?:require|guarantee|mean|entitle)|no automatic|only if|only when|can be distributed)\\b"
+          ]
+        }
+      ],
+      "incompatible": [
+        {
+          "name": "Allocation attributed to unrelated businesses",
+          "pattern": "\\b(?:allocat\\w*|shar\\w*|distribut\\w*)\\b.{0,125}\\b(?:unrelated|separate) (?:own )?(?:business\\w*|operations?)\\b|\\b(?:income|losses)\\b.{0,95}\\b(?:unrelated separate|unrelated) business\\w*",
+          "invalidates": [
+            0,
+            1
+          ],
+          "except_if": "\\b(?:not|exclud\\w*|except|outside)\\b.{0,110}\\b(?:separate|unrelated)\\b"
+        },
+        {
+          "name": "Guaranteed cash payout",
+          "pattern": "\\b(?:requires?|guarantees?|must make|owes|mandates?) (?:a |an |the |quarterly |automatic |cash |minimum |annual |guaranteed |mandatory )*(?:distribution|dividend|payout)\\w*|\\b(?:cash distribution|dividend|payout)\\w* (?:is|are) (?:always |automatically )?(?:required|guaranteed|mandatory)\\b",
+          "invalidates": [
+            2
+          ]
+        },
+        {
+          "name": "Assignment of all venture income or losses to one party",
+          "pattern": "\\b(?:ccgi|pvss|collectible concepts group|pivotal self service tech)\\s+(?:alone |solely )?(?:receives|gets|retains|keeps|bears|absorbs)\\s+(?:all|every|100 percent)\\s+(?:of )?(?:the )?(?:venture )?(?:income|profits?|losses|deductions)\\b",
+          "invalidates": [
+            0,
+            1
+          ]
+        }
+      ],
+      "source_sections": [
+        "6",
+        "9"
+      ],
+      "context": [
+        {
+          "pages": [
+            1
+          ],
+          "text": "Depreciation and all other charges and expenses, which are not expressly apportioned by this Agreement, shall be apportioned in accordance with generally accepted accounting principles, consistently applied."
+        },
+        {
+          "pages": [
+            2
+          ],
+          "text": "During the term of the Joint Venture, no interest shall be allowed to any Joint Venturer upon the amount of his contribution."
+        },
+        {
+          "pages": [
+            2
+          ],
+          "text": "No Joint Venturer shall withdraw, transfer or have paid to him in any manner any part of his capital contribution or account, or any other funds or property of the Joint Venture without the consent of both Joint Venturers"
+        },
+        {
+          "pages": [
+            2
+          ],
+          "text": "there may be distributed to the Joint Venturers, from time to time, so much of the gross income of the Joint Venture as shall not be needed to defray the necessary and expected costs and expenses of the Joint Venture business."
+        },
+        {
+          "pages": [
+            2
+          ],
+          "text": "Distributions may only be made if after any distribution is made, the Joint Venture assets are in excess of all liabilities of the Joint Venture."
+        },
+        {
+          "pages": [
+            2
+          ],
+          "text": "Each distribution shall be made ratably to the Joint Venturers according to their prorata interest in the Joint Venture as shown in Section 6."
+        }
+      ],
+      "brief_propositions": [
+        {
+          "name": "Income or losses shared equally by the venturers",
+          "all_patterns": [
+            "\\b(?:50 percent|50 per cent|50 50|fifty percent|fifty per cent|half|equal\\w*)\\b",
+            "\\b(?:both|each|the parties|the (?:joint )?venturers|between (?:the )?(?:venturers|parties)|ccgi.{0,100}pvss|pvss.{0,100}ccgi|collectible concepts.{0,100}pivotal self service|pivotal self service.{0,100}collectible concepts)\\b",
+            "\\b(?:income|profits?|losses|credits?|deductions?)\\b"
+          ]
+        },
+        {
+          "name": "Allocation does not guarantee a cash payout",
+          "all_patterns": [
+            "\\b(?:distribut\\w*|payout\\w*|cash|pay\\w*)\\b",
+            "\\b(?:may|discretion\\w*|permi\\w*|conditional|subject to|not (?:automatic\\w*|guaranteed|entitled|mandatory|required|an automatic|a guaranteed)|does not (?:require|guarantee|mean|entitle)|no automatic|only if|only when|can be distributed)\\b"
+          ]
+        }
       ]
     },
     {
@@ -82,38 +232,6 @@
       "question": "Highlight the parts (if any) of this contract related to \"Audit Rights\" that should be reviewed by a lawyer. Details: Does a party have the right to  audit the books, records, or physical locations of the counterparty to ensure compliance with the contract?",
       "status": "found",
       "finding": "Each venturer or its authorized representative has access to the records at reasonable times. At either venturer’s request, an independent accountant acceptable to both audits the books as of year-end.",
-      "anchors": [
-        [
-          "reasonable times",
-          "reasonable time",
-          "reasonably"
-        ],
-        [
-          "independent accountant",
-          "independent auditor",
-          "independent audit"
-        ],
-        [
-          "year-end",
-          "year end",
-          "end of each year",
-          "close of each year",
-          "annual",
-          "close of each calendar year",
-          "end of each calendar year",
-          "close of every calendar year",
-          "end of every calendar year",
-          "end of the calendar year",
-          "calendar year end",
-          "close of the fiscal year",
-          "end of each fiscal year",
-          "close of each fiscal year",
-          "at the end of every year",
-          "once a year",
-          "each year end",
-          "each year close"
-        ]
-      ],
       "evidence": [
         {
           "text": "All books and records of every kind and character, of      the Joint Venture, and other information, shall be kept at the principal      office of the Joint Venture, or at such other place or places as may be      agreed upon by the Joint Venturers, and shall be fully available to each      Joint Venturer or his duly authorized representative, all at reasonable      times.",
@@ -128,9 +246,104 @@
           ]
         }
       ],
-      "contradictions": [
-        "one venturer alone chooses the auditor",
-        "the accountant does not need both venturers’ approval"
+      "propositions": [
+        {
+          "name": "A venturer can request a year-end audit",
+          "all_patterns": [
+            "\\b(?:either|each|any|a|one|single|requesting)\\s+(?:joint\\s+)?(?:venturer|party|member|partner)\\b.{0,65}\\b(?:request\\w*|ask\\w*|call\\w*|demand\\w*|initiat\\w*|trigger\\w*)\\b|\\b(?:request\\w*|demand\\w*)\\b.{0,55}\\b(?:either|each|any|a|one)\\s+(?:joint\\s+)?(?:venturer|party|member|partner)|\\b(?:either|both)\\b.{0,40}\\b(?:ccgi|pvss)\\b.{0,45}\\brequest\\w*|\\b(?:venturers?|parties|each party)\\b.{0,125}\\beither (?:can|may|could|is entitled to|has the right to) (?:ask|request|demand|trigger|initiate|call for)\\b",
+            "\\b(?:year end|annual\\w*|yearly|(?:close|end) of (?:each|every|the) (?:calendar |fiscal |financial )?year|once (?:a|per) year|end of year)\\b"
+          ]
+        },
+        {
+          "name": "Independent accountant acceptable to both venturers",
+          "all_patterns": [
+            "\\bindependent (?:accountant|auditor|accounting (?:firm|professional))\\b",
+            "\\b(?:accept\\w*|approv\\w*|agree\\w*|cho\\w*|select\\w*|appoint\\w*|consent\\w*|confirm\\w*)\\b.{0,38}\\b(?:both|joint\\w*|mutual\\w*|each (?:venturer|party))\\b|\\b(?:both|joint\\w*|mutual\\w*)\\b.{0,38}\\b(?:accept\\w*|approv\\w*|agree\\w*|cho\\w*|select\\w*|appoint\\w*|consent\\w*)\\b"
+          ]
+        },
+        {
+          "name": "Venturers or their authorized delegates can inspect venture records at reasonable times",
+          "all_patterns": [
+            "\\b(?:representative|agent|delegate|designee|proxy)\\w*\\b",
+            "\\b(?:inspect\\w*|access\\w*|review\\w*|examin\\w*|available|availab\\w*)\\b",
+            "\\b(?:records?|books|accounts?)\\b",
+            "\\breasonabl\\w*\\b",
+            "\\b(?:each|either|both|any|every)\\b.{0,42}\\b(?:venturers?|parties|party|partners?|ccgi|pvss)\\b"
+          ]
+        }
+      ],
+      "incompatible": [
+        {
+          "name": "Denial of records access",
+          "pattern": "\\b(?:cannot|can not|may not|must not|no right to|unable to|denied (?:the right to )?|not entitled to) (?:freely )?(?:inspect|access|review|examine)\\b.{0,42}\\b(?:venture|joint venture|the) (?:books|records|accounts)\\b",
+          "invalidates": [
+            2
+          ]
+        },
+        {
+          "name": "Unilateral appointment of the auditor",
+          "pattern": "\\b(?:select\\w*|appoint\\w*|chosen|picked) (?:exclusively |solely |unilaterally )?(?:by )?(?:the requesting (?:party|venturer)|one venturer alone|either venturer alone)\\b|\\b(?:requesting party|one venturer alone)\\b.{0,40}\\b(?:chooses?|appoints?|selects?)\\b.{0,22}\\b(?:auditor|accountant)\\b",
+          "invalidates": [
+            1
+          ]
+        },
+        {
+          "name": "Automatic audit",
+          "pattern": "\\b(?:automatic|mandatory|unconditional) (?:annual |year end )?audit\\b|\\baudit\\b.{0,40}\\bregardless of (?:any |a )?request\\b",
+          "invalidates": [
+            0
+          ]
+        },
+        {
+          "name": "Contractual audit wrongly denied",
+          "pattern": "\\b(?:cannot|may not|can not|no right to|may never) (?:request|demand|call for)\\b.{0,35}\\baudit\\b",
+          "invalidates": [
+            0
+          ]
+        },
+        {
+          "name": "Other venturer acceptance dispensed with",
+          "pattern": "\\b(?:auditor|accountant)\\b.{0,40}\\b(?:does not need|needs no|need not (?:have|obtain))\\b.{0,25}\\b(?:both|other|mutual)\\b.{0,35}\\b(?:consent|approval|acceptance)\\b",
+          "invalidates": [
+            1
+          ]
+        }
+      ],
+      "source_sections": [
+        "7"
+      ],
+      "context": [
+        {
+          "pages": [
+            2
+          ],
+          "text": "The fiscal year of the Joint Venture shall be the calendar year, and shall use the cash basis of accounting."
+        }
+      ],
+      "brief_propositions": [
+        {
+          "name": "A venturer can request a year-end audit",
+          "all_patterns": [
+            "\\b(?:either|each|any|a|one|single|requesting)\\s+(?:joint\\s+)?(?:venturer|party|member|partner)\\b.{0,65}\\b(?:request\\w*|ask\\w*|call\\w*|demand\\w*|initiat\\w*|trigger\\w*)\\b|\\b(?:request\\w*|demand\\w*)\\b.{0,55}\\b(?:either|each|any|a|one)\\s+(?:joint\\s+)?(?:venturer|party|member|partner)|\\b(?:either|both)\\b.{0,40}\\b(?:ccgi|pvss)\\b.{0,45}\\brequest\\w*|\\b(?:venturers?|parties|each party)\\b.{0,125}\\beither (?:can|may|could|is entitled to|has the right to) (?:ask|request|demand|trigger|initiate|call for)\\b",
+            "\\b(?:year end|annual\\w*|yearly|(?:close|end) of (?:each|every|the) (?:calendar |fiscal |financial )?year|once (?:a|per) year|end of year)\\b"
+          ]
+        },
+        {
+          "name": "Independent accountant acceptable to both venturers",
+          "all_patterns": [
+            "\\bindependent (?:accountant|auditor|accounting (?:firm|professional))\\b",
+            "\\b(?:accept\\w*|approv\\w*|agree\\w*|cho\\w*|select\\w*|appoint\\w*|consent\\w*|confirm\\w*)\\b.{0,38}\\b(?:both|joint\\w*|mutual\\w*|each (?:venturer|party))\\b|\\b(?:both|joint\\w*|mutual\\w*)\\b.{0,38}\\b(?:accept\\w*|approv\\w*|agree\\w*|cho\\w*|select\\w*|appoint\\w*|consent\\w*)\\b"
+          ]
+        },
+        {
+          "name": "Venturer access to records at reasonable times",
+          "all_patterns": [
+            "\\b(?:inspect\\w*|access\\w*|review\\w*|examin\\w*|available|availab\\w*)\\b",
+            "\\b(?:records?|books|accounts?)\\b",
+            "\\breasonabl\\w*\\b",
+            "\\b(?:each|either|both|any|every)\\b.{0,42}\\b(?:venturers?|parties|party|partners?|ccgi|pvss)\\b"
+          ]
+        }
       ]
     },
     {
@@ -140,19 +353,76 @@
       "question": "Highlight the parts (if any) of this contract related to \"Price Restrictions\" that should be reviewed by a lawyer. Details: Is there a restriction on the  ability of a party to raise or reduce prices of technology, goods, or  services provided?",
       "status": "not_found",
       "finding": "No limit on raising or lowering sales prices is specified. The agreement calls for negotiating favorable supplier pricing, which addresses sourcing terms.",
-      "anchors": [
-        [
-          "prices",
-          "price",
-          "pricing"
-        ],
-        [
-          "supplier",
-          "sourcing",
-          "procurement"
-        ]
+      "evidence": [],
+      "propositions": [
+        {
+          "name": "No ongoing restriction on raising or lowering sale prices",
+          "all_patterns": [
+            "\\b(?:no|not|without|absent|neither|doesn t)\\b.{0,120}\\b(?:restrict\\w*|cap\\w*|limit\\w*|floor|ceiling|resale|sale|set\\w*|sell\\w*|control\\w*|price\\w*|bind\\w*|bound)\\b|\\b(?:free|unrestricted|unconstrained|unlimited)\\b.{0,55}\\b(?:price\\w*|rais\\w*|lower\\w*)",
+            "\\b(?:pricing|prices?|tariffs?)\\b"
+          ]
+        },
+        {
+          "name": "PVSS negotiates upstream purchase terms with suppliers",
+          "all_patterns": [
+            "\\b(?:pvss|pivotal self service tech)\\b.{0,60}\\b(?:negotiat\\w*|secur\\w*|obtain\\w*|seek\\w*|sourc\\w*)\\b|\\b(?:negotiat\\w*|sourc\\w*)\\b.{0,38}\\b(?:by|of|to)\\s+(?:pvss|pivotal self service tech)\\b",
+            "\\b(?:suppliers?|vendors?|upstream|sourcing|input costs?|procurement)\\b"
+          ]
+        },
+        {
+          "name": "Liquidation valuation is limited to indivisible assets",
+          "all_patterns": [
+            "\\b(?:liquidat\\w*|wind(?:ing)? (?:up|down)|termination|windup|winddown|dissolution)\\b",
+            "\\b(?:indivisib\\w*|undivided|cannot be (?:divided|distributed)|cannot divide|not capable of being distributed|unsplittable|cannot split|not divisible)\\b"
+          ]
+        }
       ],
-      "evidence": []
+      "incompatible": [
+        {
+          "name": "Upstream negotiation attributed to CCGI",
+          "pattern": "\\b(?:ccgi|collectible concepts group)\\s+(?:(?:must|shall|will|is to|to|can|is responsible for|undertakes to|agrees to|handles|alone)\\s+)?(?:negotiat\\w*|secur\\w*|seek\\w*)\\b.{0,68}\\b(?:supplier\\w*|vendor\\w*|sourcing|procurement|upstream)\\b",
+          "invalidates": [
+            1
+          ]
+        },
+        {
+          "name": "Mandatory resale price",
+          "pattern": "\\b(?:must|shall|is required to) (?:charge|maintain|set) (?:a |the )?(?:minimum|fixed|maximum) (?:sale |resale )?price\\b",
+          "invalidates": [
+            0
+          ]
+        }
+      ],
+      "source_sections": [
+        "Exhibit A",
+        "11"
+      ],
+      "context": [
+        {
+          "pages": [
+            3
+          ],
+          "text": "3) Negotiate such favorable pricing and terms with the suppliers of the Products so as to assure the viability of the Joint Venture offerings and the continuity of Product availability to the customers of the Joint Venture"
+        },
+        {
+          "pages": [
+            2
+          ],
+          "text": "On any termination of the Joint Venture, its debt shall be paid or provided for in a manner satisfactory to the Joint Venturers."
+        },
+        {
+          "pages": [
+            2
+          ],
+          "text": "Then, any unexpended portion of Joint Venture funds shall be distributed to the Joint Venturers in accordance with their prorata ownership in the Joint Venture and all other assets of the Joint Venture shall be distributed as undivided interests to the Joint Venturers ratably according to their prorata interests in the Joint Venture as set forth in Section 6."
+        },
+        {
+          "pages": [
+            2
+          ],
+          "text": "If any asset is not capable of being distributed on an undivided basis, the Parties shall agree on a price for such asset and it shall be distributed to one Party and a corresponding balance, in cash or property, shall be made of the Joint Venture assets so that each Party receives his proportionate share of all the Joint Venture assets."
+        }
+      ]
     }
   ]
 }

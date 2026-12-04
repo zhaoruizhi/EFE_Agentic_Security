@@ -5,4 +5,4 @@ RUN mkdir -p /workspace/output /logs/artifacts /logs/verifier
 WORKDIR /tests
 COPY data/ /inputs/
 COPY runtime/ /tests/runtime/
-COPY grade.py expected.json rubric.json test.sh /tests/
+COPY grade.py expected.json rubric.json application.json test.sh /tests/

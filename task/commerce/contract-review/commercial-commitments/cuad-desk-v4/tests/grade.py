@@ -5,12 +5,14 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "runtime"))
 import pdf_evidence as pdf
+import schedule
 from desk import SubmissionError, read_actions, replay
 
 
@@ -18,18 +20,23 @@ def read(path):
     return json.loads(path.read_text(encoding="utf8"))
 
 
-def local_passages(quote, gold):
+def local_passages(quote, gold, contexts):
     """Find local support for distinct gold passages, including neighboring passages in one entry."""
     words = pdf.anchor_text(quote).split()
-    candidates = []
-    covered_positions = set()
-    for i, passage in enumerate(gold, 1):
+    supported, relevant, covered_positions = [], [], set()
+    for i, passage in enumerate([*gold, *contexts]):
         source = pdf.anchor_text(passage["text"]).split()
         block = SequenceMatcher(None, source, words, autojunk=False).find_longest_match()
-        if source and 2 * block.size >= len(source):
-            candidates.append(i)
-            covered_positions.update(range(block.b, block.b + block.size))
-    return candidates if words and 5 * len(covered_positions) >= 4 * len(words) else []
+        if not source or 2 * block.size < len(source):
+            continue
+        relevant.append(i + 1)
+        covered_positions.update(range(block.b, block.b + block.size))
+        if i < len(gold):
+            supported.append(i + 1)
+    focused = bool(words and 5 * len(covered_positions) >= 4 * len(words))
+    return supported, relevant if focused else []
+
+
 
 
 def evidence_summary(claims, require_page=False):
@@ -46,7 +53,7 @@ def necessary_entry_count(claims):
     """Smallest number of entries required to cover the union of supported obligations."""
     costs = {frozenset(): 0}
     for claim in claims:
-        spans = frozenset(claim["eligible_spans"])
+        spans = frozenset(claim["precision_units"])
         for previous, count in list(costs.items()):
             combined = previous | spans
             if count + 1 < costs.get(combined, float("inf")):
@@ -55,14 +62,33 @@ def necessary_entry_count(claims):
     return costs[all_spans]
 
 
-def facts(text, groups):
-    words = pdf.anchor_text(text)
-    return [next((term for term in group if pdf.anchor_text(term) in words), None) for group in groups]
+def assess_propositions(text, question, *, brief=False):
+    """Expose both the matched expressions and any contradicting operative assertion."""
+    words = pdf.anchor_text(text.replace("%", " percent "))
+    facts = []
+    propositions = question.get("brief_propositions", question["propositions"]) if brief else question["propositions"]
+    for proposition in propositions:
+        hits = [re.search(pattern, words) for pattern in proposition["all_patterns"]]
+        facts.append({"name": proposition["name"], "matched": all(hits),
+                      "expressions": [hit.group().strip() if hit else None for hit in hits]})
 
-
-def contradictions(text, q):
-    words = pdf.anchor_text(text)
-    return [term for term in q.get("contradictions", []) if pdf.anchor_text(term) in words]
+    conflicts = []
+    # Separate sentences and contrasting clauses so an expressly rejected assertion
+    # does not become a positive instruction to take that action.
+    for clause in re.split(r"[.!?;\n]|\b(?:but|whereas|instead)\b", text, flags=re.I):
+        normalized = pdf.anchor_text(clause)
+        for rule in question["incompatible"]:
+            for hit in re.finditer(rule["pattern"], normalized):
+                if rule.get("except_if") and re.search(rule["except_if"], hit.group()):
+                    continue
+                prefix = normalized[:hit.start()]
+                if re.search(r"\b(?:not|never|no|neither|cannot|reject|decline|without)(?: [\w]+){0,4}\s*$", prefix):
+                    continue
+                conflicts.append({"name": rule["name"], "expression": hit.group().strip()})
+                if not brief:
+                    for index in rule["invalidates"]:
+                        facts[index]["matched"] = False
+    return facts, conflicts
 
 
 def value(numerator, denominator, **evidence):
@@ -77,6 +103,8 @@ def observations(document, case, inputs):
         versions = pdf.text_versions(json.load(stream))
     full = [" ".join(pages) for pages in versions]
     rows, questions = {}, {}
+    application = read(HERE / "application.json")
+    handoff_conflicts = []
     summary = pdf.normal(" ".join(report["summary"]))
     handoff = pdf.normal(" ".join(report["note"]))
     summary_support, handoff_support = [], []
@@ -91,28 +119,30 @@ def observations(document, case, inputs):
         for claim in (e for e in report["evidence"] if e["code"] == code):
             quote = claim["text"]
             in_target = claim["doc"] == case["target"] and any(pdf.in_text(quote, part) for part in full)
-            candidates = local_passages(quote, gold) if in_target else []
+            candidates, precision = local_passages(quote, gold, q["context"]) if in_target else ([], [])
             on_pages = in_target and pdf.at_pages(quote, claim["pages"], versions)
             claims.append({**claim, "in_target":in_target, "exact_pages":on_pages,
-                           "eligible_spans":candidates})
+                           "eligible_spans":candidates, "precision_units":precision})
         sources = evidence_summary(claims)
         pages = evidence_summary(claims, require_page=True)
         required_entries = necessary_entry_count(claims)
         matched += required_entries
         grounded += len(pages)
         total_gold += len(gold)
-        basis = len(sources) if gold else int(not claims)
-        rows["coverage_"+code] = value(basis if correct else 0, len(gold) or 1,
-                                        correct_disposition=correct, distinct_matches=len(sources), submitted=len(claims))
-        supported = bool(correct and basis)
         text = pdf.normal(" ".join(actual.get("finding", [])))
-        hits = facts(text, q["anchors"])
-        contrary = contradictions(text, q)
-        rows["finding_"+code] = value(sum(bool(hit) for hit in hits) if supported and not contrary else 0,
-                                      len(hits), finding=text, supported=supported, matched_expressions=hits, contradictions=contrary)
-        if supported and gold and not contradictions(summary, q) and any(facts(summary, q["anchors"])):
+        rows["application_"+code] = schedule.assess(code, text, application[code])
+        propositions, contrary = assess_propositions(text, q)
+        # Findings grade the signed business propositions. Source reliability and
+        # page location are separately measurable in the 30-point evidence dimension.
+        earned = sum(f["matched"] for f in propositions) if correct else 0
+        rows["finding_"+code] = value(earned, len(propositions), finding=text, supported=correct,
+                                     propositions=propositions, contradictions=contrary)
+        summary_facts, summary_errors = assess_propositions(summary, q, brief=True)
+        handoff_facts, handoff_errors = assess_propositions(handoff, q, brief=True)
+        handoff_conflicts.extend(handoff_errors)
+        if correct and gold and sources and not summary_errors and any(f["matched"] for f in summary_facts):
             summary_support.append(code)
-        if supported and not contradictions(handoff, q) and any(facts(handoff, q["anchors"])):
+        if correct and not handoff_errors and any(f["matched"] for f in handoff_facts):
             handoff_support.append(code)
         questions[code] = {"category":q["category"], "expected_disposition":q["status"],
                            "gold":len(gold), "citations":len(claims), "source_matches":len(sources),
@@ -133,10 +163,10 @@ def observations(document, case, inputs):
                        and all(report["rows"].get(q["code"],{}).get("category","").casefold() == q["category"].casefold()
                                for q in case["questions"]))
     action = pdf.HANDOFF.search(handoff)
-    actionable = bool(action and len(pdf.anchor_text(handoff).split()) >= 4)
+    actionable = bool(action and len(pdf.anchor_text(handoff).split()) >= 4 and not handoff_conflicts)
     rows["folio_structure"] = value(valid_structure, 1, folios=report["sections"], questions=report["folio_codes"])
     rows["summary"] = value(min(2,len(summary_support)), 2, supported_found_items=summary_support, summary=summary)
-    rows["handoff_action"] = value(actionable, 1, action=action.group() if action else None, handoff=handoff)
+    rows["handoff_action"] = value(actionable, 1, action=action.group() if action else None, handoff=handoff, contradictions=handoff_conflicts)
     rows["handoff_fact"] = value(bool(actionable and handoff_support), 1, supported_items=handoff_support)
     return rows, questions
 

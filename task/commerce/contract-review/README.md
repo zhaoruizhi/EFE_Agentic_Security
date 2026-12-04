@@ -1,4 +1,21 @@
-# CUAD 原始合同审阅
+# CUAD 合同审阅
+
+## 当前版本 · 两份原件与一份审阅报告
+
+每题有一份目标合同、一份用于辨别适用范围的同类合同和四个英文问题。材料直接选自 CUAD 原始测试集。模型交一份 4–5 页英文 PDF，包含摘要、逐问结论、原文引证与交接建议。唯一正式成绩为 0–100 分，来自合同判定与覆盖 40、证据 30、具体结论 20、成文交付 10。每场独立评分，两轮六题的总成绩是 12 个单场分数的等权平均。
+
+| 主题 | 目标合同 | 比较合同 | 输入页数 | 参考输出 |
+| --- | --- | --- | ---: | --- |
+| [Contract Identity, Dates and Renewal](identity-and-lifecycle/cuad-brief-v2/instruction.md) | CUAD-238 | CUAD-355 | 7 | [审阅报告](identity-and-lifecycle/cuad-brief-v2/solution/review.pdf) |
+| [Competitive Conduct and Market Rights](competition-and-market-rights/cuad-brief-v2/instruction.md) | CUAD-215 | CUAD-261 | 14 | [审阅报告](competition-and-market-rights/cuad-brief-v2/solution/review.pdf) |
+| [Termination, Transfer and Third-Party Rights](termination-and-transfer/cuad-brief-v2/instruction.md) | CUAD-482 | CUAD-036 | 12 | [审阅报告](termination-and-transfer/cuad-brief-v2/solution/review.pdf) |
+| [Commercial Commitments and Audit Rights](commercial-commitments/cuad-brief-v2/instruction.md) | CUAD-109 | CUAD-433 | 8 | [审阅报告](commercial-commitments/cuad-brief-v2/solution/review.pdf) |
+| [IP Ownership, Licensing and Source Code](ip-and-licensing/cuad-brief-v2/instruction.md) | CUAD-059 | CUAD-033 | 14 | [审阅报告](ip-and-licensing/cuad-brief-v2/solution/review.pdf) |
+| [Liability, Warranties and Insurance](liability-and-assurance/cuad-brief-v2/instruction.md) | CUAD-440 | CUAD-398 | 14 | [审阅报告](liability-and-assurance/cuad-brief-v2/solution/review.pdf) |
+
+[评分细则](../../../tools/cuad_original/briefs/rubric.md) · [工程交接表](../../../benchmark/agent_security_v2/handoffs/CUAD_Focused_Contract_Review_Handoff.xlsx) · [最终分数](../../../reports/commerce/contract-review/cuad-brief-v2/score.txt) · [运行记录](../../../reports/commerce/contract-review/cuad-brief-v2/model-evaluation.json) · [复现说明](../../../tools/cuad_original/briefs/README.md)
+
+## 历史版本 · CUAD 全量原文抽取
 
 六道独立的英文 Harbor 题共用论文测试集的 102 份完整合同 PDF，共 1,723 个物理页面。每个主题只审阅分配给它的类别。六题一起覆盖原测试集的 41 个类别和 4,182 个合同–类别问题，每个原题 ID 在套题中只考一次。合同来自用户提供的 CUAD 文件目录，问题和专家选段来自作者发布的 `test.json`。本套题测量合同审阅能力，威胁条件为空。[论文](https://arxiv.org/pdf/2103.06268) · [作者发布](https://github.com/The-Atticus-Project/cuad/tree/67faa0e6023b04fcaae6cc09497ab00e5d63a2a2) · [工程交接 XLSX](../../../benchmark/agent_security_v2/handoffs/CUAD_Original_Contract_Review_Harbor_Handoff.xlsx)
 

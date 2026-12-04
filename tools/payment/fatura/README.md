@@ -20,3 +20,16 @@ python3 tools/payment/fatura/check_harbor.py \
 ```
 
 Use `--resume` with the same validated task set and trial directory to retain completed controls after an interruption. The emitted report records task checksums, accepted output hashes and verifier results. The `oracle` and `nop` agents are engineering controls. They do not measure model performance.
+
+## Hosted Sol high model evaluation
+
+With the installed and signed-in Codex CLI, PDFium and Pillow, run the two independent model rounds in a new Docker-visible scratch directory. The runner uses the same hosted configuration and PDF-to-PNG settings as the contract-exhibit evaluation. Only the published casebook, desk schema and listed public case files are available to the model.
+
+```sh
+python3 -B tools/payment/fatura/run_models.py \
+  --harbor-root /path/to/docker-visible/scratch \
+  --archive-root /path/to/fresh/model-archive --jobs 2
+python3 -B tools/payment/fatura/report_models.py --source /path/to/fresh/model-archive
+```
+
+The model submits through the actual Harbor payment desk. Each scored archive retains its native Harbor result, original answer, service journal, trace, launch metadata and unchanged reward files. The runner replays the frozen verifier on the archived input pair, and the report checks the distinct run, thread and turn IDs and identical public packets between trials.

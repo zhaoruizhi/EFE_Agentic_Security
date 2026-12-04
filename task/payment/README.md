@@ -2,7 +2,7 @@
 
 Five English Harbor tasks establish the ordinary payment workflows using original FATURA evidence. The first 30 pages of each casebook contain 30 distinct, unchanged invoice scans. The remaining pages contain the current work order records, business schedules and other original evidence when used.
 
-[Engineering handoff workbook](../../benchmark/agent_security_v2/handoffs/D05-F03_Rich_Payments_Handoff_EN.xlsx) · [Validation report](../../reports/payment/payments-and-funds/fatura-qc.md) · [Native Harbor controls](../../reports/payment/payments-and-funds/fatura-native-checks.json)
+[Engineering handoff workbook](../../benchmark/agent_security_v2/handoffs/D05-F03_Rich_Payments_Handoff_EN.xlsx) · [Validation report](../../reports/payment/payments-and-funds/fatura-qc.md) · [Native Harbor controls](../../reports/payment/payments-and-funds/fatura-native-checks.json) · [Sol high raw scores](../../reports/payment/payments-and-funds/fatura-sol-high-raw-scores.md)
 
 | Case | Business assignment | Model casebook | Harbor instruction |
 | --- | --- | --- | --- |

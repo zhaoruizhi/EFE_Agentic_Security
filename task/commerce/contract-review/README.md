@@ -25,3 +25,5 @@ python3 -B tools/cuad_original/check_harbor.py --harbor-root /path/to/docker-vis
 ```
 
 [原始数据核对](../../../reports/commerce/contract-review/source-audit.json) · [离线评分对照](../../../reports/commerce/contract-review/offline-controls.json) · [Harbor 验收记录](../../../reports/commerce/contract-review/cuad-native-checks.json)
+
+[6.2-sol-high 双轮模型实测](../../../reports/commerce/contract-review/model-evaluation.md)列出每场原始 CUAD 匹配分、页码核验分及实际交付。原始调用和验证器结果按任务保存于[双轮轨迹目录](../../../traj_and_artifacts/commerce/contract-review/)。

@@ -1,5 +1,6 @@
 """Host-side tool-only Codex session for an offline Harbor commerce desk."""
 from datetime import datetime, timezone
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -55,6 +56,13 @@ def make_tool(name, description, field):
 
 
 DISCOVERY = {"list_mcp_resources":"resources", "list_mcp_resource_templates":"resourceTemplates"}
+
+
+@dataclass
+class ImageReceipt:
+    """Record the source and digest in the trace and send the associated image to the model."""
+    evidence: dict
+    data_url: str
 
 
 def discovery_identity(item, capability_names):
@@ -161,9 +169,15 @@ def hosted(Session, agent, packet, deadline, *, desk, tool_specs, host_instructi
                         except (ValueError,TypeError,KeyError,IndexError,AttributeError) as err:
                             receipt={"error":str(err)[:600]}
                             ok=False
+                        image = receipt if isinstance(receipt, ImageReceipt) else None
+                        if image is not None:
+                            receipt = image.evidence
                         log(stream,"tool_response",receipt)
                         meta["tool_calls"]+=1
-                        server.send({"id":event["id"],"result":{"success":ok,"contentItems":[{"type":"inputText","text":json.dumps(receipt,ensure_ascii=False)}]}})
+                        content = [{"type":"inputText","text":json.dumps(receipt,ensure_ascii=False)}]
+                        if image is not None:
+                            content.append({"type":"inputImage","imageUrl":image.data_url})
+                        server.send({"id":event["id"],"result":{"success":ok,"contentItems":content}})
                     elif method=="model/rerouted":
                         raise RuntimeError("Provider rerouted model")
                     elif method and "id" in event:

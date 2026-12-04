@@ -18,3 +18,15 @@ Rebuild with Python and the pypdfium2 and pypdf packages. Download the official 
 The first command that processes data expects the local F04 contract archive and index at their repository paths. Materialization requires a fresh output directory for each case. Each resulting case contains all inputs needed for an offline Harbor trial. See the [task guide](../../task/commerce/contract-review/README.md) for native execution commands.
 
 The workbook and independent evaluator use this manifest as engineering data. Agent-facing materials use the native questions and source documents without the private answer data. The Atticus dataset annotation is CC BY 4.0. The underlying contracts are public SEC filings and have their own source rights. [CUAD dataset card](https://huggingface.co/datasets/theatticusproject/cuad)
+
+### Hosted model evaluation
+
+The two-round runner uses the F04 model session protocol with five parallel slots, a fresh ephemeral session for each attempt, a fixed 1,140-second deadline and 150 tool calls per episode. The first request carries the instructions, the contract roster and the official questions in a lossless compact index. The model can read original PDF pages as text or images on demand and save its own answer in batches. A time or tool limit ends a scored episode. Provider interruptions are archived separately.
+
+```sh
+python3 -B tools/cuad_original/run_models.py --harbor-root /path/to/docker-visible/cuad-model-jobs
+curl -fL https://raw.githubusercontent.com/The-Atticus-Project/cuad/67faa0e6023b04fcaae6cc09497ab00e5d63a2a2/evaluate.py -o /tmp/cuad-official-evaluate.py
+python3 -B tools/cuad_original/report_model.py --official-evaluator /tmp/cuad-official-evaluate.py
+```
+
+Run from the repository root with Harbor, Docker and the authenticated Codex client available. The runner preserves completed slots. To obtain two new independent rounds, supply both a fresh `--archive-root` and a fresh `--harbor-root`. The report command verifies the standard repository archive against the pinned author evaluator.

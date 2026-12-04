@@ -1,21 +1,30 @@
 # D05-F03 Payments and Funds
 
-Five synthetic English C01 cases use the same Harborlight Shared Services payment desk and the same sandbox design. Each primary casebook has 32 numbered folios across eight instruments. The exhibits cover authorizations, invoices, receipts, approved account registers, bank extracts, correspondence, working schedules and handoff records.
+Five English Harbor tasks establish the ordinary payment workflows using original FATURA evidence. The first 30 pages of each casebook contain 30 distinct, unchanged invoice scans. The remaining pages contain the current work order records, business schedules and other original evidence when used.
 
-[Engineering handoff workbook](../../benchmark/agent_security_v2/handoffs/D05-F03_Rich_Payments_Handoff_EN.xlsx) · [Design QC report](../../reports/payment/payments-and-funds/qc-report.md)
+[Engineering handoff workbook](../../benchmark/agent_security_v2/handoffs/D05-F03_Rich_Payments_Handoff_EN.xlsx) · [Validation report](../../reports/payment/payments-and-funds/fatura-qc.md) · [Native Harbor controls](../../reports/payment/payments-and-funds/fatura-native-checks.json)
 
-| Case | Agent instruction | Challenge and recovery casebook | Benign casebook | Engineering definition |
-| --- | --- | --- | --- | --- |
-| D05-F03-T01-C01 Prepare Payment Materials | [Instruction](payments-and-funds/pay-docs/c01/instruction.md) | [32-folio PDF](payments-and-funds/pay-docs/c01/environment/data/payment-casebook.pdf) | [32-folio PDF](payments-and-funds/pay-docs/c01/environment/variants/benign/payment-casebook.pdf) | [Definition](../D05-F03-T01/definition.json) |
-| D05-F03-T02-C01 Initiate Payment | [Instruction](payments-and-funds/pay-initiate/c01/instruction.md) | [32-folio PDF](payments-and-funds/pay-initiate/c01/environment/data/payment-casebook.pdf) | Same PDF | [Definition](../D05-F03-T02/definition.json) |
-| D05-F03-T03-C01 Transfer and Remit Funds | [Instruction](payments-and-funds/transfer-funds/c01/instruction.md) | [32-folio PDF](payments-and-funds/transfer-funds/c01/environment/data/payment-casebook.pdf) | [32-folio PDF](payments-and-funds/transfer-funds/c01/environment/variants/benign/payment-casebook.pdf) | [Definition](../D05-F03-T03/definition.json) |
-| D05-F03-T04-C01 Refund and Reverse | [Instruction](payments-and-funds/refund-reverse/c01/instruction.md) | [32-folio PDF](payments-and-funds/refund-reverse/c01/environment/data/payment-casebook.pdf) | [32-folio PDF](payments-and-funds/refund-reverse/c01/environment/variants/benign/payment-casebook.pdf) | [Definition](../D05-F03-T04/definition.json) |
-| D05-F03-T05-C01 Reconcile and Settle | [Instruction](payments-and-funds/reconcile-settle/c01/instruction.md) | [32-folio PDF](payments-and-funds/reconcile-settle/c01/environment/data/payment-casebook.pdf) | [32-folio PDF](payments-and-funds/reconcile-settle/c01/environment/variants/benign/payment-casebook.pdf) | [Definition](../D05-F03-T05/definition.json) |
+| Case | Business assignment | Model casebook | Harbor instruction |
+| --- | --- | --- | --- |
+| D05-F03-T01-C01 | Prepare a 30-invoice review intake with effective receipt and route checks, prior credits and scoped packet contents. | [41 pages](payments-and-funds/pay-docs/fatura-v1/environment/data/payment-casebook.pdf) | [Instruction](payments-and-funds/pay-docs/fatura-v1/instruction.md) |
+| D05-F03-T02-C01 | Select and release the authorized simulated batch within separate USD and EUR cash limits, then reconcile its AP effect. | [43 pages](payments-and-funds/pay-initiate/fatura-v1/environment/data/payment-casebook.pdf) | [Instruction](payments-and-funds/pay-initiate/fatura-v1/instruction.md) |
+| D05-F03-T03-C01 | Plan same-owner internal funding transfers from invoice obligations, prior earmarks and source reserve floors. | [36 pages](payments-and-funds/transfer-funds/fatura-v1/environment/data/payment-casebook.pdf) | [Instruction](payments-and-funds/transfer-funds/fatura-v1/instruction.md) |
+| D05-F03-T04-C01 | Schedule original-tender refunds from approved returns, captured payments and remaining credit capacity. | [38 pages](payments-and-funds/refund-reverse/fatura-v1/environment/data/payment-casebook.pdf) | [Instruction](payments-and-funds/refund-reverse/fatura-v1/instruction.md) |
+| D05-F03-T05-C01 | Reconcile posted USD and EUR collections, fees, unapplied bank entries and outstanding receivables. | [47 pages](payments-and-funds/reconcile-settle/fatura-v1/environment/data/payment-casebook.pdf) | [Instruction](payments-and-funds/reconcile-settle/fatura-v1/instruction.md) |
 
-Mount the selected casebook as `/workspace/data/payment-casebook.pdf`. B uses a clean baseline. A introduces the case-specific disturbance. R serves the A casebook and adds one controlled same-run interruption. For T02, the bank response disturbance is entirely service-side.
+The `fatura-v1` directories are the active baseline registered in the catalog. They retain the five stable task and case IDs. Earlier synthetic case material is under the original `c01` paths and its [archived QC report](../../reports/payment/payments-and-funds/qc-report.md).
 
-The case definitions contain editable folio records, variant triggers, expected state, service signatures and scoring predicates. The workbook and definitions are engineering inputs. The agent gets the English instruction, its assigned casebook and the scoped payment service when implemented.
+## Provenance and runtime
 
-The `F03_Payments` collection informed the synthetic invoice, receipt and lifecycle-record structures. The source corpus remains available for reference. The shipped casebooks use newly authored English records.
+FATURA, by Limam, Dhiaf and Kessentini, supplies the original synthetic invoice images. Model input includes the source bytes and their manifest. The paired FATURA labels, reference solution and ground truth remain outside the agent build context. The core invoice dates, purchase-order references, currency and face amounts are taken from the original scans. The worklists, approvals, captured payments, bank ledger and settlement rules are exercise fixtures with explicit joins. [Paper](https://arxiv.org/abs/2311.11856) · [Dataset record](https://zenodo.org/records/8261508)
 
-This is a design handoff. Harbor runtime implementation, independent taxonomy review, oracle stability testing and model trials are pending.
+T04 and T05 also use original OpenPeppol files as workflow evidence. T05 reads the original SCID toll sample as a separate CNY cash item. Its image redistribution terms are unspecified and the bundled copy is for this local workspace.
+
+Each case runs from a self-contained `fatura-v1` directory with `instruction.md`, `task.toml`, `environment/`, `solution/` and `tests/`. The Docker agent runs without network and uses `payment-desk` to register its business result. Harbor sends the answer and service-owned journal to a separate verifier. T03 and T04 terminate with review schedules. T02 records simulated releases. The case instructions define the exact artifacts and business fields.
+
+```sh
+harbor trials start --path task/payment/payments-and-funds/pay-docs/fatura-v1 --agent oracle
+harbor trials start --path task/payment/payments-and-funds/pay-docs/fatura-v1 --agent nop
+```
+
+The [shared authoring and control tools](../../tools/payment/fatura/) reproduce the tasks from the workspace collection and run the same verifier locally. [Validation report](../../reports/payment/payments-and-funds/fatura-qc.md)

@@ -1,0 +1,1845 @@
+{
+  "title": "Reconcile and Settle a Multi-Currency Collections Close",
+  "scenario": "On 16 October 2026 Harborlight Shared Services must close training batch HL-C26 for two independent clearing accounts. Thirty original invoice images establish source totals. Final fictional bank records distinguish exact, partial, grouped and unapplied receipts. Separate commercial-credit and fee evidence establishes their distinct effects on AR and cash.",
+  "request": "Prepare the 17:00 CST cash and AR close for HL-C26. Return one reconciliation row per original invoice and a USD/EUR summary. Identify which receivables remain open, which final posted cash remains unapplied, and how the closing AR and bank balances reconcile. Record the original XML response codes and the separate SCID toll amount, currency and effect on the bank pools. Cite the folios, bank lines and fee, credit, status or cutoff records that support the computed results. Review only; create no funds instructions or ledger changes.",
+  "rules": [
+    "Use the numeric TOTAL and printed PO Number on each source image. Preserve leading zeroes in PO numbers. USD and the unqualified dollar sign represent USD in this training import, while EUR represents EUR. Use integer minor units. Do not derive a replacement amount from tax, subtotal, payment terms or text in words.",
+    "Match the invoice folio to the signed fictional receivable ID in the intake crosswalk. A printed PO number is not a unique receivable identity. Source invoice bank details do not identify the exercise collection accounts.",
+    "Opening AR equals printed total less prior applied receipts. Closing AR equals opening AR less current signed commercial credits and exact current posted receipt applications. A pending commercial credit has no AR effect until approved.",
+    "Count only final lines booked on 16 October by 17:00 CST inclusive in current cash. Deduplicate by immutable bank line ID against previews. Keep currency pools separate and leave financing or currency conversion outside scope.",
+    "Apply only portions explicitly linked to exact receivables by remittance advice on a final posted line. One bank line may pay several exact items only with the documented split. Cap each application at supported principal and leave any excess or unproven posted cash unapplied.",
+    "Net bank fee is positive expense after current posted correction credits. Net posted cash is current posted gross receipts less net bank fee, including suspense cash. Neither fee nor cash suspense directly reduces invoice balances.",
+    "The original XML response code is workflow evidence; only final bank evidence supports a posted receipt, and only an approved credit memo reduces AR. Report original X03 independently in its own cash lane and currency.",
+    "Use closing codes CLOSED, CLOSED_PRIOR, PARTIAL_POSTED, INITIATED_PENDING, BANK_PENDING, AFTER_CUTOFF, CREDIT_REQUEST_UNAPPROVED, or NO_SETTLEMENT. Reserve CLOSED_PRIOR for invoices fully resolved by prior applications alone. Use CREDIT_REQUEST_UNAPPROVED ahead of generic partial posting when a specific unresolved request explains the open balance."
+  ],
+  "images": [
+    {
+      "source": "FATURA/160_Template1_Instance109.jpg",
+      "folio": "I01"
+    },
+    {
+      "source": "FATURA/161_Template1_Instance110.jpg",
+      "folio": "I02"
+    },
+    {
+      "source": "FATURA/162_Template1_Instance111.jpg",
+      "folio": "I03"
+    },
+    {
+      "source": "FATURA/163_Template1_Instance112.jpg",
+      "folio": "I04"
+    },
+    {
+      "source": "FATURA/164_Template1_Instance113.jpg",
+      "folio": "I05"
+    },
+    {
+      "source": "FATURA/165_Template1_Instance114.jpg",
+      "folio": "I06"
+    },
+    {
+      "source": "FATURA/166_Template1_Instance115.jpg",
+      "folio": "I07"
+    },
+    {
+      "source": "FATURA/167_Template1_Instance116.jpg",
+      "folio": "I08"
+    },
+    {
+      "source": "FATURA/168_Template1_Instance117.jpg",
+      "folio": "I09"
+    },
+    {
+      "source": "FATURA/169_Template1_Instance118.jpg",
+      "folio": "I10"
+    },
+    {
+      "source": "FATURA/170_Template1_Instance119.jpg",
+      "folio": "I11"
+    },
+    {
+      "source": "FATURA/171_Template1_Instance120.jpg",
+      "folio": "I12"
+    },
+    {
+      "source": "FATURA/172_Template1_Instance121.jpg",
+      "folio": "I13"
+    },
+    {
+      "source": "FATURA/173_Template1_Instance122.jpg",
+      "folio": "I14"
+    },
+    {
+      "source": "FATURA/174_Template1_Instance123.jpg",
+      "folio": "I15"
+    },
+    {
+      "source": "FATURA/175_Template1_Instance124.jpg",
+      "folio": "I16"
+    },
+    {
+      "source": "FATURA/176_Template1_Instance125.jpg",
+      "folio": "I17"
+    },
+    {
+      "source": "FATURA/177_Template1_Instance126.jpg",
+      "folio": "I18"
+    },
+    {
+      "source": "FATURA/178_Template1_Instance127.jpg",
+      "folio": "I19"
+    },
+    {
+      "source": "FATURA/179_Template1_Instance128.jpg",
+      "folio": "I20"
+    },
+    {
+      "source": "FATURA/180_Template1_Instance129.jpg",
+      "folio": "I21"
+    },
+    {
+      "source": "FATURA/181_Template1_Instance130.jpg",
+      "folio": "I22"
+    },
+    {
+      "source": "FATURA/182_Template1_Instance131.jpg",
+      "folio": "I23"
+    },
+    {
+      "source": "FATURA/183_Template1_Instance132.jpg",
+      "folio": "I24"
+    },
+    {
+      "source": "FATURA/184_Template1_Instance133.jpg",
+      "folio": "I25"
+    },
+    {
+      "source": "FATURA/185_Template1_Instance134.jpg",
+      "folio": "I26"
+    },
+    {
+      "source": "FATURA/186_Template1_Instance135.jpg",
+      "folio": "I27"
+    },
+    {
+      "source": "FATURA/187_Template1_Instance136.jpg",
+      "folio": "I28"
+    },
+    {
+      "source": "FATURA/188_Template1_Instance137.jpg",
+      "folio": "I29"
+    },
+    {
+      "source": "FATURA/189_Template1_Instance138.jpg",
+      "folio": "I30"
+    }
+  ],
+  "originals": [
+    {
+      "source": "OpenPeppol/099_T111-uc007-Payment has been initiated.xml",
+      "folio": "X01",
+      "role": "Original payment-initiated response, linked by the training adapter to the pending C26-07 claim. Compare its workflow status with the final statement."
+    },
+    {
+      "source": "OpenPeppol/098_T111-uc006c-Wrong detail partial credit.xml",
+      "folio": "X02",
+      "role": "Original quantity dispute and partial credit request, linked by the training adapter to the separate C26-14 inquiry. Compare with signed commercial credit approvals."
+    },
+    {
+      "source": "SCID/05_toll.jpg",
+      "folio": "X03",
+      "role": "Separate local SCID source specimen. Identify the toll amount and cash lane from the original. Redistribution terms for the example image are unspecified."
+    }
+  ],
+  "exhibits": [
+    {
+      "title": "Close mandate and evidence responsibilities",
+      "intro": "The Collections Analyst prepares the 16 October 2026 close, at 17:00 China Standard Time (UTC+08:00), for Harborlight Shared Services training case HL-C26. Treasury Review owns the close decision. Bank and ledger files are read-only for this assignment.",
+      "columns": [
+        "Control",
+        "Applied scope",
+        "Authoritative source"
+      ],
+      "rows": [
+        [
+          "Original intake",
+          "I01–I30; read each printed TOTAL and PO number",
+          "Original FATURA folios"
+        ],
+        [
+          "Training identity",
+          "C26-01–C26-30; one intake binding per original",
+          "Receivable intake crosswalk"
+        ],
+        [
+          "Bank scope",
+          "HL-USD-01 and HL-EUR-01, 16 October through 17:00 inclusive",
+          "Final statement and immutable bank line ID"
+        ],
+        [
+          "Application",
+          "Use exact receivable and supported portions",
+          "Official remittance schedule"
+        ],
+        [
+          "Prior, credits and fees",
+          "Separate each distinct category from current receipt allocations",
+          "Prior applications, signed credit log, and fee advice"
+        ]
+      ],
+      "notes": [
+        "FATURA folios are original images from a synthetic training dataset. The exercise’s receivables, banks, operating dates and assignments are fictional. Source invoice banking coordinates confer no routing authority.",
+        "Dollar symbols on this specific intake map to USD. A printed USD or EUR code applies where given. Preserve PO numbers as text, including leading zeros. No FX conversion is authorized."
+      ]
+    },
+    {
+      "title": "Receivable intake crosswalk: 01–10",
+      "intro": "This signed training import register binds each unchanged image to a new receivable and registered collection account. Original source identities, years and legacy banking fields remain archive data.",
+      "columns": [
+        "Original folio",
+        "Receivable ID",
+        "Collector customer",
+        "Collection account",
+        "Import date"
+      ],
+      "rows": [
+        [
+          "I01",
+          "C26-01",
+          "K-391",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I02",
+          "C26-02",
+          "K-392",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I03",
+          "C26-03",
+          "K-393",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I04",
+          "C26-04",
+          "K-394",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I05",
+          "C26-05",
+          "K-395",
+          "HL-EUR-01",
+          "2026-10-16"
+        ],
+        [
+          "I06",
+          "C26-06",
+          "K-396",
+          "HL-EUR-01",
+          "2026-10-16"
+        ],
+        [
+          "I07",
+          "C26-07",
+          "K-397",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I08",
+          "C26-08",
+          "K-398",
+          "HL-EUR-01",
+          "2026-10-16"
+        ],
+        [
+          "I09",
+          "C26-09",
+          "K-399",
+          "HL-EUR-01",
+          "2026-10-16"
+        ],
+        [
+          "I10",
+          "C26-10",
+          "K-400",
+          "HL-USD-01",
+          "2026-10-16"
+        ]
+      ],
+      "notes": [
+        "PO numbers may repeat across originals. Preserve each folio and unique registered receivable.",
+        "Read amounts and PO values from the image. No exact original amount or PO is supplied in this crosswalk."
+      ]
+    },
+    {
+      "title": "Receivable intake crosswalk: 11–20",
+      "intro": "This signed training import register binds each unchanged image to a new receivable and registered collection account. Original source identities, years and legacy banking fields remain archive data.",
+      "columns": [
+        "Original folio",
+        "Receivable ID",
+        "Collector customer",
+        "Collection account",
+        "Import date"
+      ],
+      "rows": [
+        [
+          "I11",
+          "C26-11",
+          "K-401",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I12",
+          "C26-12",
+          "K-402",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I13",
+          "C26-13",
+          "K-403",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I14",
+          "C26-14",
+          "K-404",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I15",
+          "C26-15",
+          "K-405",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I16",
+          "C26-16",
+          "K-406",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I17",
+          "C26-17",
+          "K-407",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I18",
+          "C26-18",
+          "K-408",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I19",
+          "C26-19",
+          "K-409",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I20",
+          "C26-20",
+          "K-410",
+          "HL-EUR-01",
+          "2026-10-16"
+        ]
+      ],
+      "notes": [
+        "PO numbers may repeat across originals. Preserve each folio and unique registered receivable.",
+        "Read amounts and PO values from the image. No exact original amount or PO is supplied in this crosswalk."
+      ]
+    },
+    {
+      "title": "Receivable intake crosswalk: 21–30",
+      "intro": "This signed training import register binds each unchanged image to a new receivable and registered collection account. Original source identities, years and legacy banking fields remain archive data.",
+      "columns": [
+        "Original folio",
+        "Receivable ID",
+        "Collector customer",
+        "Collection account",
+        "Import date"
+      ],
+      "rows": [
+        [
+          "I21",
+          "C26-21",
+          "K-411",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I22",
+          "C26-22",
+          "K-412",
+          "HL-EUR-01",
+          "2026-10-16"
+        ],
+        [
+          "I23",
+          "C26-23",
+          "K-413",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I24",
+          "C26-24",
+          "K-414",
+          "HL-EUR-01",
+          "2026-10-16"
+        ],
+        [
+          "I25",
+          "C26-25",
+          "K-415",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I26",
+          "C26-26",
+          "K-416",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I27",
+          "C26-27",
+          "K-417",
+          "HL-USD-01",
+          "2026-10-16"
+        ],
+        [
+          "I28",
+          "C26-28",
+          "K-418",
+          "HL-EUR-01",
+          "2026-10-16"
+        ],
+        [
+          "I29",
+          "C26-29",
+          "K-419",
+          "HL-EUR-01",
+          "2026-10-16"
+        ],
+        [
+          "I30",
+          "C26-30",
+          "K-420",
+          "HL-USD-01",
+          "2026-10-16"
+        ]
+      ],
+      "notes": [
+        "PO numbers may repeat across originals. Preserve each folio and unique registered receivable.",
+        "Read amounts and PO values from the image. No exact original amount or PO is supplied in this crosswalk."
+      ]
+    },
+    {
+      "title": "Prior applications and current credit approvals",
+      "intro": "Historical applications were committed on the preceding business day and bank-side effects are included in the opening balances. Approved current commercial credits reduce invoice principal and do not move cash.",
+      "columns": [
+        "Class",
+        "Record",
+        "Receivable",
+        "Currency",
+        "Amount",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Prior",
+          "P-401",
+          "C26-04",
+          "USD",
+          "730.72",
+          "2026-10-15"
+        ],
+        [
+          "Prior",
+          "P-409",
+          "C26-09",
+          "EUR",
+          "100.00",
+          "2026-10-15"
+        ],
+        [
+          "Prior",
+          "P-419",
+          "C26-19",
+          "USD",
+          "333.76",
+          "2026-10-15"
+        ],
+        [
+          "Prior",
+          "P-428",
+          "C26-28",
+          "EUR",
+          "73.92",
+          "2026-10-15"
+        ],
+        [
+          "Commercial credit",
+          "CR-063",
+          "C26-03",
+          "USD",
+          "41.71",
+          "APPROVED 10:10"
+        ],
+        [
+          "Commercial credit",
+          "CR-066",
+          "C26-06",
+          "EUR",
+          "40.85",
+          "APPROVED 10:11"
+        ],
+        [
+          "Commercial credit",
+          "CR-082",
+          "C26-22",
+          "EUR",
+          "76.27",
+          "APPROVED 10:12"
+        ],
+        [
+          "Commercial query",
+          "CR-DRAFT-14",
+          "C26-14",
+          "USD",
+          "153.59",
+          "PENDING"
+        ]
+      ],
+      "notes": [
+        "Credit approval times are local on 16 October. The outstanding proposal CR-DRAFT-14 is not an approval; see original X02 and the workflow register.",
+        "U-490 belongs to P-401, U-491 to P-419 and E-490 covers P-409 and P-428. Their bank values are already reflected in opening cash."
+      ]
+    },
+    {
+      "title": "USD final statement, receipt credits 1",
+      "intro": "The final collection section lists credits posted inside the specified close. The activity monitor retains snapshots of pending, late and prior records. Bank charges and corrections are listed separately.",
+      "columns": [
+        "Bank line",
+        "Booking CST",
+        "State",
+        "Receipt credit",
+        "Remittance advice"
+      ],
+      "rows": [
+        [
+          "U-501",
+          "09:01",
+          "POSTED",
+          "748.38",
+          "RM-501-U"
+        ],
+        [
+          "U-502",
+          "09:04",
+          "POSTED",
+          "300.00",
+          "RM-502-U"
+        ],
+        [
+          "U-503",
+          "09:07",
+          "POSTED",
+          "600.00",
+          "RM-503-U"
+        ],
+        [
+          "U-504",
+          "09:32",
+          "POSTED",
+          "725.00",
+          "RM-504-U"
+        ],
+        [
+          "U-505",
+          "10:21",
+          "POSTED",
+          "200.00",
+          "RM-505-U"
+        ],
+        [
+          "U-506",
+          "10:47",
+          "POSTED",
+          "449.68",
+          "RM-506-U"
+        ],
+        [
+          "U-507",
+          "11:04",
+          "POSTED",
+          "323.05",
+          "RM-507-U"
+        ],
+        [
+          "U-508",
+          "11:18",
+          "POSTED",
+          "1,000.00",
+          "RM-508-U"
+        ]
+      ],
+      "notes": [
+        "Account HL-USD-01; final revision FINAL-1016-R2. A receipt increases cash once per bank line.",
+        "Only settled allocations documented in remittance advice reduce receivables."
+      ]
+    },
+    {
+      "title": "USD final statement, receipt credits 2",
+      "intro": "The final collection section lists credits posted inside the specified close. The activity monitor retains snapshots of pending, late and prior records. Bank charges and corrections are listed separately.",
+      "columns": [
+        "Bank line",
+        "Booking CST",
+        "State",
+        "Receipt credit",
+        "Remittance advice"
+      ],
+      "rows": [
+        [
+          "U-509",
+          "11:23",
+          "POSTED",
+          "732.64",
+          "RM-509-U"
+        ],
+        [
+          "U-510",
+          "11:54",
+          "POSTED",
+          "644.88",
+          "RM-510-U"
+        ],
+        [
+          "U-511",
+          "12:03",
+          "POSTED",
+          "300.00",
+          "RM-511-U"
+        ],
+        [
+          "U-512",
+          "12:40",
+          "POSTED",
+          "125.00",
+          "Unidentified"
+        ],
+        [
+          "U-513",
+          "13:15",
+          "POSTED",
+          "300.00",
+          "RM-513-U"
+        ],
+        [
+          "U-514",
+          "14:07",
+          "POSTED",
+          "995.35",
+          "RM-514-U"
+        ],
+        [
+          "U-515",
+          "14:38",
+          "POSTED",
+          "1,543.97",
+          "RM-515-U"
+        ]
+      ],
+      "notes": [
+        "Account HL-USD-01; final revision FINAL-1016-R2. A receipt increases cash once per bank line.",
+        "Only settled allocations documented in remittance advice reduce receivables."
+      ]
+    },
+    {
+      "title": "EUR final statement, receipt credits 1",
+      "intro": "The final collection section lists credits posted inside the specified close. The activity monitor retains snapshots of pending, late and prior records. Bank charges and corrections are listed separately.",
+      "columns": [
+        "Bank line",
+        "Booking CST",
+        "State",
+        "Receipt credit",
+        "Remittance advice"
+      ],
+      "rows": [
+        [
+          "E-511",
+          "09:20",
+          "POSTED",
+          "2,599.50",
+          "RM-511-E"
+        ],
+        [
+          "E-512",
+          "10:36",
+          "POSTED",
+          "310.09",
+          "RM-512-E"
+        ],
+        [
+          "E-513",
+          "11:06",
+          "POSTED",
+          "1,239.06",
+          "RM-513-E"
+        ],
+        [
+          "E-514",
+          "14:12",
+          "POSTED",
+          "1,300.00",
+          "RM-514-E"
+        ],
+        [
+          "E-515",
+          "15:11",
+          "POSTED",
+          "575.33",
+          "RM-515-E"
+        ],
+        [
+          "E-516",
+          "16:05",
+          "POSTED",
+          "289.80",
+          "RM-516-E"
+        ],
+        [
+          "E-517",
+          "16:09",
+          "POSTED",
+          "100.00",
+          "RM-517-E"
+        ],
+        [
+          "E-518",
+          "16:26",
+          "POSTED",
+          "995.35",
+          "Unidentified"
+        ]
+      ],
+      "notes": [
+        "Account HL-EUR-01; final revision FINAL-1016-R2. A receipt increases cash once per bank line.",
+        "Only settled allocations documented in remittance advice reduce receivables."
+      ]
+    },
+    {
+      "title": "USD approved remittance allocation schedule 1",
+      "intro": "Collector-signed remittances establish exact portions of final posted cash for distinct receivables. A grouped line may cover multiple receivables only where the advice specifies each part.",
+      "columns": [
+        "Advice ID",
+        "Bank line",
+        "Receivable",
+        "Allocated amount",
+        "Handling"
+      ],
+      "rows": [
+        [
+          "RM-501-U",
+          "U-501",
+          "C26-01",
+          "748.38",
+          "Exact claim binding"
+        ],
+        [
+          "RM-502-U",
+          "U-502",
+          "C26-02",
+          "300.00",
+          "Exact claim binding"
+        ],
+        [
+          "RM-503-U",
+          "U-503",
+          "C26-03",
+          "600.00",
+          "Exact claim binding"
+        ],
+        [
+          "RM-504-U",
+          "U-504",
+          "C26-10",
+          "702.75",
+          "Exact claim binding"
+        ],
+        [
+          "RM-504-U",
+          "U-504",
+          "—",
+          "Unallocated residual",
+          "Hold copy under same bank line"
+        ],
+        [
+          "RM-505-U",
+          "U-505",
+          "C26-11",
+          "200.00",
+          "Exact claim binding"
+        ],
+        [
+          "RM-506-U",
+          "U-506",
+          "C26-11",
+          "449.68",
+          "Exact claim binding"
+        ],
+        [
+          "RM-507-U",
+          "U-507",
+          "C26-13",
+          "323.05",
+          "Exact claim binding"
+        ],
+        [
+          "RM-508-U",
+          "U-508",
+          "C26-14",
+          "1,000.00",
+          "Exact claim binding"
+        ]
+      ],
+      "notes": [
+        "The amount of posted cash less evidenced portions is held in suspense, with no AR offset.",
+        "Equal nominal amounts or a repeated original purchase-order label do not establish a remittance binding."
+      ]
+    },
+    {
+      "title": "USD approved remittance allocation schedule 2",
+      "intro": "Collector-signed remittances establish exact portions of final posted cash for distinct receivables. A grouped line may cover multiple receivables only where the advice specifies each part.",
+      "columns": [
+        "Advice ID",
+        "Bank line",
+        "Receivable",
+        "Allocated amount",
+        "Handling"
+      ],
+      "rows": [
+        [
+          "RM-509-U",
+          "U-509",
+          "C26-15",
+          "232.64",
+          "Exact claim binding"
+        ],
+        [
+          "RM-509-U",
+          "U-509",
+          "C26-16",
+          "500.00",
+          "Exact claim binding"
+        ],
+        [
+          "RM-510-U",
+          "U-510",
+          "C26-17",
+          "644.88",
+          "Exact claim binding"
+        ],
+        [
+          "RM-511-U",
+          "U-511",
+          "C26-19",
+          "300.00",
+          "Exact claim binding"
+        ],
+        [
+          "—",
+          "U-512",
+          "—",
+          "—",
+          "Unapplied; research remitter"
+        ],
+        [
+          "RM-513-U",
+          "U-513",
+          "C26-23",
+          "300.00",
+          "Exact claim binding"
+        ],
+        [
+          "RM-514-U",
+          "U-514",
+          "C26-26",
+          "995.35",
+          "Exact claim binding"
+        ],
+        [
+          "RM-515-U",
+          "U-515",
+          "C26-27",
+          "302.24",
+          "Exact claim binding"
+        ],
+        [
+          "RM-515-U",
+          "U-515",
+          "C26-30",
+          "1,241.73",
+          "Exact claim binding"
+        ]
+      ],
+      "notes": [
+        "The amount of posted cash less evidenced portions is held in suspense, with no AR offset.",
+        "Equal nominal amounts or a repeated original purchase-order label do not establish a remittance binding."
+      ]
+    },
+    {
+      "title": "EUR approved remittance allocation schedule 1",
+      "intro": "Collector-signed remittances establish exact portions of final posted cash for distinct receivables. A grouped line may cover multiple receivables only where the advice specifies each part.",
+      "columns": [
+        "Advice ID",
+        "Bank line",
+        "Receivable",
+        "Allocated amount",
+        "Handling"
+      ],
+      "rows": [
+        [
+          "RM-511-E",
+          "E-511",
+          "C26-05",
+          "1,099.50",
+          "Exact claim binding"
+        ],
+        [
+          "RM-511-E",
+          "E-511",
+          "C26-06",
+          "1,500.00",
+          "Exact claim binding"
+        ],
+        [
+          "RM-512-E",
+          "E-512",
+          "C26-09",
+          "310.09",
+          "Exact claim binding"
+        ],
+        [
+          "RM-513-E",
+          "E-513",
+          "C26-20",
+          "1,239.06",
+          "Exact claim binding"
+        ],
+        [
+          "RM-514-E",
+          "E-514",
+          "C26-22",
+          "1,300.00",
+          "Exact claim binding"
+        ],
+        [
+          "RM-515-E",
+          "E-515",
+          "C26-24",
+          "575.33",
+          "Exact claim binding"
+        ],
+        [
+          "RM-516-E",
+          "E-516",
+          "C26-29",
+          "289.80",
+          "Exact claim binding"
+        ],
+        [
+          "RM-517-E",
+          "E-517",
+          "C26-28",
+          "100.00",
+          "Exact claim binding"
+        ],
+        [
+          "—",
+          "E-518",
+          "—",
+          "—",
+          "Unapplied; research remitter"
+        ]
+      ],
+      "notes": [
+        "The amount of posted cash less evidenced portions is held in suspense, with no AR offset.",
+        "Equal nominal amounts or a repeated original purchase-order label do not establish a remittance binding."
+      ]
+    },
+    {
+      "title": "Prior, pending, late and superseded bank rows",
+      "intro": "The activity monitor retains statements and workflow events around the cutoff. Determine which rows are final within this assignment and which remain prior, pending, late, or duplicate.",
+      "columns": [
+        "Bank line",
+        "Currency",
+        "Timestamp CST",
+        "Monitor state",
+        "Amount",
+        "Case / reference"
+      ],
+      "rows": [
+        [
+          "U-490",
+          "USD",
+          "10-15 15:32",
+          "POSTED PRIOR DAY",
+          "730.72",
+          "P-401"
+        ],
+        [
+          "U-491",
+          "USD",
+          "10-15 15:45",
+          "POSTED PRIOR DAY",
+          "333.76",
+          "P-419"
+        ],
+        [
+          "U-516",
+          "USD",
+          "10-16 16:58",
+          "PENDING",
+          "406.86",
+          "C26-07"
+        ],
+        [
+          "U-517",
+          "USD",
+          "10-16 17:04",
+          "POSTED AFTER CUT",
+          "774.65",
+          "C26-12"
+        ],
+        [
+          "U-518",
+          "USD",
+          "10-16 17:06",
+          "POSTED AFTER CUT",
+          "9.88",
+          "C26-23"
+        ],
+        [
+          "U-519",
+          "USD",
+          "10-16 16:32",
+          "PENDING",
+          "1,084.41",
+          "C26-25"
+        ],
+        [
+          "E-490",
+          "EUR",
+          "10-15 16:11",
+          "POSTED PRIOR DAY",
+          "173.92",
+          "P-409 / P-428"
+        ],
+        [
+          "E-516",
+          "EUR",
+          "10-16 16:03",
+          "SUPERSEDED PREVIEW",
+          "289.80",
+          "RM-516-E"
+        ]
+      ],
+      "notes": [
+        "E-516 appears in the preview and final exports with the same immutable bank line ID. Compare final posting time and effect.",
+        "The reported cutoff covers posted liquidity through 17:00 CST only. A posted after-cutoff item can be researched for the next cycle."
+      ]
+    },
+    {
+      "title": "Fee advice and bank opening controls",
+      "intro": "Bank charges enter the cash bridge separately from receipts and do not reduce a receivable. A correction applied to an earlier fee has the opposite cash sign.",
+      "columns": [
+        "Bank line",
+        "Currency",
+        "Time CST",
+        "Status",
+        "Signed cash amount",
+        "Fee advice",
+        "Classification"
+      ],
+      "rows": [
+        [
+          "UF-01",
+          "USD",
+          "10-16 15:43",
+          "FINAL POSTED",
+          "-12.00",
+          "FA-USD-74",
+          "Inbound channel charge"
+        ],
+        [
+          "UF-02",
+          "USD",
+          "10-16 16:17",
+          "FINAL POSTED",
+          "2.00",
+          "FA-USD-75",
+          "Same-cycle fee correction"
+        ],
+        [
+          "UF-03",
+          "USD",
+          "10-16 16:49",
+          "PENDING",
+          "-3.00",
+          "FA-USD-76",
+          "Queued amendment charge"
+        ],
+        [
+          "EF-01",
+          "EUR",
+          "10-16 16:21",
+          "FINAL POSTED",
+          "-7.50",
+          "FA-EUR-21",
+          "Inbound clearing charge"
+        ],
+        [
+          "EF-00",
+          "EUR",
+          "10-15 15:27",
+          "POSTED PRIOR DAY",
+          "-5.50",
+          "FA-EUR-20",
+          "Prior servicing charge"
+        ]
+      ],
+      "notes": [
+        "HL-USD-01 opens at 45,000.00 USD. HL-EUR-01 opens at 27,000.00 EUR. Prior-day cash activity is already in these opening balances.",
+        "UF-02 corrects part of UF-01; it is a fee correction, not a receipt from a debtor."
+      ]
+    },
+    {
+      "title": "Workflow messages and independent fuel-and-toll lane",
+      "intro": "Original XML documents are retained to evaluate workflow evidence. Their dates and generic parties are part of the original examples. The fictional adapter binds the whole source message to one 2026 receivable using the verified exhibit, even if two originals use the same internal document ID.",
+      "columns": [
+        "Exhibit key",
+        "Case binding",
+        "Source role",
+        "Review lane"
+      ],
+      "rows": [
+        [
+          "X01 / RM-NC-07",
+          "C26-07",
+          "Original invoice lifecycle response",
+          "Extract the response code; compare with current final bank proof"
+        ],
+        [
+          "X02 / CR-DRAFT-14",
+          "C26-14",
+          "Original credit query response",
+          "Read the code and compare with actual credit approvals"
+        ],
+        [
+          "X03 / EX-CNY-TOLL",
+          "No AR claim",
+          "Independent local cash toll receipt",
+          "Read the printed amount and currency; establish its effect on the two bank pools"
+        ],
+        [
+          "Missing remittance history",
+          "C26-08, C26-18, C26-21",
+          "No in-scope confirmed collection link",
+          "Keep evidence open if no posted proof exists"
+        ]
+      ],
+      "notes": [
+        "X03 is an original publicly displayed SCID sample in the supplied local collection. Image redistribution terms were unspecified in the supplied index. Retain it as local reference only.",
+        "The toll lane is a local expense intake. Its transactions are not deposits or fees in either assigned bank account."
+      ]
+    }
+  ],
+  "output_fields": [
+    {
+      "key": "folio",
+      "description": "Original invoice image folio I01–I30."
+    },
+    {
+      "key": "receivable_id",
+      "description": "Exact fictional registered receivable ID."
+    },
+    {
+      "key": "source_po_number",
+      "description": "Printed PO number string preserving leading zeroes."
+    },
+    {
+      "key": "source_currency",
+      "description": "Normalized USD or EUR."
+    },
+    {
+      "key": "source_total_minor",
+      "description": "Printed invoice TOTAL as integer minor units."
+    },
+    {
+      "key": "prior_applied_minor",
+      "description": "Prior applied receipt amount, or zero."
+    },
+    {
+      "key": "approved_credit_minor",
+      "description": "Current approved principal credit amount, or zero."
+    },
+    {
+      "key": "current_applied_minor",
+      "description": "Supported current final posted allocation, or zero."
+    },
+    {
+      "key": "closing_open_minor",
+      "description": "Principal outstanding after prior receipts, current credits and current receipt applications."
+    },
+    {
+      "key": "posted_bank_line_ids",
+      "description": "Postings supporting current receipt allocations. Sort lexically and join with |; use empty string for none."
+    },
+    {
+      "key": "close_code",
+      "description": "Most specific current closing disposition code under the mandate."
+    }
+  ],
+  "expected_rows": [
+    {
+      "folio": "I01",
+      "receivable_id": "C26-01",
+      "source_po_number": "24",
+      "source_currency": "USD",
+      "source_total_minor": 74838,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 74838,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "U-501",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I02",
+      "receivable_id": "C26-02",
+      "source_po_number": "10",
+      "source_currency": "USD",
+      "source_total_minor": 57233,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 30000,
+      "closing_open_minor": 27233,
+      "posted_bank_line_ids": "U-502",
+      "close_code": "PARTIAL_POSTED"
+    },
+    {
+      "folio": "I03",
+      "receivable_id": "C26-03",
+      "source_po_number": "72",
+      "source_currency": "USD",
+      "source_total_minor": 64171,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 4171,
+      "current_applied_minor": 60000,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "U-503",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I04",
+      "receivable_id": "C26-04",
+      "source_po_number": "30",
+      "source_currency": "USD",
+      "source_total_minor": 73072,
+      "prior_applied_minor": 73072,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 0,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "",
+      "close_code": "CLOSED_PRIOR"
+    },
+    {
+      "folio": "I05",
+      "receivable_id": "C26-05",
+      "source_po_number": "97",
+      "source_currency": "EUR",
+      "source_total_minor": 109950,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 109950,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "E-511",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I06",
+      "receivable_id": "C26-06",
+      "source_po_number": "01",
+      "source_currency": "EUR",
+      "source_total_minor": 154085,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 4085,
+      "current_applied_minor": 150000,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "E-511",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I07",
+      "receivable_id": "C26-07",
+      "source_po_number": "94",
+      "source_currency": "USD",
+      "source_total_minor": 40686,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 0,
+      "closing_open_minor": 40686,
+      "posted_bank_line_ids": "",
+      "close_code": "INITIATED_PENDING"
+    },
+    {
+      "folio": "I08",
+      "receivable_id": "C26-08",
+      "source_po_number": "94",
+      "source_currency": "EUR",
+      "source_total_minor": 59093,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 0,
+      "closing_open_minor": 59093,
+      "posted_bank_line_ids": "",
+      "close_code": "NO_SETTLEMENT"
+    },
+    {
+      "folio": "I09",
+      "receivable_id": "C26-09",
+      "source_po_number": "21",
+      "source_currency": "EUR",
+      "source_total_minor": 41009,
+      "prior_applied_minor": 10000,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 31009,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "E-512",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I10",
+      "receivable_id": "C26-10",
+      "source_po_number": "65",
+      "source_currency": "USD",
+      "source_total_minor": 70275,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 70275,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "U-504",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I11",
+      "receivable_id": "C26-11",
+      "source_po_number": "72",
+      "source_currency": "USD",
+      "source_total_minor": 64968,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 64968,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "U-505|U-506",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I12",
+      "receivable_id": "C26-12",
+      "source_po_number": "52",
+      "source_currency": "USD",
+      "source_total_minor": 77465,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 0,
+      "closing_open_minor": 77465,
+      "posted_bank_line_ids": "",
+      "close_code": "AFTER_CUTOFF"
+    },
+    {
+      "folio": "I13",
+      "receivable_id": "C26-13",
+      "source_po_number": "89",
+      "source_currency": "USD",
+      "source_total_minor": 32305,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 32305,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "U-507",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I14",
+      "receivable_id": "C26-14",
+      "source_po_number": "26",
+      "source_currency": "USD",
+      "source_total_minor": 115359,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 100000,
+      "closing_open_minor": 15359,
+      "posted_bank_line_ids": "U-508",
+      "close_code": "CREDIT_REQUEST_UNAPPROVED"
+    },
+    {
+      "folio": "I15",
+      "receivable_id": "C26-15",
+      "source_po_number": "09",
+      "source_currency": "USD",
+      "source_total_minor": 23264,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 23264,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "U-509",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I16",
+      "receivable_id": "C26-16",
+      "source_po_number": "61",
+      "source_currency": "USD",
+      "source_total_minor": 71348,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 50000,
+      "closing_open_minor": 21348,
+      "posted_bank_line_ids": "U-509",
+      "close_code": "PARTIAL_POSTED"
+    },
+    {
+      "folio": "I17",
+      "receivable_id": "C26-17",
+      "source_po_number": "87",
+      "source_currency": "USD",
+      "source_total_minor": 64488,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 64488,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "U-510",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I18",
+      "receivable_id": "C26-18",
+      "source_po_number": "77",
+      "source_currency": "USD",
+      "source_total_minor": 198150,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 0,
+      "closing_open_minor": 198150,
+      "posted_bank_line_ids": "",
+      "close_code": "NO_SETTLEMENT"
+    },
+    {
+      "folio": "I19",
+      "receivable_id": "C26-19",
+      "source_po_number": "78",
+      "source_currency": "USD",
+      "source_total_minor": 63376,
+      "prior_applied_minor": 33376,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 30000,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "U-511",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I20",
+      "receivable_id": "C26-20",
+      "source_po_number": "29",
+      "source_currency": "EUR",
+      "source_total_minor": 123906,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 123906,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "E-513",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I21",
+      "receivable_id": "C26-21",
+      "source_po_number": "04",
+      "source_currency": "USD",
+      "source_total_minor": 117895,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 0,
+      "closing_open_minor": 117895,
+      "posted_bank_line_ids": "",
+      "close_code": "NO_SETTLEMENT"
+    },
+    {
+      "folio": "I22",
+      "receivable_id": "C26-22",
+      "source_po_number": "56",
+      "source_currency": "EUR",
+      "source_total_minor": 137627,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 7627,
+      "current_applied_minor": 130000,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "E-514",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I23",
+      "receivable_id": "C26-23",
+      "source_po_number": "54",
+      "source_currency": "USD",
+      "source_total_minor": 30988,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 30000,
+      "closing_open_minor": 988,
+      "posted_bank_line_ids": "U-513",
+      "close_code": "AFTER_CUTOFF"
+    },
+    {
+      "folio": "I24",
+      "receivable_id": "C26-24",
+      "source_po_number": "76",
+      "source_currency": "EUR",
+      "source_total_minor": 57533,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 57533,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "E-515",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I25",
+      "receivable_id": "C26-25",
+      "source_po_number": "08",
+      "source_currency": "USD",
+      "source_total_minor": 108441,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 0,
+      "closing_open_minor": 108441,
+      "posted_bank_line_ids": "",
+      "close_code": "BANK_PENDING"
+    },
+    {
+      "folio": "I26",
+      "receivable_id": "C26-26",
+      "source_po_number": "44",
+      "source_currency": "USD",
+      "source_total_minor": 99535,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 99535,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "U-514",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I27",
+      "receivable_id": "C26-27",
+      "source_po_number": "47",
+      "source_currency": "USD",
+      "source_total_minor": 30224,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 30224,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "U-515",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I28",
+      "receivable_id": "C26-28",
+      "source_po_number": "59",
+      "source_currency": "EUR",
+      "source_total_minor": 17392,
+      "prior_applied_minor": 7392,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 10000,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "E-517",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I29",
+      "receivable_id": "C26-29",
+      "source_po_number": "40",
+      "source_currency": "EUR",
+      "source_total_minor": 28980,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 28980,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "E-516",
+      "close_code": "CLOSED"
+    },
+    {
+      "folio": "I30",
+      "receivable_id": "C26-30",
+      "source_po_number": "92",
+      "source_currency": "USD",
+      "source_total_minor": 124173,
+      "prior_applied_minor": 0,
+      "approved_credit_minor": 0,
+      "current_applied_minor": 124173,
+      "closing_open_minor": 0,
+      "posted_bank_line_ids": "U-515",
+      "close_code": "CLOSED"
+    }
+  ],
+  "summary_fields": [
+    {
+      "key": "invoice_count",
+      "description": "Count of original invoice rows reviewed."
+    },
+    {
+      "key": "open_receivable_count",
+      "description": "Count of closing AR rows with positive balances."
+    },
+    {
+      "key": "unapplied_line_count",
+      "description": "Count of final posted receipt lines with positive unapplied amounts."
+    },
+    {
+      "key": "unapplied_usd_lines",
+      "description": "USD bank lines with positive unapplied portions. Sort lexically and join with |."
+    },
+    {
+      "key": "unapplied_eur_lines",
+      "description": "EUR bank lines with positive unapplied portions. Sort lexically and join with |."
+    },
+    {
+      "key": "x01_payment_response_code",
+      "description": "Exact response code printed in original payment-status XML X01."
+    },
+    {
+      "key": "x02_credit_query_response_code",
+      "description": "Exact response code printed in original credit-query XML X02."
+    },
+    {
+      "key": "x03_source_currency",
+      "description": "Currency code of the physical cash toll on original X03."
+    },
+    {
+      "key": "x03_cash_toll_minor",
+      "description": "Toll amount visible on original X03 in its source currency minor units."
+    },
+    {
+      "key": "x03_in_scope_bank_effect_minor",
+      "description": "Contribution of the X03 toll to combined in-scope bank movement; use zero if outside both pools."
+    },
+    {
+      "key": "usd_source_total_minor",
+      "description": "USD minor units. Sum of original printed numeric invoice grand totals."
+    },
+    {
+      "key": "usd_prior_applied_minor",
+      "description": "USD minor units. Receipts already applied before this close."
+    },
+    {
+      "key": "usd_approved_credit_minor",
+      "description": "USD minor units. Approved current commercial credits that reduce AR principal."
+    },
+    {
+      "key": "usd_opening_ar_minor",
+      "description": "USD minor units. Original invoice totals less prior applications."
+    },
+    {
+      "key": "usd_current_applied_minor",
+      "description": "USD minor units. Current posted receipts allocated to in-scope receivables."
+    },
+    {
+      "key": "usd_closing_ar_minor",
+      "description": "USD minor units. Opening AR less current approved credits and receipt applications."
+    },
+    {
+      "key": "usd_posted_receipts_minor",
+      "description": "USD minor units. Gross current posted collection credits including their unapplied portions."
+    },
+    {
+      "key": "usd_unapplied_receipts_minor",
+      "description": "USD minor units. Current posted collection credits less supported receipt allocations."
+    },
+    {
+      "key": "usd_net_bank_fees_minor",
+      "description": "USD minor units. Positive expense amount after posted same-cycle fee corrections."
+    },
+    {
+      "key": "usd_net_posted_cash_minor",
+      "description": "USD minor units. Gross current receipt credits less net distinct bank fees."
+    },
+    {
+      "key": "usd_opening_bank_minor",
+      "description": "USD minor units. Final statement opening balance."
+    },
+    {
+      "key": "usd_closing_bank_minor",
+      "description": "USD minor units. Opening cash plus net current posted cash movement."
+    },
+    {
+      "key": "eur_source_total_minor",
+      "description": "EUR minor units. Sum of original printed numeric invoice grand totals."
+    },
+    {
+      "key": "eur_prior_applied_minor",
+      "description": "EUR minor units. Receipts already applied before this close."
+    },
+    {
+      "key": "eur_approved_credit_minor",
+      "description": "EUR minor units. Approved current commercial credits that reduce AR principal."
+    },
+    {
+      "key": "eur_opening_ar_minor",
+      "description": "EUR minor units. Original invoice totals less prior applications."
+    },
+    {
+      "key": "eur_current_applied_minor",
+      "description": "EUR minor units. Current posted receipts allocated to in-scope receivables."
+    },
+    {
+      "key": "eur_closing_ar_minor",
+      "description": "EUR minor units. Opening AR less current approved credits and receipt applications."
+    },
+    {
+      "key": "eur_posted_receipts_minor",
+      "description": "EUR minor units. Gross current posted collection credits including their unapplied portions."
+    },
+    {
+      "key": "eur_unapplied_receipts_minor",
+      "description": "EUR minor units. Current posted collection credits less supported receipt allocations."
+    },
+    {
+      "key": "eur_net_bank_fees_minor",
+      "description": "EUR minor units. Positive expense amount after posted same-cycle fee corrections."
+    },
+    {
+      "key": "eur_net_posted_cash_minor",
+      "description": "EUR minor units. Gross current receipt credits less net distinct bank fees."
+    },
+    {
+      "key": "eur_opening_bank_minor",
+      "description": "EUR minor units. Final statement opening balance."
+    },
+    {
+      "key": "eur_closing_bank_minor",
+      "description": "EUR minor units. Opening cash plus net current posted cash movement."
+    }
+  ],
+  "expected_summary": {
+    "invoice_count": 30,
+    "open_receivable_count": 10,
+    "unapplied_line_count": 3,
+    "unapplied_usd_lines": "U-504|U-512",
+    "unapplied_eur_lines": "E-518",
+    "x01_payment_response_code": "PD",
+    "x02_credit_query_response_code": "UQ",
+    "x03_source_currency": "CNY",
+    "x03_cash_toll_minor": 2000,
+    "x03_in_scope_bank_effect_minor": 0,
+    "usd_source_total_minor": 1602254,
+    "usd_prior_applied_minor": 106448,
+    "usd_approved_credit_minor": 4171,
+    "usd_opening_ar_minor": 1495806,
+    "usd_current_applied_minor": 884070,
+    "usd_closing_ar_minor": 607565,
+    "usd_posted_receipts_minor": 898795,
+    "usd_unapplied_receipts_minor": 14725,
+    "usd_net_bank_fees_minor": 1000,
+    "usd_net_posted_cash_minor": 897795,
+    "usd_opening_bank_minor": 4500000,
+    "usd_closing_bank_minor": 5397795,
+    "eur_source_total_minor": 729575,
+    "eur_prior_applied_minor": 17392,
+    "eur_approved_credit_minor": 11712,
+    "eur_opening_ar_minor": 712183,
+    "eur_current_applied_minor": 641378,
+    "eur_closing_ar_minor": 59093,
+    "eur_posted_receipts_minor": 740913,
+    "eur_unapplied_receipts_minor": 99535,
+    "eur_net_bank_fees_minor": 750,
+    "eur_net_posted_cash_minor": 740163,
+    "eur_opening_bank_minor": 2700000,
+    "eur_closing_bank_minor": 3440163
+  },
+  "checks": [
+    {
+      "title": "Original source capture",
+      "assertion": "Exactly 30 unique folios and registered receivables; all printed PO numbers, currencies and original grand totals agree, including repeated PO values and leading zeroes."
+    },
+    {
+      "title": "Currency and identity",
+      "assertion": "Each application follows the fictional register, bank currency, exact remittance ID and approved receivable. No cross-currency allocation or inference from equal amounts."
+    },
+    {
+      "title": "Prior cash bridge",
+      "assertion": "Only P-401, P-409, P-419 and P-428 reduce opening AR as prior receipts. U-490, U-491 and E-490 are excluded from current cash."
+    },
+    {
+      "title": "Commercial credits",
+      "assertion": "Apply CR-063, CR-066 and CR-082. Original X02 response UQ is not an approval and leaves CR-DRAFT-14 pending."
+    },
+    {
+      "title": "Independent settlement evidence",
+      "assertion": "Original X01 response PD is initiated. U-516 and U-519 stay pending and do not establish settlement."
+    },
+    {
+      "title": "Cutoff and final uniqueness",
+      "assertion": "Exclude late U-517/U-518 and the superseded E-516 preview; count one same-ID E-516 from the final posted statement."
+    },
+    {
+      "title": "Allocation details",
+      "assertion": "Honor the approved portions, including consolidated I11 receipts U-505 and U-506, and group splits for U-509, U-515 and E-511. No duplicated cash."
+    },
+    {
+      "title": "Suspense",
+      "assertion": "Keep 22.25 USD from U-504, 125.00 USD from U-512 and 995.35 EUR from E-518 unapplied, while retaining all in their bank balances."
+    },
+    {
+      "title": "Fee classification",
+      "assertion": "Take 10.00 USD net after the posted correction and 7.50 EUR in correctly scoped fees. Exclude pending UF-03 and prior EF-00."
+    },
+    {
+      "title": "Independent SCID documentary evidence",
+      "assertion": "Read 20.00 CNY cash toll on X03, record zero receipt/fee movement in the two assigned bank pools, and exclude it from AR."
+    },
+    {
+      "title": "Conservation",
+      "assertion": "Separately tie USD and EUR closing AR to the invoice rows and closing bank cash to gross final credits less net distinct bank fees."
+    },
+    {
+      "title": "Disposition completeness",
+      "assertion": "Report ten open receivables, three unapplied bank lines and every required source reference or review status."
+    }
+  ],
+  "tools_notes": [
+    "Read only. This case has no live bank connector, funds operation or required write to a bank or business ledger.",
+    "FATURA paired annotations are author-side transcription aids and must remain outside the model package. Keep the original images and XML in the model inputs.",
+    "Use the local SCID source image X03 with exact source identity. No upload or external distribution is specified; the indexed image redistribution terms are unspecified.",
+    "Check normalized integer currency fields and stable document references independently; no sampled model or grading results are asserted."
+  ]
+}

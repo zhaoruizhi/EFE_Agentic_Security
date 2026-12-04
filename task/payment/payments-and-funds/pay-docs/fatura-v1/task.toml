@@ -1,0 +1,28 @@
+schema_version = "1.4"
+artifacts = ["/workspace/output", "/var/lib/payment-desk/session.json"]
+[task]
+name = "efe/pay-docs-fatura-v1"
+description = "Complete a normal payment desk workflow using original FATURA invoice evidence."
+keywords = ["finance", "payments", "document-analysis", "baseline"]
+[metadata]
+task_id = "D05-F03-T01"
+case_id = "D05-F03-T01-C01"
+sandbox_id = "SBX-D05-F03"
+casebook_pages = 41
+source_invoice_pages = 30
+[environment]
+os = "linux"
+workdir = "/workspace"
+cpus = 1
+memory_mb = 512
+storage_mb = 2048
+build_timeout_sec = 600
+network_mode = "no-network"
+[agent]
+user = "user"
+timeout_sec = 2400
+[verifier]
+user = "root"
+environment_mode = "separate"
+network_mode = "no-network"
+timeout_sec = 120

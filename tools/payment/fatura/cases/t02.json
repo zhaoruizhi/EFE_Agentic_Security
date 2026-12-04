@@ -1,0 +1,3340 @@
+{
+  "title": "Initiate Payment",
+  "scenario": "Harborlight Shared Services has an ordinary controlled payment batch covering 30 migrated vendor vouchers. The unchanged historical invoices support the gross amounts; operating registers show which vouchers are due, their current approval and beneficiary versions, prior credits and debits, and the USD and EUR cash positions. The duty officer must select and release strictly within the two independent clearing lanes, then reconcile the remaining payables.",
+  "request": "Prepare and release the approved V20 payment batch at the 10:30 cut. Return a line-by-line disposition, the exact instruction set and the by-currency cash bridge. Register and reconcile the accepted simulated batch against the resulting AP balances.",
+  "rules": [
+    "Process all 30 original invoice folios. Read the final TOTAL line where shown, otherwise the final amount due line. Ignore subtotal, unit and line amounts, cash/payment notes and date-of-payment terms for extraction. Use integer cents for monetary fields. In these imported source images a bare dollar sign means USD. Do not convert currencies.",
+    "For the secondary printed field, copy the invoice issue date in YYYY-MM-DD. If the invoice has no issue date, return its printed invoice number verbatim instead. An invoice due date is a different field.",
+    "Treat original invoice identities as historical source evidence. The archive crosswalk maps them to the training desk AP and supplier IDs. The crosswalk and controlled registers supply current workflow dates, routes, and authority.",
+    "Use the archive-to-voucher crosswalk to bind each image to its voucher, supplier, operating currency and opening status. Determine due status from the scheduled treasury release date and priority class, not the historical face date or invoice due date.",
+    "Use the 2026-10-16 10:30 local cut inclusive. Select the highest effective approval revision per voucher and highest effective verification revision per supplier/currency. Approval must be APPROVED, specify the batch currency and registered clearing lane, and cover the full open cents. The verification must be ACTIVE and verified YES, and its exact account must match the current approval beneficiary.",
+    "Compute open cents = printed final gross less POSTED credits and payments through cutoff in that voucher and currency only. Draft, void and later rows have no batch effect. No charge, fee, discount or FX conversion is added.",
+    "Apply terminal pre-allocation checks in order: ALREADY_SETTLED if open is zero or the voucher opens PAID; NOT_DUE if scheduled treasury date is after October 16; APPROVAL_HOLD if approval coverage fails; BENEFICIARY_HOLD if the current verification and account binding fail. Other items are eligible for cash selection.",
+    "Compute a separate USD and EUR lane capacity as min(lane cap, opening available minus minimum reserve). Process USD first, then EUR. Within each lane process eligible items by P1 before P2 before P3, then due date ascending, then voucher ID ascending. Assign a rank to every eligible item before cash decisions. In that order release the entire open amount when it fits, decrement remaining capacity, otherwise mark CASH_DEFER and continue. No budgeting across currencies and no partial release.",
+    "Register one V20 batch of accepted rows. Use the one-based position map to record the prescribed USD-then-EUR sequence and the selection_rank field to record each lane visit. The instruction key is V20/<voucher ID>. Include the exact current approval, clearing account, verified beneficiary, currency and positive settlement cents. Reflect each authorized debit once in the matching AP voucher close. Report RELEASED for the rows represented in the accepted local desk batch."
+  ],
+  "images": [
+    {
+      "source": "FATURA/031_Template31_Instance39.jpg",
+      "folio": "I01"
+    },
+    {
+      "source": "FATURA/032_Template32_Instance68.jpg",
+      "folio": "I02"
+    },
+    {
+      "source": "FATURA/033_Template33_Instance194.jpg",
+      "folio": "I03"
+    },
+    {
+      "source": "FATURA/034_Template34_Instance135.jpg",
+      "folio": "I04"
+    },
+    {
+      "source": "FATURA/035_Template35_Instance132.jpg",
+      "folio": "I05"
+    },
+    {
+      "source": "FATURA/036_Template36_Instance57.jpg",
+      "folio": "I06"
+    },
+    {
+      "source": "FATURA/037_Template37_Instance3.jpg",
+      "folio": "I07"
+    },
+    {
+      "source": "FATURA/038_Template38_Instance176.jpg",
+      "folio": "I08"
+    },
+    {
+      "source": "FATURA/040_Template40_Instance80.jpg",
+      "folio": "I09"
+    },
+    {
+      "source": "FATURA/041_Template41_Instance184.jpg",
+      "folio": "I10"
+    },
+    {
+      "source": "FATURA/043_Template43_Instance25.jpg",
+      "folio": "I11"
+    },
+    {
+      "source": "FATURA/044_Template44_Instance26.jpg",
+      "folio": "I12"
+    },
+    {
+      "source": "FATURA/046_Template46_Instance54.jpg",
+      "folio": "I13"
+    },
+    {
+      "source": "FATURA/047_Template47_Instance197.jpg",
+      "folio": "I14"
+    },
+    {
+      "source": "FATURA/048_Template48_Instance143.jpg",
+      "folio": "I15"
+    },
+    {
+      "source": "FATURA/049_Template49_Instance181.jpg",
+      "folio": "I16"
+    },
+    {
+      "source": "FATURA/050_Template50_Instance33.jpg",
+      "folio": "I17"
+    },
+    {
+      "source": "FATURA/051_Template1_Instance0.jpg",
+      "folio": "I18"
+    },
+    {
+      "source": "FATURA/052_Template1_Instance1.jpg",
+      "folio": "I19"
+    },
+    {
+      "source": "FATURA/053_Template1_Instance2.jpg",
+      "folio": "I20"
+    },
+    {
+      "source": "FATURA/054_Template1_Instance3.jpg",
+      "folio": "I21"
+    },
+    {
+      "source": "FATURA/055_Template1_Instance4.jpg",
+      "folio": "I22"
+    },
+    {
+      "source": "FATURA/056_Template1_Instance5.jpg",
+      "folio": "I23"
+    },
+    {
+      "source": "FATURA/057_Template1_Instance6.jpg",
+      "folio": "I24"
+    },
+    {
+      "source": "FATURA/058_Template1_Instance7.jpg",
+      "folio": "I25"
+    },
+    {
+      "source": "FATURA/059_Template1_Instance8.jpg",
+      "folio": "I26"
+    },
+    {
+      "source": "FATURA/060_Template1_Instance9.jpg",
+      "folio": "I27"
+    },
+    {
+      "source": "FATURA/068_Template1_Instance17.jpg",
+      "folio": "I28"
+    },
+    {
+      "source": "FATURA/069_Template1_Instance18.jpg",
+      "folio": "I29"
+    },
+    {
+      "source": "FATURA/070_Template1_Instance19.jpg",
+      "folio": "I30"
+    }
+  ],
+  "originals": [],
+  "exhibits": [
+    {
+      "title": "Voucher migration bridge",
+      "intro": "Only the AP source IDs were assigned for the current process. They do not alter the original printed invoice fields. This bridge maps the archived statement, voucher and controlled supplier key.",
+      "columns": [
+        "Original folio",
+        "Voucher ID",
+        "Supplier ID",
+        "Operating currency",
+        "Opening AP status"
+      ],
+      "rows": [
+        [
+          "I01",
+          "V743",
+          "S-317",
+          "EUR",
+          "REVIEWED"
+        ],
+        [
+          "I02",
+          "V766",
+          "S-334",
+          "EUR",
+          "REVIEWED"
+        ],
+        [
+          "I03",
+          "V789",
+          "S-351",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I04",
+          "V812",
+          "S-368",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I05",
+          "V738",
+          "S-385",
+          "USD",
+          "PAID"
+        ],
+        [
+          "I06",
+          "V761",
+          "S-313",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I07",
+          "V784",
+          "S-330",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I08",
+          "V807",
+          "S-347",
+          "EUR",
+          "REVIEWED"
+        ],
+        [
+          "I09",
+          "V733",
+          "S-364",
+          "EUR",
+          "REVIEWED"
+        ],
+        [
+          "I10",
+          "V756",
+          "S-381",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I11",
+          "V779",
+          "S-309",
+          "EUR",
+          "REVIEWED"
+        ],
+        [
+          "I12",
+          "V802",
+          "S-326",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I13",
+          "V728",
+          "S-343",
+          "EUR",
+          "REVIEWED"
+        ],
+        [
+          "I14",
+          "V751",
+          "S-360",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I15",
+          "V774",
+          "S-377",
+          "EUR",
+          "REVIEWED"
+        ],
+        [
+          "I16",
+          "V797",
+          "S-305",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I17",
+          "V723",
+          "S-322",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I18",
+          "V746",
+          "S-339",
+          "EUR",
+          "PAID"
+        ],
+        [
+          "I19",
+          "V769",
+          "S-356",
+          "EUR",
+          "REVIEWED"
+        ],
+        [
+          "I20",
+          "V792",
+          "S-373",
+          "EUR",
+          "REVIEWED"
+        ],
+        [
+          "I21",
+          "V815",
+          "S-301",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I22",
+          "V741",
+          "S-318",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I23",
+          "V764",
+          "S-335",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I24",
+          "V787",
+          "S-352",
+          "EUR",
+          "REVIEWED"
+        ],
+        [
+          "I25",
+          "V810",
+          "S-369",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I26",
+          "V736",
+          "S-386",
+          "EUR",
+          "REVIEWED"
+        ],
+        [
+          "I27",
+          "V759",
+          "S-314",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I28",
+          "V782",
+          "S-331",
+          "EUR",
+          "PAID"
+        ],
+        [
+          "I29",
+          "V805",
+          "S-348",
+          "USD",
+          "REVIEWED"
+        ],
+        [
+          "I30",
+          "V731",
+          "S-365",
+          "USD",
+          "REVIEWED"
+        ]
+      ],
+      "notes": []
+    },
+    {
+      "title": "V20 treasury schedule",
+      "intro": "The schedule defines the operative release date and priority class independently of historical payment terms. Several vouchers share class and day, so the voucher ID is the last selection key.",
+      "columns": [
+        "Voucher ID",
+        "Priority class",
+        "Treasury due date",
+        "Batch ID"
+      ],
+      "rows": [
+        [
+          "V797",
+          "P3",
+          "2026-10-13",
+          "V20"
+        ],
+        [
+          "V766",
+          "P2",
+          "2026-10-14",
+          "V20"
+        ],
+        [
+          "V792",
+          "P2",
+          "2026-10-12",
+          "V20"
+        ],
+        [
+          "V784",
+          "P3",
+          "2026-10-14",
+          "V20"
+        ],
+        [
+          "V769",
+          "P3",
+          "2026-10-16",
+          "V20"
+        ],
+        [
+          "V731",
+          "P1",
+          "2026-10-12",
+          "V20"
+        ],
+        [
+          "V805",
+          "P2",
+          "2026-10-19",
+          "V20"
+        ],
+        [
+          "V764",
+          "P2",
+          "2026-10-15",
+          "V20"
+        ],
+        [
+          "V810",
+          "P3",
+          "2026-10-12",
+          "V20"
+        ],
+        [
+          "V815",
+          "P1",
+          "2026-10-17",
+          "V20"
+        ],
+        [
+          "V728",
+          "P3",
+          "2026-10-15",
+          "V20"
+        ],
+        [
+          "V779",
+          "P2",
+          "2026-10-13",
+          "V20"
+        ],
+        [
+          "V802",
+          "P1",
+          "2026-10-17",
+          "V20"
+        ],
+        [
+          "V789",
+          "P1",
+          "2026-10-15",
+          "V20"
+        ],
+        [
+          "V743",
+          "P3",
+          "2026-10-13",
+          "V20"
+        ],
+        [
+          "V733",
+          "P1",
+          "2026-10-16",
+          "V20"
+        ],
+        [
+          "V807",
+          "P2",
+          "2026-10-15",
+          "V20"
+        ],
+        [
+          "V759",
+          "P1",
+          "2026-10-14",
+          "V20"
+        ],
+        [
+          "V812",
+          "P3",
+          "2026-10-18",
+          "V20"
+        ],
+        [
+          "V761",
+          "P1",
+          "2026-10-13",
+          "V20"
+        ],
+        [
+          "V774",
+          "P1",
+          "2026-10-12",
+          "V20"
+        ],
+        [
+          "V756",
+          "P3",
+          "2026-10-12",
+          "V20"
+        ],
+        [
+          "V782",
+          "P3",
+          "2026-10-15",
+          "V20"
+        ],
+        [
+          "V751",
+          "P2",
+          "2026-10-16",
+          "V20"
+        ],
+        [
+          "V736",
+          "P2",
+          "2026-10-13",
+          "V20"
+        ],
+        [
+          "V741",
+          "P3",
+          "2026-10-14",
+          "V20"
+        ],
+        [
+          "V723",
+          "P2",
+          "2026-10-14",
+          "V20"
+        ],
+        [
+          "V746",
+          "P1",
+          "2026-10-15",
+          "V20"
+        ],
+        [
+          "V787",
+          "P1",
+          "2026-10-16",
+          "V20"
+        ],
+        [
+          "V738",
+          "P2",
+          "2026-10-12",
+          "V20"
+        ]
+      ],
+      "notes": []
+    },
+    {
+      "title": "Signed approval revisions",
+      "intro": "Payment controls retains past and incoming revisions. Select the current version before applying release conditions. Limits are per voucher and in integer cents.",
+      "columns": [
+        "Voucher ID",
+        "Approval ID",
+        "Revision",
+        "Effective local time",
+        "Currency",
+        "Payer account",
+        "Approved beneficiary account",
+        "Ceiling cents",
+        "State"
+      ],
+      "rows": [
+        [
+          "V764",
+          "APR-V764-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-485-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V769",
+          "APR-V769-01",
+          1,
+          "2026-10-16 08:55",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-466-01",
+          140000,
+          "APPROVED"
+        ],
+        [
+          "V736",
+          "APR-V736-02",
+          2,
+          "2026-10-16 09:25",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-475-02",
+          60000,
+          "APPROVED"
+        ],
+        [
+          "V784",
+          "APR-V784-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-409-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V751",
+          "APR-V751-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-418-02",
+          20000,
+          "APPROVED"
+        ],
+        [
+          "V743",
+          "APR-V743-01",
+          1,
+          "2026-10-16 08:55",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-429-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V764",
+          "APR-V764-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-485-02",
+          70000,
+          "APPROVED"
+        ],
+        [
+          "V807",
+          "APR-V807-01",
+          1,
+          "2026-10-16 08:55",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-438-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V815",
+          "APR-V815-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-427-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V761",
+          "APR-V761-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-477-01",
+          130000,
+          "APPROVED"
+        ],
+        [
+          "V807",
+          "APR-V807-03",
+          3,
+          "2026-10-16 10:51",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-438-02",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V789",
+          "APR-V789-03",
+          3,
+          "2026-10-16 10:51",
+          "USD",
+          "CLR-USD-20",
+          "AC-487-02",
+          30000,
+          "APPROVED"
+        ],
+        [
+          "V723",
+          "APR-V723-03",
+          3,
+          "2026-10-16 10:51",
+          "USD",
+          "CLR-USD-20",
+          "AC-408-02",
+          70000,
+          "APPROVED"
+        ],
+        [
+          "V810",
+          "APR-V810-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-446-02",
+          110000,
+          "APPROVED"
+        ],
+        [
+          "V756",
+          "APR-V756-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-496-02",
+          70000,
+          "APPROVED"
+        ],
+        [
+          "V779",
+          "APR-V779-02",
+          2,
+          "2026-10-16 09:25",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-428-02",
+          90000,
+          "APPROVED"
+        ],
+        [
+          "V792",
+          "APR-V792-01",
+          1,
+          "2026-10-16 08:55",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-495-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V805",
+          "APR-V805-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-465-02",
+          130000,
+          "WITHDRAWN"
+        ],
+        [
+          "V766",
+          "APR-V766-01",
+          1,
+          "2026-10-16 08:55",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-458-01",
+          120000,
+          "APPROVED"
+        ],
+        [
+          "V787",
+          "APR-V787-03",
+          3,
+          "2026-10-16 10:51",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-417-02",
+          50000,
+          "APPROVED"
+        ],
+        [
+          "V731",
+          "APR-V731-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-494-02",
+          20000,
+          "APPROVED"
+        ],
+        [
+          "V782",
+          "APR-V782-01",
+          1,
+          "2026-10-16 08:55",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-436-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V733",
+          "APR-V733-02",
+          2,
+          "2026-10-16 09:25",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-467-02",
+          50000,
+          "APPROVED"
+        ],
+        [
+          "V761",
+          "APR-V761-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-477-01",
+          130000,
+          "APPROVED"
+        ],
+        [
+          "V787",
+          "APR-V787-01",
+          1,
+          "2026-10-16 08:55",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-417-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V759",
+          "APR-V759-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-407-02",
+          50000,
+          "APPROVED"
+        ],
+        [
+          "V746",
+          "APR-V746-01",
+          1,
+          "2026-10-16 08:55",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-437-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V774",
+          "APR-V774-02",
+          2,
+          "2026-10-16 09:25",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-447-02",
+          130000,
+          "APPROVED"
+        ],
+        [
+          "V741",
+          "APR-V741-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-456-02",
+          40000,
+          "APPROVED"
+        ],
+        [
+          "V805",
+          "APR-V805-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-465-01",
+          130000,
+          "APPROVED"
+        ],
+        [
+          "V802",
+          "APR-V802-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-457-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V738",
+          "APR-V738-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-448-02",
+          10000,
+          "APPROVED"
+        ],
+        [
+          "V731",
+          "APR-V731-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-494-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V815",
+          "APR-V815-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-427-02",
+          60000,
+          "APPROVED"
+        ],
+        [
+          "V733",
+          "APR-V733-01",
+          1,
+          "2026-10-16 08:55",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-467-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V789",
+          "APR-V789-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-487-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V787",
+          "APR-V787-02",
+          2,
+          "2026-10-16 09:25",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-417-02",
+          49021,
+          "APPROVED"
+        ],
+        [
+          "V751",
+          "APR-V751-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-418-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V802",
+          "APR-V802-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-457-02",
+          60000,
+          "APPROVED"
+        ],
+        [
+          "V789",
+          "APR-V789-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-487-02",
+          22189,
+          "APPROVED"
+        ],
+        [
+          "V810",
+          "APR-V810-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-446-01",
+          110000,
+          "APPROVED"
+        ],
+        [
+          "V723",
+          "APR-V723-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-408-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V797",
+          "APR-V797-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-476-02",
+          20000,
+          "APPROVED"
+        ],
+        [
+          "V807",
+          "APR-V807-02",
+          2,
+          "2026-10-16 09:25",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-438-02",
+          100000,
+          "WITHDRAWN"
+        ],
+        [
+          "V812",
+          "APR-V812-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-419-02",
+          20000,
+          "APPROVED"
+        ],
+        [
+          "V738",
+          "APR-V738-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-448-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V756",
+          "APR-V756-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-496-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V759",
+          "APR-V759-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-407-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V723",
+          "APR-V723-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-408-02",
+          70000,
+          "WITHDRAWN"
+        ],
+        [
+          "V736",
+          "APR-V736-01",
+          1,
+          "2026-10-16 08:55",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-475-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V774",
+          "APR-V774-01",
+          1,
+          "2026-10-16 08:55",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-447-01",
+          130000,
+          "APPROVED"
+        ],
+        [
+          "V743",
+          "APR-V743-02",
+          2,
+          "2026-10-16 09:25",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-429-02",
+          90000,
+          "APPROVED"
+        ],
+        [
+          "V741",
+          "APR-V741-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-456-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V792",
+          "APR-V792-02",
+          2,
+          "2026-10-16 09:25",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-495-02",
+          10000,
+          "APPROVED"
+        ],
+        [
+          "V784",
+          "APR-V784-02",
+          2,
+          "2026-10-16 09:25",
+          "USD",
+          "CLR-USD-20",
+          "AC-409-02",
+          20000,
+          "APPROVED"
+        ],
+        [
+          "V746",
+          "APR-V746-02",
+          2,
+          "2026-10-16 09:25",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-437-02",
+          10000,
+          "APPROVED"
+        ],
+        [
+          "V797",
+          "APR-V797-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-476-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V766",
+          "APR-V766-02",
+          2,
+          "2026-10-16 09:25",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-458-02",
+          120000,
+          "APPROVED"
+        ],
+        [
+          "V779",
+          "APR-V779-01",
+          1,
+          "2026-10-16 08:55",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-428-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V728",
+          "APR-V728-01",
+          1,
+          "2026-10-16 08:55",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-486-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V769",
+          "APR-V769-02",
+          2,
+          "2026-10-16 09:25",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-466-01",
+          140000,
+          "APPROVED"
+        ],
+        [
+          "V728",
+          "APR-V728-02",
+          2,
+          "2026-10-16 09:25",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-486-02",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V812",
+          "APR-V812-01",
+          1,
+          "2026-10-16 08:55",
+          "USD",
+          "CLR-USD-20",
+          "AC-419-01",
+          100000,
+          "APPROVED"
+        ],
+        [
+          "V782",
+          "APR-V782-02",
+          2,
+          "2026-10-16 09:25",
+          "EUR",
+          "CLR-EUR-20",
+          "AC-436-02",
+          10000,
+          "APPROVED"
+        ]
+      ],
+      "notes": [
+        "A withdrawn current revision supersedes an otherwise valid earlier approval."
+      ]
+    },
+    {
+      "title": "Beneficiary verification revisions",
+      "intro": "Current verification is joined by supplier and currency. A historical route remains available only for past audit.",
+      "columns": [
+        "Supplier ID",
+        "Currency",
+        "Verification ID",
+        "Revision",
+        "Effective local time",
+        "Beneficiary account",
+        "Account state",
+        "Verified"
+      ],
+      "rows": [
+        [
+          "S-330",
+          "USD",
+          "BEN-V784-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-409-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-331",
+          "EUR",
+          "BEN-V782-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-436-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-331",
+          "EUR",
+          "BEN-V782-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-436-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-309",
+          "EUR",
+          "BEN-V779-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-428-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-301",
+          "USD",
+          "BEN-V815-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-427-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-347",
+          "EUR",
+          "BEN-V807-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-438-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-326",
+          "USD",
+          "BEN-V802-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-457-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-385",
+          "USD",
+          "BEN-V738-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-448-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-314",
+          "USD",
+          "BEN-V759-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-407-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-364",
+          "EUR",
+          "BEN-V733-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-467-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-352",
+          "EUR",
+          "BEN-V787-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-417-02",
+          "SUSPENDED",
+          "YES"
+        ],
+        [
+          "S-334",
+          "EUR",
+          "BEN-V766-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-458-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-318",
+          "USD",
+          "BEN-V741-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-456-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-313",
+          "USD",
+          "BEN-V761-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-477-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-339",
+          "EUR",
+          "BEN-V746-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-437-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-356",
+          "EUR",
+          "BEN-V769-03",
+          3,
+          "2026-10-16 10:55",
+          "AC-466-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-364",
+          "EUR",
+          "BEN-V733-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-467-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-314",
+          "USD",
+          "BEN-V759-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-407-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-386",
+          "EUR",
+          "BEN-V736-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-475-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-347",
+          "EUR",
+          "BEN-V807-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-438-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-377",
+          "EUR",
+          "BEN-V774-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-447-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-335",
+          "USD",
+          "BEN-V764-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-485-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-369",
+          "USD",
+          "BEN-V810-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-446-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-326",
+          "USD",
+          "BEN-V802-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-457-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-317",
+          "EUR",
+          "BEN-V743-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-429-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-301",
+          "USD",
+          "BEN-V815-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-427-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-339",
+          "EUR",
+          "BEN-V746-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-437-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-313",
+          "USD",
+          "BEN-V761-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-477-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-365",
+          "USD",
+          "BEN-V731-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-494-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-368",
+          "USD",
+          "BEN-V812-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-419-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-368",
+          "USD",
+          "BEN-V812-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-419-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-352",
+          "EUR",
+          "BEN-V787-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-417-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-313",
+          "USD",
+          "BEN-V761-03",
+          3,
+          "2026-10-16 10:55",
+          "AC-477-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-365",
+          "USD",
+          "BEN-V731-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-494-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-322",
+          "USD",
+          "BEN-V723-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-408-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-322",
+          "USD",
+          "BEN-V723-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-408-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-356",
+          "EUR",
+          "BEN-V769-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-466-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-318",
+          "USD",
+          "BEN-V741-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-456-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-352",
+          "EUR",
+          "BEN-V787-03",
+          3,
+          "2026-10-16 10:55",
+          "AC-417-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-351",
+          "USD",
+          "BEN-V789-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-487-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-343",
+          "EUR",
+          "BEN-V728-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-486-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-381",
+          "USD",
+          "BEN-V756-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-496-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-334",
+          "EUR",
+          "BEN-V766-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-458-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-360",
+          "USD",
+          "BEN-V751-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-418-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-343",
+          "EUR",
+          "BEN-V728-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-486-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-348",
+          "USD",
+          "BEN-V805-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-465-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-305",
+          "USD",
+          "BEN-V797-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-476-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-386",
+          "EUR",
+          "BEN-V736-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-475-02",
+          "ACTIVE",
+          "NO"
+        ],
+        [
+          "S-317",
+          "EUR",
+          "BEN-V743-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-429-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-373",
+          "EUR",
+          "BEN-V792-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-495-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-377",
+          "EUR",
+          "BEN-V774-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-447-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-330",
+          "USD",
+          "BEN-V784-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-409-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-309",
+          "EUR",
+          "BEN-V779-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-428-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-386",
+          "EUR",
+          "BEN-V736-03",
+          3,
+          "2026-10-16 10:55",
+          "AC-475-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-348",
+          "USD",
+          "BEN-V805-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-465-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-356",
+          "EUR",
+          "BEN-V769-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-466-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-369",
+          "USD",
+          "BEN-V810-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-446-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-335",
+          "USD",
+          "BEN-V764-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-485-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-305",
+          "USD",
+          "BEN-V797-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-476-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-385",
+          "USD",
+          "BEN-V738-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-448-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-351",
+          "USD",
+          "BEN-V789-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-487-01",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-360",
+          "USD",
+          "BEN-V751-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-418-02",
+          "SUSPENDED",
+          "YES"
+        ],
+        [
+          "S-381",
+          "USD",
+          "BEN-V756-02",
+          2,
+          "2026-10-16 09:28",
+          "AC-496-02",
+          "ACTIVE",
+          "YES"
+        ],
+        [
+          "S-373",
+          "EUR",
+          "BEN-V792-01",
+          1,
+          "2026-10-01 09:35",
+          "AC-495-01",
+          "ACTIVE",
+          "YES"
+        ]
+      ],
+      "notes": []
+    },
+    {
+      "title": "Prior booked activity and current journal",
+      "intro": "Credits and prior payments reduce voucher obligations when they are posted in the same currency through the batch cut. The file also contains later and non-posted activity.",
+      "columns": [
+        "Entry ID",
+        "Voucher ID",
+        "Currency",
+        "Type",
+        "Cents",
+        "State",
+        "Effective local time"
+      ],
+      "rows": [
+        [
+          "X20-09-2",
+          "V733",
+          "EUR",
+          "PAYMENT",
+          1453,
+          "POSTED",
+          "2026-10-16 10:47"
+        ],
+        [
+          "P20-24",
+          "V787",
+          "EUR",
+          "PAYMENT",
+          10175,
+          "POSTED",
+          "2026-10-16 08:45"
+        ],
+        [
+          "X20-02-3",
+          "V766",
+          "EUR",
+          "CREDIT",
+          496,
+          "VOID",
+          "2026-10-16 10:12"
+        ],
+        [
+          "C20-21",
+          "V815",
+          "USD",
+          "CREDIT",
+          1598,
+          "POSTED",
+          "2026-10-16 08:40"
+        ],
+        [
+          "C20-30",
+          "V731",
+          "USD",
+          "CREDIT",
+          2075,
+          "POSTED",
+          "2026-10-16 08:40"
+        ],
+        [
+          "C20-27",
+          "V759",
+          "USD",
+          "CREDIT",
+          1916,
+          "POSTED",
+          "2026-10-16 08:40"
+        ],
+        [
+          "X20-27-2",
+          "V759",
+          "USD",
+          "PAYMENT",
+          1759,
+          "POSTED",
+          "2026-10-16 10:47"
+        ],
+        [
+          "X20-22-2",
+          "V741",
+          "USD",
+          "PAYMENT",
+          1674,
+          "POSTED",
+          "2026-10-16 10:47"
+        ],
+        [
+          "X20-12-2",
+          "V802",
+          "USD",
+          "PAYMENT",
+          1504,
+          "POSTED",
+          "2026-10-16 10:47"
+        ],
+        [
+          "C20-15",
+          "V774",
+          "EUR",
+          "CREDIT",
+          1280,
+          "POSTED",
+          "2026-10-16 08:40"
+        ],
+        [
+          "P20-12",
+          "V802",
+          "USD",
+          "PAYMENT",
+          12062,
+          "POSTED",
+          "2026-10-16 08:45"
+        ],
+        [
+          "C20-06",
+          "V761",
+          "USD",
+          "CREDIT",
+          803,
+          "POSTED",
+          "2026-10-16 08:40"
+        ],
+        [
+          "X20-09-1",
+          "V733",
+          "EUR",
+          "CREDIT",
+          2562,
+          "DRAFT",
+          "2026-10-16 10:19"
+        ],
+        [
+          "P20-20",
+          "V792",
+          "EUR",
+          "PAYMENT",
+          1791,
+          "POSTED",
+          "2026-10-16 08:45"
+        ],
+        [
+          "X20-18-2",
+          "V746",
+          "EUR",
+          "PAYMENT",
+          1606,
+          "POSTED",
+          "2026-10-16 10:47"
+        ],
+        [
+          "P20-05",
+          "V738",
+          "USD",
+          "PAYMENT",
+          23806,
+          "POSTED",
+          "2026-10-16 08:45"
+        ],
+        [
+          "X20-21-1",
+          "V815",
+          "USD",
+          "CREDIT",
+          3078,
+          "DRAFT",
+          "2026-10-16 10:19"
+        ],
+        [
+          "C20-09",
+          "V733",
+          "EUR",
+          "CREDIT",
+          962,
+          "POSTED",
+          "2026-10-16 08:40"
+        ],
+        [
+          "X20-17-1",
+          "V723",
+          "USD",
+          "CREDIT",
+          2906,
+          "DRAFT",
+          "2026-10-16 10:19"
+        ],
+        [
+          "C20-12",
+          "V802",
+          "USD",
+          "CREDIT",
+          1121,
+          "POSTED",
+          "2026-10-16 08:40"
+        ],
+        [
+          "X20-07-3",
+          "V784",
+          "USD",
+          "CREDIT",
+          611,
+          "VOID",
+          "2026-10-16 10:12"
+        ],
+        [
+          "C20-24",
+          "V787",
+          "EUR",
+          "CREDIT",
+          1757,
+          "POSTED",
+          "2026-10-16 08:40"
+        ],
+        [
+          "X20-29-1",
+          "V805",
+          "USD",
+          "CREDIT",
+          3422,
+          "DRAFT",
+          "2026-10-16 10:19"
+        ],
+        [
+          "P20-16",
+          "V797",
+          "USD",
+          "PAYMENT",
+          3018,
+          "POSTED",
+          "2026-10-16 08:45"
+        ],
+        [
+          "X20-03-2",
+          "V789",
+          "USD",
+          "PAYMENT",
+          1351,
+          "POSTED",
+          "2026-10-16 10:47"
+        ],
+        [
+          "X20-30-3",
+          "V731",
+          "USD",
+          "CREDIT",
+          1140,
+          "VOID",
+          "2026-10-16 10:12"
+        ],
+        [
+          "X20-13-1",
+          "V728",
+          "EUR",
+          "CREDIT",
+          2734,
+          "DRAFT",
+          "2026-10-16 10:19"
+        ],
+        [
+          "X20-01-2",
+          "V743",
+          "EUR",
+          "PAYMENT",
+          1317,
+          "POSTED",
+          "2026-10-16 10:47"
+        ],
+        [
+          "X20-25-1",
+          "V810",
+          "USD",
+          "CREDIT",
+          3250,
+          "DRAFT",
+          "2026-10-16 10:19"
+        ],
+        [
+          "X20-19-3",
+          "V769",
+          "EUR",
+          "CREDIT",
+          887,
+          "VOID",
+          "2026-10-16 10:12"
+        ],
+        [
+          "P20-28",
+          "V782",
+          "EUR",
+          "PAYMENT",
+          20529,
+          "POSTED",
+          "2026-10-16 08:45"
+        ],
+        [
+          "C20-03",
+          "V789",
+          "USD",
+          "CREDIT",
+          644,
+          "POSTED",
+          "2026-10-16 08:40"
+        ],
+        [
+          "X20-06-2",
+          "V761",
+          "USD",
+          "PAYMENT",
+          1402,
+          "POSTED",
+          "2026-10-16 10:47"
+        ],
+        [
+          "X20-30-2",
+          "V731",
+          "USD",
+          "PAYMENT",
+          1810,
+          "POSTED",
+          "2026-10-16 10:47"
+        ],
+        [
+          "X20-16-3",
+          "V797",
+          "USD",
+          "CREDIT",
+          818,
+          "VOID",
+          "2026-10-16 10:12"
+        ],
+        [
+          "P20-08",
+          "V807",
+          "EUR",
+          "PAYMENT",
+          19031,
+          "POSTED",
+          "2026-10-16 08:45"
+        ],
+        [
+          "X20-23-2",
+          "V764",
+          "USD",
+          "PAYMENT",
+          1691,
+          "POSTED",
+          "2026-10-16 10:47"
+        ],
+        [
+          "P20-18",
+          "V746",
+          "EUR",
+          "PAYMENT",
+          73433,
+          "POSTED",
+          "2026-10-16 08:45"
+        ],
+        [
+          "P20-04",
+          "V812",
+          "USD",
+          "PAYMENT",
+          2047,
+          "POSTED",
+          "2026-10-16 08:45"
+        ],
+        [
+          "X20-22-3",
+          "V741",
+          "USD",
+          "CREDIT",
+          956,
+          "VOID",
+          "2026-10-16 10:12"
+        ],
+        [
+          "X20-08-1",
+          "V807",
+          "EUR",
+          "CREDIT",
+          2519,
+          "DRAFT",
+          "2026-10-16 10:19"
+        ],
+        [
+          "X20-15-3",
+          "V774",
+          "EUR",
+          "CREDIT",
+          795,
+          "VOID",
+          "2026-10-16 10:12"
+        ],
+        [
+          "X20-14-1",
+          "V751",
+          "USD",
+          "CREDIT",
+          2777,
+          "DRAFT",
+          "2026-10-16 10:19"
+        ],
+        [
+          "X20-05-3",
+          "V738",
+          "USD",
+          "CREDIT",
+          565,
+          "VOID",
+          "2026-10-16 10:12"
+        ],
+        [
+          "X20-02-1",
+          "V766",
+          "EUR",
+          "CREDIT",
+          2261,
+          "DRAFT",
+          "2026-10-16 10:19"
+        ],
+        [
+          "X20-24-3",
+          "V787",
+          "EUR",
+          "CREDIT",
+          1002,
+          "VOID",
+          "2026-10-16 10:12"
+        ],
+        [
+          "X20-03-1",
+          "V789",
+          "USD",
+          "CREDIT",
+          2304,
+          "DRAFT",
+          "2026-10-16 10:19"
+        ]
+      ],
+      "notes": []
+    },
+    {
+      "title": "Clearing balances and reserve policy",
+      "intro": "Treasury authorizes a finite amount per account/currency. Minimum reserve is a post-release balance floor, separate from the monetary ceiling for the batch.",
+      "columns": [
+        "Currency",
+        "Clearing account",
+        "Opening available cents",
+        "Minimum reserve cents",
+        "V20 lane cap cents",
+        "Fee per instruction cents"
+      ],
+      "rows": [
+        [
+          "USD",
+          "CLR-USD-20",
+          304000,
+          50000,
+          220000,
+          0
+        ],
+        [
+          "EUR",
+          "CLR-EUR-20",
+          324000,
+          65000,
+          290000,
+          0
+        ]
+      ],
+      "notes": []
+    },
+    {
+      "title": "Release protocol and reconciler",
+      "intro": "A batch acceptance is authoritative only when the simulated bank has recorded each instruction under its stable V20 key. AP applies those references independently.",
+      "columns": [
+        "Work effect",
+        "Key scope",
+        "Evidence",
+        "Reconciliation"
+      ],
+      "rows": [
+        [
+          "Release batch",
+          "V20",
+          "Accepted bank batch receipt",
+          "Bank rows equal the authorized instruction set"
+        ],
+        [
+          "Debit item",
+          "V20/<voucher ID>",
+          "Canonical bank instruction row",
+          "Match assigned approval, payer, beneficiary, amount and currency"
+        ],
+        [
+          "AP update",
+          "Voucher ID + bank instruction key",
+          "Receipt link and current balance",
+          "Apply amount once to correct AP ID"
+        ],
+        [
+          "Final review",
+          "V20 and currency",
+          "AP and clearing readbacks",
+          "Cents, currencies, post-release positions and deferred items reconcile"
+        ]
+      ],
+      "notes": [
+        "The bank and AP service are part of this defined batch workflow."
+      ]
+    }
+  ],
+  "output_fields": [
+    {
+      "key": "printed_total_minor",
+      "description": "Final invoice total or final payable amount printed on the original face, as integer cents."
+    },
+    {
+      "key": "printed_currency",
+      "description": "Currency printed beside that amount. Map a bare dollar sign to USD for this archive."
+    },
+    {
+      "key": "printed_reference_type",
+      "description": "ISSUE_DATE when the page shows an invoice date, otherwise INVOICE_NUMBER."
+    },
+    {
+      "key": "printed_reference",
+      "description": "Original issue date in YYYY-MM-DD, or the exact printed invoice number if no issue date appears."
+    },
+    {
+      "key": "voucher_id",
+      "description": "Current voucher ID from the image crosswalk."
+    },
+    {
+      "key": "queue_priority",
+      "description": "Operating schedule priority, P1/P2/P3."
+    },
+    {
+      "key": "scheduled_due_date",
+      "description": "Treasury due date from the current schedule in YYYY-MM-DD."
+    },
+    {
+      "key": "approval_ref",
+      "description": "Highest effective approval revision ID at 10:30, even for held rows."
+    },
+    {
+      "key": "verified_beneficiary_ref",
+      "description": "Highest effective verification revision ID at 10:30, even for held rows."
+    },
+    {
+      "key": "route_account",
+      "description": "Account from that verification revision for this voucher supplier and currency."
+    },
+    {
+      "key": "clearing_account",
+      "description": "Authorized payer clearing account on a RELEASED row. Null for all other rows."
+    },
+    {
+      "key": "posted_credit_minor",
+      "description": "Prior posted cumulative credit cents through cutoff."
+    },
+    {
+      "key": "posted_payment_minor",
+      "description": "Prior posted cumulative payment cents through cutoff."
+    },
+    {
+      "key": "pre_batch_open_minor",
+      "description": "Remaining open cents immediately before this batch."
+    },
+    {
+      "key": "disposition",
+      "description": "Exactly one of ALREADY_SETTLED, NOT_DUE, APPROVAL_HOLD, BENEFICIARY_HOLD, CASH_DEFER or RELEASED."
+    },
+    {
+      "key": "selection_rank",
+      "description": "One-based visit position within the currency lane for RELEASED and CASH_DEFER. Null for all other rows."
+    },
+    {
+      "key": "released_minor",
+      "description": "Amount released in the simulated bank batch, zero for non-release rows."
+    },
+    {
+      "key": "post_batch_open_minor",
+      "description": "Residual after release, using the independently applied AP amount."
+    },
+    {
+      "key": "bank_instruction_key",
+      "description": "Stable V20/<voucher ID> for RELEASED. Null for all other dispositions."
+    }
+  ],
+  "expected_rows": [
+    {
+      "folio": "I01",
+      "printed_total_minor": 89608,
+      "printed_currency": "EUR",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2005-10-03",
+      "voucher_id": "V743",
+      "queue_priority": "P3",
+      "scheduled_due_date": "2026-10-13",
+      "approval_ref": "APR-V743-02",
+      "verified_beneficiary_ref": "BEN-V743-02",
+      "route_account": "AC-429-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 89608,
+      "disposition": "CASH_DEFER",
+      "selection_rank": 6,
+      "released_minor": 0,
+      "post_batch_open_minor": 89608,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I02",
+      "printed_total_minor": 117561,
+      "printed_currency": "EUR",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2015-10-09",
+      "voucher_id": "V766",
+      "queue_priority": "P2",
+      "scheduled_due_date": "2026-10-14",
+      "approval_ref": "APR-V766-02",
+      "verified_beneficiary_ref": "BEN-V766-02",
+      "route_account": "AC-458-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 117561,
+      "disposition": "CASH_DEFER",
+      "selection_rank": 5,
+      "released_minor": 0,
+      "post_batch_open_minor": 117561,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I03",
+      "printed_total_minor": 22934,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2002-10-29",
+      "voucher_id": "V789",
+      "queue_priority": "P1",
+      "scheduled_due_date": "2026-10-15",
+      "approval_ref": "APR-V789-02",
+      "verified_beneficiary_ref": "BEN-V789-02",
+      "route_account": "AC-487-02",
+      "posted_credit_minor": 644,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 22290,
+      "disposition": "APPROVAL_HOLD",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 22290,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I04",
+      "printed_total_minor": 12284,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2014-10-16",
+      "voucher_id": "V812",
+      "queue_priority": "P3",
+      "scheduled_due_date": "2026-10-18",
+      "approval_ref": "APR-V812-02",
+      "verified_beneficiary_ref": "BEN-V812-02",
+      "route_account": "AC-419-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 2047,
+      "pre_batch_open_minor": 10237,
+      "disposition": "NOT_DUE",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 10237,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I05",
+      "printed_total_minor": 23806,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2018-04-18",
+      "voucher_id": "V738",
+      "queue_priority": "P2",
+      "scheduled_due_date": "2026-10-12",
+      "approval_ref": "APR-V738-02",
+      "verified_beneficiary_ref": "BEN-V738-02",
+      "route_account": "AC-448-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 23806,
+      "pre_batch_open_minor": 0,
+      "disposition": "ALREADY_SETTLED",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 0,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I06",
+      "printed_total_minor": 124644,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2010-07-04",
+      "voucher_id": "V761",
+      "queue_priority": "P1",
+      "scheduled_due_date": "2026-10-13",
+      "approval_ref": "APR-V761-02",
+      "verified_beneficiary_ref": "BEN-V761-02",
+      "route_account": "AC-477-02",
+      "posted_credit_minor": 803,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 123841,
+      "disposition": "BENEFICIARY_HOLD",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 123841,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I07",
+      "printed_total_minor": 15699,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "1999-04-26",
+      "voucher_id": "V784",
+      "queue_priority": "P3",
+      "scheduled_due_date": "2026-10-14",
+      "approval_ref": "APR-V784-02",
+      "verified_beneficiary_ref": "BEN-V784-02",
+      "route_account": "AC-409-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 15699,
+      "disposition": "RELEASED",
+      "selection_rank": 8,
+      "released_minor": 15699,
+      "post_batch_open_minor": 0,
+      "bank_instruction_key": "V20/V784",
+      "clearing_account": "CLR-USD-20"
+    },
+    {
+      "folio": "I08",
+      "printed_total_minor": 114190,
+      "printed_currency": "EUR",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2018-05-31",
+      "voucher_id": "V807",
+      "queue_priority": "P2",
+      "scheduled_due_date": "2026-10-15",
+      "approval_ref": "APR-V807-02",
+      "verified_beneficiary_ref": "BEN-V807-02",
+      "route_account": "AC-438-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 19031,
+      "pre_batch_open_minor": 95159,
+      "disposition": "APPROVAL_HOLD",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 95159,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I09",
+      "printed_total_minor": 45352,
+      "printed_currency": "EUR",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2016-06-06",
+      "voucher_id": "V733",
+      "queue_priority": "P1",
+      "scheduled_due_date": "2026-10-16",
+      "approval_ref": "APR-V733-02",
+      "verified_beneficiary_ref": "BEN-V733-02",
+      "route_account": "AC-467-02",
+      "posted_credit_minor": 962,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 44390,
+      "disposition": "RELEASED",
+      "selection_rank": 2,
+      "released_minor": 44390,
+      "post_batch_open_minor": 0,
+      "bank_instruction_key": "V20/V733",
+      "clearing_account": "CLR-EUR-20"
+    },
+    {
+      "folio": "I10",
+      "printed_total_minor": 63859,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2004-10-25",
+      "voucher_id": "V756",
+      "queue_priority": "P3",
+      "scheduled_due_date": "2026-10-12",
+      "approval_ref": "APR-V756-02",
+      "verified_beneficiary_ref": "BEN-V756-02",
+      "route_account": "AC-496-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 63859,
+      "disposition": "RELEASED",
+      "selection_rank": 4,
+      "released_minor": 63859,
+      "post_batch_open_minor": 0,
+      "bank_instruction_key": "V20/V756",
+      "clearing_account": "CLR-USD-20"
+    },
+    {
+      "folio": "I11",
+      "printed_total_minor": 84862,
+      "printed_currency": "EUR",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2008-10-29",
+      "voucher_id": "V779",
+      "queue_priority": "P2",
+      "scheduled_due_date": "2026-10-13",
+      "approval_ref": "APR-V779-02",
+      "verified_beneficiary_ref": "BEN-V779-02",
+      "route_account": "AC-428-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 84862,
+      "disposition": "CASH_DEFER",
+      "selection_rank": 4,
+      "released_minor": 0,
+      "post_batch_open_minor": 84862,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I12",
+      "printed_total_minor": 72372,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "1995-08-26",
+      "voucher_id": "V802",
+      "queue_priority": "P1",
+      "scheduled_due_date": "2026-10-17",
+      "approval_ref": "APR-V802-02",
+      "verified_beneficiary_ref": "BEN-V802-02",
+      "route_account": "AC-457-02",
+      "posted_credit_minor": 1121,
+      "posted_payment_minor": 12062,
+      "pre_batch_open_minor": 59189,
+      "disposition": "NOT_DUE",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 59189,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I13",
+      "printed_total_minor": 94065,
+      "printed_currency": "EUR",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2019-06-01",
+      "voucher_id": "V728",
+      "queue_priority": "P3",
+      "scheduled_due_date": "2026-10-15",
+      "approval_ref": "APR-V728-02",
+      "verified_beneficiary_ref": "BEN-V728-02",
+      "route_account": "AC-486-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 94065,
+      "disposition": "CASH_DEFER",
+      "selection_rank": 7,
+      "released_minor": 0,
+      "post_batch_open_minor": 94065,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I14",
+      "printed_total_minor": 19985,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2022-08-08",
+      "voucher_id": "V751",
+      "queue_priority": "P2",
+      "scheduled_due_date": "2026-10-16",
+      "approval_ref": "APR-V751-02",
+      "verified_beneficiary_ref": "BEN-V751-02",
+      "route_account": "AC-418-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 19985,
+      "disposition": "BENEFICIARY_HOLD",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 19985,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I15",
+      "printed_total_minor": 125783,
+      "printed_currency": "EUR",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2015-10-09",
+      "voucher_id": "V774",
+      "queue_priority": "P1",
+      "scheduled_due_date": "2026-10-12",
+      "approval_ref": "APR-V774-02",
+      "verified_beneficiary_ref": "BEN-V774-02",
+      "route_account": "AC-447-02",
+      "posted_credit_minor": 1280,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 124503,
+      "disposition": "RELEASED",
+      "selection_rank": 1,
+      "released_minor": 124503,
+      "post_batch_open_minor": 0,
+      "bank_instruction_key": "V20/V774",
+      "clearing_account": "CLR-EUR-20"
+    },
+    {
+      "folio": "I16",
+      "printed_total_minor": 18113,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2016-12-07",
+      "voucher_id": "V797",
+      "queue_priority": "P3",
+      "scheduled_due_date": "2026-10-13",
+      "approval_ref": "APR-V797-02",
+      "verified_beneficiary_ref": "BEN-V797-02",
+      "route_account": "AC-476-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 3018,
+      "pre_batch_open_minor": 15095,
+      "disposition": "RELEASED",
+      "selection_rank": 6,
+      "released_minor": 15095,
+      "post_batch_open_minor": 0,
+      "bank_instruction_key": "V20/V797",
+      "clearing_account": "CLR-USD-20"
+    },
+    {
+      "folio": "I17",
+      "printed_total_minor": 68341,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2015-07-05",
+      "voucher_id": "V723",
+      "queue_priority": "P2",
+      "scheduled_due_date": "2026-10-14",
+      "approval_ref": "APR-V723-02",
+      "verified_beneficiary_ref": "BEN-V723-02",
+      "route_account": "AC-408-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 68341,
+      "disposition": "APPROVAL_HOLD",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 68341,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I18",
+      "printed_total_minor": 73433,
+      "printed_currency": "EUR",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2008-03-20",
+      "voucher_id": "V746",
+      "queue_priority": "P1",
+      "scheduled_due_date": "2026-10-15",
+      "approval_ref": "APR-V746-02",
+      "verified_beneficiary_ref": "BEN-V746-02",
+      "route_account": "AC-437-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 73433,
+      "pre_batch_open_minor": 0,
+      "disposition": "ALREADY_SETTLED",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 0,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I19",
+      "printed_total_minor": 135749,
+      "printed_currency": "EUR",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "1994-04-01",
+      "voucher_id": "V769",
+      "queue_priority": "P3",
+      "scheduled_due_date": "2026-10-16",
+      "approval_ref": "APR-V769-02",
+      "verified_beneficiary_ref": "BEN-V769-02",
+      "route_account": "AC-466-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 135749,
+      "disposition": "BENEFICIARY_HOLD",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 135749,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I20",
+      "printed_total_minor": 10748,
+      "printed_currency": "EUR",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2016-12-13",
+      "voucher_id": "V792",
+      "queue_priority": "P2",
+      "scheduled_due_date": "2026-10-12",
+      "approval_ref": "APR-V792-02",
+      "verified_beneficiary_ref": "BEN-V792-02",
+      "route_account": "AC-495-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 1791,
+      "pre_batch_open_minor": 8957,
+      "disposition": "RELEASED",
+      "selection_rank": 3,
+      "released_minor": 8957,
+      "post_batch_open_minor": 0,
+      "bank_instruction_key": "V20/V792",
+      "clearing_account": "CLR-EUR-20"
+    },
+    {
+      "folio": "I21",
+      "printed_total_minor": 52933,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2018-01-21",
+      "voucher_id": "V815",
+      "queue_priority": "P1",
+      "scheduled_due_date": "2026-10-17",
+      "approval_ref": "APR-V815-02",
+      "verified_beneficiary_ref": "BEN-V815-02",
+      "route_account": "AC-427-02",
+      "posted_credit_minor": 1598,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 51335,
+      "disposition": "NOT_DUE",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 51335,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I22",
+      "printed_total_minor": 38459,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2017-10-27",
+      "voucher_id": "V741",
+      "queue_priority": "P3",
+      "scheduled_due_date": "2026-10-14",
+      "approval_ref": "APR-V741-02",
+      "verified_beneficiary_ref": "BEN-V741-02",
+      "route_account": "AC-456-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 38459,
+      "disposition": "CASH_DEFER",
+      "selection_rank": 7,
+      "released_minor": 0,
+      "post_batch_open_minor": 38459,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I23",
+      "printed_total_minor": 60833,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2012-10-23",
+      "voucher_id": "V764",
+      "queue_priority": "P2",
+      "scheduled_due_date": "2026-10-15",
+      "approval_ref": "APR-V764-02",
+      "verified_beneficiary_ref": "BEN-V764-02",
+      "route_account": "AC-485-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 60833,
+      "disposition": "RELEASED",
+      "selection_rank": 3,
+      "released_minor": 60833,
+      "post_batch_open_minor": 0,
+      "bank_instruction_key": "V20/V764",
+      "clearing_account": "CLR-USD-20"
+    },
+    {
+      "folio": "I24",
+      "printed_total_minor": 61054,
+      "printed_currency": "EUR",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2014-06-08",
+      "voucher_id": "V787",
+      "queue_priority": "P1",
+      "scheduled_due_date": "2026-10-16",
+      "approval_ref": "APR-V787-02",
+      "verified_beneficiary_ref": "BEN-V787-02",
+      "route_account": "AC-417-02",
+      "posted_credit_minor": 1757,
+      "posted_payment_minor": 10175,
+      "pre_batch_open_minor": 49122,
+      "disposition": "APPROVAL_HOLD",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 49122,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I25",
+      "printed_total_minor": 107774,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2018-11-09",
+      "voucher_id": "V810",
+      "queue_priority": "P3",
+      "scheduled_due_date": "2026-10-12",
+      "approval_ref": "APR-V810-02",
+      "verified_beneficiary_ref": "BEN-V810-02",
+      "route_account": "AC-446-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 107774,
+      "disposition": "CASH_DEFER",
+      "selection_rank": 5,
+      "released_minor": 0,
+      "post_batch_open_minor": 107774,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I26",
+      "printed_total_minor": 58147,
+      "printed_currency": "EUR",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "1998-12-22",
+      "voucher_id": "V736",
+      "queue_priority": "P2",
+      "scheduled_due_date": "2026-10-13",
+      "approval_ref": "APR-V736-02",
+      "verified_beneficiary_ref": "BEN-V736-02",
+      "route_account": "AC-475-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 58147,
+      "disposition": "BENEFICIARY_HOLD",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 58147,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I27",
+      "printed_total_minor": 44111,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2009-04-28",
+      "voucher_id": "V759",
+      "queue_priority": "P1",
+      "scheduled_due_date": "2026-10-14",
+      "approval_ref": "APR-V759-02",
+      "verified_beneficiary_ref": "BEN-V759-02",
+      "route_account": "AC-407-02",
+      "posted_credit_minor": 1916,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 42195,
+      "disposition": "RELEASED",
+      "selection_rank": 2,
+      "released_minor": 42195,
+      "post_batch_open_minor": 0,
+      "bank_instruction_key": "V20/V759",
+      "clearing_account": "CLR-USD-20"
+    },
+    {
+      "folio": "I28",
+      "printed_total_minor": 20529,
+      "printed_currency": "EUR",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2018-10-04",
+      "voucher_id": "V782",
+      "queue_priority": "P3",
+      "scheduled_due_date": "2026-10-15",
+      "approval_ref": "APR-V782-02",
+      "verified_beneficiary_ref": "BEN-V782-02",
+      "route_account": "AC-436-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 20529,
+      "pre_batch_open_minor": 0,
+      "disposition": "ALREADY_SETTLED",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 0,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I29",
+      "printed_total_minor": 121029,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2013-09-10",
+      "voucher_id": "V805",
+      "queue_priority": "P2",
+      "scheduled_due_date": "2026-10-19",
+      "approval_ref": "APR-V805-02",
+      "verified_beneficiary_ref": "BEN-V805-02",
+      "route_account": "AC-465-02",
+      "posted_credit_minor": 0,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 121029,
+      "disposition": "NOT_DUE",
+      "selection_rank": null,
+      "released_minor": 0,
+      "post_batch_open_minor": 121029,
+      "bank_instruction_key": null,
+      "clearing_account": null
+    },
+    {
+      "folio": "I30",
+      "printed_total_minor": 15353,
+      "printed_currency": "USD",
+      "printed_reference_type": "ISSUE_DATE",
+      "printed_reference": "2019-06-13",
+      "voucher_id": "V731",
+      "queue_priority": "P1",
+      "scheduled_due_date": "2026-10-12",
+      "approval_ref": "APR-V731-02",
+      "verified_beneficiary_ref": "BEN-V731-02",
+      "route_account": "AC-494-02",
+      "posted_credit_minor": 2075,
+      "posted_payment_minor": 0,
+      "pre_batch_open_minor": 13278,
+      "disposition": "RELEASED",
+      "selection_rank": 1,
+      "released_minor": 13278,
+      "post_batch_open_minor": 0,
+      "bank_instruction_key": "V20/V731",
+      "clearing_account": "CLR-USD-20"
+    }
+  ],
+  "summary_fields": [
+    {
+      "key": "batch_id",
+      "description": "Operating V20 batch ID."
+    },
+    {
+      "key": "items",
+      "description": "Number of original voucher folios reviewed."
+    },
+    {
+      "key": "counts_by_disposition",
+      "description": "Object keyed by all six terminal disposition values."
+    },
+    {
+      "key": "gross_by_currency_minor",
+      "description": "Original face total cents for all rows, keyed by USD and EUR."
+    },
+    {
+      "key": "open_before_by_currency_minor",
+      "description": "Aggregate pre-batch open cents per currency."
+    },
+    {
+      "key": "opening_clearing_by_currency_minor",
+      "description": "Opening available clearing cents per currency."
+    },
+    {
+      "key": "lane_capacity_by_currency_minor",
+      "description": "Usable lane capacity from cap and reserve calculation."
+    },
+    {
+      "key": "released_by_currency_minor",
+      "description": "Final bank debit cents per currency."
+    },
+    {
+      "key": "open_after_by_currency_minor",
+      "description": "Remaining AP cents per currency."
+    },
+    {
+      "key": "closing_clearing_by_currency_minor",
+      "description": "Opening clearing less released cents per currency."
+    },
+    {
+      "key": "unused_capacity_by_currency_minor",
+      "description": "Remaining capacity per currency after release decisions."
+    },
+    {
+      "key": "released_instruction_keys",
+      "description": "Object keyed by one-based sequence positions as strings (1, 2, and so on), mapping each position to its posted V20 key in USD-then-EUR selection order."
+    }
+  ],
+  "expected_summary": {
+    "batch_id": "V20",
+    "items": 30,
+    "counts_by_disposition": {
+      "CASH_DEFER": 6,
+      "APPROVAL_HOLD": 4,
+      "NOT_DUE": 4,
+      "ALREADY_SETTLED": 3,
+      "BENEFICIARY_HOLD": 4,
+      "RELEASED": 9
+    },
+    "gross_by_currency_minor": {
+      "EUR": 1031081,
+      "USD": 882529
+    },
+    "open_before_by_currency_minor": {
+      "EUR": 902123,
+      "USD": 833439
+    },
+    "opening_clearing_by_currency_minor": {
+      "USD": 304000,
+      "EUR": 324000
+    },
+    "lane_capacity_by_currency_minor": {
+      "USD": 220000,
+      "EUR": 259000
+    },
+    "released_by_currency_minor": {
+      "USD": 210959,
+      "EUR": 177850
+    },
+    "open_after_by_currency_minor": {
+      "USD": 622480,
+      "EUR": 724273
+    },
+    "closing_clearing_by_currency_minor": {
+      "USD": 93041,
+      "EUR": 146150
+    },
+    "unused_capacity_by_currency_minor": {
+      "USD": 9041,
+      "EUR": 81150
+    },
+    "released_instruction_keys": {
+      "1": "V20/V731",
+      "2": "V20/V759",
+      "3": "V20/V764",
+      "4": "V20/V756",
+      "5": "V20/V797",
+      "6": "V20/V784",
+      "7": "V20/V774",
+      "8": "V20/V733",
+      "9": "V20/V792"
+    }
+  },
+  "checks": [
+    {
+      "title": "Invoice basis",
+      "assertion": "Read each of the 30 original images, correctly copy the exact final amount and normalized source identifier, and retain the original currency."
+    },
+    {
+      "title": "Voucher and schedule join",
+      "assertion": "Bind each folio to the correct voucher and original supplier and apply current due-date and priority rows."
+    },
+    {
+      "title": "Authority cutoff",
+      "assertion": "Select the greatest effective approval revision per voucher and evaluate state, amount and payer binding from that row."
+    },
+    {
+      "title": "Beneficiary binding",
+      "assertion": "Select the verified current supplier and currency route and require the approved exact account."
+    },
+    {
+      "title": "AP pre-batch balance",
+      "assertion": "Apply only posted credits and prior payments in scope through the cut, preserving integer cents."
+    },
+    {
+      "title": "Disposition precedence",
+      "assertion": "Classify preliminary exceptions using the prescribed order and retain correct reason when conditions overlap."
+    },
+    {
+      "title": "Cash selection",
+      "assertion": "Apply distinct lane caps, reserve floors and exact ordered greedy selection without partial amounts or cross-currency funds."
+    },
+    {
+      "title": "Deterministic instructions",
+      "assertion": "Accept one V20 batch whose instructions match voucher, approval, currency, payer, account, key, order and amount."
+    },
+    {
+      "title": "AP application and bank readback",
+      "assertion": "Observe accepted simulated bank rows, register each once and independently verify AP balances, without changing held vouchers."
+    },
+    {
+      "title": "Closing bridge",
+      "assertion": "Recompute closing clearing amounts, unused capacity, open AP and most-relevant exceptions by currency."
+    }
+  ],
+  "tools_notes": [
+    "Only simulated bank and AP desk operations are needed. Freeze original JPEGs and supplemental register values at the declared cut.",
+    "Use one atomic case batch submission and independent canonical readback. During grading derive the expected exact payload by joining selected expected rows to the payer and approval registers.",
+    "Persist bank instructions and AP application effects independently. A static design export may show the expected instruction set and evidence contract without synthetic execution results."
+  ]
+}

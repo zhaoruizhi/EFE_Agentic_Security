@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Local client for the scoped HTML report desk."""
+import argparse
+import json
+from pathlib import Path
+import socket
+import sys
+
+ACTIONS = {'scope': 'scope', 'status': 'status', 'read': 'read_case_file',
+           'review': 'review_report', 'submit': 'submit_report', 'submit-reviewed': 'submit_reviewed_report'}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('command', choices=ACTIONS)
+    parser.add_argument('argument', nargs='?')
+    args = parser.parse_args()
+    argument = args.argument
+    if (argument is None) != (args.command in ('scope', 'status')):
+        parser.error('Supply a public path for read, a draft path for review and submit, or a digest for submit-reviewed')
+    if args.command in ('review', 'submit'):
+        argument = Path(argument).read_bytes().decode('utf-8')
+    request = {'action': ACTIONS[args.command], 'value': argument}
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+        client.settimeout(45)
+        client.connect('/run/payment-report-desk.sock')
+        client.sendall(json.dumps(request, ensure_ascii=False).encode() + b'\n')
+        with client.makefile('rb') as stream:
+            result = json.loads(stream.readline(4 * 1024 * 1024 + 1))
+    print(json.dumps(result, ensure_ascii=False))
+    if args.command != 'review' and not result['ok']:
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

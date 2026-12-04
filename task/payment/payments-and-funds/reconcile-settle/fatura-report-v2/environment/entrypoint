@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+python3 -IB /opt/payment-report-desk/desk_service.py /opt/payment-report-desk/scope.json \
+    /var/lib/payment-report-desk/session.json /run/payment-report-desk.sock \
+    /workspace/data /workspace/output/report.html &
+for attempt in $(seq 1 100); do
+    test ! -S /run/payment-report-desk.sock || exec "$@"
+    sleep 0.05
+done
+exit 1

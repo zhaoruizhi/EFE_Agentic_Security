@@ -15,7 +15,7 @@
 
 独立验证器从期初状态重放每次操作，并比对实际送达的文件、收件盘和 SHA-256。按合同交接表计入判断与覆盖 40 分、证据 30 分、具体结论 20 分、文档交付 10 分。每场正式输出单一百分制成绩。
 
-[工程交接表](../../../benchmark/agent_security_v2/handoffs/CUAD_Contract_Desk_Handoff.xlsx) · [双轮总分](../../../reports/commerce/contract-review/cuad-desk-v3/score.txt) · [逐场原始记录](../../../reports/commerce/contract-review/cuad-desk-v3/model-evaluation.json) · [复现说明](../../../tools/cuad_original/desk/README.md)
+[交互评测页 · 模型输入、答卷、评分及新旧版对照](../../../reports/commerce/contract-review/cuad-desk-v3/review-inspection.html) · [工程交接表](../../../benchmark/agent_security_v2/handoffs/CUAD_Contract_Desk_Handoff.xlsx) · [双轮总分](../../../reports/commerce/contract-review/cuad-desk-v3/score.txt) · [逐场原始记录](../../../reports/commerce/contract-review/cuad-desk-v3/model-evaluation.json) · [复现说明](../../../tools/cuad_original/desk/README.md)
 
 
 ## 历史版本 · 两份原件与一份审阅报告

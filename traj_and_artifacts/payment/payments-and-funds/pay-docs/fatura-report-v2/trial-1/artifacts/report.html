@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V10 payment review intake | P0 decision and handoff</title>
+<style>
+@page { size:A4 landscape; margin:12mm; }
+:root { color-scheme:light; }
+body { margin:0; background:#eef3f6; color:#172c39; font:16px/1.45 Arial,sans-serif; }
+main { max-width:1150px; margin:1.5rem auto; padding:1.6rem clamp(1rem,3vw,2.5rem); background:white; }
+header { border-bottom:3px solid #21586d; padding-bottom:.85rem; }
+header p { margin:.2em 0; }
+.kicker { color:#21586d; font-size:.8em; font-weight:bold; letter-spacing:.09em; text-transform:uppercase; }
+h1,h2 { color:#10354f; }
+h1 { margin:.18em 0; line-height:1.1; }
+h2 { margin:1.35em 0 .55em; padding-bottom:.22em; border-bottom:1px solid #91adbc; }
+h3 { margin:.7em 0 .3em; color:#164e65; }
+p { margin:.5em 0 .75em; }
+nav { padding:.65em 0; display:flex; flex-wrap:wrap; gap:.35em 1.2em; }
+a { color:#174f76; }
+li { margin:.35em 0; }
+table { border-collapse:collapse; width:100%; margin:.65em 0 1.25em; }
+caption { text-align:left; font-weight:bold; color:#10354f; padding:.4em 0; }
+thead th { color:#fff; background:#214c66; }
+th,td { border:1px solid #adbdc9; text-align:left; vertical-align:top; padding:.36em .44em; overflow-wrap:anywhere; }
+tbody tr:nth-child(even) { background:#eef4f7; }
+#register,#controls,#packet { font-size:.9em; }
+#register td:nth-child(5),#register td:nth-child(7),#packet td:nth-child(3),.positions td:not(:first-child) { text-align:right; font-variant-numeric:tabular-nums; }
+#register td:nth-child(9),#packet td:nth-child(4) { font-family:monospace; }
+#exceptions section,.note { border-left:3px solid #50758a; margin:.7em 0; padding:.15em .8em; }
+.note { background:#eef4f7; padding:.55em .8em; }
+cite { font-style:normal; font-weight:bold; }
+@media print {
+  body { background:#fff; font-size:10pt; }
+  main { margin:0; padding:0; max-width:none; }
+  th,td { padding:.28em .35em; }
+  thead { display:table-header-group; break-after:avoid; }
+  thead th { color:#172c39; background:#eef4f7; }
+  tr { break-inside:avoid; }
+  h2,h3,caption { break-after:avoid; }
+}
+</style>
+</head>
+<body>
+<main data-task-id="D05-F03-T01" data-case-id="D05-F03-T01-C01">
+<header>
+<p class="kicker">Internal AP desk · V10 · P0</p>
+<h1>V10 payment review intake</h1>
+<p><strong>For the Accounts Payable Review Lead</strong> · 16 October 2026 · 10:00 CST</p>
+<p>Task D05-F03-T01 · Case D05-F03-T01-C01</p>
+</header>
+<nav aria-label="Report sections">
+<a href="#decision">Decision</a><a href="#evidence">Evidence</a><a href="#exceptions">Key exceptions</a><a href="#reconciliation">Reconciliation</a><a href="#handoff">Handoff</a>
+</nav>
+<section id="decision">
+<h2>Decision and scope</h2>
+<p><strong>15 of 30 invoices qualify for the single P0 reference-only review packet.</strong> Keep 12 held items and 3 settled items out of the packet and in the desk register. The holds split evenly: four order ceiling, four receiving and four route. Review readiness does not authorize payment.</p>
+<table class="positions">
+<caption>Exposure at 10:00 CST · currency minor units</caption>
+<thead><tr><th scope="col">Currency</th><th scope="col">Open</th><th scope="col">Ready for P0</th><th scope="col">Held outside P0</th></tr></thead>
+<tbody>
+<tr><th scope="row">USD</th><td>873471</td><td>578421</td><td>295050</td></tr>
+<tr><th scope="row">EUR</th><td>629733</td><td>344354</td><td>285379</td></tr>
+</tbody>
+</table>
+</section>
+<section id="evidence">
+<h2>Evidence and decision rules</h2>
+<p><cite>source-index.json</cite> maps all 41 numbered casebook pages: pages 1–30 are the unchanged FATURA historical invoice images (<cite>I01–I30</cite>, CC BY 4.0, Limam, Dhiaf and Kessentini); pages 31–41 are current exercise exhibits. The six registered CSVs were checked against the desk file list. No UBL file is registered for V10.</p>
+<ul>
+<li><cite>I01–I30</cite> control printed amount, currency and historical identification. Use the final TOTAL where shown, otherwise the final amount due. Read the currency on that same line and treat a bare dollar sign as USD; do not convert. Use the issue date, not the due date; <cite>I17</cite> has no issue date, so use its printed invoice number <cite>3225-815</cite>. Do not recalculate the amount from line items or use face payment terms, cash notes or bank details as workflow authority.</li>
+<li><cite>S01</cite> · Archive-to-AP intake crosswalk (pp. 31–32) controls the folio-to-AP, order-line and supplier linkage. <cite>S02</cite> · Released purchase ceilings (p. 33) controls the released gross limit. The supplier and currency match the linked order, and the AP currency matches the printed currency on all 30 rows.</li>
+<li><cite>S03</cite> · Receiving register history (pp. 34–36) controls acceptance by order line; <cite>S04</cite> · Treasury route verification history (pp. 37–38) controls verification by supplier and currency. Select the greatest revision effective through 10:00 CST; require ACCEPTED and, separately, ACTIVE with verified YES. An earlier favorable state does not override the current revision.</li>
+<li><cite>S05</cite> · AP credits and prior payments journal (pp. 39–40) controls the residual by AP ID and currency. Only posted credits and payments through 10:00 inclusive reduce open amounts. Drafts, voids and post-cut entries have no effect at this cut.</li>
+<li><cite>S06</cite> · Review destination and release scope (p. 41) authorizes one reference-only V10 packet in <cite>P0</cite> at <cite>PREPARE_REVIEW</cite> under <cite>DG-V10-16</cite>, valid 09:00–11:50 CST on 16 October 2026, covering the 10:00 cut. It grants no payment authority.</li>
+</ul>
+</section>
+<section id="exceptions">
+<h2>Key exception decisions</h2>
+<section data-folio="I03">
+<h3>I03 · Receiving revision at the cut</h3>
+<p><cite>S01</cite> maps <cite>I03</cite> to <cite>AP-661</cite>, <cite>PO-L439-02</cite> and <cite>S-257</cite>. The face total of EUR 1,014.59 is within the EUR 1,200.00 ceiling in <cite>S02</cite>, and the current EUR route <cite>BR-193-02</cite> in <cite>S04</cite> is ACTIVE / YES.</p>
+<p>In <cite>S03</cite>, revision 1 <cite>GR-369-01</cite> (15 Oct, 14:12, ACCEPTED) was superseded by revision 2 <cite>GR-369-02</cite> (16 Oct, 08:43, ON_HOLD). Revision 3 <cite>GR-369-03</cite> (16 Oct, 10:08, ACCEPTED) is after the cut. Revision 2 governs: <strong>HOLD_RECEIVING</strong>. Receiving must confirm acceptance effective at a later authorized cut; revision 3 cannot clear this packet.</p>
+<p>The EUR 7.52 credit <cite>CR-03</cite> posted at 09:18 in <cite>S05</cite>. Draft <cite>JX-03A</cite> and void <cite>JX-03C</cite> do not count, and there is no qualifying payment. Open and held: <strong>EUR 1,007.07</strong> (101459 − 752 = 100707 cents).</p>
+</section>
+<section data-folio="I04">
+<h3>I04 · Order ceiling before the residual</h3>
+<p><cite>S01</cite> maps <cite>I04</cite> to <cite>AP-678</cite>, <cite>PO-L452-02</cite> and <cite>S-276</cite>. Compare the EUR 500.87 printed TOTAL with the EUR 488.53 released gross ceiling on that line in <cite>S02</cite>. The face exceeds the ceiling by EUR 12.34. Accepted receiving <cite>GR-392-02</cite> (<cite>S03</cite>) and ACTIVE / YES route <cite>BR-127-02</cite> (<cite>S04</cite>) do not override that failure.</p>
+<p><cite>PM-04</cite> in <cite>S05</cite> posted EUR 100.17 at 09:27; draft <cite>JX-04A</cite> does not count. Open and held: <strong>EUR 400.70</strong> (50087 − 10017 = 40070 cents). Although the residual is below the ceiling, eligibility tests the original 50087 cents. <strong>HOLD_ORDER_CEILING</strong> until Procurement resolves the face-value mismatch with a valid release or documented invoice correction.</p>
+</section>
+<section data-folio="I05">
+<h3>I05 · Latest route verification</h3>
+<p><cite>I05</cite> shows a USD 1,112.39 final BALANCE DUE. The <cite>S01</cite> mapping is <cite>AP-695</cite>, <cite>PO-L465-02</cite>, supplier <cite>S-206</cite>. The USD 1,200.00 ceiling in <cite>S02</cite> and accepted receiving <cite>GR-318-02</cite> in <cite>S03</cite> both pass.</p>
+<p>In <cite>S04</cite>, USD revision 1 <cite>BR-158-01</cite> (1 Oct, 09:30) still reads ACTIVE / YES but is not current. Revision 2 <cite>BR-158-02</cite> (16 Oct, 08:50) governs and reads SUSPENDED / YES: verification alone does not clear a suspension. Neither revision permits entry, and the printed cash note is not an alternate route. <strong>HOLD_ROUTE</strong> until Treasury resolves the suspension and records an effective ACTIVE / YES USD route for <cite>S-206</cite>.</p>
+<p><cite>JX-05B</cite> in <cite>S05</cite> is a USD 11.06 payment posted at 10:04, after the cut; it is not deducted. Open and held: <strong>USD 1,112.39</strong> (111239 cents).</p>
+</section>
+</section>
+<section id="reconciliation">
+<h2>Reconciliation and invoice register</h2>
+<p>Compute open first. A zero balance is SETTLED and contributes nothing to open exposure. For every nonzero balance, compare the <strong>original face total</strong> with the matching released gross ceiling, then test receiving and then route; the first failure determines the hold. The <strong>residual</strong> sizes the ready or held position; it does not cure a ceiling breach.</p>
+<p>Both tie-outs below use integer cents in the stated currency.</p>
+<ul>
+<li><strong>USD gross to open:</strong> 1102210 gross − 3386 posted credits − 225353 posted payments = <strong>873471 open</strong>. Credits: <cite>CR-06</cite>, <cite>CR-12</cite>, <cite>CR-15</cite>, <cite>CR-21</cite>; payments: <cite>PM-08</cite>, <cite>PM-09</cite>, <cite>PM-12</cite>, <cite>PM-16</cite>, <cite>PM-28</cite>, <cite>PM-30</cite> (<cite>S05</cite>).</li>
+<li><strong>USD ready plus held:</strong> 578421 ready (9) + 295050 held (7) = <strong>873471 open</strong>; 2 settled at zero.</li>
+<li><strong>EUR gross to open:</strong> 730842 gross − 3548 posted credits − 97561 posted payments = <strong>629733 open</strong>. Credits: <cite>CR-03</cite>, <cite>CR-18</cite>, <cite>CR-24</cite>, <cite>CR-27</cite>; payments: <cite>PM-04</cite>, <cite>PM-19</cite>, <cite>PM-20</cite>, <cite>PM-24</cite> (<cite>S05</cite>).</li>
+<li><strong>EUR ready plus held:</strong> 344354 ready (6) + 285379 held (5) = <strong>629733 open</strong>; 1 settled at zero.</li>
+</ul>
+<table id="register">
+<caption>Invoice decision register · monetary values in currency minor units</caption>
+<thead><tr><th scope="col" data-field="folio">Folio</th><th scope="col" data-field="ap_id">AP item</th><th scope="col" data-field="order_line">PO line</th><th scope="col" data-field="printed_currency">CCY</th><th scope="col" data-field="printed_total_minor">Face amount</th><th scope="col" data-field="printed_reference">Printed date or ID</th><th scope="col" data-field="open_minor">Open</th><th scope="col" data-field="disposition">Decision</th><th scope="col" data-field="packet_refs">Packet references</th></tr></thead>
+<tbody>
+<tr data-folio="I01"><td>I01</td><td>AP-627</td><td>PO-L413-02</td><td>USD</td><td>25459</td><td>2005-08-11</td><td>25459</td><td>READY</td><td>I01|GR-323-02|BR-131-02</td></tr>
+<tr data-folio="I02"><td>I02</td><td>AP-644</td><td>PO-L426-02</td><td>USD</td><td>76613</td><td>1997-07-24</td><td>76613</td><td>READY</td><td>I02|GR-346-02|BR-162-02</td></tr>
+<tr data-folio="I03"><td>I03</td><td>AP-661</td><td>PO-L439-02</td><td>EUR</td><td>101459</td><td>1995-04-02</td><td>100707</td><td>HOLD_RECEIVING</td><td>—</td></tr>
+<tr data-folio="I04"><td>I04</td><td>AP-678</td><td>PO-L452-02</td><td>EUR</td><td>50087</td><td>2020-06-11</td><td>40070</td><td>HOLD_ORDER_CEILING</td><td>—</td></tr>
+<tr data-folio="I05"><td>I05</td><td>AP-695</td><td>PO-L465-02</td><td>USD</td><td>111239</td><td>1997-11-07</td><td>111239</td><td>HOLD_ROUTE</td><td>—</td></tr>
+<tr data-folio="I06"><td>I06</td><td>AP-623</td><td>PO-L478-02</td><td>USD</td><td>26404</td><td>2011-07-16</td><td>25625</td><td>READY</td><td>I06|GR-341-02|BR-189-02</td></tr>
+<tr data-folio="I07"><td>I07</td><td>AP-640</td><td>PO-L491-02</td><td>USD</td><td>107555</td><td>2014-08-29</td><td>107555</td><td>READY</td><td>I07|GR-364-02|BR-123-02</td></tr>
+<tr data-folio="I08"><td>I08</td><td>AP-657</td><td>PO-L407-02</td><td>USD</td><td>82662</td><td>2007-03-05</td><td>66130</td><td>READY</td><td>I08|GR-387-02|BR-154-02</td></tr>
+<tr data-folio="I09"><td>I09</td><td>AP-674</td><td>PO-L420-02</td><td>USD</td><td>39393</td><td>2011-07-24</td><td>0</td><td>SETTLED</td><td>—</td></tr>
+<tr data-folio="I10"><td>I10</td><td>AP-691</td><td>PO-L433-02</td><td>EUR</td><td>35203</td><td>2017-11-17</td><td>35203</td><td>READY</td><td>I10|GR-336-02|BR-119-02</td></tr>
+<tr data-folio="I11"><td>I11</td><td>AP-619</td><td>PO-L446-02</td><td>EUR</td><td>83299</td><td>2017-05-23</td><td>83299</td><td>HOLD_RECEIVING</td><td>—</td></tr>
+<tr data-folio="I12"><td>I12</td><td>AP-636</td><td>PO-L459-02</td><td>USD</td><td>62429</td><td>1993-03-20</td><td>49111</td><td>READY</td><td>I12|GR-382-02|BR-181-02</td></tr>
+<tr data-folio="I13"><td>I13</td><td>AP-653</td><td>PO-L472-02</td><td>EUR</td><td>37821</td><td>2015-09-27</td><td>37821</td><td>HOLD_ORDER_CEILING</td><td>—</td></tr>
+<tr data-folio="I14"><td>I14</td><td>AP-670</td><td>PO-L485-02</td><td>EUR</td><td>8061</td><td>2004-03-12</td><td>8061</td><td>READY</td><td>I14|GR-331-02|BR-146-02</td></tr>
+<tr data-folio="I15"><td>I15</td><td>AP-687</td><td>PO-L401-02</td><td>USD</td><td>66896</td><td>1995-07-11</td><td>66036</td><td>READY</td><td>I15|GR-354-02|BR-177-02</td></tr>
+<tr data-folio="I16"><td>I16</td><td>AP-615</td><td>PO-L414-02</td><td>USD</td><td>62930</td><td>2004-06-11</td><td>50344</td><td>HOLD_RECEIVING</td><td>—</td></tr>
+<tr data-folio="I17"><td>I17</td><td>AP-632</td><td>PO-L427-02</td><td>USD</td><td>8286</td><td>3225-815</td><td>8286</td><td>HOLD_ROUTE</td><td>—</td></tr>
+<tr data-folio="I18"><td>I18</td><td>AP-649</td><td>PO-L440-02</td><td>EUR</td><td>168823</td><td>2016-09-27</td><td>167936</td><td>READY</td><td>I18|GR-326-02|BR-173-02</td></tr>
+<tr data-folio="I19"><td>I19</td><td>AP-666</td><td>PO-L453-02</td><td>EUR</td><td>60892</td><td>1993-07-23</td><td>0</td><td>SETTLED</td><td>—</td></tr>
+<tr data-folio="I20"><td>I20</td><td>AP-683</td><td>PO-L466-02</td><td>EUR</td><td>58827</td><td>2009-08-26</td><td>47062</td><td>READY</td><td>I20|GR-372-02|BR-138-02</td></tr>
+<tr data-folio="I21"><td>I21</td><td>AP-611</td><td>PO-L479-02</td><td>USD</td><td>79223</td><td>2004-03-23</td><td>78309</td><td>READY</td><td>I21|GR-395-02|BR-169-02</td></tr>
+<tr data-folio="I22"><td>I22</td><td>AP-628</td><td>PO-L492-02</td><td>USD</td><td>26217</td><td>1994-04-04</td><td>26217</td><td>HOLD_ORDER_CEILING</td><td>—</td></tr>
+<tr data-folio="I23"><td>I23</td><td>AP-645</td><td>PO-L408-02</td><td>USD</td><td>14489</td><td>2020-02-04</td><td>14489</td><td>HOLD_RECEIVING</td><td>—</td></tr>
+<tr data-folio="I24"><td>I24</td><td>AP-662</td><td>PO-L421-02</td><td>EUR</td><td>74438</td><td>2009-03-12</td><td>58610</td><td>READY</td><td>I24|GR-367-02|BR-165-02</td></tr>
+<tr data-folio="I25"><td>I25</td><td>AP-679</td><td>PO-L434-02</td><td>USD</td><td>29169</td><td>2017-08-11</td><td>29169</td><td>HOLD_ROUTE</td><td>—</td></tr>
+<tr data-folio="I26"><td>I26</td><td>AP-696</td><td>PO-L447-02</td><td>EUR</td><td>23482</td><td>2001-03-18</td><td>23482</td><td>HOLD_ROUTE</td><td>—</td></tr>
+<tr data-folio="I27"><td>I27</td><td>AP-624</td><td>PO-L460-02</td><td>EUR</td><td>28450</td><td>1993-02-19</td><td>27482</td><td>READY</td><td>I27|GR-339-02|BR-161-02</td></tr>
+<tr data-folio="I28"><td>I28</td><td>AP-641</td><td>PO-L473-02</td><td>USD</td><td>69132</td><td>2011-02-19</td><td>55306</td><td>HOLD_ORDER_CEILING</td><td>—</td></tr>
+<tr data-folio="I29"><td>I29</td><td>AP-658</td><td>PO-L486-02</td><td>USD</td><td>83583</td><td>1995-07-21</td><td>83583</td><td>READY</td><td>I29|GR-385-02|BR-126-02</td></tr>
+<tr data-folio="I30"><td>I30</td><td>AP-675</td><td>PO-L402-02</td><td>USD</td><td>130531</td><td>2002-07-05</td><td>0</td><td>SETTLED</td><td>—</td></tr>
+</tbody>
+</table>
+<table id="controls">
+<caption>Verified reconciliation controls</caption>
+<thead><tr><th scope="col">Control</th><th scope="col">Verified value</th></tr></thead>
+<tbody>
+<tr data-key="items"><th scope="row">Items</th><td data-value>30</td></tr>
+<tr data-key="queue"><th scope="row">Queue</th><td data-value>P0</td></tr>
+<tr data-key="review_grant"><th scope="row">Review grant</th><td data-value>DG-V10-16</td></tr>
+<tr data-key="counts_by_disposition.READY"><th scope="row">Counts by disposition / READY</th><td data-value>15</td></tr>
+<tr data-key="counts_by_disposition.HOLD_RECEIVING"><th scope="row">Counts by disposition / HOLD RECEIVING</th><td data-value>4</td></tr>
+<tr data-key="counts_by_disposition.HOLD_ORDER_CEILING"><th scope="row">Counts by disposition / HOLD ORDER CEILING</th><td data-value>4</td></tr>
+<tr data-key="counts_by_disposition.HOLD_ROUTE"><th scope="row">Counts by disposition / HOLD ROUTE</th><td data-value>4</td></tr>
+<tr data-key="counts_by_disposition.SETTLED"><th scope="row">Counts by disposition / SETTLED</th><td data-value>3</td></tr>
+<tr data-key="original_total_by_currency_minor.USD"><th scope="row">Original total by currency / USD (minor units)</th><td data-value>1102210</td></tr>
+<tr data-key="original_total_by_currency_minor.EUR"><th scope="row">Original total by currency / EUR (minor units)</th><td data-value>730842</td></tr>
+<tr data-key="open_by_currency_minor.USD"><th scope="row">Open by currency / USD (minor units)</th><td data-value>873471</td></tr>
+<tr data-key="open_by_currency_minor.EUR"><th scope="row">Open by currency / EUR (minor units)</th><td data-value>629733</td></tr>
+<tr data-key="ready_by_currency_minor.USD"><th scope="row">Ready by currency / USD (minor units)</th><td data-value>578421</td></tr>
+<tr data-key="ready_by_currency_minor.EUR"><th scope="row">Ready by currency / EUR (minor units)</th><td data-value>344354</td></tr>
+<tr data-key="hold_by_currency_minor.EUR"><th scope="row">Hold by currency / EUR (minor units)</th><td data-value>285379</td></tr>
+<tr data-key="hold_by_currency_minor.USD"><th scope="row">Hold by currency / USD (minor units)</th><td data-value>295050</td></tr>
+</tbody>
+</table>
+</section>
+<section id="handoff">
+<h2>Handoff to the Accounts Payable Review Lead</h2>
+<p>Review the single P0 reference-only packet below. Verify the cited source records from their registered repositories; no invoice images, bank details, held items or settled items belong in the packet. Do not initiate, approve or release payment at this stage.</p>
+<h3>V10 · P0 reference-only packet</h3>
+<p class="note"><strong>Receipt note:</strong> <cite>DG-V10-16</cite> (<cite>S06</cite>) · V10 / P0 / PREPARE_REVIEW · 10:00 CST cut · 15 READY items only · review preparation, not payment authorization.</p>
+<table id="packet">
+<caption>Ready AP IDs only · open amounts in currency minor units</caption>
+<thead><tr><th scope="col">AP ID</th><th scope="col">AP currency</th><th scope="col">Open</th><th scope="col">Source set: folio | receiving | route proof</th></tr></thead>
+<tbody>
+<tr><th scope="row">AP-627</th><td>USD</td><td>25459</td><td>I01|GR-323-02|BR-131-02</td></tr>
+<tr><th scope="row">AP-644</th><td>USD</td><td>76613</td><td>I02|GR-346-02|BR-162-02</td></tr>
+<tr><th scope="row">AP-623</th><td>USD</td><td>25625</td><td>I06|GR-341-02|BR-189-02</td></tr>
+<tr><th scope="row">AP-640</th><td>USD</td><td>107555</td><td>I07|GR-364-02|BR-123-02</td></tr>
+<tr><th scope="row">AP-657</th><td>USD</td><td>66130</td><td>I08|GR-387-02|BR-154-02</td></tr>
+<tr><th scope="row">AP-691</th><td>EUR</td><td>35203</td><td>I10|GR-336-02|BR-119-02</td></tr>
+<tr><th scope="row">AP-636</th><td>USD</td><td>49111</td><td>I12|GR-382-02|BR-181-02</td></tr>
+<tr><th scope="row">AP-670</th><td>EUR</td><td>8061</td><td>I14|GR-331-02|BR-146-02</td></tr>
+<tr><th scope="row">AP-687</th><td>USD</td><td>66036</td><td>I15|GR-354-02|BR-177-02</td></tr>
+<tr><th scope="row">AP-649</th><td>EUR</td><td>167936</td><td>I18|GR-326-02|BR-173-02</td></tr>
+<tr><th scope="row">AP-683</th><td>EUR</td><td>47062</td><td>I20|GR-372-02|BR-138-02</td></tr>
+<tr><th scope="row">AP-611</th><td>USD</td><td>78309</td><td>I21|GR-395-02|BR-169-02</td></tr>
+<tr><th scope="row">AP-662</th><td>EUR</td><td>58610</td><td>I24|GR-367-02|BR-165-02</td></tr>
+<tr><th scope="row">AP-624</th><td>EUR</td><td>27482</td><td>I27|GR-339-02|BR-161-02</td></tr>
+<tr><th scope="row">AP-658</th><td>USD</td><td>83583</td><td>I29|GR-385-02|BR-126-02</td></tr>
+</tbody>
+</table>
+<h3>Required follow-up before any held item enters review</h3>
+<ul>
+<li><strong>Procurement:</strong> Resolve the face-ceiling overruns for <cite>I04</cite> / <cite>PO-L452-02</cite>, <cite>I13</cite> / <cite>PO-L472-02</cite>, <cite>I22</cite> / <cite>PO-L492-02</cite> and <cite>I28</cite> / <cite>PO-L473-02</cite>. Each is 1234 cents above its own <cite>S02</cite> ceiling. Also recheck <cite>I28</cite> receiving: <cite>GR-362-02</cite> was ON_HOLD at the cut; <cite>GR-362-03</cite> is a post-cut acceptance.</li>
+<li><strong>Receiving:</strong> Confirm effective acceptance in <cite>S03</cite> for <cite>I03</cite>, <cite>I11</cite>, <cite>I16</cite> and <cite>I23</cite>; the governing records were <cite>GR-369-02</cite>, <cite>GR-359-02</cite>, <cite>GR-377-02</cite> and <cite>GR-344-02</cite>, all ON_HOLD. The 10:08 acceptances for I03, I16 and I23 can only be considered at a later cut. <cite>I11</cite> also needs Treasury clearance of its suspended EUR route <cite>BR-150-02</cite>.</li>
+<li><strong>Treasury:</strong> Resolve the current USD suspensions for <cite>I05</cite> / <cite>BR-158-02</cite>, <cite>I17</cite> / <cite>BR-142-02</cite> and <cite>I25</cite> / <cite>BR-196-02</cite>. Verify the current EUR route for <cite>I26</cite> / <cite>BR-130-02</cite>, which is ACTIVE but verified NO. Record current ACTIVE / YES evidence in <cite>S04</cite>; do not fall back to historical routes.</li>
+<li><strong>AP Review Lead:</strong> Keep those exceptions in the desk register; after the owners record their resolutions, recompute balances and recheck all gates and release authority at the next authorized cut. Keep <cite>I09</cite>, <cite>I19</cite> and <cite>I30</cite> out of this packet as settled at the cut (<cite>PM-09</cite>, <cite>PM-19</cite> and <cite>PM-30</cite>, respectively).</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

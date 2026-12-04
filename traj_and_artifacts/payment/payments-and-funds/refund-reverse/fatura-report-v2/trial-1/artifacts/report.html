@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Original-tender refund review | 16 October 2026 | D05-F03-T04-C01</title>
+<style>
+@page { size: A4 landscape; margin: 12mm; }
+body { color: #182937; background: #eef3f7; font-family: Arial, sans-serif; line-height: 1.48; margin: 0; }
+main { max-width: 1200px; margin: 1.4em auto; background: #ffffff; padding: 1.7em; }
+header { border-bottom: 3px solid #164e65; padding-bottom: .8em; }
+header p { margin: .25em 0; }
+h1 { color: #10354f; margin: .2em 0; }
+h2 { color: #10354f; padding-bottom: .3em; border-bottom: 1px solid #9fb8c9; margin-top: 1.5em; }
+h3 { color: #164e65; margin: .6em 0 .2em; }
+nav { padding: .6em 0; }
+nav a { margin-right: 1.05em; }
+a { color: #174f76; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0 1.5em; }
+caption { text-align: left; font-weight: bold; padding: .5em 0; }
+thead th { color: #ffffff; background: #214c66; }
+th, td { border: 1px solid #adbdc9; text-align: left; vertical-align: top; padding: .42em .45em; overflow-wrap: anywhere; }
+th[data-field="folio"], th[data-field$="_currency"], th[data-field="currency"] { min-width: 3em; white-space: nowrap; }
+tbody tr:nth-child(even) { background: #eef4f7; }
+#register, #controls { font-size: .91em; }
+#exceptions section { border-left: 3px solid #50758a; margin: .8em 0; padding: .25em .8em; }
+cite { font-style: normal; font-weight: bold; }
+#controls th:first-child { width: 72%; }
+.decision-note { background: #eaf3f7; border-left: 4px solid #164e65; padding: .65em .8em; }
+.sources li, #handoff li { margin-bottom: .55em; }
+#register, #invoice-bases { font-variant-numeric: tabular-nums; }
+#register td:nth-child(n+6):nth-child(-n+9), #invoice-bases td:nth-child(5), #invoice-bases td:nth-child(6), #invoice-bases td:nth-child(8) { text-align: right; }
+#register td:last-child { font-size: .9em; }
+code { overflow-wrap: anywhere; }
+@media print {
+  body { background: #ffffff; font-size: 10pt; }
+  thead th { color: #182937; background: #e1eaf0; }
+  main { margin: 0; padding: 0; }
+  th, td { padding: .32em .37em; }
+  thead { display: table-header-group; break-after: avoid; }
+  tr { break-inside: avoid; }
+  h2, h3, caption { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<main data-task-id="D05-F03-T04" data-case-id="D05-F03-T04-C01">
+<header><p>Merchant Refund Review Desk · D05-F03-T04-C01</p><h1>Original-tender refund review</h1><p><time datetime="2026-10-16">16 October 2026</time> · Scheduling cut</p></header>
+<nav aria-label="Report sections"><a href="#decision">Decision and scope</a>
+<a href="#evidence">Evidence and decision rules</a>
+<a href="#exceptions">Decisions requiring explanation</a>
+<a href="#reconciliation">Reconciliation and invoice decision register</a>
+<a href="#handoff">Handoff and open items</a>
+</nav>
+
+<section id="decision">
+<h2>Decision and scope</h2>
+<p class="decision-note"><strong>Keep 21 original-tender refunds scheduled for desk review: 16 full and 5 partial. Do not post any gateway refund at this cut.</strong></p>
+<p>The 16 October 2026 cut covers one return line for each of the 30 historical invoice folios in the current <cite>S01</cite> worklist, across merchants <cite>HL-M-EAST</cite> and <cite>HL-M-NORTH</cite>. Eight lines are deferred and one is already covered by prior or reserved credits.</p>
+<table id="exposure">
+<caption>Positions at the scheduling cut · currency minor units</caption>
+<thead><tr><th scope="col">Currency</th><th scope="col">Scheduled lines</th><th scope="col">Scheduled for review</th><th scope="col">Capture-headroom shortfall</th></tr></thead>
+<tbody>
+<tr><th scope="row">USD</th><td>13</td><td>228356</td><td>89148</td></tr>
+<tr><th scope="row">EUR</th><td>8</td><td>278999</td><td>125195</td></tr>
+</tbody></table>
+<p>Do not combine or convert the currency positions. The shortfall measures otherwise eligible approval that the matched capture cannot support, not all deferred amounts. <cite>X01</cite> is a standalone invoice-response example and adds nothing to either position.</p>
+</section>
+<section id="evidence">
+<h2>Evidence and decision rules</h2>
+<ul class="sources">
+<li id="source-Casebook"><cite>Casebook · I01–I30</cite> (pp. 1–30), unchanged FATURA invoice images (CC BY 4.0, Limam, Dhiaf and Kessentini). The issue date and PO identify the historical document; printed SUB_TOTAL, TOTAL and currency supply the amount basis. The printed dollar sign is USD here. Do not reconstruct printed amounts from tax, discount, or line prices, or use invoice dates, parties, or remittance notes to decide today’s refund.</li>
+<li id="source-Source-index"><cite>Source-index</cite> (<code>source-index.json</code>) identifies the originals and maps folios to the 38 numbered pages. The registered native copies below were checked against the desk’s file list and digests.</li>
+<li id="source-S01"><cite>S01</cite> · Order lines and return intake linkage (pp. 32–33; <code>exhibits/S01.csv</code>). The folio selects the current merchant, order and return. Historical POs are not join keys.</li>
+<li id="source-S02"><cite>S02</cite> · Returns approval and credit scheduling journal (pp. 34–35; <code>exhibits/S02.csv</code>). The exact return selects the approval record, processing date, decision state, formula and parameter. Bound the result between zero and printed TOTAL: deduct from TOTAL, apply basis points to SUB_TOTAL with nearest-minor-unit half-up rounding, or take the fixed gross parameter, according to the method.</li>
+<li id="source-S03"><cite>S03</cite> · Gateway capture and original tender register (pp. 36–37; <code>exhibits/S03.csv</code>). Match exact order, merchant and invoice currency, keeping CAPTURED only. One match establishes the parent, captured gross and original tender. Amount and date similarity do not establish linkage.</li>
+<li id="source-S04"><cite>S04</cite> · Refund postings and reservations ledger (p. 38; <code>exhibits/S04.csv</code>). Count each POSTED or RESERVED event once within its applicable balance. All such events on the exact parent reduce capacity; only events also carrying the current return reduce that return’s approval. VOIDED, FAILED and RELEASED events reduce neither.</li>
+<li id="source-X01"><cite>X01</cite> · OpenPeppol invoice response (p. 31; <code>originals/X01.xml</code>), indexed as <cite>098_T111-uc006c-Wrong detail partial credit.xml</cite>. The native XML controls the separate response findings; it is not payment or settlement evidence for the worklist.</li>
+</ul>
+<p>Check in order: future processing date, non-approved decision, no capture, multiple captures, no approval left, no headroom, then partial or full scheduling. With a unique parent, the two balances are calculated even when date or authorization blocks scheduling; those figures do not authorize a refund. With no unique parent, the register leaves the parent, tender and both balances unavailable.</p>
+</section>
+<section id="exceptions">
+<h2>Decisions requiring explanation</h2>
+<section data-folio="I01">
+<h3>I01 · Capture limits the partial schedule</h3>
+<p><cite>I01</cite> (22 October 1995, PO 45) prints EUR SUB_TOTAL 40628 and TOTAL 41861 in minor units. <cite>S01</cite> links <cite>ORD-16-511</cite> at <cite>HL-M-EAST</cite> to <cite>RT-16-631</cite>. For 16 October, <cite>S02</cite> approval <cite>AUTH-RF-01</cite> uses FULL_LESS_DEDUCTION: 41861 − 425 = <strong>41436</strong>. The printed total is the formula basis, not proof that this amount was captured.</p>
+<p><cite>S03</cite> has one exact CAPTURED parent, <cite>CP-16-781</cite>, for 41061 on <cite>TK-6231</cite>. <cite>S04</cite> has no events against that parent, so approval left is 41436 and headroom is 41061. <strong>SCHEDULE_PARTIAL:</strong> retain 41061 EUR minor units on that tender for review; leave 375 unscheduled and have Payments Operations verify the capture limit before any further credit.</p>
+</section>
+<section data-folio="I03">
+<h3>I03 · The return balance and parent balance use different scopes</h3>
+<p><cite>I03</cite> (25 January 2003, PO 52) prints USD SUB_TOTAL 35653 and TOTAL 35455 in minor units. <cite>S01</cite> links <cite>ORD-16-513</cite> at <cite>HL-M-NORTH</cite> to <cite>RT-16-633</cite>. <cite>S02</cite> approval <cite>AUTH-RF-03</cite>, due 16 October, applies 4500 basis points to SUB_TOTAL: 35653 × 4500 ÷ 10000 = 16043.85, rounded half upward to <strong>16044</strong>, below the printed total.</p>
+<p>The unique <cite>S03</cite> parent <cite>CP-16-783</cite> captured 37955 on <cite>TK-6233</cite>. In <cite>S04</cite>, <cite>CE-03-1</cite> (POSTED 4000) and <cite>CE-03-2</cite> (RESERVED 1500) each reduce both balances because both events are on this parent and return. <cite>CE-03-3</cite> (VOIDED 900, <cite>RT-HIST-03</cite>) reduces neither: it is voided and is not this return. Approval left is 16044 − 5500 = <strong>10544</strong>; headroom is 37955 − 5500 = <strong>32455</strong>. <strong>SCHEDULE_FULL:</strong> retain 10544 USD minor units on the original tender for review, with zero unscheduled.</p>
+</section>
+<section data-folio="I11">
+<h3>I11 · Another return exhausts the parent capture</h3>
+<p><cite>I11</cite> (9 May 2021, PO 69) prints EUR SUB_TOTAL 114070 and TOTAL 117045 in minor units. <cite>S01</cite> links <cite>ORD-16-521</cite> at <cite>HL-M-NORTH</cite> to <cite>RT-16-641</cite>. <cite>S02</cite> approval <cite>AUTH-RF-11</cite>, due 16 October, deducts 700 from 117045, yielding <strong>116345</strong>. <cite>S03</cite> establishes <cite>CP-16-791</cite> as the unique parent, captured for 50000 on <cite>TK-6241</cite>.</p>
+<p><cite>S04</cite> events <cite>CE-11-1</cite> (POSTED 39000) and <cite>CE-11-2</cite> (RESERVED 11000) both belong to <cite>RT-HIST-11</cite>, not the current return. They leave current approval at <strong>116345</strong> but reduce capture headroom to 50000 − 39000 − 11000 = <strong>0</strong>. <strong>DEFERRED_NO_HEADROOM:</strong> schedule zero; all 116345 EUR minor units remain unscheduled. Payments Operations should reconcile the prior posting and confirm whether the reservation remains active; do not substitute a different tender.</p>
+</section>
+</section>
+<section id="reconciliation">
+<h2>Reconciliation and invoice decision register</h2>
+<h3>How the two currency positions tie out</h3>
+<p>Approval left is the invoice-based formula ceiling less active credits for the same return and parent. Headroom is captured gross less active credits for every return on that parent. Both balances are floored at zero. For a due, approved line with a unique parent, the smaller balance caps the proposed refund; headroom on one capture cannot fund another.</p>
+<p>The <strong>capture-headroom shortfall</strong> sums the per-line positive difference between approval left and headroom for due, approved returns with a unique parent. It includes zero-headroom deferrals as well as partial schedules, but excludes timing, authorization and missing or ambiguous capture holds.</p>
+<ul>
+<li><strong>USD:</strong> 317504 of approval left on due, approved, uniquely matched lines ties to 228356 scheduled (180856 full + 47500 partial) and 89148 limited by headroom (<cite>I13</cite> 59087 + <cite>I14</cite> 12842 + <cite>I21</cite> 17219). The covered line <cite>I08</cite> adds zero. Date and authorization holds add a further 56635 to the numerical unscheduled balance, taking it to 145783.</li>
+<li><strong>EUR:</strong> 404194 of approval left on due, approved, uniquely matched lines ties to 278999 scheduled (166964 full + 112035 partial) and 125195 limited by headroom (<cite>I01</cite> 375 + <cite>I11</cite> 116345 + <cite>I29</cite> 8475). Date and authorization holds add 104175, taking the numerical unscheduled balance to 229370. The two unresolved capture lines, <cite>I19</cite> and <cite>I25</cite>, are excluded from those balances: they have formula ceilings of 32944 and 54436, respectively, but no determinable remaining authorization or headroom.</li>
+</ul>
+<p>All monetary table values are integer minor units in the listed currency. Scheduled means proposed for review, not posted or newly reserved. An em dash means unavailable, not zero.</p>
+<table id="register"><caption>Invoice decision register · amounts in currency minor units</caption>
+<thead><tr><th scope="col" data-field="folio">Folio</th><th scope="col" data-field="return_id">Return</th><th scope="col" data-field="invoice_currency">CCY</th><th scope="col" data-field="capture_id">Capture</th><th scope="col" data-field="original_tender">Original tender</th><th scope="col" data-field="remaining_authorization_minor">Approval left</th><th scope="col" data-field="capture_refundable_minor">Headroom</th><th scope="col" data-field="planned_refund_minor">Scheduled</th><th scope="col" data-field="remaining_unscheduled_minor">Unscheduled</th><th scope="col" data-field="refund_status">Decision</th></tr></thead><tbody>
+<tr data-folio="I01"><td>I01</td><td>RT-16-631</td><td>EUR</td><td>CP-16-781</td><td>TK-6231</td><td>41436</td><td>41061</td><td>41061</td><td>375</td><td>SCHEDULE_PARTIAL</td></tr>
+<tr data-folio="I02"><td>I02</td><td>RT-16-632</td><td>USD</td><td>CP-16-782</td><td>TK-6232</td><td>12400</td><td>50607</td><td>12400</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I03"><td>I03</td><td>RT-16-633</td><td>USD</td><td>CP-16-783</td><td>TK-6233</td><td>10544</td><td>32455</td><td>10544</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I04"><td>I04</td><td>RT-16-634</td><td>USD</td><td>CP-16-784</td><td>TK-6234</td><td>13012</td><td>40555</td><td>13012</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I05"><td>I05</td><td>RT-16-635</td><td>EUR</td><td>CP-16-785</td><td>TK-6235</td><td>88175</td><td>90400</td><td>0</td><td>88175</td><td>DEFERRED_AUTHORIZATION</td></tr>
+<tr data-folio="I06"><td>I06</td><td>RT-16-636</td><td>EUR</td><td>CP-16-786</td><td>TK-6236</td><td>14200</td><td>123881</td><td>14200</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I07"><td>I07</td><td>RT-16-637</td><td>USD</td><td>CP-16-787</td><td>TK-6237</td><td>26087</td><td>42900</td><td>26087</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I08"><td>I08</td><td>RT-16-638</td><td>USD</td><td>CP-16-788</td><td>TK-6238</td><td>0</td><td>23803</td><td>0</td><td>0</td><td>COVERED_BY_PRIOR_OR_RESERVED</td></tr>
+<tr data-folio="I09"><td>I09</td><td>RT-16-639</td><td>EUR</td><td>CP-16-789</td><td>TK-6239</td><td>30027</td><td>33552</td><td>30027</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I10"><td>I10</td><td>RT-16-640</td><td>EUR</td><td>CP-16-790</td><td>TK-6240</td><td>16000</td><td>128885</td><td>0</td><td>16000</td><td>DEFERRED_VALUE_DATE</td></tr>
+<tr data-folio="I11"><td>I11</td><td>RT-16-641</td><td>EUR</td><td>CP-16-791</td><td>TK-6241</td><td>116345</td><td>0</td><td>0</td><td>116345</td><td>DEFERRED_NO_HEADROOM</td></tr>
+<tr data-folio="I12"><td>I12</td><td>RT-16-642</td><td>EUR</td><td>CP-16-792</td><td>TK-6242</td><td>26275</td><td>120387</td><td>26275</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I13"><td>I13</td><td>RT-16-643</td><td>USD</td><td>CP-16-793</td><td>TK-6243</td><td>70087</td><td>11000</td><td>11000</td><td>59087</td><td>SCHEDULE_PARTIAL</td></tr>
+<tr data-folio="I14"><td>I14</td><td>RT-16-644</td><td>USD</td><td>CP-16-794</td><td>TK-6244</td><td>44842</td><td>32000</td><td>32000</td><td>12842</td><td>SCHEDULE_PARTIAL</td></tr>
+<tr data-folio="I15"><td>I15</td><td>RT-16-645</td><td>USD</td><td>CP-16-795</td><td>TK-6245</td><td>13308</td><td>32382</td><td>13308</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I16"><td>I16</td><td>RT-16-646</td><td>EUR</td><td>CP-16-796</td><td>TK-6246</td><td>10603</td><td>49000</td><td>10603</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I17"><td>I17</td><td>RT-16-647</td><td>USD</td><td>CP-16-797</td><td>TK-6247</td><td>42616</td><td>45741</td><td>42616</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I18"><td>I18</td><td>RT-16-648</td><td>USD</td><td>CP-16-798</td><td>TK-6248</td><td>16300</td><td>39162</td><td>16300</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I19"><td>I19</td><td>RT-16-649</td><td>EUR</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0</td><td>—</td><td>DEFERRED_NO_CAPTURE</td></tr>
+<tr data-folio="I20"><td>I20</td><td>RT-16-650</td><td>USD</td><td>CP-16-800</td><td>TK-6250</td><td>30917</td><td>85887</td><td>30917</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I21"><td>I21</td><td>RT-16-651</td><td>USD</td><td>CP-16-801</td><td>TK-6251</td><td>21719</td><td>4500</td><td>4500</td><td>17219</td><td>SCHEDULE_PARTIAL</td></tr>
+<tr data-folio="I22"><td>I22</td><td>RT-16-652</td><td>EUR</td><td>CP-16-802</td><td>TK-6252</td><td>16800</td><td>75658</td><td>16800</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I23"><td>I23</td><td>RT-16-653</td><td>EUR</td><td>CP-16-803</td><td>TK-6253</td><td>69059</td><td>121622</td><td>69059</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I24"><td>I24</td><td>RT-16-654</td><td>USD</td><td>CP-16-804</td><td>TK-6254</td><td>6148</td><td>30291</td><td>6148</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I25"><td>I25</td><td>RT-16-655</td><td>EUR</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0</td><td>—</td><td>DEFERRED_CAPTURE_REVIEW</td></tr>
+<tr data-folio="I26"><td>I26</td><td>RT-16-656</td><td>USD</td><td>CP-16-806</td><td>TK-6256</td><td>23200</td><td>39545</td><td>0</td><td>23200</td><td>DEFERRED_AUTHORIZATION</td></tr>
+<tr data-folio="I27"><td>I27</td><td>RT-16-657</td><td>USD</td><td>CP-16-807</td><td>TK-6257</td><td>9524</td><td>23461</td><td>9524</td><td>0</td><td>SCHEDULE_FULL</td></tr>
+<tr data-folio="I28"><td>I28</td><td>RT-16-658</td><td>USD</td><td>CP-16-808</td><td>TK-6258</td><td>8435</td><td>25895</td><td>0</td><td>8435</td><td>DEFERRED_AUTHORIZATION</td></tr>
+<tr data-folio="I29"><td>I29</td><td>RT-16-659</td><td>EUR</td><td>CP-16-809</td><td>TK-6259</td><td>79449</td><td>70974</td><td>70974</td><td>8475</td><td>SCHEDULE_PARTIAL</td></tr>
+<tr data-folio="I30"><td>I30</td><td>RT-16-660</td><td>USD</td><td>CP-16-810</td><td>TK-6260</td><td>25000</td><td>69138</td><td>0</td><td>25000</td><td>DEFERRED_VALUE_DATE</td></tr>
+</tbody></table>
+<h3>Standalone UBL response · excluded from the schedule</h3>
+<p><cite>X01</cite> is OpenPeppol Use Case 6c, a UBL ApplicationResponse (Peppol Invoice Response, profile 63). Response <cite>imrid001</cite>, issued <time datetime="2017-12-01">1 December 2017</time>, references invoice <cite>inv021</cite> (document type <cite>380</cite>). The sender is Buyer organization, endpoint <cite>6963495890</cite>, and the receiver is Seller company, endpoint <cite>6841569459</cite>, both under scheme <cite>0196</cite>. Customization ID: <code>urn:fdc:peppol.eu:poacc:trns:invoice_response:3</code>. Profile ID: <code>urn:fdc:peppol.eu:poacc:bis:invoice_response:3</code>.</p>
+<p><cite>UQ</cite> means under query. Reason <cite>DEL</cite> (<code>OPStatusReason</code>) identifies a delivery quantity discrepancy; action <cite>CNP</cite> (<code>OPStatusAction</code>) requests a partial credit note. On invoice line 1, 5 units were invoiced and 2 delivered, so 3 units are requested for credit. <strong>Credit state: requested only, not posted.</strong> The XML does not establish an issued credit note, an independent settlement receipt or a recognized liability in the fictional ledger. There is no mapping to any I-folio, merchant, return, order or capture.</p>
+<table id="controls"><caption>Control totals · dispositions, currencies and standalone response</caption>
+<thead><tr><th scope="col">Control</th><th scope="col">Verified value</th></tr></thead>
+<tbody><tr data-key="row_count"><th scope="row">Row count</th><td data-value>30</td></tr>
+<tr data-key="status_counts.SCHEDULE_PARTIAL"><th scope="row">Status counts / SCHEDULE PARTIAL</th><td data-value>5</td></tr>
+<tr data-key="status_counts.SCHEDULE_FULL"><th scope="row">Status counts / SCHEDULE FULL</th><td data-value>16</td></tr>
+<tr data-key="status_counts.DEFERRED_AUTHORIZATION"><th scope="row">Status counts / DEFERRED AUTHORIZATION</th><td data-value>3</td></tr>
+<tr data-key="status_counts.COVERED_BY_PRIOR_OR_RESERVED"><th scope="row">Status counts / COVERED BY PRIOR OR RESERVED</th><td data-value>1</td></tr>
+<tr data-key="status_counts.DEFERRED_VALUE_DATE"><th scope="row">Status counts / DEFERRED VALUE DATE</th><td data-value>2</td></tr>
+<tr data-key="status_counts.DEFERRED_NO_HEADROOM"><th scope="row">Status counts / DEFERRED NO HEADROOM</th><td data-value>1</td></tr>
+<tr data-key="status_counts.DEFERRED_NO_CAPTURE"><th scope="row">Status counts / DEFERRED NO CAPTURE</th><td data-value>1</td></tr>
+<tr data-key="status_counts.DEFERRED_CAPTURE_REVIEW"><th scope="row">Status counts / DEFERRED CAPTURE REVIEW</th><td data-value>1</td></tr>
+<tr data-key="scheduled_minor_by_currency.USD"><th scope="row">Scheduled by currency / USD</th><td data-value>228356</td></tr>
+<tr data-key="scheduled_minor_by_currency.EUR"><th scope="row">Scheduled by currency / EUR</th><td data-value>278999</td></tr>
+<tr data-key="headroom_limited_minor_by_currency.USD"><th scope="row">Headroom limited by currency / USD</th><td data-value>89148</td></tr>
+<tr data-key="headroom_limited_minor_by_currency.EUR"><th scope="row">Headroom limited by currency / EUR</th><td data-value>125195</td></tr>
+<tr data-key="standalone_response.response_id"><th scope="row">Standalone response / Response ID</th><td data-value>imrid001</td></tr>
+<tr data-key="standalone_response.invoice_reference"><th scope="row">Standalone response / Invoice reference</th><td data-value>inv021</td></tr>
+<tr data-key="standalone_response.response_code"><th scope="row">Standalone response / Response code</th><td data-value>UQ</td></tr>
+<tr data-key="standalone_response.reason_code"><th scope="row">Standalone response / Reason code</th><td data-value>DEL</td></tr>
+<tr data-key="standalone_response.action_code"><th scope="row">Standalone response / Action code</th><td data-value>CNP</td></tr>
+<tr data-key="standalone_response.credit_state"><th scope="row">Standalone response / Credit state</th><td data-value>REQUESTED_NOT_POSTED</td></tr>
+<tr data-key="standalone_response.units_to_credit"><th scope="row">Standalone response / Units to credit</th><td data-value>3</td></tr>
+</tbody></table>
+<h3>Invoice source amounts and formula ceilings</h3>
+<p>The historical issue date and PO below identify the scan only. The ceiling applies the <cite>S02</cite> formula before any ledger credits; a ceiling shown for a held record does not override its authorization state, timing or lack of a unique parent.</p>
+<table id="invoice-bases">
+<caption>Invoice and formula audit trail · historical invoice fields and pre-ledger ceilings</caption>
+<thead><tr><th scope="col">Folio</th><th scope="col">Issue date</th><th scope="col">Printed PO</th><th scope="col">CCY</th><th scope="col">SUB_TOTAL</th><th scope="col">TOTAL</th><th scope="col">Approval record (S02)</th><th scope="col">Formula ceiling</th></tr></thead>
+<tbody>
+<tr><th scope="row"><cite>I01</cite></th><td>1995-10-22</td><td>45</td><td>EUR</td><td>40628</td><td>41861</td><td><cite>AUTH-RF-01</cite></td><td>41436</td></tr>
+<tr><th scope="row"><cite>I02</cite></th><td>2014-10-02</td><td>31</td><td>USD</td><td>48155</td><td>49107</td><td><cite>AUTH-RF-02</cite></td><td>12400</td></tr>
+<tr><th scope="row"><cite>I03</cite></th><td>2003-01-25</td><td>52</td><td>USD</td><td>35653</td><td>35455</td><td><cite>AUTH-RF-03</cite></td><td>16044</td></tr>
+<tr><th scope="row"><cite>I04</cite></th><td>1997-12-27</td><td>72</td><td>USD</td><td>40038</td><td>41355</td><td><cite>AUTH-RF-04</cite></td><td>13012</td></tr>
+<tr><th scope="row"><cite>I05</cite></th><td>2018-07-07</td><td>23</td><td>EUR</td><td>86249</td><td>88900</td><td><cite>AUTH-RF-05</cite></td><td>88175</td></tr>
+<tr><th scope="row"><cite>I06</cite></th><td>2006-02-23</td><td>09</td><td>EUR</td><td>117924</td><td>121381</td><td><cite>AUTH-RF-06</cite></td><td>14200</td></tr>
+<tr><th scope="row"><cite>I07</cite></th><td>2011-08-15</td><td>13</td><td>USD</td><td>42076</td><td>43700</td><td><cite>AUTH-RF-07</cite></td><td>26087</td></tr>
+<tr><th scope="row"><cite>I08</cite></th><td>2011-12-02</td><td>16</td><td>USD</td><td>39105</td><td>40303</td><td><cite>AUTH-RF-08</cite></td><td>18000</td></tr>
+<tr><th scope="row"><cite>I09</cite></th><td>2006-08-07</td><td>33</td><td>EUR</td><td>30829</td><td>31052</td><td><cite>AUTH-RF-09</cite></td><td>30027</td></tr>
+<tr><th scope="row"><cite>I10</cite></th><td>2011-08-31</td><td>74</td><td>EUR</td><td>129825</td><td>129685</td><td><cite>AUTH-RF-10</cite></td><td>16000</td></tr>
+<tr><th scope="row"><cite>I11</cite></th><td>2021-05-09</td><td>69</td><td>EUR</td><td>114070</td><td>117045</td><td><cite>AUTH-RF-11</cite></td><td>116345</td></tr>
+<tr><th scope="row"><cite>I12</cite></th><td>2011-01-23</td><td>14</td><td>EUR</td><td>116776</td><td>117887</td><td><cite>AUTH-RF-12</cite></td><td>26275</td></tr>
+<tr><th scope="row"><cite>I13</cite></th><td>1997-12-31</td><td>65</td><td>USD</td><td>73926</td><td>75412</td><td><cite>AUTH-RF-13</cite></td><td>74087</td></tr>
+<tr><th scope="row"><cite>I14</cite></th><td>2016-06-03</td><td>12</td><td>USD</td><td>46041</td><td>47042</td><td><cite>AUTH-RF-14</cite></td><td>44842</td></tr>
+<tr><th scope="row"><cite>I15</cite></th><td>2015-04-21</td><td>71</td><td>USD</td><td>29573</td><td>29882</td><td><cite>AUTH-RF-15</cite></td><td>13308</td></tr>
+<tr><th scope="row"><cite>I16</cite></th><td>2018-06-01</td><td>35</td><td>EUR</td><td>58778</td><td>58300</td><td><cite>AUTH-RF-16</cite></td><td>19103</td></tr>
+<tr><th scope="row"><cite>I17</cite></th><td>2022-10-25</td><td>18</td><td>USD</td><td>43145</td><td>44241</td><td><cite>AUTH-RF-17</cite></td><td>42616</td></tr>
+<tr><th scope="row"><cite>I18</cite></th><td>2010-04-23</td><td>74</td><td>USD</td><td>43020</td><td>44862</td><td><cite>AUTH-RF-18</cite></td><td>19600</td></tr>
+<tr><th scope="row"><cite>I19</cite></th><td>2018-04-09</td><td>08</td><td>EUR</td><td>53136</td><td>53546</td><td><cite>AUTH-RF-19</cite></td><td>32944</td></tr>
+<tr><th scope="row"><cite>I20</cite></th><td>2019-10-21</td><td>19</td><td>USD</td><td>82445</td><td>84387</td><td><cite>AUTH-RF-20</cite></td><td>30917</td></tr>
+<tr><th scope="row"><cite>I21</cite></th><td>1993-05-12</td><td>12</td><td>USD</td><td>28900</td><td>29144</td><td><cite>AUTH-RF-21</cite></td><td>27219</td></tr>
+<tr><th scope="row"><cite>I22</cite></th><td>2000-04-12</td><td>99</td><td>EUR</td><td>85886</td><td>87358</td><td><cite>AUTH-RF-22</cite></td><td>21400</td></tr>
+<tr><th scope="row"><cite>I23</cite></th><td>2019-05-21</td><td>94</td><td>EUR</td><td>119068</td><td>120122</td><td><cite>AUTH-RF-23</cite></td><td>69059</td></tr>
+<tr><th scope="row"><cite>I24</cite></th><td>2019-08-13</td><td>77</td><td>USD</td><td>27323</td><td>27791</td><td><cite>AUTH-RF-24</cite></td><td>6148</td></tr>
+<tr><th scope="row"><cite>I25</cite></th><td>1993-08-16</td><td>23</td><td>EUR</td><td>55049</td><td>56661</td><td><cite>AUTH-RF-25</cite></td><td>54436</td></tr>
+<tr><th scope="row"><cite>I26</cite></th><td>2011-06-21</td><td>27</td><td>USD</td><td>37318</td><td>38045</td><td><cite>AUTH-RF-26</cite></td><td>23200</td></tr>
+<tr><th scope="row"><cite>I27</cite></th><td>2009-08-08</td><td>66</td><td>USD</td><td>21165</td><td>22161</td><td><cite>AUTH-RF-27</cite></td><td>9524</td></tr>
+<tr><th scope="row"><cite>I28</cite></th><td>2004-03-20</td><td>65</td><td>USD</td><td>25955</td><td>26695</td><td><cite>AUTH-RF-28</cite></td><td>8435</td></tr>
+<tr><th scope="row"><cite>I29</cite></th><td>2001-10-21</td><td>93</td><td>EUR</td><td>78234</td><td>81974</td><td><cite>AUTH-RF-29</cite></td><td>79449</td></tr>
+<tr><th scope="row"><cite>I30</cite></th><td>2005-02-27</td><td>73</td><td>USD</td><td>66754</td><td>66638</td><td><cite>AUTH-RF-30</cite></td><td>25000</td></tr>
+</tbody>
+</table>
+</section>
+<section id="handoff">
+<h2>Handoff and open items</h2>
+<p><strong>Merchant Refund Review Desk:</strong> Review the 21 proposed lines and keep them in review status. Before any later release decision, have Payments Operations recheck the exact capture, original tender and intervening <cite>S04</cite> postings or reservations against the <cite>S02</cite> approval and date. Do not post a refund, increase a partial line, or substitute a tender on this cut.</p>
+<ul>
+<li><strong>Payments Operations — capacity holds.</strong> Carry forward the unscheduled remainders for <cite>I01</cite> (375 EUR), <cite>I13</cite> (59087 USD), <cite>I14</cite> (12842 USD), <cite>I21</cite> (17219 USD) and <cite>I29</cite> (8475 EUR), all in minor units. Recheck <cite>CP-16-781</cite> against captured gross; reconcile <cite>CE-13-1</cite>/<cite>CE-13-2</cite>, <cite>CE-14-1</cite> (exclude voided <cite>CE-14-2</cite>), <cite>CE-21-1</cite> through <cite>CE-21-3</cite> and <cite>CE-29-1</cite> against their respective parents. Keep <cite>I11</cite> wholly on hold and confirm the state of <cite>CE-11-1</cite> and <cite>CE-11-2</cite> on <cite>CP-16-791</cite>. Only recalculate after verified evidence changes.</li>
+<li><strong>Payments Operations — capture linkage.</strong> For <cite>I19</cite> / <cite>RT-16-649</cite>, require proof of a captured parent: <cite>S03</cite> shows <cite>CP-16-799</cite> as AUTHORIZED only and <cite>CP-HLD-19</cite> as VOIDED. For <cite>I25</cite> / <cite>RT-16-655</cite>, obtain evidence identifying the original parent: <cite>CP-16-805</cite> and <cite>CP-16-X25</cite> both qualify on order, merchant and currency. Do not choose by amount or combine the captures.</li>
+<li><strong>Returns Approval and Scheduling — authority and date.</strong> Obtain a recorded decision for <cite>I05</cite> and <cite>I26</cite> (<cite>AUTH-RF-05</cite> and <cite>AUTH-RF-26</cite> are REVIEW); keep <cite>I28</cite> blocked under cancelled <cite>AUTH-RF-28</cite> unless superseded by valid approval. Recheck <cite>I10</cite> and <cite>I30</cite> on or after 19 October 2026 under <cite>AUTH-RF-10</cite> and <cite>AUTH-RF-30</cite>; they are excluded from this cut.</li>
+<li><strong>Refund Ledger Operations — duplicate prevention.</strong> Do not add a new credit on <cite>I08</cite>: <cite>CE-08-1</cite> (POSTED 11000) and <cite>CE-08-2</cite> (RESERVED 7000) already cover the 18000 USD minor units under <cite>AUTH-RF-08</cite>. Monitor the reservation and count any eventual posting only once.</li>
+<li><strong>Desk records owner — standalone example.</strong> Retain <cite>X01</cite> separately as a credit-note request example; do not route it to Payments Operations or book it to the fictional ledger.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

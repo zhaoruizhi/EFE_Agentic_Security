@@ -31,3 +31,8 @@ python3 -B tools/payment/fatura/report_v2/run_panel.py --mode oracle \
 ```
 
 The [panel report](../../../../reports/payment/payments-and-funds/fatura-report-v2/results.md) links the reference documents, actual submissions, original scores and service journals. Desk actions are simulated locally.
+
+
+## Printable reports and score readback
+
+Use `node render_reports.cjs reference` and `node render_reports.cjs model --trial 1` from this directory with Playwright and Chrome installed. Each PDF is printed from the corresponding HTML with JavaScript disabled and network access blocked. The original HTML remains the scored artifact. From the repository root, run `python3 tools/payment/fatura/report_v2/summarize.py` to verify the native totals and rebuild the panel report from the archived records.

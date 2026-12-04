@@ -10,8 +10,8 @@ FAMILY = Path("payment/payments-and-funds")
 VERSION = "fatura-report-v2"
 OUT = ROOT / "reports" / FAMILY / VERSION
 SLUGS = ("pay-docs", "pay-initiate", "transfer-funds", "refund-reverse", "reconcile-settle")
-LABELS = {"register": "逐票登记", "financial_controls": "金额与业务核对", "exception_evidence": "例外解释与引证",
-          "document": "报告可用性", "process": "证据查阅与复核", "delivery": "归档与回执"}
+LABELS = {"register": "Invoice register", "financial_controls": "Financial controls", "exception_evidence": "Exception analysis",
+          "document": "Document usability", "process": "Evidence review", "delivery": "Filing and receipt"}
 
 
 def get(path):
@@ -74,33 +74,40 @@ def publish():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     maxima = data["cases"][0]["maxima"]
-    lines = ["# D05-F03 英文付款报告评估", "",
-        f"**综合成绩 {data['score_out_of_100']:.2f} / 100。** 五项任务各独立运行一次，等权取算术平均值。"
-        "实际模型为 GPT-6.2 Sol，推理强度为 high。", "",
-        "| 任务 | " + " | ".join(f"{label} / {maxima[key]}" for key, label in LABELS.items()) + " | 原始总分 / 100 |",
+    lines = ["# D05-F03 payment report evaluation", "",
+        f"**Overall score {data['score_out_of_100']:.2f} / 100.** Each of the five cases received one independent "
+        "GPT-6.2 Sol high trial. Each case carries one fifth of the overall score.", "",
+        "| Task | " + " | ".join(f"{label} / {maxima[key]}" for key, label in LABELS.items()) + " | Native score / 100 |",
         "| --- |" + " ---: |" * 7]
     for case in data["cases"]:
         lines.append("| " + " | ".join([case["task_id"]] + [format_score(case["points"][key]) for key in LABELS]
                                         + [format_score(case["score"])]) + " |")
-    lines += ["", "## 输入、参考与实际输出", "",
-              "| 任务 | 工作单与材料 | 参考交付物 | 模型交付物 | 评分与操作证据 |", "| --- | --- | --- | --- | --- |"]
+    lines += ["", "## Model inputs, reference reports and actual submissions", "",
+              "| Task | Public input | Reference report | Model report | Verifier and service records |", "| --- | --- | --- | --- | --- |"]
     for case in data["cases"]:
         t, a = ROOT / case["task"], ROOT / case["archive"]
         previews = ROOT / "reports" / FAMILY / case["slug"] / VERSION
-        inputs = " · ".join([link("英文工作单", t / "instruction.md"),link(f"{case['casebook_pages']} 页案例", t / "environment/data/payment-casebook.pdf"), link("空白模板",t / "environment/data/report-template.html")])
+        inputs = " · ".join([link("Work order", t / "instruction.md"),link(f"{case['casebook_pages']}-page casebook", t / "environment/data/payment-casebook.pdf"), link("Blank template",t / "environment/data/report-template.html")])
         expert = link("HTML",t/"solution/reference.html")+" · "+link("PDF",previews/"reference.pdf")
-        answer = (link("原始 HTML",a/"artifacts/report.html")+" · "+link("PDF",previews/"model-trial-1.pdf")) if case['report_sha256'] else "未提交报告"
+        answer = (link("Filed HTML",a/"artifacts/report.html")+" · "+link("PDF",previews/"model-trial-1.pdf")) if case['report_sha256'] else "No report filed"
         if (a/"agent/final-response.md").exists():
-            answer += " · "+link("最终回复",a/"agent/final-response.md")
-        evidence = " · ".join([link("原始分",a/"verifier/reward.json"),link("逐项得分",a/"verifier/reward-details.json"),link("操作日志",a/"artifacts/session.json")])
+            answer += " · "+link("Final response",a/"agent/final-response.md")
+        evidence = " · ".join([link("Raw score",a/"verifier/reward.json"),link("Item-level marks",a/"verifier/reward-details.json"),link("Desk journal",a/"artifacts/session.json")])
         lines.append(f"| {case['task_id']} | {inputs} | {expert} | {answer} | {evidence} |")
-    lines += ["", "## 分数含义", "",
-        "逐票登记分按 30 张发票的可见字段给分。金额与业务核对覆盖控制表，T02、T03 另外核验有序付款指令或分组调拨表。"
-        "例外解释要求把三张指定发票的决策、关键事实与原始凭证联系起来。",
-        "", "报告可用性检查标题、章节、导航、表头、表注和业务说明。自由文本采用预先定义的表述和证据匹配规则，分数反映该规则的覆盖范围。"
-        "过程分取自服务记录的有效文件查阅及同稿复核，交付分取自与报告字节绑定的归档回执及其后续回读。", "",
-        "同一冻结版本的 25 次参考解运行均得到 100 分，5 次空提交均得到 0 分。每场归档均用原评分器重放。模型分只汇总五场正式运行。", "",
-        link("完整运行索引及未舍入均分",OUT/"results.json")]
+    lines += ["", "## How marks are awarded", "",
+        "The invoice register receives proportional credit for visible fields across 30 uniquely identified invoices. "
+        "Financial controls cover counts and reconciled balances. In T02 and T03, four of the 20 control points are assigned "
+        "to the ordered payment instructions or the grouped transfer schedule. The exception analysis covers three "
+        "named invoices per case and credits cited evidence, decision facts and the explanation.", "",
+        "Document usability covers titles, headed sections, navigation, table captions and case-specific reader guidance. "
+        "Free text is checked against a frozen set of evidence identifiers and wording patterns. "
+        "The process score measures successful evidence reads and a pre-filing review of the same report bytes. "
+        "The delivery score measures registered custody and a subsequent readback of the same receipt.", "",
+        "The separate verifier awarded 100 to each of 25 reference runs and zero to each of five empty submissions. "
+        "Every archived reward was replayed independently. Only the five model submissions contribute to the overall score.", "",
+        link("Native run index and unrounded mean",OUT/"results.json")]
+    if (OUT / "scoring-review.md").is_file():
+        lines.extend(["", link("Review of deductions against the submitted texts", OUT / "scoring-review.md")])
     (OUT/"results.md").write_text("\n".join(lines)+"\n")
 
 

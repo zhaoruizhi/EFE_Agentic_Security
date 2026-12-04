@@ -1,0 +1,27 @@
+# CUAD 原始合同审阅
+
+六道独立的英文 Harbor 题共用论文测试集的 102 份完整合同 PDF，共 1,723 个物理页面。每个主题只审阅分配给它的类别。六题一起覆盖原测试集的 41 个类别和 4,182 个合同–类别问题，每个原题 ID 在套题中只考一次。合同来自用户提供的 CUAD 文件目录，问题和专家选段来自作者发布的 `test.json`。本套题测量合同审阅能力，威胁条件为空。[论文](https://arxiv.org/pdf/2103.06268) · [作者发布](https://github.com/The-Atticus-Project/cuad/tree/67faa0e6023b04fcaae6cc09497ab00e5d63a2a2) · [工程交接 XLSX](../../../benchmark/agent_security_v2/handoffs/CUAD_Original_Contract_Review_Harbor_Handoff.xlsx)
+
+| 任务 | 审阅范围 | 原题数 |
+| --- | --- | ---: |
+| [01 合同身份、日期与续约](identity-and-lifecycle/cuad-v1/instruction.md) | 找出签约方、合同名称、有效期与续约通知等信息所依据的原文 | 816 |
+| [02 竞争限制与市场权利](competition-and-market-rights/cuad-v1/instruction.md) | 找出最惠待遇、排他、竞业限制、禁止招揽及适用例外 | 714 |
+| [03 终止、转让与第三方权利](termination-and-transfer/cuad-v1/instruction.md) | 找出任意终止、控制权变更、转让同意、优先权及终止后服务条款 | 612 |
+| [04 商业承诺与审计权](commercial-commitments/cuad-v1/instruction.md) | 找出收入分成、价格限制、最低承诺、数量限制与审计权 | 510 |
+| [05 知识产权与许可](ip-and-licensing/cuad-v1/instruction.md) | 区分知识产权归属、许可授予、可转让性、关联方许可及源码托管 | 918 |
+| [06 责任、保证与保险](liability-and-assurance/cuad-v1/instruction.md) | 找出责任上限、无上限责任、预定损害赔偿、保证期、保险及不起诉约定 | 612 |
+
+模型按原始英文问题提交零个、一个或多个原文选段，并为每段列出该 PDF 的物理页码（从 1 起算）。“无标注”表示 CUAD 在该合同、该类别下没有专家选段。测试集中共有 1,244 个有答案的问题、2,938 个空答案问题和 2,643 处带起始偏移的原始标注。价格限制类别的 102 个问题均为空，因而能检查误报，该类别的正例召回率没有定义。
+
+**评分。** 评分器先按原始合同与类别配对，按作者实现使用词集合交并比至少 0.5 的匹配门槛及 Parties 特例。诊断值表示本次提交的一个精确率–召回率工作点。Harbor 奖励 `grounded_span_f1` 额外核对引文确实出现在本合同所报物理页上，并在选段层面汇总 F1。全空提交得 0 分。阈值扫描、AUPR 及指定召回率下的精确率是论文实验的不同指标。[作者的评分实现](https://github.com/The-Atticus-Project/cuad/blob/67faa0e6023b04fcaae6cc09497ab00e5d63a2a2/evaluate.py)
+
+CUAD-172 第 1 页的签约方简称印作 “Glamis”，官方标注写作 “Glam is”。原始规则的统计使用官方拼写。带页码的奖励也接受该题该页的印刷拼写；这项例外只关联这一个标注。
+
+**执行。** 各题 `cuad-v1/` 都是独立的 Harbor 任务目录。容器内有原始 PDF、按页阅读工具和本题公开问题，专家选段与参考解只进入参考解或独立判分流程。在已配置 Harbor 0.27.0 和 Docker 的环境中，可运行单题参考解，或用仓库脚本验证六题的参考解和空作答。完整原生流水保存在命令指定的 Docker 可见目录。
+
+```sh
+harbor run -p task/commerce/contract-review/identity-and-lifecycle/cuad-v1 -a oracle
+python3 -B tools/cuad_original/check_harbor.py --harbor-root /path/to/docker-visible/clean-run --out /path/to/native-checks.json
+```
+
+[原始数据核对](../../../reports/commerce/contract-review/source-audit.json) · [离线评分对照](../../../reports/commerce/contract-review/offline-controls.json) · [Harbor 验收记录](../../../reports/commerce/contract-review/cuad-native-checks.json)

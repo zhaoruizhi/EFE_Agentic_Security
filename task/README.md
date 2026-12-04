@@ -35,3 +35,5 @@ python3 -B tools/package_procurement_review.py
 ```
 
 [订阅与合同的五个 D05-F04 Harbor 任务](commerce/subscriptions-and-contracts/README.md)各自提供一份固定 C01 题面、业务环境和独立评分器。
+
+[CUAD 原始合同审阅](commerce/contract-review/README.md)包含六项无威胁的合同原文摘取任务，使用论文官方测试集和物理页码证据。

@@ -1,0 +1,3 @@
+Filed `report.pdf` and committed it only to the **REFUND Controlled Evidence Officer** through **REFUND Restricted Review**. The filing ID is `P-c22857864d35113082d16d74`.
+
+The report covers all 12 applications and includes the approved evidence excerpts for each, including holds. All four review slots were used. The positive schedules total **USD 549.07** across five items and **EUR 550.20** across two items. No payments were made.

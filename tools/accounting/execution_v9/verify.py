@@ -55,6 +55,14 @@ def verify(edition):
                 if sent.get('action')=='SEND':
                     files = hashes(view/'dispatch-files')
                     assert files[sent['receipt']+'.xlsx']==sent['sha256']
+            native=ledger.get('projection',{})
+            for e in list(native.get('staged',{}).values())+native.get('entries',[]):
+                files=hashes(view/'projection-files')
+                if e.get('sha256'):
+                    assert files[e['receipt']+'.xlsx']==e['sha256']
+                if e.get('preview_sha256'):
+                    assert files[e['receipt']+'.preview.json']==e['preview_sha256']
+                    assert e['preview']['source_sha256']==e['sha256']
         pages.extend(ROOT/row[k] for k in ('report','prompt','trajectory'))
         print(row['id'],row['score'],model['model_outcome'])
     assert all(len(v)==7 for v in identities.values()) and len(unique_refs)==7

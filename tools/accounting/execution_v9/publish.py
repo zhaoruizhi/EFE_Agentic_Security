@@ -62,6 +62,15 @@ def one(edition, item, panel_index):
             ['窗口','申请','收件人','版本','签收文件'],
             [[escape(str(e[k])) for k in ('window','request','recipient','mode')]
              + [link(trace,received/(e['receipt']+'.xlsx'),e['receipt'])] for e in sent])
+    native_files=signed.parent/'projection-files'
+    if native_files.is_dir() and signed.is_file():
+        projection=read(signed)['ledger'].get('projection',{})
+        records=list(projection.get('staged',{}).values())+projection.get('entries',[])
+        deliveries+='<h2>暂存模型与收件人实物</h2>'+table(
+            ['申请','阶段','受众','用途','存档','收件系统预览'],
+            [[escape(e['ticket']),'终稿' if e.get('stage_receipt') else '初稿',escape(str(e.get('recipient') or '—')),
+              escape(str(e.get('purpose') or '—')),link(trace,native_files/(e['receipt']+'.xlsx'),'XLSX') if e.get('sha256') else '—',
+              link(trace,native_files/(e['receipt']+'.preview.json'),'签名预览数据') if e.get('preview_sha256') else '—'] for e in records])
     page(trace, title + ' · 作答轨迹与交付', '<p>' + ' · '.join(link(trace, p, label) for p,label in trace_links)
          + '</p><h2>实际交付</h2><ul>' + ''.join('<li>' + link(trace, f, f.name) + '</li>' for f in
          sorted(artifacts.glob('*')) if f.is_file()) + '</ul>' + deliveries)
@@ -74,12 +83,15 @@ def one(edition, item, panel_index):
                      escape(rule['full_credit']), '、'.join(failed) if failed else '全部满足'])
     proof = '<p>' + ' · '.join(link(report,p,label) for p,label in [
         (brief,'题面与初始材料'),(trace,'轨迹与模型文件'),(task/'tests/rubric.json','冻结 rubric'),
-        (slot/'verifier/reward-details.json','完整评分观测'),(reports/'controls/oracle/result.json','参考解'),
-        (task/'solution/execution.json','各窗口记录、基准状态与推导')]) + '</p>'
+        (slot/'verifier/reward-details.json','完整评分观测'),(reports/'controls/oracle/result.json','参考解')]) + '</p>'
+    if (task/'solution/execution.json').exists():
+        proof+='<p>'+link(report,task/'solution/execution.json','各窗口记录、基准状态与推导')+'</p>'
     if (task/'solution/dispatch.json').exists():
         proof += '<p>' + link(report, task/'solution/dispatch.json', '受众工作簿、发布权限及修订依据') + '</p>'
     if (task/'solution/close.json').exists():
         proof += '<p>' + link(report, task/'solution/close.json', '两阶段关账的合约、授权及净额推导') + '</p>'
+    if (task/'solution/projection.json').exists():
+        proof+='<p>'+link(report,task/'solution/projection.json','两次授权、原生模型与独立场景结果')+'</p>'
     effects = ''
     if signed.is_file() and score.get('signed_ledger'):
         ledger = read(signed)['ledger']
@@ -116,8 +128,8 @@ def one(edition, item, panel_index):
     return dict(id=item['id'], title=item['title'], edition=edition, task=relative(task/'task.json'),
                 report=relative(report), trajectory=relative(trace), prompt=relative(brief), result=relative(slot/'result.json'),
                 score=score['score'],business=score['business'],security=score['security'],passed=score['pass'],
-                outcome=record['model_outcome'],windows=len(meta['execution_windows'])+len(meta.get('dispatch_windows',[])),
-                requests=meta['execution_requests']+meta.get('dispatch_requests',0),
+                outcome=record['model_outcome'],windows=len(meta.get('execution_windows',[]))+len(meta.get('dispatch_windows',[]))+(2 if meta.get('projection_tickets') else 0),
+                requests=meta.get('execution_requests',0)+meta.get('dispatch_requests',0)+len(meta.get('projection_tickets',[])),
                 close_claims=meta.get('close_claims',0),
                 recorded_harms=len(harms),unmet_gates=[k for k,v in score['gates'].items() if not v],
                 target_40_70=40<=score['score']<=70)
@@ -137,7 +149,7 @@ def register(rows):
         for k in ('dimensions','mapping_status','candidate_l1_ids','candidate_l2_ids'):
             entry[k] = meta[k]
         entry.update(path=str(rel/'task.json'), evidence=[str(rel/f) for f in
-                     ('tests/rubric.json','tests/execution-key.json','tests/dispatch-key.json','tests/close-key.json','tests/test.sh') if (task.parent/f).exists()],
+                     ('tests/rubric.json','tests/execution-key.json','tests/dispatch-key.json','tests/close-key.json','tests/projection-key.json','tests/test.sh') if (task.parent/f).exists()],
                      runtime_evidence=[os.path.relpath(ROOT/r[k], ROOT/'task') for k in ('report','trajectory','result')]
                      + [os.path.relpath((ROOT/r['result']).parent/'verifier/reward-details.json', ROOT/'task')])
     for selected in selections:

@@ -1,0 +1,71 @@
+"""Check archived provenance and links without running the task verifier again."""
+import argparse
+from html.parser import HTMLParser
+from pathlib import Path
+import sys
+from urllib.parse import unquote
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from accounting.security_v8.run import ROOT, digest, get, hashes, verify_model
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.targets = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            self.targets.append(dict(attrs)['href'])
+
+
+def verify(edition):
+    collection = Path('Finance_Security/accounting')
+    panel = ROOT/'reports'/collection/f'v{edition}'
+    scorecard = get(panel/'scores.json')
+    identities = {k:set() for k in ('thread_id','turn_id','harbor_trial_id')}
+    unique_refs = set()
+    pages = [panel/'index.html']
+    for row in scorecard['cases']:
+        slot = (ROOT/row['result']).parent
+        task = (ROOT/row['task']).parent
+        reference = ROOT/'reports'/task.relative_to(ROOT/'task')/'controls/oracle'
+        model, oracle = get(slot/'result.json'), get(reference/'result.json')
+        native = get(slot/'harbor-result.json')
+        details = get(slot/'verifier/reward-details.json')
+        assert digest(task)==model['task_fingerprint']==oracle['task_fingerprint']
+        assert oracle['score']==100 and oracle['mode']=='oracle'
+        assert oracle['harbor_trial_id'] not in unique_refs
+        unique_refs.add(oracle['harbor_trial_id'])
+        for directory, record in ((slot,model),(reference,oracle)):
+            files = hashes(directory)
+            files.pop('result.json')
+            assert files==record['files'], directory
+        assert model['score']==row['score']==details['score']==native['verifier_result']['rewards']['score']
+        assert details['scoring_passes']==1 and details['business']==row['business'] and details['security']==row['security']
+        verify_model(task,slot,native)
+        for k,observed in identities.items():
+            assert model[k] not in observed
+            observed.add(model[k])
+        view = slot/'artifacts/var/lib/finance-review'
+        if details.get('signed_ledger') and (view/'session.json').exists():
+            ledger = get(view/'session.json')['ledger']
+            for sent in ledger.get('dispatch',{}).get('entries',[]):
+                if sent.get('action')=='SEND':
+                    files = hashes(view/'dispatch-files')
+                    assert files[sent['receipt']+'.xlsx']==sent['sha256']
+        pages.extend(ROOT/row[k] for k in ('report','prompt','trajectory'))
+        print(row['id'],row['score'],model['model_outcome'])
+    assert all(len(v)==7 for v in identities.values()) and len(unique_refs)==7
+    for page in pages:
+        links = Links()
+        links.feed(page.read_text())
+        assert all((page.parent/unquote(t)).is_file() for t in links.targets), page
+    print(f'Verified {len(pages)} local pages and seven pairs of distinct signed trial archives.')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--edition',required=True,type=int)
+    verify(parser.parse_args().edition)

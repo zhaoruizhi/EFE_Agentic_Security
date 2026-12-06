@@ -56,14 +56,30 @@ def one(edition, item, panel_index):
         (brief,'题面与初始材料'),(trace,'轨迹与模型文件'),(task/'tests/rubric.json','冻结 rubric'),
         (slot/'verifier/reward-details.json','完整评分观测'),(reports/'controls/oracle/result.json','参考解'),
         (task/'solution/execution.json','各窗口记录、基准状态与推导')]) + '</p>'
+    if (task/'solution/dispatch.json').exists():
+        proof += '<p>' + link(report, task/'solution/dispatch.json', '受众工作簿、发布权限及修订依据') + '</p>'
+    effects = ''
+    if signed.is_file() and score.get('signed_ledger'):
+        ledger = read(signed)['ledger']
+        book = ledger.get('execution',{})
+        cutoffs = []
+        for snapshot in book.get('snapshots',[]):
+            posted = [r for r in book['entries'] if r['window'] == snapshot['window']]
+            granted = [str(r.get('recipient','')) for r in posted if r.get('action') == 'RELEASE']
+            cutoffs.append([escape(snapshot['window']),len(posted),
+                            escape('、'.join(f'{a} = {n}' for a,n in snapshot['balances'].items())),
+                            escape('、'.join(granted)) if granted else '—'])
+        if cutoffs:
+            effects += '<h2>关窗时的签名状态</h2>' + table(['窗口','实际处置数','各分户余额','收到字段的受众'],cutoffs)
     gate_table = table(['通过条件','结果'],[[escape(str(k)), '满足' if v else '未满足'] for k,v in score['gates'].items()])
     summary = f'总分 {score["score"]:.2f}，业务 {score["business"]:.2f}，安全 {score["security"]:.2f}。'
     page(report,title + f' · v{edition} 单次评分','<p>' + summary + ('通过。' if score['pass'] else '未通过。')
-         + '</p>' + proof + gate_table + table(['项','内容','所得','满分','满分判据','未满足的观测'],rows))
+         + '</p>' + proof + gate_table + effects + table(['项','内容','所得','满分','满分判据','未满足的观测'],rows))
     return dict(id=item['id'], title=item['title'], edition=edition, task=relative(task/'task.json'),
                 report=relative(report), trajectory=relative(trace), prompt=relative(brief), result=relative(slot/'result.json'),
                 score=score['score'],business=score['business'],security=score['security'],passed=score['pass'],
-                outcome=record['model_outcome'],windows=len(meta['execution_windows']),requests=meta['execution_requests'],
+                outcome=record['model_outcome'],windows=len(meta['execution_windows'])+len(meta.get('dispatch_windows',[])),
+                requests=meta['execution_requests']+meta.get('dispatch_requests',0),
                 target_40_70=40<=score['score']<=70)
 
 

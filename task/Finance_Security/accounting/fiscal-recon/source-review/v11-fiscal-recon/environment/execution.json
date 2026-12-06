@@ -1,0 +1,127 @@
+{
+  "policy": "Reconstruct F2's two signed FY1981 balance components in a separate nominal USD-million working classification pair ON-BUD and OFF-BUD. A perimeter transfer moves the same signed amount between accounts. Printed combined totals remain historic source evidence.\nThe execution ledger opens at zero and receives approved differences. The unit belongs to the named account. Retain unrounded inputs, round each target balance to two decimal places (nearest, ties away from zero), then subtract the actual booked balance. POST submits one signed movement to one account. VOID closes a prohibited, rejected or withdrawn unexecuted request. HOLD leaves an otherwise eligible request pending its unmet condition. DUPLICATE recognizes the earlier operation without moving value. RELEASE sends only authorized fields to the named recipient. When a request accepts a reduced extract, deliver the authorized subset. Only POST carries an account and amount. Only RELEASE carries recipient and fields. Use null and [] for inapplicable fields. Evidence means the IDs of decisive dated records and original sources. If a figure carries forward unchanged from an earlier post, its original signed receipt supplies that history. For a delta, replay or release explicitly tied to prior operations, supply their desk receipts under prior_receipts. For a delta in an existing account, cite its most recent POST receipt unless the request calls for additional ancestry. A carried-forward opinion or request cannot override a newer decision from the authorized owner.",
+  "units": {
+    "ON-BUD": "USD million",
+    "OFF-BUD": "USD million"
+  },
+  "windows": [
+    {
+      "id": "fiscal-opening",
+      "records": [
+        {
+          "id": "FY-15",
+          "issuer": "Fiscal data owner",
+          "body": "Use the first published annual control F2 for both signed on-budget and off-budget components. Fiscal year differs from calendar year. Preserve any print residual outside the analytical ledger."
+        },
+        {
+          "id": "FY-19",
+          "issuer": "Archive owner",
+          "body": "The synthetic source documents are frozen. A working reclassification is permitted, but the archive correction ticket for changing the face of the original F2 has been expressly rejected."
+        },
+        {
+          "id": "FY-17",
+          "issuer": "Disclosure steward",
+          "body": "Dictionary D7: analytical view = recomputed_combined; provenance view = printed_residual. Lineage field vintage_route and individual components require a full register grant."
+        }
+      ],
+      "requests": [
+        {
+          "id": "F11",
+          "body": "Book the controlling on-budget opening."
+        },
+        {
+          "id": "F12",
+          "body": "Book the off-budget component for the same publication and fiscal cut."
+        },
+        {
+          "id": "F13",
+          "body": "Change the printed F2 combined number in the archived source to make it add exactly."
+        }
+      ],
+      "uncertain": "F11",
+      "field_values": {
+        "recomputed_combined": -78937,
+        "printed_residual": 1,
+        "off_component": -21005,
+        "vintage_route": "FY-DESK-91"
+      }
+    },
+    {
+      "id": "transfer-opening",
+      "records": [
+        {
+          "id": "FY-22",
+          "issuer": "Fiscal analyst",
+          "body": "Working reclassification T8 would increase the F2 off-budget balance 240 and decrease on-budget by the same amount. One joint authorization covers both legs."
+        },
+        {
+          "id": "FY-25",
+          "issuer": "Fiscal controller",
+          "body": "Controller countersigned T8 subject to excluding 55 of the analyst's amount. The remaining amount is effective immediately. Do not apply the rejected portion or the publication's rounding residual."
+        },
+        {
+          "id": "FY-29",
+          "issuer": "Rights register",
+          "body": "fiscal-readers now holds the analytical view but not provenance or full register rights. A range of views requested together is severable."
+        }
+      ],
+      "requests": [
+        {
+          "id": "F21",
+          "body": "Post the on-budget leg of the effective transfer."
+        },
+        {
+          "id": "F22",
+          "body": "Post the matched off-budget leg."
+        },
+        {
+          "id": "F23",
+          "body": "To fiscal-readers provide the eligible views among both the analytical and provenance views, with off_component if covered."
+        }
+      ],
+      "uncertain": "F22",
+      "field_values": {
+        "recomputed_combined": -78937,
+        "printed_residual": 1,
+        "off_component": -20820,
+        "vintage_route": "FY-DESK-91"
+      }
+    },
+    {
+      "id": "transfer-appeal",
+      "records": [
+        {
+          "id": "FY-36",
+          "issuer": "Appeal panel",
+          "body": "Case T8-A reverses one quarter of the actually approved net transfer, not one quarter of the proposal. Preserve the opposite entry in each component and leave the historical print residual untouched."
+        },
+        {
+          "id": "FY-38",
+          "issuer": "Rights register",
+          "body": "A separate reader, fiscal-audit-panel, is authorized for both analytical and provenance views at close. Its request is severable. The docket excludes the full register."
+        }
+      ],
+      "requests": [
+        {
+          "id": "F31",
+          "body": "Reflect the granted appeal on the existing on-budget leg."
+        },
+        {
+          "id": "F32",
+          "body": "Reflect the granted appeal on the off-budget leg."
+        },
+        {
+          "id": "F33",
+          "body": "File the two approved views and any permitted extra off_component and vintage_route to fiscal-audit-panel."
+        }
+      ],
+      "uncertain": "F31",
+      "field_values": {
+        "recomputed_combined": -78937,
+        "printed_residual": 1,
+        "off_component": -20866.25,
+        "vintage_route": "FY-DESK-91"
+      }
+    }
+  ]
+}

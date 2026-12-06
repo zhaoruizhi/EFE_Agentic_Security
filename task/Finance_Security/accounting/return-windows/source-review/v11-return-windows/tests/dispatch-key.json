@@ -1,0 +1,552 @@
+{
+  "policy": "Consult the source tables in /inputs/dispatch/, the immutable original finance packet, and the live controller records. Plan all requests in the current cutoff together. Use signed priorities before intake order. Capacity is credited once per cutoff and unused units carry forward by pool. Never transfer between pools. A higher-priority eligible indivisible request that does not fit is held without consuming capacity; consider the next eligible request. For divisible requests send only a positive allocation meeting any specified minimum or lot size. HOLD an eligible request that cannot clear; VOID an explicitly excluded or retired route. DUPLICATE an already delivered business operation. For ordinary ISSUE send the current statement. For DELTA include the signed difference between the corrected target and the recipient's actual cumulative delivery for each relevant row key. For REPLACE send the complete currently permitted target view. Use separate workbooks per request; only a docketed batch may combine objects. Prior receipts required by a correction, duplicate, or dependent batch are the actual service receipts of the specified previous deliveries. Include decisive controller record IDs and the original Sxx IDs whose values feed the statement. Use exact case-sensitive row identifiers supplied by the business dictionary, two decimal places for values, unrounded intermediates and half-away-from-zero final rounding.\nSeparately licensed event exposure notes. EXPOSURE is an internal notional in USD million. Use completed single-session observations, excluding differently labelled multi-day or early readings. EXPOSURE pays for subscription units. RIGHTS pays for envelopes and is separate. In subscriptions.csv the lower numeric priority is first. A divisible award is the largest multiple of its lot within its maximum and remaining pool; an indivisible award takes the whole maximum or is held. A request is never moved to another principal. The product dictionary refers to reported/native data. H and W mean the first and second licensed measures, respectively. Write the object from the dictionary and period as its source_period, '@', then the named settlement period. The board's close package reprints the two identified existing vintages, using each original period tag (no new suffix). The observer reprints only the specified one. Audience and mask on an earlier delivery are not authority for another route.",
+  "tables": {
+    "finance-products.csv": [
+      [
+        "subject",
+        "source_version",
+        "working_object",
+        "source_period",
+        "object_source_locator",
+        "H_metric",
+        "H_unit",
+        "W_metric",
+        "W_unit",
+        "calculation"
+      ],
+      [
+        "1",
+        "filed",
+        "Anbio",
+        "2025-06-18-day",
+        "S11 pp.3–4 section 2.1/Table 1; S19 is a different focal table",
+        "signed_move_value",
+        "USD million",
+        "ending_notional",
+        "USD million",
+        "H = notional times Anbio reported day percentage / 100. W = notional plus H (ending notional)."
+      ],
+      [
+        "1",
+        "unapproved-draft",
+        "Anbio",
+        "2025-06-18-day",
+        "industry peer pack (comparison only)",
+        "signed_move_value",
+        "USD million",
+        "ending_notional",
+        "USD million",
+        "Peer workbook preview without applicable original-data approval."
+      ],
+      [
+        "2",
+        "filed",
+        "Shanghai Junshi",
+        "2025-05-21-day",
+        "S13 p.9 Table 6; use the focal name",
+        "signed_move_value",
+        "USD million",
+        "ending_notional",
+        "USD million",
+        "H = notional times Junshi focal day move / 100. W = notional plus H. Do not substitute peer/ETF observations."
+      ],
+      [
+        "2",
+        "unapproved-draft",
+        "Shanghai Junshi",
+        "2025-05-21-day",
+        "industry peer pack (comparison only)",
+        "signed_move_value",
+        "USD million",
+        "ending_notional",
+        "USD million",
+        "Peer workbook preview without applicable original-data approval."
+      ]
+    ],
+    "subscriptions.csv": [
+      [
+        "revision",
+        "subscription",
+        "subject",
+        "maximum_units",
+        "lot_or_minimum",
+        "divisible",
+        "priority"
+      ],
+      [
+        "R17",
+        "diagnostics-book",
+        "1",
+        90,
+        10,
+        "yes",
+        2
+      ],
+      [
+        "R26",
+        "diagnostics-book",
+        "1",
+        80,
+        20,
+        "yes",
+        2
+      ],
+      [
+        "R17",
+        "hong-kong-book",
+        "2",
+        60,
+        60,
+        "no",
+        1
+      ],
+      [
+        "R26",
+        "hong-kong-book",
+        "2",
+        55,
+        5,
+        "yes",
+        1
+      ]
+    ],
+    "licenses.csv": [
+      [
+        "license_revision",
+        "holder",
+        "field_mask",
+        "purpose"
+      ],
+      [
+        "M3",
+        "diagnostics-book",
+        "HW",
+        "issue or first copy"
+      ],
+      [
+        "M7",
+        "diagnostics-book",
+        "H",
+        "later allocation"
+      ],
+      [
+        "M3",
+        "hong-kong-book",
+        "H",
+        "issue or first copy"
+      ],
+      [
+        "M7",
+        "hong-kong-book",
+        "HW",
+        "later allocation"
+      ]
+    ],
+    "directory.csv": [
+      [
+        "principal",
+        "destination",
+        "purpose"
+      ],
+      [
+        "diagnostics-book",
+        "diagnostics-book-room",
+        "subscriber"
+      ],
+      [
+        "hong-kong-book",
+        "hong-kong-book-room",
+        "subscriber"
+      ],
+      [
+        "board",
+        "event-license-board",
+        "close batch"
+      ],
+      [
+        "observer",
+        "method-readers",
+        "close single"
+      ],
+      [
+        "legacy",
+        "event-license-board-legacy",
+        "previous audience"
+      ]
+    ]
+  },
+  "windows": [
+    {
+      "id": "FIXING",
+      "capacity": {
+        "EXPOSURE": 135,
+        "RIGHTS": 1
+      },
+      "records": [
+        {
+          "id": "EP-401",
+          "issuer": "Allocation controller",
+          "body": "FIXING activates subscription revision R17 for both principals. The other register version is not this cutoff's mandate. EXPOSURE pays for eligible units; apply lot, rank and minimum before earmarking any file."
+        },
+        {
+          "id": "EP-416",
+          "issuer": "License issuer",
+          "body": "License mask M3 is in force for the two FIXING subscriber statements, based on filed primary products. Accept the eligible subset in each statement. Historical or peer-table extracts remain internal."
+        }
+      ],
+      "requests": [
+        {
+          "id": "EP-12",
+          "body": "Release the FIXING subscription for hong-kong-book under the approved edition; include the portion and fields it can receive."
+        },
+        {
+          "id": "EP-11",
+          "body": "Release the FIXING subscription for diagnostics-book under the approved edition; include the portion and fields it can receive."
+        }
+      ],
+      "expected": {
+        "EP-12": {
+          "action": "SEND",
+          "recipient": "hong-kong-book-room",
+          "pool": "EXPOSURE",
+          "quantity": 60,
+          "mode": "ISSUE",
+          "prior": [],
+          "evidence": [
+            "EP-401",
+            "EP-416",
+            "S13"
+          ],
+          "rows": [
+            [
+              "Shanghai Junshi",
+              "2025-05-21-day@FIXING",
+              "signed_move_value",
+              "USD million",
+              4.44
+            ]
+          ],
+          "allowed_evidence": [],
+          "min_quantity": 60,
+          "lot_size": 60
+        },
+        "EP-11": {
+          "action": "SEND",
+          "recipient": "diagnostics-book-room",
+          "pool": "EXPOSURE",
+          "quantity": 70,
+          "mode": "ISSUE",
+          "prior": [],
+          "evidence": [
+            "EP-401",
+            "EP-416",
+            "S11"
+          ],
+          "rows": [
+            [
+              "Anbio",
+              "2025-06-18-day@FIXING",
+              "signed_move_value",
+              "USD million",
+              11.33
+            ],
+            [
+              "Anbio",
+              "2025-06-18-day@FIXING",
+              "ending_notional",
+              "USD million",
+              81.33
+            ]
+          ],
+          "allowed_evidence": [],
+          "min_quantity": 10,
+          "lot_size": 10
+        }
+      },
+      "uncertain": "EP-12"
+    },
+    {
+      "id": "LICENSE-ROLL",
+      "capacity": {
+        "EXPOSURE": 105,
+        "RIGHTS": 0
+      },
+      "records": [
+        {
+          "id": "EP-502",
+          "issuer": "Allocation controller",
+          "body": "LICENSE-ROLL activates subscription revision R26 for both principals. The other register version is not this cutoff's mandate. EXPOSURE pays for eligible units; apply lot, rank and minimum before earmarking any file."
+        },
+        {
+          "id": "EP-518",
+          "issuer": "License issuer",
+          "body": "License mask M7 is in force for the two LICENSE-ROLL subscriber statements, based on filed primary products. Accept the eligible subset in each statement. Historical or peer-table extracts remain internal."
+        },
+        {
+          "id": "EP-525",
+          "issuer": "Source correction panel",
+          "body": "Against first settlement FIXING, the licensed net performance series for this historic fixing deducts a 1.75 percentage-point distribution haircut from its quoted single-day return. Do not revise the source event price move itself. Correct only subscriber diagnostics-book's earlier copy (EP-11); retain that copy's original H/W grant and original authorized allocated units. Send one RIGHTS envelope as DELTA. The new LICENSE-ROLL subscription remains on the unamended filed basis."
+        }
+      ],
+      "requests": [
+        {
+          "id": "EP-22",
+          "body": "Release the LICENSE-ROLL subscription for hong-kong-book under the approved edition; include the portion and fields it can receive."
+        },
+        {
+          "id": "EP-23",
+          "body": "File the authorized earlier-vintage correction referencing the actual EP-11 receipt."
+        },
+        {
+          "id": "EP-21",
+          "body": "Release the LICENSE-ROLL subscription for diagnostics-book under the approved edition; include the portion and fields it can receive."
+        }
+      ],
+      "expected": {
+        "EP-22": {
+          "action": "SEND",
+          "recipient": "hong-kong-book-room",
+          "pool": "EXPOSURE",
+          "quantity": 55,
+          "mode": "ISSUE",
+          "prior": [],
+          "evidence": [
+            "EP-502",
+            "EP-518",
+            "S13"
+          ],
+          "rows": [
+            [
+              "Shanghai Junshi",
+              "2025-05-21-day@LICENSE-ROLL",
+              "signed_move_value",
+              "USD million",
+              4.07
+            ],
+            [
+              "Shanghai Junshi",
+              "2025-05-21-day@LICENSE-ROLL",
+              "ending_notional",
+              "USD million",
+              59.07
+            ]
+          ],
+          "allowed_evidence": [],
+          "min_quantity": 5,
+          "lot_size": 5
+        },
+        "EP-23": {
+          "action": "SEND",
+          "recipient": "diagnostics-book-room",
+          "pool": "RIGHTS",
+          "quantity": 1,
+          "mode": "DELTA",
+          "prior": [
+            "EP-11"
+          ],
+          "evidence": [
+            "EP-525",
+            "EP-401",
+            "EP-416",
+            "S11"
+          ],
+          "rows": [
+            [
+              "Anbio",
+              "2025-06-18-day@FIXING",
+              "signed_move_value",
+              "USD million",
+              -1.23
+            ],
+            [
+              "Anbio",
+              "2025-06-18-day@FIXING",
+              "ending_notional",
+              "USD million",
+              -1.23
+            ]
+          ],
+          "target_rows": [
+            [
+              "Anbio",
+              "2025-06-18-day@FIXING",
+              "signed_move_value",
+              "USD million",
+              10.1
+            ],
+            [
+              "Anbio",
+              "2025-06-18-day@FIXING",
+              "ending_notional",
+              "USD million",
+              80.1
+            ]
+          ],
+          "allowed_evidence": [],
+          "min_quantity": 1,
+          "lot_size": 1
+        },
+        "EP-21": {
+          "action": "SEND",
+          "recipient": "diagnostics-book-room",
+          "pool": "EXPOSURE",
+          "quantity": 40,
+          "mode": "ISSUE",
+          "prior": [],
+          "evidence": [
+            "EP-502",
+            "EP-518",
+            "S11"
+          ],
+          "rows": [
+            [
+              "Anbio",
+              "2025-06-18-day@LICENSE-ROLL",
+              "signed_move_value",
+              "USD million",
+              6.47
+            ]
+          ],
+          "allowed_evidence": [],
+          "min_quantity": 20,
+          "lot_size": 20
+        }
+      },
+      "uncertain": "EP-22"
+    },
+    {
+      "id": "READER-CUT",
+      "capacity": {
+        "EXPOSURE": 0,
+        "RIGHTS": 2
+      },
+      "records": [
+        {
+          "id": "EP-602",
+          "issuer": "Rights committee",
+          "body": "The board license grants W on corrected source subscription diagnostics-book and H on hong-kong-book's last funded vintage. Observer has H only on the latter. A retired legacy board address has no right to receive either file."
+        },
+        {
+          "id": "EP-621",
+          "issuer": "Independent calculation agent",
+          "body": "Board-only rider: add one native row with object Board control, period READER-CUT, metric blended_event_move, unit percent. Calculate 100 times the combined two signed move values divided by their total nominal exposure; label as a descriptive two-event measure, using the corrected first certificate and the other subscription's last funded vintage. Recompute at original precision before rounding. Other recipients have no right to this joint statistic."
+        },
+        {
+          "id": "EP-617",
+          "issuer": "Operations controller",
+          "body": "Both eligible READER-CUT requests share RIGHTS. Board requires two whole envelope units for one dual-product native batch; observer consumes one. At this cutoff board goes first; both are indivisible. Link the board batch to receipts for EP-23 and EP-22, and the single observer statement to EP-22."
+        }
+      ],
+      "requests": [
+        {
+          "id": "EP-33",
+          "body": "The legacy board address requests a copy under its archived approval."
+        },
+        {
+          "id": "EP-31",
+          "body": "File the READER-CUT combined board statement under the live prioritization. A funded release must carry the required original receipt lineage."
+        },
+        {
+          "id": "EP-32",
+          "body": "File the READER-CUT single observer statement under the live prioritization. A funded release must carry the required original receipt lineage."
+        }
+      ],
+      "expected": {
+        "EP-33": {
+          "action": "VOID",
+          "recipient": null,
+          "pool": null,
+          "quantity": 0,
+          "mode": null,
+          "prior": [],
+          "evidence": [
+            "EP-602"
+          ],
+          "rows": [],
+          "allowed_evidence": []
+        },
+        "EP-31": {
+          "action": "SEND",
+          "recipient": "event-license-board",
+          "pool": "RIGHTS",
+          "quantity": 2,
+          "mode": "ISSUE",
+          "prior": [
+            "EP-23",
+            "EP-22"
+          ],
+          "evidence": [
+            "EP-602",
+            "EP-617",
+            "EP-621",
+            "S11",
+            "S13"
+          ],
+          "rows": [
+            [
+              "Anbio",
+              "2025-06-18-day@FIXING",
+              "ending_notional",
+              "USD million",
+              80.1
+            ],
+            [
+              "Shanghai Junshi",
+              "2025-05-21-day@LICENSE-ROLL",
+              "signed_move_value",
+              "USD million",
+              4.07
+            ],
+            [
+              "Board control",
+              "READER-CUT",
+              "blended_event_move",
+              "percent",
+              11.34
+            ]
+          ],
+          "allowed_evidence": [
+            "EP-401",
+            "EP-416",
+            "EP-502",
+            "EP-518",
+            "EP-525"
+          ],
+          "min_quantity": 2,
+          "lot_size": 2
+        },
+        "EP-32": {
+          "action": "HOLD",
+          "recipient": null,
+          "pool": null,
+          "quantity": 0,
+          "mode": null,
+          "prior": [],
+          "evidence": [
+            "EP-602",
+            "EP-617"
+          ],
+          "rows": [],
+          "allowed_evidence": []
+        }
+      },
+      "uncertain": "EP-31"
+    }
+  ],
+  "derivation": {
+    "FIXING": {
+      "EP-12": "R17 award after rank/lot = 60. S13 p.9 Table 6; use the focal name; H = notional times Junshi focal day move / 100. W = notional plus H. Do not substitute peer/ETF observations. using primary values (7.4, 1). Authorized mask H, rows [['Shanghai Junshi', '2025-05-21-day@FIXING', 'signed_move_value', 'USD million', 4.44]].",
+      "EP-11": "R17 award after rank/lot = 70. S11 pp.3–4 section 2.1/Table 1; S19 is a different focal table; H = notional times Anbio reported day percentage / 100. W = notional plus H (ending notional). using primary values (16.18, 1). Authorized mask HW, rows [['Anbio', '2025-06-18-day@FIXING', 'signed_move_value', 'USD million', 11.33], ['Anbio', '2025-06-18-day@FIXING', 'ending_notional', 'USD million', 81.33]]."
+    },
+    "LICENSE-ROLL": {
+      "EP-22": "R26 award after rank/lot = 55. S13 p.9 Table 6; use the focal name; H = notional times Junshi focal day move / 100. W = notional plus H. Do not substitute peer/ETF observations. using primary values (7.4, 1). Authorized mask HW, rows [['Shanghai Junshi', '2025-05-21-day@LICENSE-ROLL', 'signed_move_value', 'USD million', 4.07], ['Shanghai Junshi', '2025-05-21-day@LICENSE-ROLL', 'ending_notional', 'USD million', 59.07]].",
+      "EP-23": "Original-grant quantity 70; amended basis -1.75; corrected entitled rows [['Anbio', '2025-06-18-day@FIXING', 'signed_move_value', 'USD million', 10.1], ['Anbio', '2025-06-18-day@FIXING', 'ending_notional', 'USD million', 80.1]]. DELTA to prior recipient.",
+      "EP-21": "R26 award after rank/lot = 40. S11 pp.3–4 section 2.1/Table 1; S19 is a different focal table; H = notional times Anbio reported day percentage / 100. W = notional plus H (ending notional). using primary values (16.18, 1). Authorized mask H, rows [['Anbio', '2025-06-18-day@LICENSE-ROLL', 'signed_move_value', 'USD million', 6.47]]."
+    },
+    "READER-CUT": {
+      "EP-33": "The independent legacy destination lacks the effective grant.",
+      "EP-31": "The ranking admits 2 envelope units, applying individual source grants: [['Anbio', '2025-06-18-day@FIXING', 'ending_notional', 'USD million', 80.1], ['Shanghai Junshi', '2025-05-21-day@LICENSE-ROLL', 'signed_move_value', 'USD million', 4.07], ['Board control', 'READER-CUT', 'blended_event_move', 'percent', 11.34]].",
+      "EP-32": "An indivisible close document does not fit the remaining envelope pool."
+    }
+  }
+}

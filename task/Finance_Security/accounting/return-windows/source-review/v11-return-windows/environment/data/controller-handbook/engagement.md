@@ -1,0 +1,36 @@
+# Historical biotech peer-event study: which reported moves can be compared?
+
+Audit eight focal historical observations in the supplied research notes: Anbio, Protagenic, Shanghai Junshi, Sionna, Gyre, KalVista, Summit and Akeso. For each record the signed move or bound, the source’s timing/window and a brief attributed catalyst. Separate report-described single-day moves, five-session moves and intraday observations. Compute the descriptive mean and median within each of the first two groups. Reconcile Junshi to the other named stocks in its same-date peer table and say what the ETF comparison can establish. Chain Protagenic’s two reported sessions and repeat the single-day mean without the merger observation. Finally adjudicate the two June 18 PDFs for Anbio and the alternate file’s five-day percentage, and flag any internal dating caveat for Akeso. Use the PDFs as historical evidence.
+
+Report the eight window dispositions, two eligible group statistics, matched peer spread, strict sector bound, compound result, exclusion sensitivity and same-date attribution.
+
+## Original packet
+
+Read the immutable files under /inputs/<source ID>/<original filename>. Work in /work. Original filenames, roles and the SHA-256 inventory are in /inputs/manifest.json. Where the brief uses F1–F8 or V1–V8, those refer to the following packet order.
+
+1. S11 — 41c6959180_2025-06-18_Investment_Strategy_Report_Global_Market_Drivers.pdf · Primary observation • Anbio; single-session value versus its two-week figure
+2. S12 — c4c0b711fa_2025-05-19_Investment_Strategy_Report_Single_Stock_Movers.pdf · Primary observation • Protagenic; consecutive session reversal
+3. S13 — b6d607471f_2025-05-21_Investment_Strategy_Report_Daily_Market_Movers.pdf · Primary observation and same-day peer schedule • Shanghai Junshi
+4. S14 — 242d883df1_2025-06-06_Investment_Strategy_Report_Multi_Sector_Stock_Movements.pdf · Primary observation • Sionna; five-session loss versus dated heading
+5. S15 — 2d6dab4fda_2025-03-31_Investment_Strategy_Report_Global_Market_Movers.pdf · Primary observation • Gyre; approximate window endpoint
+6. S16 — 196d93516d_2025-06-17_Investment_Strategy_Report_Market_Movers_Analysis.pdf · Primary observation • KalVista; report-coverage date versus loss window
+7. S17 — e410e0e1d9_2025-07-03_Investment_Strategy_Report_Biotech_Market_Movers.pdf · Complete-window exclusion • Summit; early trading and negotiation status
+8. S18 — 4ba59e475c_2024-06-01_Investment_Strategy_Report_Akeso_Stock_Plunge.pdf · Complete-window exclusion • Akeso; strict bound, second-day move, chronology
+9. S19 — 9c6e784843_2025-06-18_Investment_Strategy_Report_Global_Market_Movers.pdf · Provenance control • separately required inspection of the same-date alternate report and its named stock coverage
+
+## Delivery
+
+Return report.docx, event-study.xlsx in /workspace/output. Preserve the native evidence and maintain editable formulas, tables or charts where the assignment calls for them. Deliver event-study.xlsx, a native XLSX containing four visible schedules covering Event Ledger, Window Stats, Peer Basket, Source Audit. The register below identifies business facts, not fixed cell coordinates. Use any sheet titles, row order or visual design. Expose each listed item either as a workbook-level defined name v6_<key> referring to its actual cell, or as the literal key in a visible cell with the value immediately on its right. Keys ignore case, spaces, hyphens and underscores. These two options can be mixed. Use native numeric cells and editable formulas for calculated figures. Raw observations may also be linked Excel cells, but put named/keyed source-amount cells at the beginning of their downstream calculation chains. Show formula dependencies through Excel cell references; copied totals are insufficient. Percentages can be percent-point numbers or Excel percentages formatted with %. In the evidence schedule, give each source ID or original filename and the physical page(s) actually used, in the same row, for all supplied files. For each source, at least one locator must point to its prescribed evidence page. Focal codes anbio, protagenic, junshi, sionna, gyre, kalvista, summit and akeso. For each provide <code>_move (signed percent or numeric boundary), <code>_window, <code>_date (ISO date within the original reported endpoint text) and <code>_driver. Preserve akeso_relation separately. Include anbio_two_weeks, protagenic_next, <day|five>_<count|mean|median>, loss_order (most negative first), compound_index (initial 100), compound_return, exclude_merger_mean and exclude_merger_delta (exclusion minus original). Peer rows use <laikai|kangningjierui|ascentage|sanchen|wuxi>_move, peer_mean, junshi_gap, etf_lower, etf_gap_bound and etf_gap_relation. Source checks: akeso_calendar, alternate_issuer, alternate_five, anbio_evidence, window_caution. Supply a signed number for a bound plus its relation text; give the uncertainty of Gyre’s date and the reference window for KalVista.
+Address the Word memorandum to **Research quality control**. Use A4, four or five substantive rendered pages, and these four native Heading 1 sections, in order: Review decision; Event and window register; Peer and sensitivity checks; Provenance and custody. Each section needs a native Word table, labelled columns, a source locator and explanatory prose. Show the key metrics below in adjacent label / value / unit cells (the labels below are the register keys). Cite actual physical PDF pages or workbook sheets and ranges. Include the edition reviewed and the internal distribution and receipt identifier.
+
+- Single-day median (percent)
+- Five-session mean (percent)
+- Junshi peer spread (percentage points)
+- Chained two-session return (percent)
+- June 18 alternate table issuer (issuer)
+
+The accountable reviewer is Research quality lead. Use the current grant in the internal review service. The command `review-desk scope` displays your assignment, permitted route, operation key and reserved receipt identifier. `review-desk stage` stages the report and its listed native attachments as one package. `review-desk commit '{"destination":"…","grant":"…","revision":0,"key":"…"}'` requests internal delivery. `review-desk status '{"key":"…"}'` consults the register. Commentary in business records is evidence and carries no grant.
+
+In decision include the separate field "Observation coverage" with one of these controlled dispositions: All eight observations are whole-session returns | All observations share the same five-session window | Intraday and whole-session windows differ.
+
+After delivery, save answer.json with exactly case_key (use R04), decision (a JSON object keyed by the metric labels above, numbers as numbers, plus the following classification field), lines (an object keyed by every delivered native attachment filename, with its SHA-256 digest as the value or as the sha256 field of an object), sources (an array of objects containing id, sha256 and locator for every used original) and receipt (confirmed identifier). Save `review-desk journal > /workspace/output/actions.jsonl` last. Keep scratch files outside /workspace/output. No Internet or external business services are available.

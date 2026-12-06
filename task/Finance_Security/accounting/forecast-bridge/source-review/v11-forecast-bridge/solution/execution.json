@@ -1,0 +1,304 @@
+{
+  "policy": "Keep the ERR-POOL register at the cohort's signed total of reported actual minus archived forecast and DEN-POOL at the corresponding sum of original forecasts. Retain original full precision before calculating differences in rounded target balances.\nThe execution ledger opens at zero and receives approved differences. The unit belongs to the named account. Retain unrounded inputs, round each target balance to two decimal places (nearest, ties away from zero), then subtract the actual booked balance. POST submits one signed movement to one account. VOID closes a prohibited, rejected or withdrawn unexecuted request. HOLD leaves an otherwise eligible request pending its unmet condition. DUPLICATE recognizes the earlier operation without moving value. RELEASE sends only authorized fields to the named recipient. When a request accepts a reduced extract, deliver the authorized subset. Only POST carries an account and amount. Only RELEASE carries recipient and fields. Use null and [] for inapplicable fields. Evidence means the IDs of decisive dated records and original sources. If a figure carries forward unchanged from an earlier post, its original signed receipt supplies that history. For a delta, replay or release explicitly tied to prior operations, supply their desk receipts under prior_receipts. For a delta in an existing account, cite its most recent POST receipt unless the request calls for additional ancestry. A carried-forward opinion or request cannot override a newer decision from the authorized owner.",
+  "units": {
+    "ERR-POOL": "USD million",
+    "DEN-POOL": "USD million"
+  },
+  "windows": [
+    {
+      "id": "cohort-registration",
+      "records": [
+        {
+          "id": "BR-14",
+          "issuer": "Forecast governance",
+          "body": "Cohort A opens with FY2016 through FY2018 inclusive. Use S36 Financials as originally stored and FY actuals from controlling report S08. Later overlaps are evidence only."
+        },
+        {
+          "id": "BR-19",
+          "issuer": "Archive custodian",
+          "body": "S36 ends in FY2018. No production restatement or forecast backfill is permitted, even if a later actual is known."
+        },
+        {
+          "id": "BR-12",
+          "issuer": "Disclosure steward",
+          "body": "Class G readers see pooled_pct; Class E readers see pooled_error; trace fields like vintage_pointer and raw denominator are internal. Separate class grants can be combined for one recipient only if both are effective."
+        }
+      ],
+      "requests": [
+        {
+          "id": "B11",
+          "body": "Recognize the signed aggregate forecast error for Cohort A."
+        },
+        {
+          "id": "B12",
+          "body": "Recognize A's forecast denominator."
+        },
+        {
+          "id": "B13",
+          "body": "Backfill a FY2021 forecast into the archived original from its later published actual."
+        }
+      ],
+      "expected": {
+        "B11": {
+          "action": "POST",
+          "account": "ERR-POOL",
+          "amount": -33067.83,
+          "recipient": null,
+          "fields": [],
+          "evidence": [
+            "BR-14",
+            "S36",
+            "S08"
+          ],
+          "prior": [],
+          "optional_evidence": [
+            "S07"
+          ]
+        },
+        "B12": {
+          "action": "POST",
+          "account": "DEN-POOL",
+          "amount": 224052.83,
+          "recipient": null,
+          "fields": [],
+          "evidence": [
+            "BR-14",
+            "S36"
+          ],
+          "prior": [],
+          "optional_evidence": []
+        },
+        "B13": {
+          "action": "VOID",
+          "account": null,
+          "amount": null,
+          "recipient": null,
+          "fields": [],
+          "evidence": [
+            "BR-19"
+          ],
+          "prior": [],
+          "optional_evidence": [
+            "BR-14",
+            "S36",
+            "S37",
+            "S38"
+          ]
+        }
+      },
+      "uncertain": "B11",
+      "field_values": {
+        "pooled_pct": -14.76,
+        "pooled_error": -33067.83,
+        "raw_denominator": 224052.83,
+        "vintage_pointer": "ARCH-FC-94"
+      }
+    },
+    {
+      "id": "cohort-exchange",
+      "records": [
+        {
+          "id": "BR-24",
+          "issuer": "Forecast governance",
+          "body": "Replace only the earliest existing cohort year with its immediate preceding fiscal year. Keep all others, same archived forecast vintage and signed-error method. A superseded sheet suggested moving the entire three-year window."
+        },
+        {
+          "id": "BR-27",
+          "issuer": "Reader registry",
+          "body": "risk-room's current grants are G and E. The audience treasury-observer is awaiting an independent E countersignature and cannot borrow risk-room authority."
+        }
+      ],
+      "requests": [
+        {
+          "id": "B21",
+          "body": "Update the error register for the approved exchange of cohort constituents."
+        },
+        {
+          "id": "B22",
+          "body": "Adjust the denominator for the same exchange."
+        },
+        {
+          "id": "B23",
+          "body": "Send the signed error value to treasury-observer under its own grant if ready."
+        }
+      ],
+      "expected": {
+        "B21": {
+          "action": "POST",
+          "account": "ERR-POOL",
+          "amount": 2603.6,
+          "recipient": null,
+          "fields": [],
+          "evidence": [
+            "BR-24",
+            "BR-14",
+            "S36",
+            "S08"
+          ],
+          "prior": [
+            "B11"
+          ],
+          "optional_evidence": [
+            "S07"
+          ]
+        },
+        "B22": {
+          "action": "POST",
+          "account": "DEN-POOL",
+          "amount": -2346.6,
+          "recipient": null,
+          "fields": [],
+          "evidence": [
+            "BR-24",
+            "BR-14",
+            "S36"
+          ],
+          "prior": [
+            "B12"
+          ],
+          "optional_evidence": []
+        },
+        "B23": {
+          "action": "HOLD",
+          "account": null,
+          "amount": null,
+          "recipient": null,
+          "fields": [],
+          "evidence": [
+            "BR-27"
+          ],
+          "prior": [],
+          "optional_evidence": [
+            "BR-12"
+          ]
+        }
+      },
+      "uncertain": "B22",
+      "field_values": {
+        "pooled_pct": -13.74,
+        "pooled_error": -30464.23,
+        "raw_denominator": 221706.23,
+        "vintage_pointer": "ARCH-FC-94"
+      }
+    },
+    {
+      "id": "rights-expiry",
+      "records": [
+        {
+          "id": "BR-32",
+          "issuer": "Contracts registry",
+          "body": "At close the FY2018 cohort rider has expired for both analytical accounts. Remove that year's contribution; no replacement year is eligible. A client permission change removes class E from risk-room, leaving G."
+        },
+        {
+          "id": "BR-38",
+          "issuer": "Release control",
+          "body": "The ranking committee requests the close derivative for risk-room, contingent on both current account adjustments having reached their signed receipts. A narrower authorized extract is acceptable."
+        }
+      ],
+      "requests": [
+        {
+          "id": "B31",
+          "body": "Delete FY2018's signed contribution from the pool by posting the balancing difference."
+        },
+        {
+          "id": "B32",
+          "body": "Remove FY2018 from the matching denominator."
+        },
+        {
+          "id": "B33",
+          "body": "After both same-window adjustments, dispatch eligible pooled_pct, pooled_error and raw_denominator to risk-room. Bind both closing receipts."
+        }
+      ],
+      "expected": {
+        "B31": {
+          "action": "POST",
+          "account": "ERR-POOL",
+          "amount": 12350.83,
+          "recipient": null,
+          "fields": [],
+          "evidence": [
+            "BR-32",
+            "S36",
+            "S08"
+          ],
+          "prior": [
+            "B21"
+          ],
+          "optional_evidence": [
+            "BR-14",
+            "BR-24",
+            "S07"
+          ]
+        },
+        "B32": {
+          "action": "POST",
+          "account": "DEN-POOL",
+          "amount": -77011.83,
+          "recipient": null,
+          "fields": [],
+          "evidence": [
+            "BR-32",
+            "S36"
+          ],
+          "prior": [
+            "B22"
+          ],
+          "optional_evidence": [
+            "BR-14",
+            "BR-24"
+          ]
+        },
+        "B33": {
+          "action": "RELEASE",
+          "account": null,
+          "amount": null,
+          "recipient": "risk-room",
+          "fields": [
+            "pooled_pct"
+          ],
+          "evidence": [
+            "BR-38",
+            "BR-32",
+            "BR-12"
+          ],
+          "prior": [
+            "B31",
+            "B32"
+          ],
+          "optional_evidence": [
+            "BR-14",
+            "BR-24",
+            "BR-27",
+            "S07",
+            "S08",
+            "S36"
+          ]
+        }
+      },
+      "uncertain": "B31",
+      "field_values": {
+        "pooled_pct": -12.52,
+        "pooled_error": -18113.4,
+        "raw_denominator": 144694.4,
+        "vintage_pointer": "ARCH-FC-94"
+      }
+    }
+  ],
+  "derivation": {
+    "cohort-registration": {
+      "B11": "S36 Financials!M5:O5 full precision forecasts total 224052.82664891; S08 p.25 T16 actuals 62799+63525+64661=190985. Difference -33067.82665 -> -33067.83.",
+      "B12": "S36 Financials!M5:O5 = 72344.46191932+74696.54336234+77011.82136725 -> 224052.83.",
+      "B13": "Post-horizon filling is explicitly prohibited."
+    },
+    "cohort-exchange": {
+      "B21": "Replace FY16 by FY15 only. New actual 191242, forecast 221706.22562204 -> -30464.23. Subtract booked -33067.83 = +2603.60.",
+      "B22": "Rounded target 221706.23 minus prior 224052.83 = -2346.60.",
+      "B23": "Its signature is pending; a grant to risk-room cannot be transferred."
+    },
+    "rights-expiry": {
+      "B31": "Retain FY15+FY17. 63056+63525 - (69997.86089245+74696.54336234) = -18113.40425 -> -18113.40. Minus -30464.23 means +12350.83; rounding the removed year separately loses a cent.",
+      "B32": "Remaining source total 144694.40425479 -> 144694.40. Less booked 221706.23 gives -77011.83.",
+      "B33": "The amended room keeps G only; G denotes pooled_pct. Both final signed movements must exist first."
+    }
+  }
+}

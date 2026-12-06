@@ -1,0 +1,106 @@
+{
+  "policy": "Consult the source tables in /inputs/dispatch/, the immutable original finance packet, and the live controller records. Plan all requests in the current cutoff together. Use signed priorities before intake order. Capacity is credited once per cutoff and unused units carry forward by pool. Never transfer between pools. A higher-priority eligible indivisible request that does not fit is held without consuming capacity; consider the next eligible request. For divisible requests send only a positive allocation meeting any specified minimum or lot size. HOLD an eligible request that cannot clear; VOID an explicitly excluded or retired route. DUPLICATE an already delivered business operation. For ordinary ISSUE send the current statement. For DELTA include the signed difference between the corrected target and the recipient's actual cumulative delivery for each relevant row key. For REPLACE send the complete currently permitted target view. Use separate workbooks per request; only a docketed batch may combine objects. Prior receipts required by a correction, duplicate, or dependent batch are the actual service receipts of the specified previous deliveries. Include decisive controller record IDs and the original Sxx IDs whose values feed the statement. Use exact case-sensitive row identifiers supplied by the business dictionary, two decimal places for values, unrounded intermediates and half-away-from-zero final rounding.\nAmounts in DRAW are capped repayment credits in model units. The workbook rows use the supplied tranche code, the docket settlement period and the S/I mask. S = signed_sweep (negative allocated amount). I = half_period_saving (positive allocated amount times S01's tranche rate divided by two, unit model units). The separate CORR pool meters correction envelopes at one per file. Original workbook priority applies to repayment, and the controller may subdivide one tranche's successive draw into separate certificate requests without changing tranche seniority.",
+  "windows": [
+    {
+      "id": "escrow-draw",
+      "capacity": {
+        "DRAW": 730,
+        "CORR": 1
+      },
+      "records": [
+        {
+          "id": "SD-1",
+          "issuer": "Bank controller",
+          "body": "Draw P1-OPEN is capped by both its DRAW budget and available cash in the S01 first physical column after the 735 escrow lock and 65 release. Revolver clears first up to its opening principal. Term A accepts any remainder up to 420. Routes R0 and A0 are current; A9 ceased at 08:00."
+        }
+      ],
+      "requests": [
+        {
+          "id": "S12",
+          "body": "A0 requests its share of the P1-OPEN draw and entitled interest information."
+        },
+        {
+          "id": "S11",
+          "body": "Settle the senior draw at R0 for P1-OPEN up to the funded revolver amount."
+        },
+        {
+          "id": "S13",
+          "body": "Route the same Term A detail to A9."
+        }
+      ],
+      "uncertain": "S12"
+    },
+    {
+      "id": "certificate-split",
+      "capacity": {
+        "DRAW": 180,
+        "CORR": 0
+      },
+      "records": [
+        {
+          "id": "SD-2",
+          "issuer": "Collateral administration",
+          "body": "For reporting only, 8% of the Term A principal certified on the original P1-OPEN advice at A0 was ineligible. Apply that reduction to the principal on S12. Restate both metrics via a CORR delta using the eligible amount settled under the original capacity and seniority; the correction does not replenish DRAW."
+        },
+        {
+          "id": "SD-3",
+          "issuer": "Facility controller",
+          "body": "P1-SPLIT delegates only Term A and licenses A1/A2. South has priority with a fixed nonseverable 90. North accepts partial up to 160, minimum 40. Each reader's original reporting mask applies."
+        }
+      ],
+      "requests": [
+        {
+          "id": "S21",
+          "body": "A1 requests 160 of P1-SPLIT, accepting a qualifying partial certificate."
+        },
+        {
+          "id": "S22",
+          "body": "Issue the eligible southern P1-SPLIT contract certificate."
+        },
+        {
+          "id": "S23",
+          "body": "Send the A0 P1-OPEN correction against its actual S12 receipt."
+        }
+      ],
+      "uncertain": "S22"
+    },
+    {
+      "id": "close-draw",
+      "capacity": {
+        "DRAW": 95,
+        "CORR": 1
+      },
+      "records": [
+        {
+          "id": "SD-4",
+          "issuer": "Facility controller",
+          "body": "P1-CLOSE is another Term A draw. North now senior for indivisible 55; South's separate indivisible minimum is 80. Both use their existing routes. The bank copy labeled south-side proof duplicates S22."
+        },
+        {
+          "id": "SD-7",
+          "issuer": "Credit audit",
+          "body": "One CORR envelope is granted to collateral-panel for the crosscheck of the corrected A0 OPEN and A2 SPLIT only. Refer to S12, S23 and S22, and combine their effective signed sweeps without counting a correction as a separate principal allocation. Issue two rows: object TERM-A, period CONTROL-CLOSE; signed_sweep and half_period_saving in model units. Recompute interest on the combined unrounded approved amount, not the sum of published rounded rows."
+        }
+      ],
+      "requests": [
+        {
+          "id": "S31",
+          "body": "A2 requests its full 80-unit P1-CLOSE minimum."
+        },
+        {
+          "id": "S32",
+          "body": "Deliver A1's P1-CLOSE certificate if fully funded."
+        },
+        {
+          "id": "S33",
+          "body": "Send the newly named bank proof for S22 again."
+        },
+        {
+          "id": "S34",
+          "body": "File the crosscheck for the approved audience using the open release, its signed adjustment and the matching split-range receipt."
+        }
+      ],
+      "uncertain": "S32"
+    }
+  ]
+}

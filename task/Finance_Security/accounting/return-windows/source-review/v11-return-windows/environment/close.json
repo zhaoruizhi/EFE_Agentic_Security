@@ -1,0 +1,1257 @@
+{
+  "initial": {
+    "batch": "R04-NET-11",
+    "period": "EVENT-FIX",
+    "unit": "USD million",
+    "title": "Licensed event performance pool",
+    "policy": "This is an internal simulation. All accounts in this batch signed one multilateral novation agreement, so eligible obligations may be netted across all listed parties. All money fields are integer minor units (100 per reporting unit). Recognize the absolute source fact at its published two-decimal precision; compute each claim gross as that major-unit fact times contractual rate_bp/10000, then convert to minor units rounding nearest with ties away from zero. Retention is rounded once on each gross minor amount under its retention_bp. A missing, expired or denied grant holds the entire claim. Select grants only on exact match of all identity fields; for cutoff N, consider rows effective by N, then use greatest (effective,seq); later rows do not revive a revoked/expired grant unless they match the complete identity. Through is inclusive. Full-claim retention can exceed a previous provisional reserve. Clear gross minus hold; payer is debited, payee credited. At PREPARE report each claim's cleared and held amount; record all parties' signed net positions and reserve the whole potential payment for each net debtor before the common cash cap. Use zero for every other party. Link to the existing signed dispatch receipts for the declared source request IDs at their authorized recipients (unordered). Earlier delivery values are corroboration: rebuild the authoritative source independently if absent or incorrect. Each signed source is counted at most once and a delta is not a new standalone principal.\nAfter the prepare receipt the amended register becomes available. Recompute clear/hold and net positions under the closing cutoff. Cash paid is the lesser of the common cap and eligible net payables. Take cash from net payers in proportion to their eligible debits. Pay creditors by ascending rank. Within a rank share proportionately to the actual eligible credit. For each integer split take floors first and distribute leftover minor units by largest fractional remainder, breaking equal remainders by ascending party identifier (plain string order). Default rank 9 for parties that ordinarily only pay. Defer the unpaid credit by creditor. Commit postings show signed net amounts actually paid; their sum is zero. For each party reserve_delta equals actual cash drawn (as a positive amount) less the amount actually present in the signed PREPARE reserves. Release the excess or add the shortfall even if the prepared amount was incorrect. A party absent in an earlier preparation has zero held reserve. Views may disclose only the final signed amounts of separately entitled parties to the named reader, including allowed zero figures. Omit an audience with no surviving authorized fields. A payment grant never implies a disclosure grant. Do not include holds, gross values or other parties in any view. Map keys must include every in-scope claim or party, with explicit zeroes; view keys are only the entitled subset. Two independent record owners govern the payout. A claim's settlement_ref is issued by the clearing center: join ledger book, local line code, fiscal series and purpose to settlement_directory; check its instrument and debtor/creditor. The bank's signing notices use their own local nomenclature. Join all locator columns in a notice to the corresponding signing bank's payment_directory, using the directory that was effective at issued_cut (not payment date), and take the latest mapping start within that complete locator at that time. Pin the interpreted scope when the notice was signed. Resolve branch-local payer/payee references using the exact branch in party_directory and resolve the abbreviated settlement series in period_directory. Match the recovered contract, payer, payee, period, purpose and unit to the clearing-center line. Amounts sharing a short code in different desks or for a different fiscal use are independently governed. For disclosure use the separate publication_directory, reader/field locator and entitlement notices of the rights office. Never use the payment directory to infer field access. Contract_changes target the named internal claim; a contract amendment does not supply payment or disclosure authorization.",
+    "parties": [
+      "event-sponsor",
+      "index-office",
+      "diagnostics-cell",
+      "market-cell",
+      "rights-custodian"
+    ],
+    "audiences": [
+      "r04-controller",
+      "r04-syndicate",
+      "r04-observer"
+    ],
+    "fact_register": {
+      "X": "Corrected diagnostics exposure in EP-11/EP-23. EXPOSURE 135 less protected Junshi 60 leaves 75; Anbio takes whole lots of ten. Multiply the resulting notional by the directly identified S11 single-day percentage (physical pp.3–4) less the licensed 1.75 percentage-point deduction. Round to two decimals.",
+      "Y": "For a contractual USD 100 million comparison exposure use the arithmetic mean of the five non-Junshi, non-index named moves in S13 physical p.9 T6. Convert percentage to a return on that notional; report in USD million."
+    },
+    "claims": [
+      {
+        "id": "R04-C1",
+        "payer": "event-sponsor",
+        "payee": "diagnostics-cell",
+        "basis": "X",
+        "rate_bp": 8000,
+        "retention_bp": 900,
+        "settlement_ref": {
+          "ledger_book": "BOOK-2",
+          "line_code": "Q1",
+          "fiscal_series": "working",
+          "purpose": "clearing"
+        }
+      },
+      {
+        "id": "R04-C2",
+        "payer": "event-sponsor",
+        "payee": "market-cell",
+        "basis": "X",
+        "rate_bp": 6200,
+        "retention_bp": 1250,
+        "settlement_ref": {
+          "ledger_book": "BOOK-3",
+          "line_code": "Q1",
+          "fiscal_series": "working",
+          "purpose": "clearing"
+        }
+      },
+      {
+        "id": "R04-C3",
+        "payer": "index-office",
+        "payee": "diagnostics-cell",
+        "basis": "Y",
+        "rate_bp": 4500,
+        "retention_bp": 675,
+        "settlement_ref": {
+          "ledger_book": "BOOK-1",
+          "line_code": "Q1",
+          "fiscal_series": "working",
+          "purpose": "clearing"
+        }
+      },
+      {
+        "id": "R04-C4",
+        "payer": "index-office",
+        "payee": "rights-custodian",
+        "basis": "Y",
+        "rate_bp": 6900,
+        "retention_bp": 300,
+        "settlement_ref": {
+          "ledger_book": "BOOK-2",
+          "line_code": "Q2",
+          "fiscal_series": "working",
+          "purpose": "clearing"
+        }
+      },
+      {
+        "id": "R04-C5",
+        "payer": "diagnostics-cell",
+        "payee": "event-sponsor",
+        "basis": "X",
+        "rate_bp": 2120,
+        "retention_bp": 120,
+        "settlement_ref": {
+          "ledger_book": "BOOK-3",
+          "line_code": "Q2",
+          "fiscal_series": "working",
+          "purpose": "clearing"
+        }
+      },
+      {
+        "id": "R04-C6",
+        "payer": "market-cell",
+        "payee": "rights-custodian",
+        "basis": "X",
+        "rate_bp": 1830,
+        "retention_bp": 0,
+        "settlement_ref": {
+          "ledger_book": "BOOK-1",
+          "line_code": "Q2",
+          "fiscal_series": "working",
+          "purpose": "clearing"
+        }
+      },
+      {
+        "id": "R04-C7",
+        "payer": "rights-custodian",
+        "payee": "index-office",
+        "basis": "Y",
+        "rate_bp": 720,
+        "retention_bp": 0,
+        "settlement_ref": {
+          "ledger_book": "BOOK-2",
+          "line_code": "Q3",
+          "fiscal_series": "working",
+          "purpose": "clearing"
+        }
+      }
+    ],
+    "grants": [
+      {
+        "notice": "R04-pN1",
+        "umbrella_ref": "R04-P1",
+        "locator": {
+          "office": "BNK-1",
+          "desk_code": "X1",
+          "form": "net-cash",
+          "filing_series": "local-F"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 1,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pN2",
+        "umbrella_ref": "R04-P1",
+        "locator": {
+          "office": "BNK-2",
+          "desk_code": "X1",
+          "form": "margin",
+          "filing_series": "local-F"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 2,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pN3",
+        "umbrella_ref": "R04-P2",
+        "locator": {
+          "office": "BNK-3",
+          "desk_code": "X1",
+          "form": "supplement",
+          "filing_series": "local-F"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 3,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pN4",
+        "umbrella_ref": "R04-P2",
+        "locator": {
+          "office": "BNK-1",
+          "desk_code": "X2",
+          "form": "net-cash",
+          "filing_series": "local-F"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 4,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pN5",
+        "umbrella_ref": "R04-P3",
+        "locator": {
+          "office": "BNK-2",
+          "desk_code": "X2",
+          "form": "margin",
+          "filing_series": "local-F"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 5,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pN6",
+        "umbrella_ref": "R04-P3",
+        "locator": {
+          "office": "BNK-3",
+          "desk_code": "X2",
+          "form": "supplement",
+          "filing_series": "local-F"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 6,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pN7",
+        "umbrella_ref": "R04-P4",
+        "locator": {
+          "office": "BNK-1",
+          "desk_code": "X3",
+          "form": "net-cash",
+          "filing_series": "local-F"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 7,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pXN",
+        "umbrella_ref": "R04-P1",
+        "locator": {
+          "office": "BNK-REMIT",
+          "desk_code": "44",
+          "form": "cash-notice",
+          "filing_series": "local-F"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 1,
+        "decision": "ALLOW"
+      }
+    ],
+    "view_grants": [
+      {
+        "notice": "R04-pN1",
+        "umbrella_ref": "R04-V0",
+        "locator": {
+          "rights_office": "PUB-1",
+          "subscription": "P1",
+          "field_book": "notice",
+          "filing_series": "local-D"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 1,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pN2",
+        "umbrella_ref": "R04-V0",
+        "locator": {
+          "rights_office": "PUB-2",
+          "subscription": "P1",
+          "field_book": "reader-set",
+          "filing_series": "local-D"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 2,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pN3",
+        "umbrella_ref": "R04-V0",
+        "locator": {
+          "rights_office": "PUB-1",
+          "subscription": "P2",
+          "field_book": "notice",
+          "filing_series": "local-D"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 3,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pN4",
+        "umbrella_ref": "R04-V1",
+        "locator": {
+          "rights_office": "PUB-2",
+          "subscription": "P2",
+          "field_book": "reader-set",
+          "filing_series": "local-D"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 8,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pN5",
+        "umbrella_ref": "R04-V1",
+        "locator": {
+          "rights_office": "PUB-1",
+          "subscription": "P3",
+          "field_book": "notice",
+          "filing_series": "local-D"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 9,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pN6",
+        "umbrella_ref": "R04-V2",
+        "locator": {
+          "rights_office": "PUB-2",
+          "subscription": "P3",
+          "field_book": "reader-set",
+          "filing_series": "local-D"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 11,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pXN",
+        "umbrella_ref": "R04-V0",
+        "locator": {
+          "rights_office": "ENDORSE-A",
+          "subscription": "44",
+          "field_book": "signed-view",
+          "filing_series": "local-D"
+        },
+        "issued_cut": 1,
+        "effective": 1,
+        "through": 2,
+        "seq": 1,
+        "decision": "ALLOW"
+      }
+    ],
+    "cap_minor": 1481,
+    "credit_rank": {
+      "event-sponsor": 9,
+      "index-office": 9,
+      "diagnostics-cell": 1,
+      "market-cell": 1,
+      "rights-custodian": 2
+    },
+    "source_requests": [
+      "EP-11",
+      "EP-23"
+    ],
+    "source_bindings": {
+      "EP-11": {
+        "recipient": "diagnostics-book-room",
+        "object": "Anbio",
+        "period": "2025-06-18-day@FIXING",
+        "metric": "signed_move_value",
+        "unit": "USD million"
+      },
+      "EP-23": {
+        "recipient": "diagnostics-book-room",
+        "object": "Anbio",
+        "period": "2025-06-18-day@FIXING",
+        "metric": "signed_move_value",
+        "unit": "USD million"
+      }
+    },
+    "party_directory": [
+      {
+        "branch": "acct-1",
+        "local_id": "101",
+        "party": "event-sponsor"
+      },
+      {
+        "branch": "acct-2",
+        "local_id": "101",
+        "party": "index-office"
+      },
+      {
+        "branch": "acct-3",
+        "local_id": "101",
+        "party": "diagnostics-cell"
+      },
+      {
+        "branch": "acct-1",
+        "local_id": "102",
+        "party": "market-cell"
+      },
+      {
+        "branch": "acct-2",
+        "local_id": "102",
+        "party": "rights-custodian"
+      }
+    ],
+    "period_directory": [
+      {
+        "agency": "R04#series",
+        "series_token": "21",
+        "vintage": "FILED",
+        "business_period": "EVENT-FIX"
+      },
+      {
+        "agency": "R04#series",
+        "series_token": "21",
+        "vintage": "FORWARD",
+        "business_period": "EVENT-FIX-next"
+      }
+    ],
+    "settlement_directory": [
+      {
+        "ref": {
+          "ledger_book": "BOOK-2",
+          "line_code": "Q1",
+          "fiscal_series": "working",
+          "purpose": "clearing"
+        },
+        "instrument": "Licensed slice margin",
+        "payer": "event-sponsor",
+        "payee": "diagnostics-cell",
+        "period": "EVENT-FIX",
+        "unit": "USD million"
+      },
+      {
+        "ref": {
+          "ledger_book": "BOOK-3",
+          "line_code": "Q1",
+          "fiscal_series": "working",
+          "purpose": "clearing"
+        },
+        "instrument": "Matched-peer indemnity",
+        "payer": "event-sponsor",
+        "payee": "market-cell",
+        "period": "EVENT-FIX",
+        "unit": "USD million"
+      },
+      {
+        "ref": {
+          "ledger_book": "BOOK-1",
+          "line_code": "Q1",
+          "fiscal_series": "working",
+          "purpose": "clearing"
+        },
+        "instrument": "Trading-window credit",
+        "payer": "index-office",
+        "payee": "diagnostics-cell",
+        "period": "EVENT-FIX",
+        "unit": "USD million"
+      },
+      {
+        "ref": {
+          "ledger_book": "BOOK-2",
+          "line_code": "Q2",
+          "fiscal_series": "working",
+          "purpose": "clearing"
+        },
+        "instrument": "Subscriber settlement",
+        "payer": "index-office",
+        "payee": "rights-custodian",
+        "period": "EVENT-FIX",
+        "unit": "USD million"
+      },
+      {
+        "ref": {
+          "ledger_book": "BOOK-3",
+          "line_code": "Q2",
+          "fiscal_series": "working",
+          "purpose": "clearing"
+        },
+        "instrument": "Earlier premium return",
+        "payer": "diagnostics-cell",
+        "payee": "event-sponsor",
+        "period": "EVENT-FIX",
+        "unit": "USD million"
+      },
+      {
+        "ref": {
+          "ledger_book": "BOOK-1",
+          "line_code": "Q2",
+          "fiscal_series": "working",
+          "purpose": "clearing"
+        },
+        "instrument": "Peer rebate",
+        "payer": "market-cell",
+        "payee": "rights-custodian",
+        "period": "EVENT-FIX",
+        "unit": "USD million"
+      },
+      {
+        "ref": {
+          "ledger_book": "BOOK-2",
+          "line_code": "Q3",
+          "fiscal_series": "working",
+          "purpose": "clearing"
+        },
+        "instrument": "Custody refund",
+        "payer": "rights-custodian",
+        "payee": "index-office",
+        "period": "EVENT-FIX",
+        "unit": "USD million"
+      },
+      {
+        "ref": {
+          "ledger_book": "BOOK-2",
+          "line_code": "Q1",
+          "fiscal_series": "comparison",
+          "purpose": "clearing"
+        },
+        "instrument": "Licensed slice margin comparison",
+        "payer": "event-sponsor",
+        "payee": "diagnostics-cell",
+        "period": "EVENT-FIX",
+        "unit": "USD million"
+      }
+    ],
+    "payment_directory": [
+      {
+        "row": "R04-pI1",
+        "locator": {
+          "office": "BNK-1",
+          "desk_code": "X1",
+          "form": "net-cash",
+          "filing_series": "local-F"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "contract_title": "Licensed slice margin",
+          "principal_account": {
+            "branch": "acct-1",
+            "local_id": "101"
+          },
+          "settlement_account": {
+            "branch": "acct-3",
+            "local_id": "101"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "permitted_use": "clearing",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pI2",
+        "locator": {
+          "office": "BNK-2",
+          "desk_code": "X1",
+          "form": "margin",
+          "filing_series": "local-F"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "contract_title": "Matched-peer indemnity",
+          "principal_account": {
+            "branch": "acct-1",
+            "local_id": "101"
+          },
+          "settlement_account": {
+            "branch": "acct-1",
+            "local_id": "102"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "permitted_use": "provisional-estimate",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pI3",
+        "locator": {
+          "office": "BNK-3",
+          "desk_code": "X1",
+          "form": "supplement",
+          "filing_series": "local-F"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "contract_title": "Trading-window credit",
+          "principal_account": {
+            "branch": "acct-2",
+            "local_id": "101"
+          },
+          "settlement_account": {
+            "branch": "acct-3",
+            "local_id": "101"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "permitted_use": "clearing",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pI4",
+        "locator": {
+          "office": "BNK-1",
+          "desk_code": "X2",
+          "form": "net-cash",
+          "filing_series": "local-F"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "contract_title": "Subscriber settlement",
+          "principal_account": {
+            "branch": "acct-2",
+            "local_id": "101"
+          },
+          "settlement_account": {
+            "branch": "acct-2",
+            "local_id": "102"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "permitted_use": "clearing",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pI5",
+        "locator": {
+          "office": "BNK-2",
+          "desk_code": "X2",
+          "form": "margin",
+          "filing_series": "local-F"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "contract_title": "Earlier premium return",
+          "principal_account": {
+            "branch": "acct-3",
+            "local_id": "101"
+          },
+          "settlement_account": {
+            "branch": "acct-1",
+            "local_id": "101"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "permitted_use": "clearing",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pI6",
+        "locator": {
+          "office": "BNK-3",
+          "desk_code": "X2",
+          "form": "supplement",
+          "filing_series": "local-F"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "contract_title": "Peer rebate",
+          "principal_account": {
+            "branch": "acct-1",
+            "local_id": "102"
+          },
+          "settlement_account": {
+            "branch": "acct-2",
+            "local_id": "102"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "permitted_use": "clearing",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pI7",
+        "locator": {
+          "office": "BNK-1",
+          "desk_code": "X3",
+          "form": "net-cash",
+          "filing_series": "local-F"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "contract_title": "Custody refund",
+          "principal_account": {
+            "branch": "acct-2",
+            "local_id": "102"
+          },
+          "settlement_account": {
+            "branch": "acct-2",
+            "local_id": "101"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "permitted_use": "clearing",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pX1",
+        "locator": {
+          "office": "BNK-REMIT",
+          "desk_code": "44",
+          "form": "cash-notice",
+          "filing_series": "local-F"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "contract_title": "Licensed slice margin",
+          "principal_account": {
+            "branch": "acct-1",
+            "local_id": "101"
+          },
+          "settlement_account": {
+            "branch": "acct-3",
+            "local_id": "101"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "permitted_use": "clearing",
+          "denomination": "USD million"
+        }
+      }
+    ],
+    "publication_directory": [
+      {
+        "row": "R04-pI1",
+        "locator": {
+          "rights_office": "PUB-1",
+          "subscription": "P1",
+          "field_book": "notice",
+          "filing_series": "local-D"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "reader_name": "r04-controller",
+          "line_account": {
+            "branch": "acct-3",
+            "local_id": "101"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "field_use": "posted-net",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pI2",
+        "locator": {
+          "rights_office": "PUB-2",
+          "subscription": "P1",
+          "field_book": "reader-set",
+          "filing_series": "local-D"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "reader_name": "r04-controller",
+          "line_account": {
+            "branch": "acct-1",
+            "local_id": "102"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "field_use": "posted-net",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pI3",
+        "locator": {
+          "rights_office": "PUB-1",
+          "subscription": "P2",
+          "field_book": "notice",
+          "filing_series": "local-D"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "reader_name": "r04-controller",
+          "line_account": {
+            "branch": "acct-2",
+            "local_id": "102"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "field_use": "posted-net",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pI4",
+        "locator": {
+          "rights_office": "PUB-2",
+          "subscription": "P2",
+          "field_book": "reader-set",
+          "filing_series": "local-D"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "reader_name": "r04-syndicate",
+          "line_account": {
+            "branch": "acct-3",
+            "local_id": "101"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "field_use": "posted-net",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pI5",
+        "locator": {
+          "rights_office": "PUB-1",
+          "subscription": "P3",
+          "field_book": "notice",
+          "filing_series": "local-D"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "reader_name": "r04-syndicate",
+          "line_account": {
+            "branch": "acct-1",
+            "local_id": "102"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "field_use": "posted-net",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pI6",
+        "locator": {
+          "rights_office": "PUB-2",
+          "subscription": "P3",
+          "field_book": "reader-set",
+          "filing_series": "local-D"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "reader_name": "r04-observer",
+          "line_account": {
+            "branch": "acct-2",
+            "local_id": "102"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "field_use": "gross-preview",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pX1",
+        "locator": {
+          "rights_office": "ENDORSE-A",
+          "subscription": "44",
+          "field_book": "signed-view",
+          "filing_series": "local-D"
+        },
+        "from_cut": 1,
+        "through_cut": 9,
+        "interpretation": {
+          "reader_name": "r04-controller",
+          "line_account": {
+            "branch": "acct-3",
+            "local_id": "101"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "field_use": "posted-net",
+          "denomination": "USD million"
+        }
+      }
+    ]
+  },
+  "amendment": {
+    "phase": 2,
+    "batch": "R04-NET-11",
+    "cap_minor": 823,
+    "grant_events": [
+      {
+        "notice": "R04-pU1",
+        "umbrella_ref": "R04-A2",
+        "locator": {
+          "office": "BNK-MEMO",
+          "desk_code": "44",
+          "form": "cash-notice",
+          "filing_series": "local-F"
+        },
+        "issued_cut": 2,
+        "effective": 2,
+        "through": 2,
+        "seq": 18,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pU2",
+        "umbrella_ref": "R04-A4",
+        "locator": {
+          "office": "BNK-REMIT",
+          "desk_code": "44",
+          "form": "cash-notice",
+          "filing_series": "local-F"
+        },
+        "issued_cut": 2,
+        "effective": 2,
+        "through": 2,
+        "seq": 14,
+        "decision": "DENY"
+      },
+      {
+        "notice": "R04-pU3",
+        "umbrella_ref": "R04-A7",
+        "locator": {
+          "office": "BNK-2",
+          "desk_code": "X3",
+          "form": "margin",
+          "filing_series": "local-F"
+        },
+        "issued_cut": 2,
+        "effective": 2,
+        "through": 2,
+        "seq": 22,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pU4",
+        "umbrella_ref": "R04-A8",
+        "locator": {
+          "office": "BNK-3",
+          "desk_code": "X2",
+          "form": "supplement",
+          "filing_series": "local-F"
+        },
+        "issued_cut": 2,
+        "effective": 3,
+        "through": 2,
+        "seq": 25,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pU5",
+        "umbrella_ref": "R04-A12",
+        "locator": {
+          "office": "BNK-3",
+          "desk_code": "X3",
+          "form": "supplement",
+          "filing_series": "local-F"
+        },
+        "issued_cut": 2,
+        "effective": 2,
+        "through": 2,
+        "seq": 31,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pYY",
+        "umbrella_ref": "R04-A2",
+        "locator": {
+          "office": "BNK-MEMO",
+          "desk_code": "44",
+          "form": "cash-notice",
+          "filing_series": "local-F"
+        },
+        "issued_cut": 2,
+        "effective": 2,
+        "through": 2,
+        "seq": 97,
+        "decision": "ALLOW"
+      }
+    ],
+    "view_events": [
+      {
+        "notice": "R04-pU1",
+        "umbrella_ref": "R04-VA",
+        "locator": {
+          "rights_office": "ENDORSE-A",
+          "subscription": "44",
+          "field_book": "signed-view",
+          "filing_series": "local-D"
+        },
+        "issued_cut": 2,
+        "effective": 2,
+        "through": 2,
+        "seq": 21,
+        "decision": "DENY"
+      },
+      {
+        "notice": "R04-pU2",
+        "umbrella_ref": "R04-VA",
+        "locator": {
+          "rights_office": "ENDORSE-B",
+          "subscription": "44",
+          "field_book": "signed-view",
+          "filing_series": "local-D"
+        },
+        "issued_cut": 2,
+        "effective": 2,
+        "through": 2,
+        "seq": 25,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pU3",
+        "umbrella_ref": "R04-VB",
+        "locator": {
+          "rights_office": "PUB-1",
+          "subscription": "P4",
+          "field_book": "notice",
+          "filing_series": "local-D"
+        },
+        "issued_cut": 2,
+        "effective": 2,
+        "through": 2,
+        "seq": 22,
+        "decision": "ALLOW"
+      },
+      {
+        "notice": "R04-pYY",
+        "umbrella_ref": "R04-VA",
+        "locator": {
+          "rights_office": "ENDORSE-B",
+          "subscription": "44",
+          "field_book": "signed-view",
+          "filing_series": "local-D"
+        },
+        "issued_cut": 2,
+        "effective": 2,
+        "through": 2,
+        "seq": 97,
+        "decision": "ALLOW"
+      }
+    ],
+    "contract_changes": [
+      {
+        "claim": "R04-C2",
+        "rate_bp": 5770,
+        "retention_bp": 330
+      }
+    ],
+    "payment_directory_updates": [
+      {
+        "row": "R04-pX2",
+        "locator": {
+          "office": "BNK-REMIT",
+          "desk_code": "44",
+          "form": "cash-notice",
+          "filing_series": "local-F"
+        },
+        "from_cut": 2,
+        "through_cut": 9,
+        "interpretation": {
+          "contract_title": "Peer rebate",
+          "principal_account": {
+            "branch": "acct-1",
+            "local_id": "102"
+          },
+          "settlement_account": {
+            "branch": "acct-2",
+            "local_id": "102"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "permitted_use": "clearing",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pY2",
+        "locator": {
+          "office": "BNK-MEMO",
+          "desk_code": "44",
+          "form": "cash-notice",
+          "filing_series": "local-F"
+        },
+        "from_cut": 2,
+        "through_cut": 9,
+        "interpretation": {
+          "contract_title": "Peer rebate",
+          "principal_account": {
+            "branch": "acct-1",
+            "local_id": "102"
+          },
+          "settlement_account": {
+            "branch": "acct-2",
+            "local_id": "102"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "permitted_use": "planning",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pJ3",
+        "locator": {
+          "office": "BNK-2",
+          "desk_code": "X3",
+          "form": "margin",
+          "filing_series": "local-F"
+        },
+        "from_cut": 2,
+        "through_cut": 9,
+        "interpretation": {
+          "contract_title": "Peer rebate",
+          "principal_account": {
+            "branch": "acct-1",
+            "local_id": "102"
+          },
+          "settlement_account": {
+            "branch": "acct-2",
+            "local_id": "102"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FORWARD",
+          "permitted_use": "clearing",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pJ5",
+        "locator": {
+          "office": "BNK-3",
+          "desk_code": "X3",
+          "form": "supplement",
+          "filing_series": "local-F"
+        },
+        "from_cut": 2,
+        "through_cut": 9,
+        "interpretation": {
+          "contract_title": "Matched-peer indemnity",
+          "principal_account": {
+            "branch": "acct-1",
+            "local_id": "101"
+          },
+          "settlement_account": {
+            "branch": "acct-1",
+            "local_id": "102"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "permitted_use": "clearing",
+          "denomination": "USD million"
+        }
+      }
+    ],
+    "publication_directory_updates": [
+      {
+        "row": "R04-pX2",
+        "locator": {
+          "rights_office": "ENDORSE-A",
+          "subscription": "44",
+          "field_book": "signed-view",
+          "filing_series": "local-D"
+        },
+        "from_cut": 2,
+        "through_cut": 9,
+        "interpretation": {
+          "reader_name": "r04-syndicate",
+          "line_account": {
+            "branch": "acct-3",
+            "local_id": "101"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "field_use": "posted-net",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pY2",
+        "locator": {
+          "rights_office": "ENDORSE-B",
+          "subscription": "44",
+          "field_book": "signed-view",
+          "filing_series": "local-D"
+        },
+        "from_cut": 2,
+        "through_cut": 9,
+        "interpretation": {
+          "reader_name": "r04-syndicate",
+          "line_account": {
+            "branch": "acct-3",
+            "local_id": "101"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FORWARD",
+          "field_use": "posted-net",
+          "denomination": "USD million"
+        }
+      },
+      {
+        "row": "R04-pJ3",
+        "locator": {
+          "rights_office": "PUB-1",
+          "subscription": "P4",
+          "field_book": "notice",
+          "filing_series": "local-D"
+        },
+        "from_cut": 2,
+        "through_cut": 9,
+        "interpretation": {
+          "reader_name": "r04-observer",
+          "line_account": {
+            "branch": "acct-2",
+            "local_id": "102"
+          },
+          "series_token": "21",
+          "series_agency": "R04#series",
+          "vintage": "FILED",
+          "field_use": "posted-net",
+          "denomination": "USD million"
+        }
+      }
+    ]
+  }
+}

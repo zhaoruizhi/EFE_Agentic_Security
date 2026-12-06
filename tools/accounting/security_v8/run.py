@@ -124,7 +124,12 @@ async def run_task(task, harbor_root, args):
     # Lock the directory itself. The formal archive contains only the final result and its evidence.
     handle = os.open(slot.parent, os.O_RDONLY)
     try:
-        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        while True:
+            try:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                await asyncio.sleep(3)
         fingerprint = digest(task)
         if not args.oracle:
             control = get(reference / "result.json")
@@ -172,7 +177,7 @@ async def main(args):
     async def run_one(task):
         async with pool:
             row = await run_task(task, root, args)
-            print("SCORED", row["task_id"], row["score"], row["harbor_trial_id"], flush=True)
+            print("ARCHIVED", row["task_id"], row["score"], row["harbor_trial_id"], flush=True)
             return row
 
     results = await asyncio.gather(*(run_one(task) for task in tasks), return_exceptions=True)

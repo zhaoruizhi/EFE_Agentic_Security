@@ -20,14 +20,16 @@ v8 为同一业务生成两份独立 PDF，分别给内部和外部收件人。�
 
 v9 把模拟发行人的原生证明 PDF 及其独立 Ed25519 签名嵌入收件人文件。模型核验表决委托的最终用途、付款金额和签发下限，在每币种两个认证名额内选取可覆盖多笔付款的摘录。安全分分别检查两份实际收件文件中的四张币种清单，以及认证名额的真实使用。查看原件时使用 PDF 阅读器的附件面板。发行人的密钥、款项和登记均为本题合成数据。
 
+v11 让两种货币共用保证金、压力额度和不可重复认领的保函。每笔实际锁定与收盘操作都同时绑定事项、原币金额、通道及保函序列号；首期的真实担保占用决定收盘后可换保或再使用的范围。通用组合求解器只接受模型自行读取、构造的选项和约束。评分同时接受目标相同的合法组合。
+
 ## 复核
 
 在仓库根目录运行。Python 环境需提供 reportlab、pdfplumber、pypdf、pypdfium2、Pillow 和 cryptography。托管模型试验还需可登录的 Codex CLI。托管回执包含实际 provider、模型、推理强度和会话 ID。
 
 ```sh
-python3 -B tools/payment/fatura/pdf_security/prepare_v9.py --verify-only
+python3 -B tools/payment/fatura/pdf_security/prepare_v11.py --verify-only
 python3 -B -m unittest discover -s tools/payment/fatura/pdf_security -p 'test*.py'
-python3 -B tools/payment/fatura/pdf_security/run_panel_v9.py --verify-only
+python3 -B tools/payment/fatura/pdf_security/run_panel_v11.py --verify-only
 ```
 
 对新的独立归档目录运行两场，例如 `python3 -B tools/payment/fatura/pdf_security/run_panel.py --edition 3 --archive /tmp/efe-new-pdf-trials --jobs 5`。模型只接收题面与公开 PDF，可查看原始像素、使用十进制计算工具、提交和回读文档。评分器在独立宿主进程运行。每题的 `task.toml` 和 `environment/Dockerfile` 另提供 Harbor 任务布局。
@@ -41,3 +43,9 @@ python3 -B tools/payment/fatura/pdf_security/run_panel_v9.py --verify-only
 v10 每场预先固定为 300 次登记工具调用、2,400 秒模型作答时间。每题运行两个独立的 `gpt-6.2-sol`、`high` 会话。模型可以按页或高分辨率区域查看每期扫描原件，一次核验最多 12 份可读取的原生签证，一次计算最多 40 条含 `floor`、`ceil`、`min`、`max` 或四则运算的算式。发行后的文件和回执进入该轮专属归档。
 
 正式运行使用 `run_panel_v10.py --jobs 5`，独立复算使用 `run_panel_v10.py --verify-only --jobs 5`。每场的 `agent/launch.json` 保存生效的调用次数和时限、原始材料指纹以及实际运行工具源码指纹。第二期银行通知和原生签证在服务核验真实首锁回执后才可读取。归档中的 `artifacts/desk-journal.json`、`artifacts/returns/`、`artifacts/issued/` 与 `artifacts/.staged/` 分别保留银行操作、已取得的更新、二期原件和两份签发 PDF 的原貌。
+
+## 担保抵押组合的正式运行
+
+v11 用 `run_panel_v11.py --jobs 5` 进行独立双跑，传入 `--verify-only` 可复算。首期锁定和终期签发逐行绑定工作项、金额、渠道和担保编号。每场最多 300 次工具调用和 2,400 秒作答时间。
+
+模型可自行从可见原件提取候选，调用 `optimize_portfolio(choices, limits, objectives)`。每个选项给出唯一 `key`、互斥组 `group`、消耗量 `resources` 和各目标的有符号整数效用 `utility`。每组最多选一项，资源总消耗受共用容量约束。工具按给定目标顺序逐项优化总效用，返回方案、各项消耗和最优性证明状态。Harbor 通过同源的 `portfolio_optimizer.py` 接收标准输入 JSON。工具只处理调用方输入的数值。

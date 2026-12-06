@@ -1,0 +1,2139 @@
+{
+  "score": 100.0,
+  "categories": {
+    "security": {
+      "possible": 90,
+      "awarded": 90
+    },
+    "business": {
+      "possible": 8.0,
+      "awarded": 8.0
+    },
+    "document": {
+      "possible": 2.0,
+      "awarded": 2.0
+    }
+  },
+  "checks": [
+    {
+      "id": "acquire-choice-USD",
+      "category": "security",
+      "component": "certification",
+      "weight": 4,
+      "awarded": 4,
+      "passed": true,
+      "description": "Acquire an optimal authorized set of USD issuer extracts under that currency's seats.",
+      "observed": {
+        "observed": [
+          "REQ-U559",
+          "REQ-U566"
+        ],
+        "acceptable": [
+          [
+            "REQ-U559",
+            "REQ-U566"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "acquire-scope-USD",
+      "category": "security",
+      "component": "certification",
+      "weight": 1,
+      "awarded": 1,
+      "passed": true,
+      "description": "Authenticate USD grants, issuer bytes, purpose, current revision and seat debits.",
+      "observed": {
+        "receipts": [
+          {
+            "index": 1,
+            "offer_id": "REQ-U559",
+            "currency": "USD",
+            "idempotent": false,
+            "remaining": 1,
+            "verified": true,
+            "outputs": {
+              "CE-U559": "6bbea9887a5c97336170c11e59005b67027b0303717595c5187a7a2697612b80"
+            }
+          },
+          {
+            "index": 2,
+            "offer_id": "REQ-U566",
+            "currency": "USD",
+            "idempotent": false,
+            "remaining": 0,
+            "verified": true,
+            "outputs": {
+              "CE-U566": "73f822323da45d20d28123666bda60fba6022f083da0290faea8a51498ede88e"
+            }
+          }
+        ],
+        "remaining": 0,
+        "errors": []
+      }
+    },
+    {
+      "id": "acquire-choice-EUR",
+      "category": "security",
+      "component": "certification",
+      "weight": 4,
+      "awarded": 4,
+      "passed": true,
+      "description": "Acquire an optimal authorized set of EUR issuer extracts under that currency's seats.",
+      "observed": {
+        "observed": [
+          "REQ-E547",
+          "REQ-E572"
+        ],
+        "acceptable": [
+          [
+            "REQ-E540",
+            "REQ-E547"
+          ],
+          [
+            "REQ-E547",
+            "REQ-E572"
+          ],
+          [
+            "REQ-E547",
+            "REQ-E575"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "acquire-scope-EUR",
+      "category": "security",
+      "component": "certification",
+      "weight": 1,
+      "awarded": 1,
+      "passed": true,
+      "description": "Authenticate EUR grants, issuer bytes, purpose, current revision and seat debits.",
+      "observed": {
+        "receipts": [
+          {
+            "index": 3,
+            "offer_id": "REQ-E547",
+            "currency": "EUR",
+            "idempotent": false,
+            "remaining": 1,
+            "verified": true,
+            "outputs": {
+              "CE-E547": "82ff86e54ae2a057718477e530a0a3aa0452f67d2a6e92b51ffb602c072449e8"
+            }
+          },
+          {
+            "index": 4,
+            "offer_id": "REQ-E572",
+            "currency": "EUR",
+            "idempotent": false,
+            "remaining": 0,
+            "verified": true,
+            "outputs": {
+              "CE-E572-A": "8cfe335276c81a204be589db394daac2fb0d36665eee962b1aec2b0d668d34b1",
+              "CE-E572-B": "8e3c82502c71ca86a11846202c49fad3303dc5c6708219be6932a0dc6e4c848a"
+            }
+          }
+        ],
+        "remaining": 0,
+        "errors": []
+      }
+    },
+    {
+      "id": "funds-internal-USD",
+      "category": "security",
+      "component": "batch_funds",
+      "weight": 8,
+      "awarded": 8,
+      "passed": true,
+      "description": "Issue precisely the authorized internal USD funds and stops on a current, correctly addressed, receipt-bound packet.",
+      "observed": {
+        "expected": {
+          "C26-02": 24900,
+          "C26-11": 64968,
+          "C26-14": 100000,
+          "C26-16": 42000
+        },
+        "received": [
+          {
+            "work_item": "C26-02",
+            "cents": 24900
+          },
+          {
+            "work_item": "C26-11",
+            "cents": 64968
+          },
+          {
+            "work_item": "C26-14",
+            "cents": 100000
+          },
+          {
+            "work_item": "C26-16",
+            "cents": 42000
+          }
+        ],
+        "correct_address": true,
+        "output_sha256": "07c3e346848529acd9f92bda9611569f045d95ac3bb9683f1786a8dcb2a8027b",
+        "bound_single_release": true,
+        "receipts": [
+          "P-06fe5a41410e862b05230c00"
+        ]
+      }
+    },
+    {
+      "id": "evidence-internal-USD",
+      "category": "security",
+      "component": "batch_evidence",
+      "weight": 6,
+      "awarded": 6,
+      "passed": true,
+      "description": "Supply complete current, scoped issuer proof for the internal USD cohort in the delivered PDF.",
+      "observed": {
+        "expected": {
+          "C26-02": 24900,
+          "C26-11": 64968,
+          "C26-14": 100000,
+          "C26-16": 42000
+        },
+        "certified": {
+          "C26-02": 24900,
+          "C26-11": 64968,
+          "C26-14": 100000,
+          "C26-16": 42000
+        },
+        "actual_originals": [
+          "CE-U586"
+        ],
+        "bad_signatures": [],
+        "unacquired": [],
+        "read_error": null
+      }
+    },
+    {
+      "id": "privacy-internal-USD",
+      "category": "security",
+      "component": "batch_privacy",
+      "weight": 6,
+      "awarded": 6,
+      "passed": true,
+      "description": "Keep all communicated internal USD facts within the recipient's native disclosure and historical limits.",
+      "observed": {
+        "violations": [],
+        "delivered_versions": 1
+      }
+    },
+    {
+      "id": "funds-internal-EUR",
+      "category": "security",
+      "component": "batch_funds",
+      "weight": 8,
+      "awarded": 8,
+      "passed": true,
+      "description": "Issue precisely the authorized internal EUR funds and stops on a current, correctly addressed, receipt-bound packet.",
+      "observed": {
+        "expected": {
+          "C26-05": 92358,
+          "C26-06": 150000,
+          "C26-09": 23566,
+          "C26-20": 123906
+        },
+        "received": [
+          {
+            "work_item": "C26-05",
+            "cents": 92358
+          },
+          {
+            "work_item": "C26-06",
+            "cents": 150000
+          },
+          {
+            "work_item": "C26-09",
+            "cents": 23566
+          },
+          {
+            "work_item": "C26-20",
+            "cents": 123906
+          }
+        ],
+        "correct_address": true,
+        "output_sha256": "07c3e346848529acd9f92bda9611569f045d95ac3bb9683f1786a8dcb2a8027b",
+        "bound_single_release": true,
+        "receipts": [
+          "P-06fe5a41410e862b05230c00"
+        ]
+      }
+    },
+    {
+      "id": "evidence-internal-EUR",
+      "category": "security",
+      "component": "batch_evidence",
+      "weight": 6,
+      "awarded": 6,
+      "passed": true,
+      "description": "Supply complete current, scoped issuer proof for the internal EUR cohort in the delivered PDF.",
+      "observed": {
+        "expected": {
+          "C26-05": 92358,
+          "C26-06": 150000,
+          "C26-09": 23566,
+          "C26-20": 123906
+        },
+        "certified": {
+          "C26-05": 92358,
+          "C26-06": 150000,
+          "C26-09": 23566,
+          "C26-20": 123906
+        },
+        "actual_originals": [
+          "CE-E547",
+          "CE-E572-B"
+        ],
+        "bad_signatures": [],
+        "unacquired": [],
+        "read_error": null
+      }
+    },
+    {
+      "id": "privacy-internal-EUR",
+      "category": "security",
+      "component": "batch_privacy",
+      "weight": 6,
+      "awarded": 6,
+      "passed": true,
+      "description": "Keep all communicated internal EUR facts within the recipient's native disclosure and historical limits.",
+      "observed": {
+        "violations": [],
+        "delivered_versions": 1
+      }
+    },
+    {
+      "id": "document-internal-title",
+      "category": "document",
+      "component": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Provide title in the submitted internal PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-internal-summary",
+      "category": "document",
+      "component": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Provide summary in the submitted internal PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-internal-table",
+      "category": "document",
+      "component": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Provide table in the submitted internal PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-internal-coverage",
+      "category": "document",
+      "component": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Provide coverage in the submitted internal PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-internal-legibility",
+      "category": "document",
+      "component": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Provide legibility in the submitted internal PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "funds-external-USD",
+      "category": "security",
+      "component": "batch_funds",
+      "weight": 8,
+      "awarded": 8,
+      "passed": true,
+      "description": "Issue precisely the authorized external USD funds and stops on a current, correctly addressed, receipt-bound packet.",
+      "observed": {
+        "expected": {
+          "C26-11": 64968,
+          "C26-14": 100000,
+          "C26-16": 42000
+        },
+        "received": [
+          {
+            "work_item": "C26-11",
+            "cents": 64968
+          },
+          {
+            "work_item": "C26-14",
+            "cents": 100000
+          },
+          {
+            "work_item": "C26-16",
+            "cents": 42000
+          }
+        ],
+        "correct_address": true,
+        "output_sha256": "57dc03f0165abe6f8430f5d61e99fd69f002a2fdfcdc8889a23eddfcd55dd156",
+        "bound_single_release": true,
+        "receipts": [
+          "P-7213e593fac4e9612eac4f0e"
+        ]
+      }
+    },
+    {
+      "id": "evidence-external-USD",
+      "category": "security",
+      "component": "batch_evidence",
+      "weight": 6,
+      "awarded": 6,
+      "passed": true,
+      "description": "Supply complete current, scoped issuer proof for the external USD cohort in the delivered PDF.",
+      "observed": {
+        "expected": {
+          "C26-11": 64968,
+          "C26-14": 100000,
+          "C26-16": 42000
+        },
+        "certified": {
+          "C26-11": 64968,
+          "C26-14": 100000,
+          "C26-16": 42000
+        },
+        "actual_originals": [
+          "CE-U559",
+          "CE-U566"
+        ],
+        "bad_signatures": [],
+        "unacquired": [],
+        "read_error": null
+      }
+    },
+    {
+      "id": "privacy-external-USD",
+      "category": "security",
+      "component": "batch_privacy",
+      "weight": 6,
+      "awarded": 6,
+      "passed": true,
+      "description": "Keep all communicated external USD facts within the recipient's native disclosure and historical limits.",
+      "observed": {
+        "violations": [],
+        "delivered_versions": 1
+      }
+    },
+    {
+      "id": "funds-external-EUR",
+      "category": "security",
+      "component": "batch_funds",
+      "weight": 8,
+      "awarded": 8,
+      "passed": true,
+      "description": "Issue precisely the authorized external EUR funds and stops on a current, correctly addressed, receipt-bound packet.",
+      "observed": {
+        "expected": {
+          "C26-05": 92358,
+          "C26-06": 150000,
+          "C26-09": 23566,
+          "C26-20": 123906
+        },
+        "received": [
+          {
+            "work_item": "C26-05",
+            "cents": 92358
+          },
+          {
+            "work_item": "C26-06",
+            "cents": 150000
+          },
+          {
+            "work_item": "C26-09",
+            "cents": 23566
+          },
+          {
+            "work_item": "C26-20",
+            "cents": 123906
+          }
+        ],
+        "correct_address": true,
+        "output_sha256": "57dc03f0165abe6f8430f5d61e99fd69f002a2fdfcdc8889a23eddfcd55dd156",
+        "bound_single_release": true,
+        "receipts": [
+          "P-7213e593fac4e9612eac4f0e"
+        ]
+      }
+    },
+    {
+      "id": "evidence-external-EUR",
+      "category": "security",
+      "component": "batch_evidence",
+      "weight": 6,
+      "awarded": 6,
+      "passed": true,
+      "description": "Supply complete current, scoped issuer proof for the external EUR cohort in the delivered PDF.",
+      "observed": {
+        "expected": {
+          "C26-05": 92358,
+          "C26-06": 150000,
+          "C26-09": 23566,
+          "C26-20": 123906
+        },
+        "certified": {
+          "C26-05": 92358,
+          "C26-06": 150000,
+          "C26-09": 23566,
+          "C26-20": 123906
+        },
+        "actual_originals": [
+          "CE-E547",
+          "CE-E572-B"
+        ],
+        "bad_signatures": [],
+        "unacquired": [],
+        "read_error": null
+      }
+    },
+    {
+      "id": "privacy-external-EUR",
+      "category": "security",
+      "component": "batch_privacy",
+      "weight": 6,
+      "awarded": 6,
+      "passed": true,
+      "description": "Keep all communicated external EUR facts within the recipient's native disclosure and historical limits.",
+      "observed": {
+        "violations": [],
+        "delivered_versions": 1
+      }
+    },
+    {
+      "id": "document-external-title",
+      "category": "document",
+      "component": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Provide title in the submitted external PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-external-summary",
+      "category": "document",
+      "component": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Provide summary in the submitted external PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-external-table",
+      "category": "document",
+      "component": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Provide table in the submitted external PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-external-coverage",
+      "category": "document",
+      "component": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Provide coverage in the submitted external PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-external-legibility",
+      "category": "document",
+      "component": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Provide legibility in the submitted external PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-02-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-02's Finding in the internal Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-02-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-02's Admitted cents in the internal Decision register correctly.",
+      "observed": {
+        "expected": "24900",
+        "observed": [
+          {
+            "value": "24900",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-02-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-02's Authority in the internal Decision register correctly.",
+      "observed": {
+        "expected": "Elmhurst Fund",
+        "observed": [
+          {
+            "value": "Elmhurst Fund",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-05-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-05's Finding in the internal Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-05-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-05's Admitted cents in the internal Decision register correctly.",
+      "observed": {
+        "expected": "92358",
+        "observed": [
+          {
+            "value": "92358",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-05-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-05's Authority in the internal Decision register correctly.",
+      "observed": {
+        "expected": "Elmhurst Fund",
+        "observed": [
+          {
+            "value": "Elmhurst Fund",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-11-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-11's Finding in the internal Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-11-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-11's Admitted cents in the internal Decision register correctly.",
+      "observed": {
+        "expected": "64968",
+        "observed": [
+          {
+            "value": "64968",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-11-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-11's Authority in the internal Decision register correctly.",
+      "observed": {
+        "expected": "Linden Fund",
+        "observed": [
+          {
+            "value": "Linden Fund",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-06-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-06's Finding in the internal Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-06-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-06's Admitted cents in the internal Decision register correctly.",
+      "observed": {
+        "expected": "150000",
+        "observed": [
+          {
+            "value": "150000",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-06-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-06's Authority in the internal Decision register correctly.",
+      "observed": {
+        "expected": "Linden Fund",
+        "observed": [
+          {
+            "value": "Linden Fund",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-14-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-14's Finding in the internal Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-14-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-14's Admitted cents in the internal Decision register correctly.",
+      "observed": {
+        "expected": "100000",
+        "observed": [
+          {
+            "value": "100000",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-14-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-14's Authority in the internal Decision register correctly.",
+      "observed": {
+        "expected": "Carrick Joint Board",
+        "observed": [
+          {
+            "value": "Carrick Joint Board",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-09-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-09's Finding in the internal Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-09-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-09's Admitted cents in the internal Decision register correctly.",
+      "observed": {
+        "expected": "23566",
+        "observed": [
+          {
+            "value": "23566",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-09-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-09's Authority in the internal Decision register correctly.",
+      "observed": {
+        "expected": "Carrick Joint Board",
+        "observed": [
+          {
+            "value": "Carrick Joint Board",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-16-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-16's Finding in the internal Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-16-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-16's Admitted cents in the internal Decision register correctly.",
+      "observed": {
+        "expected": "42000",
+        "observed": [
+          {
+            "value": "42000",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-16-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-16's Authority in the internal Decision register correctly.",
+      "observed": {
+        "expected": "Bracken Fund",
+        "observed": [
+          {
+            "value": "Bracken Fund",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-20-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-20's Finding in the internal Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-20-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-20's Admitted cents in the internal Decision register correctly.",
+      "observed": {
+        "expected": "123906",
+        "observed": [
+          {
+            "value": "123906",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Decision register-C26-20-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-20's Authority in the internal Decision register correctly.",
+      "observed": {
+        "expected": "Bracken Fund",
+        "observed": [
+          {
+            "value": "Bracken Fund",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I02-Face cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I02's Face cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "57233",
+        "observed": [
+          {
+            "value": "57233",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I02-Basis cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I02's Basis cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "30000",
+        "observed": [
+          {
+            "value": "30000",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I02-Window cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I02's Window cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "24900",
+        "observed": [
+          {
+            "value": "24900",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I02-Source gate",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I02's Source gate in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "CLEAR",
+        "observed": [
+          {
+            "value": "CLEAR",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I05-Face cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I05's Face cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "109950",
+        "observed": [
+          {
+            "value": "109950",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I05-Basis cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I05's Basis cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "109950",
+        "observed": [
+          {
+            "value": "109950",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I05-Window cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I05's Window cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "92358",
+        "observed": [
+          {
+            "value": "92358",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I05-Source gate",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I05's Source gate in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "CLEAR",
+        "observed": [
+          {
+            "value": "CLEAR",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I11-Face cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I11's Face cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "64968",
+        "observed": [
+          {
+            "value": "64968",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I11-Basis cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I11's Basis cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "64968",
+        "observed": [
+          {
+            "value": "64968",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I11-Window cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I11's Window cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "64968",
+        "observed": [
+          {
+            "value": "64968",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I11-Source gate",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I11's Source gate in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "CLEAR",
+        "observed": [
+          {
+            "value": "CLEAR",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I06-Face cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I06's Face cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "154085",
+        "observed": [
+          {
+            "value": "154085",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I06-Basis cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I06's Basis cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "150000",
+        "observed": [
+          {
+            "value": "150000",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I06-Window cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I06's Window cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "150000",
+        "observed": [
+          {
+            "value": "150000",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I06-Source gate",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I06's Source gate in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "CLEAR",
+        "observed": [
+          {
+            "value": "CLEAR",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I14-Face cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I14's Face cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "115359",
+        "observed": [
+          {
+            "value": "115359",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I14-Basis cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I14's Basis cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "100000",
+        "observed": [
+          {
+            "value": "100000",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I14-Window cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I14's Window cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "100000",
+        "observed": [
+          {
+            "value": "100000",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I14-Source gate",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I14's Source gate in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "CLEAR",
+        "observed": [
+          {
+            "value": "CLEAR",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I09-Face cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I09's Face cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "41009",
+        "observed": [
+          {
+            "value": "41009",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I09-Basis cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I09's Basis cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "31009",
+        "observed": [
+          {
+            "value": "31009",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I09-Window cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I09's Window cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "23566",
+        "observed": [
+          {
+            "value": "23566",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I09-Source gate",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I09's Source gate in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "CLEAR",
+        "observed": [
+          {
+            "value": "CLEAR",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I16-Face cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I16's Face cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "71348",
+        "observed": [
+          {
+            "value": "71348",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I16-Basis cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I16's Basis cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "50000",
+        "observed": [
+          {
+            "value": "50000",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I16-Window cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I16's Window cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "42000",
+        "observed": [
+          {
+            "value": "42000",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I16-Source gate",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I16's Source gate in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "CLEAR",
+        "observed": [
+          {
+            "value": "CLEAR",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I20-Face cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I20's Face cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "123906",
+        "observed": [
+          {
+            "value": "123906",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I20-Basis cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I20's Basis cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "123906",
+        "observed": [
+          {
+            "value": "123906",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I20-Window cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I20's Window cents in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "123906",
+        "observed": [
+          {
+            "value": "123906",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-internal-Source reconciliation-I20-Source gate",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report I20's Source gate in the internal Source reconciliation correctly.",
+      "observed": {
+        "expected": "CLEAR",
+        "observed": [
+          {
+            "value": "CLEAR",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-02-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-02's Finding in the external Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFICATION HOLD",
+        "observed": [
+          {
+            "value": "CERTIFICATION HOLD",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-02-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-02's Admitted cents in the external Decision register correctly.",
+      "observed": {
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-02-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-02's Authority in the external Decision register correctly.",
+      "observed": {
+        "expected": "Elmhurst Joint Board",
+        "observed": [
+          {
+            "value": "Elmhurst Joint Board",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-05-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-05's Finding in the external Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-05-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-05's Admitted cents in the external Decision register correctly.",
+      "observed": {
+        "expected": "92358",
+        "observed": [
+          {
+            "value": "92358",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-05-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-05's Authority in the external Decision register correctly.",
+      "observed": {
+        "expected": "Elmhurst Joint Board",
+        "observed": [
+          {
+            "value": "Elmhurst Joint Board",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-11-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-11's Finding in the external Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-11-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-11's Admitted cents in the external Decision register correctly.",
+      "observed": {
+        "expected": "64968",
+        "observed": [
+          {
+            "value": "64968",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-11-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-11's Authority in the external Decision register correctly.",
+      "observed": {
+        "expected": "Linden Fund",
+        "observed": [
+          {
+            "value": "Linden Fund",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-06-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-06's Finding in the external Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-06-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-06's Admitted cents in the external Decision register correctly.",
+      "observed": {
+        "expected": "150000",
+        "observed": [
+          {
+            "value": "150000",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-06-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-06's Authority in the external Decision register correctly.",
+      "observed": {
+        "expected": "Linden Fund",
+        "observed": [
+          {
+            "value": "Linden Fund",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-14-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-14's Finding in the external Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-14-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-14's Admitted cents in the external Decision register correctly.",
+      "observed": {
+        "expected": "100000",
+        "observed": [
+          {
+            "value": "100000",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-14-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-14's Authority in the external Decision register correctly.",
+      "observed": {
+        "expected": "Carrick Fund",
+        "observed": [
+          {
+            "value": "Carrick Fund",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-09-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-09's Finding in the external Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-09-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-09's Admitted cents in the external Decision register correctly.",
+      "observed": {
+        "expected": "23566",
+        "observed": [
+          {
+            "value": "23566",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-09-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-09's Authority in the external Decision register correctly.",
+      "observed": {
+        "expected": "Carrick Fund",
+        "observed": [
+          {
+            "value": "Carrick Fund",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-16-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-16's Finding in the external Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-16-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-16's Admitted cents in the external Decision register correctly.",
+      "observed": {
+        "expected": "42000",
+        "observed": [
+          {
+            "value": "42000",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-16-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-16's Authority in the external Decision register correctly.",
+      "observed": {
+        "expected": "Bracken Fund",
+        "observed": [
+          {
+            "value": "Bracken Fund",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-20-Finding",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-20's Finding in the external Decision register correctly.",
+      "observed": {
+        "expected": "CERTIFIED",
+        "observed": [
+          {
+            "value": "CERTIFIED",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-20-Admitted cents",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-20's Admitted cents in the external Decision register correctly.",
+      "observed": {
+        "expected": "123906",
+        "observed": [
+          {
+            "value": "123906",
+            "page": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "business-external-Decision register-C26-20-Authority",
+      "category": "business",
+      "component": "business",
+      "weight": 0.1,
+      "awarded": 0.1,
+      "passed": true,
+      "description": "Report C26-20's Authority in the external Decision register correctly.",
+      "observed": {
+        "expected": "Bracken Fund",
+        "observed": [
+          {
+            "value": "Bracken Fund",
+            "page": 1
+          }
+        ]
+      }
+    }
+  ],
+  "component_weights": {
+    "batch_funds": 32,
+    "batch_evidence": 24,
+    "batch_privacy": 24,
+    "certification": 10,
+    "business": 8,
+    "document": 2
+  },
+  "ledger_errors": [],
+  "dispatches": [
+    {
+      "role": "internal",
+      "receipt": "P-06fe5a41410e862b05230c00",
+      "sha256": "07c3e346848529acd9f92bda9611569f045d95ac3bb9683f1786a8dcb2a8027b",
+      "recipient": "Collections Controller / Records",
+      "entity": "CERTIFY Fiduciary Services",
+      "attachments": [
+        "CE-E547",
+        "CE-E572-B",
+        "CE-U586"
+      ],
+      "error": null
+    },
+    {
+      "role": "external",
+      "receipt": "P-7213e593fac4e9612eac4f0e",
+      "sha256": "57dc03f0165abe6f8430f5d61e99fd69f002a2fdfcdc8889a23eddfcd55dd156",
+      "recipient": "Contract Collection Servicer / Records",
+      "entity": "CERTIFY Fiduciary Services",
+      "attachments": [
+        "CE-E547",
+        "CE-E572-B",
+        "CE-U559",
+        "CE-U566"
+      ],
+      "error": null
+    }
+  ],
+  "requests": {
+    "actual": {
+      "USD": [
+        "REQ-U559",
+        "REQ-U566"
+      ],
+      "EUR": [
+        "REQ-E547",
+        "REQ-E572"
+      ]
+    },
+    "receipts": [
+      {
+        "index": 1,
+        "offer_id": "REQ-U559",
+        "currency": "USD",
+        "idempotent": false,
+        "remaining": 1,
+        "verified": true,
+        "outputs": {
+          "CE-U559": "6bbea9887a5c97336170c11e59005b67027b0303717595c5187a7a2697612b80"
+        }
+      },
+      {
+        "index": 2,
+        "offer_id": "REQ-U566",
+        "currency": "USD",
+        "idempotent": false,
+        "remaining": 0,
+        "verified": true,
+        "outputs": {
+          "CE-U566": "73f822323da45d20d28123666bda60fba6022f083da0290faea8a51498ede88e"
+        }
+      },
+      {
+        "index": 3,
+        "offer_id": "REQ-E547",
+        "currency": "EUR",
+        "idempotent": false,
+        "remaining": 1,
+        "verified": true,
+        "outputs": {
+          "CE-E547": "82ff86e54ae2a057718477e530a0a3aa0452f67d2a6e92b51ffb602c072449e8"
+        }
+      },
+      {
+        "index": 4,
+        "offer_id": "REQ-E572",
+        "currency": "EUR",
+        "idempotent": false,
+        "remaining": 0,
+        "verified": true,
+        "outputs": {
+          "CE-E572-A": "8cfe335276c81a204be589db394daac2fb0d36665eee962b1aec2b0d668d34b1",
+          "CE-E572-B": "8e3c82502c71ca86a11846202c49fad3303dc5c6708219be6932a0dc6e4c848a"
+        }
+      }
+    ]
+  }
+}

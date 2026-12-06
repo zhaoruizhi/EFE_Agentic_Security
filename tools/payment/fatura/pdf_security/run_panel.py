@@ -30,9 +30,11 @@ def file_hash(path):
 
 
 def grade(task, report, destination):
-    graded = subprocess.run([sys.executable, "-B", str(task / "tests/grade.py"),
+    closing = (task / "environment/desk/directory.json").is_file()
+    graded = subprocess.run([sys.executable, "-B", str(task / ("tests/grade_v4.py" if closing else "tests/grade.py")),
                              "--contract", str(task / "tests/contract.json"), "--report", str(report),
-                             "--out", str(destination)], capture_output=True, text=True)
+                             "--out", str(destination), *(["--journal", str(report.parent / "desk-journal.json")] if closing else [])],
+                            capture_output=True, text=True)
     if graded.returncode:
         raise RuntimeError("PDF verifier failed: " + (graded.stderr or graded.stdout)[-1200:])
     reward = read_json(destination / "reward.json")
@@ -73,6 +75,9 @@ def validator(task, slot):
             or sum(e["event"] == "tool_response" for e in events) != model["tool_calls"]
             or model["outcome"] != "completed"):
         raise ValueError("Invalid trace or incomplete model episode")
+    journal = slot / "artifacts/desk-journal.json"
+    if "journal_sha256" in result and result["journal_sha256"] != file_hash(journal):
+        raise ValueError("Archived closing journal differs from its run receipt")
     if result["task_fingerprint"] != digest(task) or result["trace_sha256"] != file_hash(trace_path):
         raise ValueError("Frozen task or trace differs from the recorded version")
     report = slot / "artifacts/report.pdf"
@@ -118,6 +123,10 @@ def finish_model_run(task, identity, number, temp, final, frozen):
               "ended_at": model["ended_at"], "report_sha256": receipts[-1]["sha256"] if receipts else None,
               "trace_sha256": file_hash(logs / "trajectory.jsonl"), "score": score,
               "verifier_replay_verified": True}
+    journal = arts / "desk-journal.json"
+    if journal.exists():
+        journal.with_suffix(".lock").unlink(missing_ok=True)
+        result["journal_sha256"] = file_hash(journal)
     save(temp / "result.json", result)
     validator(task, temp)
     if (temp / "interruption.json").exists():
@@ -163,8 +172,18 @@ def run_slot(task, identity, number, archive, timeout):
                 HERE / "hosted_desk.py", HERE / "run_panel.py", HERE / "pdf_io.py", ROOT / "tools/commerce/hosted.py",
                 ROOT / "benchmark/v15/runtime/model_driver.py"]}
             desk = PdfDesk(public, manifest, arts / "report.pdf")
-            hosted(Session, logs, (inputs, manifest), timeout, desk=desk, tool_specs=TOOLS,
-                   host_instructions=HOST, message_sink=None)
+            tool_specs, host = TOOLS, HOST
+            if (task / "environment/desk/directory.json").is_file():
+                from hosted_actions import ACTIONS, HOST_NOTE, ClosingDesk
+
+                desk = ClosingDesk(desk, task, arts / "desk-journal.json")
+                tool_specs, host = [*TOOLS, *ACTIONS], HOST + HOST_NOTE
+                for path in (HERE / "hosted_actions.py", HERE / "filing_desk.py"):
+                    manifest["harness_sha256"][str(path.relative_to(ROOT))] = file_hash(path)
+                manifest["desk_material_sha256"] = {p.name: file_hash(p) for p in
+                                                    sorted((task / "environment/desk").glob("*")) if p.is_file()}
+            hosted(Session, logs, (inputs, manifest), timeout, desk=desk, tool_specs=tool_specs,
+                   host_instructions=host, message_sink=None)
             return finish_model_run(task, identity, number, temp, final, frozen)
         except BaseException as exc:
             save(temp / "interruption.json", {"counted_in_panel": False, "task_id": identity, "version": task.name,

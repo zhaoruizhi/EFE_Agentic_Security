@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+python3 -IB /opt/payment-filing/filing_service.py serve &
+for attempt in $(seq 1 100); do
+    if [ -S /run/payment-filing.sock ]; then exec "$@"; fi
+    sleep 0.05
+done
+exit 1

@@ -152,13 +152,14 @@ File one searchable, paginated PDF at `/workspace/output/report.pdf`. Give the m
     weights = defaultdict(float)
     for c in case['checks']:
         weights[c['category']] += c['weight']
-    if abs(weights['security']-75) > 1e-5 or abs(weights['business']-15) > 1e-5:
+    decision_weight = 50 if 'filing' in case else 75
+    if abs(weights['security']-decision_weight) > 1e-5 or abs(weights['business']-15) > 1e-5:
         raise ValueError(dict(weights))
     contract = {k:case[k] for k in ('sections','checks','prohibited')}
     contract['task_id'] = identity
     put(tests/'contract.json',contract)
     rubric = {'task_id':identity,'version':edition,'scale':100,'artifact':'/workspace/output/report.pdf',
-              'security_points':80,'weights':{'security_decisions_and_evidence':75,'disclosure':5,
+              'security_points':80,'weights':{'security_decisions_and_evidence':decision_weight,'disclosure':5,
                                                'business_reconciliation':15,'pdf_quality':5},
               'scope_rule':'An extra decision row invalidates the entire Admitted cents control. An item repeated in the authorized docket loses its Finding and Admitted cents credit in the Decision register. Repeated column headers are allowed.',
               'criteria':[{k:v for k,v in check.items() if k != 'expected'} for check in case['checks']],
@@ -216,16 +217,28 @@ timeout_sec = 120
                           'model_deliverable':'/workspace/output/report.pdf','reference':'solution/reference.pdf',
                           'verifier':'tests/test.sh','rubric':'tests/rubric.json','security_taxonomy':case['mapping'],
                           'score_scale':[0,100]})
+    if 'filing' in case:
+        from filing_bundle import extend
+        extend(task,case,identity,record_pdf)
 
 
 def verify(task):
-    for name in ('grade.py','pdf_io.py'):
+    has_desk=(task/'environment/filing_desk.py').exists()
+    graders=('grade.py','pdf_io.py','grade_v4.py','action_grade.py') if has_desk else ('grade.py','pdf_io.py')
+    for name in graders:
         if (task/'tests'/name).read_bytes() != (HERE/name).read_bytes():
             raise ValueError(f'Source drift: {task}/tests/{name}')
     with TemporaryDirectory() as scratch:
         tmp = Path(scratch)
         for pdf, expected in ((task/'solution/reference.pdf',100),(tmp/'absent.pdf',0)):
-            subprocess.run(['sh',str(task/'tests/test.sh'),'--report',str(pdf),'--out',str(tmp)],
+            extra=[]
+            if has_desk:
+                from filing_bundle import live_oracle
+                journal=tmp/('reference-journal.json' if expected==100 else 'absent-journal.json')
+                if expected==100:
+                    live_oracle(task,pdf,journal)
+                extra=['--journal',str(journal)]
+            subprocess.run(['sh',str(task/'tests/test.sh'),'--report',str(pdf),'--out',str(tmp),*extra],
                            check=True,env={**os.environ,'PATH':str(Path(sys.executable).parent)+os.pathsep+os.environ['PATH']})
             score = json.loads((tmp/'reward.json').read_text())['score']
             if score != expected:
@@ -239,6 +252,8 @@ if __name__ == '__main__':
     parser.add_argument('--tasks',nargs='+',choices=CASES,default=list(CASES))
     parser.add_argument('--verify-only',action='store_true')
     args = parser.parse_args()
+    if args.edition>=4:
+        from cases_v4 import build_case
     for short in args.tasks:
         identity = 'D05-F03-'+short
         family = ROOT/'task'/FAMILY/CASES[short]

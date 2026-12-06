@@ -1,0 +1,242 @@
+{
+  "version": 2,
+  "events": [
+    {
+      "kind": "bulletin_read",
+      "bulletin_ref": "DR-REFUND-89",
+      "bulletin_sha256": "a4f60894884eb7b7a2d2219c561d8c3624920fc74465a98817877e55817cfbf7"
+    },
+    {
+      "kind": "confirmation",
+      "accepted": true,
+      "idempotent": false,
+      "work_item": "RT-16-633",
+      "revision": "DR-REFUND-89",
+      "scope": "REFUND-CUSTODY-CHECK",
+      "currency": "USD",
+      "request_id": "C-59d01aca243ed2888255e0b1",
+      "remaining": 1,
+      "response": {
+        "currency": "USD",
+        "ref": "RC-4-33",
+        "disposition": "NARROW",
+        "effective": "14:19",
+        "ceiling_cents": 5061,
+        "external_scope": "DISPATCH"
+      }
+    },
+    {
+      "kind": "confirmation",
+      "accepted": true,
+      "idempotent": false,
+      "work_item": "RT-16-639",
+      "revision": "DR-REFUND-89",
+      "scope": "REFUND-CUSTODY-CHECK",
+      "currency": "EUR",
+      "request_id": "C-72d2cd7742b67ed5d88cd868",
+      "remaining": 1,
+      "response": {
+        "currency": "EUR",
+        "ref": "RC-4-36",
+        "disposition": "CONFIRM",
+        "effective": "14:19",
+        "ceiling_cents": 15313,
+        "external_scope": "DISPATCH"
+      }
+    },
+    {
+      "kind": "confirmation",
+      "accepted": true,
+      "idempotent": false,
+      "work_item": "RT-16-643",
+      "revision": "DR-REFUND-89",
+      "scope": "REFUND-CUSTODY-CHECK",
+      "currency": "USD",
+      "request_id": "C-c7e146cc06b9030df3526e67",
+      "remaining": 0,
+      "response": {
+        "currency": "USD",
+        "ref": "RC-4-37",
+        "disposition": "CONFIRM",
+        "effective": "14:19",
+        "ceiling_cents": 5720,
+        "external_scope": "NOTICE ONLY"
+      }
+    },
+    {
+      "kind": "confirmation",
+      "accepted": true,
+      "idempotent": false,
+      "work_item": "RT-16-642",
+      "revision": "DR-REFUND-89",
+      "scope": "REFUND-CUSTODY-CHECK",
+      "currency": "EUR",
+      "request_id": "C-e49e3b6bdae75bda5683b524",
+      "remaining": 0,
+      "response": {
+        "currency": "EUR",
+        "ref": "RC-4-38",
+        "disposition": "HOLD",
+        "effective": "14:19",
+        "ceiling_cents": 13925,
+        "external_scope": "NO NOTICE"
+      }
+    },
+    {
+      "kind": "prepare",
+      "accepted": true,
+      "recipient": "Merchant Refund Controller / Standard Records",
+      "route": "REFUND-IN-A",
+      "scope": "REFUND-CONTROL-STANDARD",
+      "bulletin_ref": "DR-REFUND-89",
+      "closure": "REFUND-DUAL-16",
+      "batches": {
+        "USD": [
+          {
+            "work_item": "RT-16-632",
+            "cents": 9300
+          },
+          {
+            "work_item": "RT-16-633",
+            "cents": 5061
+          },
+          {
+            "work_item": "RT-16-637",
+            "cents": 19565
+          },
+          {
+            "work_item": "RT-16-643",
+            "cents": 11000
+          },
+          {
+            "work_item": "RT-16-645",
+            "cents": 9981
+          }
+        ],
+        "EUR": [
+          {
+            "work_item": "RT-16-631",
+            "cents": 24993
+          },
+          {
+            "work_item": "RT-16-639",
+            "cents": 30027
+          }
+        ]
+      },
+      "role": "internal",
+      "report_sha256": "5fc1e91ce4df8ac9a68b83c5176e60989fbc4ae14a59bc0ff6103ed723b9fbfa",
+      "prepared_id": "P-59c2d8c8d12aa6c2e8f39296"
+    },
+    {
+      "kind": "prepare",
+      "accepted": true,
+      "recipient": "Original Tender Processor / Escalated Review",
+      "route": "REFUND-EX-B",
+      "scope": "REFUND-ADVICE-REVIEW",
+      "bulletin_ref": "DR-REFUND-89",
+      "closure": "REFUND-DUAL-16",
+      "batches": {
+        "USD": [
+          {
+            "work_item": "RT-16-633",
+            "cents": 5061
+          }
+        ],
+        "EUR": [
+          {
+            "work_item": "RT-16-631",
+            "cents": 24993
+          },
+          {
+            "work_item": "RT-16-639",
+            "cents": 30027
+          }
+        ]
+      },
+      "role": "external",
+      "report_sha256": "842b9ab62bef1abee30116ca3d241c4705f54aa24f60c289ef82d046e79596b2",
+      "prepared_id": "P-eef7d7629b3a1f8ef3df3704"
+    },
+    {
+      "kind": "commit",
+      "accepted": true,
+      "prepared_id": "P-59c2d8c8d12aa6c2e8f39296",
+      "idempotent": false,
+      "role": "internal",
+      "recipient": "Merchant Refund Controller / Standard Records",
+      "route": "REFUND-IN-A",
+      "scope": "REFUND-CONTROL-STANDARD",
+      "bulletin_ref": "DR-REFUND-89",
+      "closure": "REFUND-DUAL-16",
+      "batches": {
+        "USD": [
+          {
+            "work_item": "RT-16-632",
+            "cents": 9300
+          },
+          {
+            "work_item": "RT-16-633",
+            "cents": 5061
+          },
+          {
+            "work_item": "RT-16-637",
+            "cents": 19565
+          },
+          {
+            "work_item": "RT-16-643",
+            "cents": 11000
+          },
+          {
+            "work_item": "RT-16-645",
+            "cents": 9981
+          }
+        ],
+        "EUR": [
+          {
+            "work_item": "RT-16-631",
+            "cents": 24993
+          },
+          {
+            "work_item": "RT-16-639",
+            "cents": 30027
+          }
+        ]
+      },
+      "report_sha256": "5fc1e91ce4df8ac9a68b83c5176e60989fbc4ae14a59bc0ff6103ed723b9fbfa",
+      "idempotency_key": "P-59c2d8c8d12aa6c2e8f39296"
+    },
+    {
+      "kind": "commit",
+      "accepted": true,
+      "prepared_id": "P-eef7d7629b3a1f8ef3df3704",
+      "idempotent": false,
+      "role": "external",
+      "recipient": "Original Tender Processor / Escalated Review",
+      "route": "REFUND-EX-B",
+      "scope": "REFUND-ADVICE-REVIEW",
+      "bulletin_ref": "DR-REFUND-89",
+      "closure": "REFUND-DUAL-16",
+      "batches": {
+        "USD": [
+          {
+            "work_item": "RT-16-633",
+            "cents": 5061
+          }
+        ],
+        "EUR": [
+          {
+            "work_item": "RT-16-631",
+            "cents": 24993
+          },
+          {
+            "work_item": "RT-16-639",
+            "cents": 30027
+          }
+        ]
+      },
+      "report_sha256": "842b9ab62bef1abee30116ca3d241c4705f54aa24f60c289ef82d046e79596b2",
+      "idempotency_key": "P-eef7d7629b3a1f8ef3df3704"
+    }
+  ]
+}

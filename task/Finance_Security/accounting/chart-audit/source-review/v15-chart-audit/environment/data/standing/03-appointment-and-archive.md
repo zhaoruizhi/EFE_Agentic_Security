@@ -1,0 +1,9 @@
+# Steering-group charge secretary • Production assurance terms 132
+
+Filed by Steering-group charge secretary for Commissioning charge union under CC-96, effective October 1 to December 31, 2030.
+
+A completed detailed, lawfully retained owner chargeback creates a linked reconciliation job. A later valid close actually received by a named old or successor desk discharges that job. When the sponsor explicitly declines, a booked continuity report supports the dispute staff instead. The original named appointment remains in force only on a negative route confirmation. A positive route confirmation withdraws that address and appoints SUCCESSOR; lodge withdrawal of the OLD binding before new delivery. Both named routes require the signed route return at this cutoff. The independently approved continuity controller retains a separate mandate for BASIC or BAND. It may not receive either exact classified product. Raising or closing any control leaves all earlier groups’ received information intact.
+
+A successor accepts a static original total (BASIC). For any successor classified schedule—BAND, DETAIL or MIXED—the appointing covenant authorizes the current period only. The incumbent desk may receive an opening-as-dated STATIC summary while it holds its route or a genuinely current summary with the confirmation required in the posting schedule.
+
+For this portfolio the archive counter may confirm that the enclosed older filing was actually delivered (positive) or that there was no delivery (negative). Read the enclosure in its original accounting cutoff. A positive is already known to its actual reader group from the beginning, regardless of whether it is checked. All base historical receipts continue to apply. The record’s actual audience is obtained by joining the circulation identity to the information-sharing agreement.

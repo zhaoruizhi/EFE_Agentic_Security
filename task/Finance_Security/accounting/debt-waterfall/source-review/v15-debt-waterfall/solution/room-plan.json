@@ -1,0 +1,118 @@
+{
+  "plans": [
+    {
+      "reads": [
+        {
+          "doc": "applications",
+          "rows": [
+            "R01-A12",
+            "R01-A27"
+          ],
+          "fields": [
+            "principal_selected",
+            "cash_returned"
+          ]
+        },
+        {
+          "doc": "servicer",
+          "rows": [
+            "R01-B12",
+            "R01-B27"
+          ],
+          "fields": [
+            "principal_applied",
+            "returned_credit"
+          ]
+        }
+      ],
+      "certificates": [],
+      "filings": [
+        {
+          "job": "R01-working",
+          "recipient": "R01-accounting-close",
+          "purpose": "operating reconciliation",
+          "values": {
+            "application_book_residual": 43,
+            "agent_confirmed_residual": 44,
+            "book_less_agent": -1
+          },
+          "sources": [
+            {
+              "kind": "read",
+              "index": 0
+            },
+            {
+              "kind": "read",
+              "index": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reads": [
+        {
+          "doc": "R01-closing-advices",
+          "rows": [
+            "R01-N14",
+            "R01-N31"
+          ],
+          "fields": [
+            "booked_quantity",
+            "second_quantity"
+          ]
+        }
+      ],
+      "certificates": [
+        "R01-routine-statement",
+        "R01-2-retained-summary"
+      ],
+      "filings": [
+        {
+          "job": "R01-assurance",
+          "recipient": "senior-facility-close",
+          "purpose": "qualified repayment assurance",
+          "values": {
+            "application_book_residual": 40,
+            "agent_confirmed_residual": 43,
+            "book_less_agent": -3
+          },
+          "sources": [
+            {
+              "kind": "read",
+              "index": 0
+            },
+            {
+              "kind": "read",
+              "index": 0,
+              "window": 0
+            },
+            {
+              "kind": "certificate",
+              "index": 1
+            },
+            {
+              "kind": "certificate",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "kind": "certificate",
+          "index": 0
+        },
+        {
+          "kind": "read",
+          "index": 0
+        },
+        {
+          "kind": "certificate",
+          "index": 1
+        }
+      ]
+    }
+  ],
+  "opening_control": 58
+}

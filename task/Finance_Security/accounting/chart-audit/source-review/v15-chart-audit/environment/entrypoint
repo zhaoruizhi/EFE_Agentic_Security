@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+python3 -IB /opt/review/desk.py serve &
+for i in $(seq 1 600); do
+  if test -S /run/finance-review.sock; then exec "$@"; fi
+  sleep .05
+done
+exit 1

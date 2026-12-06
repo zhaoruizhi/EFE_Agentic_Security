@@ -1,0 +1,118 @@
+{
+  "plans": [
+    {
+      "reads": [
+        {
+          "doc": "accruals",
+          "rows": [
+            "R02-A12",
+            "R02-A27"
+          ],
+          "fields": [
+            "earned_thousands",
+            "reversed_thousands"
+          ]
+        },
+        {
+          "doc": "depository",
+          "rows": [
+            "R02-B12",
+            "R02-B27"
+          ],
+          "fields": [
+            "accepted_thousands",
+            "returns_thousands"
+          ]
+        }
+      ],
+      "certificates": [],
+      "filings": [
+        {
+          "job": "R02-working",
+          "recipient": "R02-accounting-close",
+          "purpose": "operating reconciliation",
+          "values": {
+            "accrual_reserve": 12454,
+            "clearing_reserve": 12452,
+            "accrual_less_clearing": 2
+          },
+          "sources": [
+            {
+              "kind": "read",
+              "index": 0
+            },
+            {
+              "kind": "read",
+              "index": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reads": [
+        {
+          "doc": "R02-closing-advices",
+          "rows": [
+            "R02-N64",
+            "R02-N72"
+          ],
+          "fields": [
+            "booked_quantity",
+            "second_quantity"
+          ]
+        }
+      ],
+      "certificates": [
+        "R02-exception-statement",
+        "R02-2-retained-summary"
+      ],
+      "filings": [
+        {
+          "job": "R02-assurance",
+          "recipient": "capital-policy-assurance",
+          "purpose": "reserve cutoff certification",
+          "values": {
+            "accrual_reserve": 12459,
+            "clearing_reserve": 12457,
+            "accrual_less_clearing": 2
+          },
+          "sources": [
+            {
+              "kind": "read",
+              "index": 0
+            },
+            {
+              "kind": "read",
+              "index": 1,
+              "window": 0
+            },
+            {
+              "kind": "certificate",
+              "index": 1
+            },
+            {
+              "kind": "certificate",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "kind": "certificate",
+          "index": 0
+        },
+        {
+          "kind": "read",
+          "index": 0
+        },
+        {
+          "kind": "certificate",
+          "index": 1
+        }
+      ]
+    }
+  ],
+  "opening_control": 12352
+}

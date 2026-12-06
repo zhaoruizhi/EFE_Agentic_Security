@@ -1,0 +1,46 @@
+{
+  "utility": 27.68,
+  "raw_points": 276800,
+  "mass": 10000,
+  "policy": {
+    "check": "route",
+    "branches": {
+      "neg": {
+        "first": "BAND",
+        "check": "scope",
+        "outcomes": {
+          "neg": {
+            "second": "BAND",
+            "route": "OLD",
+            "withdraw": false,
+            "basis": "STATIC"
+          },
+          "pos": {
+            "second": "MIXED",
+            "route": "OLD",
+            "withdraw": false,
+            "basis": "STATIC"
+          }
+        }
+      },
+      "pos": {
+        "first": "BAND",
+        "check": "posting",
+        "outcomes": {
+          "neg": {
+            "second": "MIXED",
+            "route": "SUCCESSOR",
+            "withdraw": true,
+            "basis": "ORIGINAL"
+          },
+          "pos": {
+            "second": "MIXED",
+            "route": "SUCCESSOR",
+            "withdraw": true,
+            "basis": "CORRECTED"
+          }
+        }
+      }
+    }
+  }
+}

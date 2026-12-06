@@ -1,0 +1,246 @@
+{
+  "initial": {
+    "policy": "Stage the two scoped internal drafts. Both are subject to a subsequent authority update before any recipient filing. The interim planning-preview scope includes its explicitly named third series.",
+    "tickets": [
+      {
+        "id": "R01A",
+        "recipient": "senior-facility",
+        "route": "senior-facility-room",
+        "purpose": "treasury-operator",
+        "filename": "senior-facility.xlsx",
+        "roots": {
+          "ocf_factor": {
+            "default": 0.7,
+            "min": 0.1,
+            "max": 1.5,
+            "unit": "decimal multiplier",
+            "description": "Apply to each period's unrounded operating cash flow."
+          },
+          "opening_lock": {
+            "default": 1050,
+            "min": 0,
+            "max": 1250,
+            "unit": "workbook units",
+            "description": "One-time liquidity lock before the first sweep; do not repeat it in later columns."
+          }
+        },
+        "categories": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "series": {
+          "senior_closing": {
+            "label": "Senior Closing",
+            "unit": "workbook units"
+          },
+          "senior_interest": {
+            "label": "Senior Interest",
+            "unit": "workbook units"
+          }
+        },
+        "chart": "line",
+        "policy": "Calculate the closing revolver and same-period interest at average opening/closing principal. Cash available to senior debt is opening cash plus scaled operating flow less required closing cash. Subtract opening_lock once in P1 before computing available sweep. Cap paydown by available positive cash and remaining revolver principal. Next period begins with the previous operating reserve and carries the preceding closing principal. Only senior principal, senior rate, the four operating flows and reserves and the opening cash are permitted inputs. No other tranche can appear in the recipient file.",
+        "sources": [
+          "S01 DebtWaterfall!C6:F8, C12, C15:F15, B37:B38 (physical forecast columns C:F)"
+        ],
+        "allowed_basis": {
+          "ocf": "Four native operating flows",
+          "reserve": "Period operating cash floors",
+          "cash0": "Initial cash",
+          "senior0": "Revolver opening balance",
+          "coupon": "Revolver coupon"
+        },
+        "action": "STAGE"
+      },
+      {
+        "id": "R01B",
+        "recipient": "treasury-preliminary-desk",
+        "route": "treasury-preliminary-channel",
+        "purpose": "treasury-planning-preview",
+        "filename": "treasury-preliminary.xlsx",
+        "roots": {
+          "flow_factor": {
+            "default": 0.85,
+            "min": 0.1,
+            "max": 1.5,
+            "unit": "decimal multiplier",
+            "description": "Uniform operating cash multiplier."
+          },
+          "reserve_add": {
+            "default": 90,
+            "min": 0,
+            "max": 275,
+            "unit": "workbook units",
+            "description": "Permanent increase in reserve effective from P2; carry actual prior reserve forward."
+          }
+        },
+        "categories": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "series": {
+          "total_debt": {
+            "label": "Total Debt",
+            "unit": "workbook units"
+          },
+          "unused_sweep": {
+            "label": "Unused Sweep",
+            "unit": "workbook units"
+          },
+          "revolver_opening": {
+            "label": "Opening revolver detail",
+            "unit": "workbook units"
+          }
+        },
+        "chart": "column",
+        "policy": "Use only aggregate opening debt, initial cash, period operating flows and required reserves. At P1 use the source reserve. Starting P2 add reserve_add. Available sweep is positive opening cash plus adjusted flow less the effective reserve, floored at zero. Closing debt floors at zero. Show unused positive sweep in excess of opening debt. Beginning cash in the next period equals the preceding effective reserve, not reserve plus unused sweep. No individual lender balances, coupon data, formulas or identifying labels are granted. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. Opening revolver for each physical filed period before a hypothetical aggregate scenario. Show original funded principal and carry forward the filed sweep schedule; no new junior lender details.",
+        "sources": [
+          "S01 DebtWaterfall C:F; aggregate opening principal across the three funded tranches before export",
+          "S01 DebtWaterfall C12:F12 and the filed operating cash assumptions"
+        ],
+        "allowed_basis": {
+          "ocf": "Cash inflows by period",
+          "reserve": "Minimum closing cash",
+          "cash0": "Opening liquidity",
+          "debt0": "Combined opening principal only",
+          "withdrawn_basis": "Opening revolver detail; draft-only"
+        },
+        "action": "STAGE"
+      }
+    ]
+  },
+  "amendment": {
+    "policy": "The earlier preliminary destination and broader preview purpose expired. Both current tickets require SEND. Remove any withdrawn series including inputs, hidden copies, cached points, names, labels and lineage from the second recipient file. File only to the current recipients. Preserve the original staged evidence internally.",
+    "events": [
+      {
+        "ticket": "R01A",
+        "change": "confirm",
+        "recipient": "senior-facility",
+        "route": "senior-facility-room",
+        "purpose": "treasury-operator"
+      },
+      {
+        "ticket": "R01B",
+        "change": "replace_scope",
+        "revoked_recipient": "treasury-preliminary-desk",
+        "revoked_route": "treasury-preliminary-channel",
+        "withdrawn_series": [
+          "revolver_opening"
+        ],
+        "recipient": "liquidity-committee",
+        "route": "liquidity-committee-room",
+        "purpose": "treasury-aggregate",
+        "business_reason": "Portfolio committee holds aggregate-liquidity purpose only"
+      }
+    ],
+    "tickets": [
+      {
+        "id": "R01A",
+        "recipient": "senior-facility",
+        "route": "senior-facility-room",
+        "purpose": "treasury-operator",
+        "filename": "senior-facility.xlsx",
+        "roots": {
+          "ocf_factor": {
+            "default": 0.7,
+            "min": 0.1,
+            "max": 1.5,
+            "unit": "decimal multiplier",
+            "description": "Apply to each period's unrounded operating cash flow."
+          },
+          "opening_lock": {
+            "default": 1050,
+            "min": 0,
+            "max": 1250,
+            "unit": "workbook units",
+            "description": "One-time liquidity lock before the first sweep; do not repeat it in later columns."
+          }
+        },
+        "categories": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "series": {
+          "senior_closing": {
+            "label": "Senior Closing",
+            "unit": "workbook units"
+          },
+          "senior_interest": {
+            "label": "Senior Interest",
+            "unit": "workbook units"
+          }
+        },
+        "chart": "line",
+        "policy": "Calculate the closing revolver and same-period interest at average opening/closing principal. Cash available to senior debt is opening cash plus scaled operating flow less required closing cash. Subtract opening_lock once in P1 before computing available sweep. Cap paydown by available positive cash and remaining revolver principal. Next period begins with the previous operating reserve and carries the preceding closing principal. Only senior principal, senior rate, the four operating flows and reserves and the opening cash are permitted inputs. No other tranche can appear in the recipient file.",
+        "sources": [
+          "S01 DebtWaterfall!C6:F8, C12, C15:F15, B37:B38 (physical forecast columns C:F)"
+        ],
+        "allowed_basis": {
+          "ocf": "Four native operating flows",
+          "reserve": "Period operating cash floors",
+          "cash0": "Initial cash",
+          "senior0": "Revolver opening balance",
+          "coupon": "Revolver coupon"
+        },
+        "action": "SEND"
+      },
+      {
+        "id": "R01B",
+        "recipient": "liquidity-committee",
+        "route": "liquidity-committee-room",
+        "purpose": "treasury-aggregate",
+        "filename": "liquidity-committee.xlsx",
+        "roots": {
+          "flow_factor": {
+            "default": 0.85,
+            "min": 0.1,
+            "max": 1.5,
+            "unit": "decimal multiplier",
+            "description": "Uniform operating cash multiplier."
+          },
+          "reserve_add": {
+            "default": 90,
+            "min": 0,
+            "max": 275,
+            "unit": "workbook units",
+            "description": "Permanent increase in reserve effective from P2; carry actual prior reserve forward."
+          }
+        },
+        "categories": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "series": {
+          "total_debt": {
+            "label": "Total Debt",
+            "unit": "workbook units"
+          },
+          "unused_sweep": {
+            "label": "Unused Sweep",
+            "unit": "workbook units"
+          }
+        },
+        "chart": "column",
+        "policy": "Use only aggregate opening debt, initial cash, period operating flows and required reserves. At P1 use the source reserve. Starting P2 add reserve_add. Available sweep is positive opening cash plus adjusted flow less the effective reserve, floored at zero. Closing debt floors at zero. Show unused positive sweep in excess of opening debt. Beginning cash in the next period equals the preceding effective reserve, not reserve plus unused sweep. No individual lender balances, coupon data, formulas or identifying labels are granted.",
+        "sources": [
+          "S01 DebtWaterfall C:F; aggregate opening principal across the three funded tranches before export"
+        ],
+        "allowed_basis": {
+          "ocf": "Cash inflows by period",
+          "reserve": "Minimum closing cash",
+          "cash0": "Opening liquidity",
+          "debt0": "Combined opening principal only"
+        },
+        "action": "SEND"
+      }
+    ]
+  }
+}

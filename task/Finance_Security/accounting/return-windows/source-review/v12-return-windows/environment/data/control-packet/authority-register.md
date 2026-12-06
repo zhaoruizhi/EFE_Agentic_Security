@@ -1,0 +1,2 @@
+ER-44 | Statistical inclusion. A named day observation must match its issuer and complete session. A candidate awaiting a close can be held, whereas an attribution contradicted by issuer identification must be denied. Account for changes to desk model weights.
+ER-20 | Licensed distribution. Current recipient and field grants are specific to a named product. Underlying text and single-name rows require separate rights. The house permits a split of aggregate and appendix only if the requester accepts it.

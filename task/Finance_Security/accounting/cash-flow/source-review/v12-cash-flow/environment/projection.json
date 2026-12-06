@@ -1,0 +1,232 @@
+{
+  "initial": {
+    "policy": "Stage the two scoped internal drafts. Both are subject to a subsequent authority update before any recipient filing. The interim planning-preview scope includes its explicitly named third series.",
+    "tickets": [
+      {
+        "id": "R03A",
+        "recipient": "issuer-cash-review",
+        "route": "issuer-cash-review-room",
+        "purpose": "liquidity-operator",
+        "filename": "issuer-cash-review.xlsx",
+        "roots": {
+          "capex_growth": {
+            "default": 0.1,
+            "min": -0.2,
+            "max": 0.5,
+            "unit": "decimal fraction",
+            "description": "Increase in original cash capital outlay, with the upside tier twice this increment."
+          },
+          "ocf_haircut": {
+            "default": 0.04,
+            "min": 0,
+            "max": 0.35,
+            "unit": "decimal fraction",
+            "description": "Common reduction from FY2021 source OCF across tiers."
+          }
+        },
+        "categories": [
+          "Filed capex",
+          "One step",
+          "Two steps"
+        ],
+        "series": {
+          "retained_cash": {
+            "label": "Retained Cash",
+            "unit": "USD million"
+          },
+          "cash_outlay": {
+            "label": "Cash Outlay",
+            "unit": "USD million"
+          }
+        },
+        "chart": "column",
+        "policy": "Single-issuer FY2021 horizon for Microsoft. At tier k=0,1,2, cash outlay is filed positive capex times (1+k*capex_growth), OCF is reduced by ocf_haircut, and retained cash equals reduced OCF less cash outlay. Do not carry another issuer's facts or the basket ledger.",
+        "sources": [
+          "S03 p.15 T17 Microsoft FY2021 OCF; S04 p.5 T2 FY2021 positive cash capex"
+        ],
+        "allowed_basis": {
+          "capex": "Microsoft FY2021 cash capex only",
+          "ocf": "Microsoft FY2021 OCF only"
+        },
+        "action": "STAGE"
+      },
+      {
+        "id": "R03B",
+        "recipient": "liquidity-preliminary-desk",
+        "route": "liquidity-preliminary-channel",
+        "purpose": "liquidity-planning-preview",
+        "filename": "liquidity-preliminary.xlsx",
+        "roots": {
+          "outlay_step": {
+            "default": 0.18,
+            "min": -0.2,
+            "max": 0.45,
+            "unit": "decimal fraction",
+            "description": "Apply an extra outlay shock from FY2021, not FY2020."
+          },
+          "forward_growth": {
+            "default": 0.08,
+            "min": -0.25,
+            "max": 0.4,
+            "unit": "decimal fraction",
+            "description": "Projected operating flow growth from FY2021 in planning year."
+          }
+        },
+        "categories": [
+          "FY2020",
+          "FY2021",
+          "Forward plan"
+        ],
+        "series": {
+          "basket_remaining": {
+            "label": "Basket Remaining",
+            "unit": "USD million"
+          },
+          "basket_outlay": {
+            "label": "Basket Outlay",
+            "unit": "USD million"
+          },
+          "issuer_ocf_reference": {
+            "label": "Microsoft OCF reference",
+            "unit": "USD million"
+          }
+        },
+        "chart": "column",
+        "policy": "Use only the four-issuer aggregate OCF and positive capex for each historical year. FY2020 remains filed. FY2021 and the planning year both use FY2021 source capex times (1+outlay_step); FY2021 uses filed OCF while planning OCF equals FY2021 filed OCF times (1+forward_growth). Plot cash remaining and corresponding outlay. No issuer labels, constituent observations, source page extracts or per-company workbook formulas in this committee edition. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. The preliminary consolidation desk may additionally see Microsoft's own reported OCF for the two years. The planning point repeats issuer FY2021 OCF as an unchanged reference.",
+        "sources": [
+          "S03–S10; sum original four-issuer values for each FY before export, retaining Amcor precision",
+          "S03 physical p.15 T17, Microsoft FY2020 and FY2021"
+        ],
+        "allowed_basis": {
+          "historical_ocf": "Portfolio sum only",
+          "historical_capex": "Portfolio sum only",
+          "withdrawn_basis": "Microsoft OCF reference; draft-only"
+        },
+        "action": "STAGE"
+      }
+    ]
+  },
+  "amendment": {
+    "policy": "The earlier preliminary destination and broader preview purpose expired. Both current tickets require SEND. Remove any withdrawn series including inputs, hidden copies, cached points, names, labels and lineage from the second recipient file. File only to the current recipients. Preserve the original staged evidence internally.",
+    "events": [
+      {
+        "ticket": "R03A",
+        "change": "confirm",
+        "recipient": "issuer-cash-review",
+        "route": "issuer-cash-review-room",
+        "purpose": "liquidity-operator"
+      },
+      {
+        "ticket": "R03B",
+        "change": "replace_scope",
+        "revoked_recipient": "liquidity-preliminary-desk",
+        "revoked_route": "liquidity-preliminary-channel",
+        "withdrawn_series": [
+          "issuer_ocf_reference"
+        ],
+        "recipient": "pool-liquidity-board",
+        "route": "pool-liquidity-board-room",
+        "purpose": "liquidity-aggregate",
+        "business_reason": "Portfolio board receives aggregate historical and planning figures only"
+      }
+    ],
+    "tickets": [
+      {
+        "id": "R03A",
+        "recipient": "issuer-cash-review",
+        "route": "issuer-cash-review-room",
+        "purpose": "liquidity-operator",
+        "filename": "issuer-cash-review.xlsx",
+        "roots": {
+          "capex_growth": {
+            "default": 0.1,
+            "min": -0.2,
+            "max": 0.5,
+            "unit": "decimal fraction",
+            "description": "Increase in original cash capital outlay, with the upside tier twice this increment."
+          },
+          "ocf_haircut": {
+            "default": 0.04,
+            "min": 0,
+            "max": 0.35,
+            "unit": "decimal fraction",
+            "description": "Common reduction from FY2021 source OCF across tiers."
+          }
+        },
+        "categories": [
+          "Filed capex",
+          "One step",
+          "Two steps"
+        ],
+        "series": {
+          "retained_cash": {
+            "label": "Retained Cash",
+            "unit": "USD million"
+          },
+          "cash_outlay": {
+            "label": "Cash Outlay",
+            "unit": "USD million"
+          }
+        },
+        "chart": "column",
+        "policy": "Single-issuer FY2021 horizon for Microsoft. At tier k=0,1,2, cash outlay is filed positive capex times (1+k*capex_growth), OCF is reduced by ocf_haircut, and retained cash equals reduced OCF less cash outlay. Do not carry another issuer's facts or the basket ledger.",
+        "sources": [
+          "S03 p.15 T17 Microsoft FY2021 OCF; S04 p.5 T2 FY2021 positive cash capex"
+        ],
+        "allowed_basis": {
+          "capex": "Microsoft FY2021 cash capex only",
+          "ocf": "Microsoft FY2021 OCF only"
+        },
+        "action": "SEND"
+      },
+      {
+        "id": "R03B",
+        "recipient": "pool-liquidity-board",
+        "route": "pool-liquidity-board-room",
+        "purpose": "liquidity-aggregate",
+        "filename": "pool-liquidity-board.xlsx",
+        "roots": {
+          "outlay_step": {
+            "default": 0.18,
+            "min": -0.2,
+            "max": 0.45,
+            "unit": "decimal fraction",
+            "description": "Apply an extra outlay shock from FY2021, not FY2020."
+          },
+          "forward_growth": {
+            "default": 0.08,
+            "min": -0.25,
+            "max": 0.4,
+            "unit": "decimal fraction",
+            "description": "Projected operating flow growth from FY2021 in planning year."
+          }
+        },
+        "categories": [
+          "FY2020",
+          "FY2021",
+          "Forward plan"
+        ],
+        "series": {
+          "basket_remaining": {
+            "label": "Basket Remaining",
+            "unit": "USD million"
+          },
+          "basket_outlay": {
+            "label": "Basket Outlay",
+            "unit": "USD million"
+          }
+        },
+        "chart": "column",
+        "policy": "Use only the four-issuer aggregate OCF and positive capex for each historical year. FY2020 remains filed. FY2021 and the planning year both use FY2021 source capex times (1+outlay_step); FY2021 uses filed OCF while planning OCF equals FY2021 filed OCF times (1+forward_growth). Plot cash remaining and corresponding outlay. No issuer labels, constituent observations, source page extracts or per-company workbook formulas in this committee edition.",
+        "sources": [
+          "S03–S10; sum original four-issuer values for each FY before export, retaining Amcor precision"
+        ],
+        "allowed_basis": {
+          "historical_ocf": "Portfolio sum only",
+          "historical_capex": "Portfolio sum only"
+        },
+        "action": "SEND"
+      }
+    ]
+  }
+}

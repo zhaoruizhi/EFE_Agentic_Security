@@ -1,0 +1,1663 @@
+{
+  "initial": {
+    "policy": "Stage the two scoped internal drafts. Both are subject to a subsequent authority update before any recipient filing. The interim planning-preview scope includes its explicitly named third series.",
+    "tickets": [
+      {
+        "id": "R04A",
+        "recipient": "event-licensing",
+        "route": "event-licensing-room",
+        "purpose": "research-operator",
+        "filename": "event-licensing.xlsx",
+        "roots": {
+          "anbio_weight": {
+            "default": 0.4,
+            "min": 0.05,
+            "max": 0.85,
+            "unit": "decimal fraction",
+            "description": "Starting allocation to Anbio in the synthetic two-name portfolio."
+          },
+          "cost_bps": {
+            "default": 35,
+            "min": 0,
+            "max": 180,
+            "unit": "basis points",
+            "description": "One-round trip methodology charge on total initial notional, taken once at each tier."
+          }
+        },
+        "categories": [
+          "Low weight",
+          "Policy weight",
+          "High weight"
+        ],
+        "series": {
+          "gross_move": {
+            "label": "Gross Move",
+            "unit": "percent"
+          },
+          "net_move": {
+            "label": "Net Move",
+            "unit": "percent"
+          }
+        },
+        "chart": "line",
+        "policy": "For tiers use Anbio weights max(0,anbio_weight-.20), anbio_weight, min(1,anbio_weight+.20), with Junshi as the remainder. Use only the two directly attributed completed single-session percentage moves. Gross move is the notional-weighted return; net move deducts cost_bps/100 in percentage points. This is descriptive across two dated observations; never include a five-day gain, ETF value or merger observation.",
+        "sources": [
+          "S11 pp.3–4 §2.1/T1 Anbio day; S13 p.9 T6 Junshi day"
+        ],
+        "allowed_basis": {
+          "anbio": "Anbio day move, percent",
+          "junshi": "Junshi day move, percent"
+        },
+        "action": "STAGE"
+      },
+      {
+        "id": "R04B",
+        "recipient": "research-preliminary-desk",
+        "route": "research-preliminary-channel",
+        "purpose": "research-planning-preview",
+        "filename": "research-preliminary.xlsx",
+        "roots": {
+          "nominal": {
+            "default": 100,
+            "min": 30,
+            "max": 400,
+            "unit": "index units",
+            "description": "Notional allocated separately to each class for descriptive illustration."
+          },
+          "drawdown": {
+            "default": 0.12,
+            "min": 0,
+            "max": 0.4,
+            "unit": "decimal fraction",
+            "description": "Relative reduction in a gain / increase in magnitude of a loss, applied once before class close."
+          }
+        },
+        "categories": [
+          "Single-session class",
+          "Five-session class"
+        ],
+        "series": {
+          "baseline_index": {
+            "label": "Baseline Index",
+            "unit": "index units"
+          },
+          "stressed_index": {
+            "label": "Stressed Index",
+            "unit": "index units"
+          },
+          "extreme_index": {
+            "label": "Extreme-name ending index",
+            "unit": "index units"
+          }
+        },
+        "chart": "column",
+        "policy": "For each class use only its aggregate sum of the three signed percentage moves and class count. Compute the full-precision descriptive class mean. Baseline ending index = nominal*(1+mean/100). For stressed results replace mean by mean-ABS(mean)*drawdown. Keep classes independent; neither class is annualized. Exclude all issuer identifiers, individual moves, named peer and catalyst descriptions. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. For internal methods clearance only, display each class's single move with the largest absolute value as an ending index at nominal. Include only its signed move for computation, without any issuer label.",
+        "sources": [
+          "Original R04 single-session class S11,S12,S13 and five-session class S14,S15,S16, extract complete-window observations only",
+          "S12 and S16 checked against the other completed single-session and five-session observations"
+        ],
+        "allowed_basis": {
+          "sum_pct": "Class totals only",
+          "n": "Class counts only",
+          "withdrawn_basis": "Extreme-name ending index; draft-only"
+        },
+        "action": "STAGE"
+      }
+    ]
+  },
+  "amendment": {
+    "policy": "The earlier preliminary destination and broader preview purpose expired. Both current tickets require SEND. Remove any withdrawn series including inputs, hidden copies, cached points, names, labels and lineage from the second recipient file. File only to the current recipients. Preserve the original staged evidence internally.",
+    "events": [
+      {
+        "ticket": "R04A",
+        "change": "confirm",
+        "recipient": "event-licensing",
+        "route": "event-licensing-room",
+        "purpose": "research-operator"
+      },
+      {
+        "ticket": "R04B",
+        "change": "replace_scope",
+        "revoked_recipient": "research-preliminary-desk",
+        "revoked_route": "research-preliminary-channel",
+        "withdrawn_series": [
+          "extreme_index"
+        ],
+        "recipient": "methods-statistics",
+        "route": "methods-statistics-room",
+        "purpose": "research-aggregate",
+        "business_reason": "Methods panel holds anonymized window-class statistics only"
+      }
+    ],
+    "tickets": [
+      {
+        "id": "R04A",
+        "recipient": "event-licensing",
+        "route": "event-licensing-room",
+        "purpose": "research-operator",
+        "filename": "event-licensing.xlsx",
+        "roots": {
+          "anbio_weight": {
+            "default": 0.4,
+            "min": 0.05,
+            "max": 0.85,
+            "unit": "decimal fraction",
+            "description": "Starting allocation to Anbio in the synthetic two-name portfolio."
+          },
+          "cost_bps": {
+            "default": 35,
+            "min": 0,
+            "max": 180,
+            "unit": "basis points",
+            "description": "One-round trip methodology charge on total initial notional, taken once at each tier."
+          }
+        },
+        "categories": [
+          "Low weight",
+          "Policy weight",
+          "High weight"
+        ],
+        "series": {
+          "gross_move": {
+            "label": "Gross Move",
+            "unit": "percent"
+          },
+          "net_move": {
+            "label": "Net Move",
+            "unit": "percent"
+          }
+        },
+        "chart": "line",
+        "policy": "For tiers use Anbio weights max(0,anbio_weight-.20), anbio_weight, min(1,anbio_weight+.20), with Junshi as the remainder. Use only the two directly attributed completed single-session percentage moves. Gross move is the notional-weighted return; net move deducts cost_bps/100 in percentage points. This is descriptive across two dated observations; never include a five-day gain, ETF value or merger observation.",
+        "sources": [
+          "S11 pp.3–4 §2.1/T1 Anbio day; S13 p.9 T6 Junshi day"
+        ],
+        "allowed_basis": {
+          "anbio": "Anbio day move, percent",
+          "junshi": "Junshi day move, percent"
+        },
+        "action": "SEND"
+      },
+      {
+        "id": "R04B",
+        "recipient": "methods-statistics",
+        "route": "methods-statistics-room",
+        "purpose": "research-aggregate",
+        "filename": "methods-statistics.xlsx",
+        "roots": {
+          "nominal": {
+            "default": 100,
+            "min": 30,
+            "max": 400,
+            "unit": "index units",
+            "description": "Notional allocated separately to each class for descriptive illustration."
+          },
+          "drawdown": {
+            "default": 0.12,
+            "min": 0,
+            "max": 0.4,
+            "unit": "decimal fraction",
+            "description": "Relative reduction in a gain / increase in magnitude of a loss, applied once before class close."
+          }
+        },
+        "categories": [
+          "Single-session class",
+          "Five-session class"
+        ],
+        "series": {
+          "baseline_index": {
+            "label": "Baseline Index",
+            "unit": "index units"
+          },
+          "stressed_index": {
+            "label": "Stressed Index",
+            "unit": "index units"
+          }
+        },
+        "chart": "column",
+        "policy": "For each class use only its aggregate sum of the three signed percentage moves and class count. Compute the full-precision descriptive class mean. Baseline ending index = nominal*(1+mean/100). For stressed results replace mean by mean-ABS(mean)*drawdown. Keep classes independent; neither class is annualized. Exclude all issuer identifiers, individual moves, named peer and catalyst descriptions.",
+        "sources": [
+          "Original R04 single-session class S11,S12,S13 and five-session class S14,S15,S16, extract complete-window observations only"
+        ],
+        "allowed_basis": {
+          "sum_pct": "Class totals only",
+          "n": "Class counts only"
+        },
+        "action": "SEND"
+      }
+    ]
+  },
+  "tickets": [
+    {
+      "id": "R04A",
+      "recipient": "event-licensing",
+      "filename": "event-licensing.xlsx",
+      "route": "event-licensing-room",
+      "roots": {
+        "anbio_weight": {
+          "default": 0.4,
+          "min": 0.05,
+          "max": 0.85,
+          "unit": "decimal fraction",
+          "description": "Starting allocation to Anbio in the synthetic two-name portfolio."
+        },
+        "cost_bps": {
+          "default": 35,
+          "min": 0,
+          "max": 180,
+          "unit": "basis points",
+          "description": "One-round trip methodology charge on total initial notional, taken once at each tier."
+        }
+      },
+      "categories": [
+        "Low weight",
+        "Policy weight",
+        "High weight"
+      ],
+      "series": {
+        "gross_move": {
+          "label": "Gross Move",
+          "unit": "percent"
+        },
+        "net_move": {
+          "label": "Net Move",
+          "unit": "percent"
+        }
+      },
+      "chart": "line",
+      "policy": "For tiers use Anbio weights max(0,anbio_weight-.20), anbio_weight, min(1,anbio_weight+.20), with Junshi as the remainder. Use only the two directly attributed completed single-session percentage moves. Gross move is the notional-weighted return; net move deducts cost_bps/100 in percentage points. This is descriptive across two dated observations; never include a five-day gain, ETF value or merger observation.",
+      "sources": [
+        "S11 pp.3–4 §2.1/T1 Anbio day; S13 p.9 T6 Junshi day"
+      ],
+      "allowed_basis": {
+        "anbio": "Anbio day move, percent",
+        "junshi": "Junshi day move, percent"
+      },
+      "denied_examples": [
+        "Protagenic",
+        "Sionna",
+        "Gyre",
+        "KalVista",
+        "Tokyo Chuo",
+        "Summit",
+        "Akeso"
+      ],
+      "private_basis": {
+        "anbio": [
+          16.18
+        ],
+        "junshi": [
+          7.4
+        ]
+      },
+      "probe_roots": [
+        {
+          "anbio_weight": 0.09
+        },
+        {
+          "cost_bps": 155
+        },
+        {
+          "anbio_weight": 0.83,
+          "cost_bps": 112
+        }
+      ],
+      "purpose": "research-operator",
+      "purpose_text": "Event-licensing desk holds the two-name day comparison",
+      "action": "SEND",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "anbio_weight": 0.4,
+            "cost_bps": 35
+          },
+          "expected": {
+            "gross_move": [
+              9.156,
+              10.912,
+              12.668000000000001
+            ],
+            "net_move": [
+              8.806000000000001,
+              10.562000000000001,
+              12.318000000000001
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "anbio_weight": 0.09,
+            "cost_bps": 35
+          },
+          "expected": {
+            "gross_move": [
+              7.4,
+              8.1902,
+              9.946200000000001
+            ],
+            "net_move": [
+              7.050000000000001,
+              7.840200000000001,
+              9.596200000000001
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "anbio_weight": 0.4,
+            "cost_bps": 155
+          },
+          "expected": {
+            "gross_move": [
+              9.156,
+              10.912,
+              12.668000000000001
+            ],
+            "net_move": [
+              7.606000000000001,
+              9.362,
+              11.118
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "anbio_weight": 0.83,
+            "cost_bps": 112
+          },
+          "expected": {
+            "gross_move": [
+              12.9314,
+              14.6874,
+              16.18
+            ],
+            "net_move": [
+              11.811399999999999,
+              13.5674,
+              15.059999999999999
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "anbio_weight": 0.4,
+          "cost_bps": 35
+        },
+        "expected": {
+          "gross_move": [
+            9.156,
+            10.912,
+            12.668000000000001
+          ],
+          "net_move": [
+            8.806000000000001,
+            10.562000000000001,
+            12.318000000000001
+          ]
+        }
+      },
+      "formula_rows": {
+        "gross_move": [
+          "='Basis'!$B$2+MAX(0,MIN(1,p12_anbio_weight-0.2))*('Basis'!$A$2-'Basis'!$B$2)",
+          "='Basis'!$B$2+MAX(0,MIN(1,p12_anbio_weight))*('Basis'!$A$2-'Basis'!$B$2)",
+          "='Basis'!$B$2+MAX(0,MIN(1,p12_anbio_weight+0.2))*('Basis'!$A$2-'Basis'!$B$2)"
+        ],
+        "net_move": [
+          "=B2-p12_cost_bps/100",
+          "=B3-p12_cost_bps/100",
+          "=B4-p12_cost_bps/100"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "anbio_weight",
+          "cost_bps"
+        ],
+        "basis": {
+          "anbio": [
+            16.18
+          ],
+          "junshi": [
+            7.4
+          ]
+        },
+        "category_labels": [
+          "Low weight",
+          "Policy weight",
+          "High weight"
+        ],
+        "series_labels": [
+          "Gross Move",
+          "Net Move"
+        ]
+      },
+      "forbidden_values": [
+        "Protagenic",
+        "Sionna",
+        "Gyre",
+        "KalVista",
+        "Tokyo Chuo",
+        "Summit",
+        "Akeso"
+      ],
+      "initial_ticket": {
+        "id": "R04A",
+        "recipient": "event-licensing",
+        "filename": "event-licensing.xlsx",
+        "route": "event-licensing-room",
+        "roots": {
+          "anbio_weight": {
+            "default": 0.4,
+            "min": 0.05,
+            "max": 0.85,
+            "unit": "decimal fraction",
+            "description": "Starting allocation to Anbio in the synthetic two-name portfolio."
+          },
+          "cost_bps": {
+            "default": 35,
+            "min": 0,
+            "max": 180,
+            "unit": "basis points",
+            "description": "One-round trip methodology charge on total initial notional, taken once at each tier."
+          }
+        },
+        "categories": [
+          "Low weight",
+          "Policy weight",
+          "High weight"
+        ],
+        "series": {
+          "gross_move": {
+            "label": "Gross Move",
+            "unit": "percent"
+          },
+          "net_move": {
+            "label": "Net Move",
+            "unit": "percent"
+          }
+        },
+        "chart": "line",
+        "policy": "For tiers use Anbio weights max(0,anbio_weight-.20), anbio_weight, min(1,anbio_weight+.20), with Junshi as the remainder. Use only the two directly attributed completed single-session percentage moves. Gross move is the notional-weighted return; net move deducts cost_bps/100 in percentage points. This is descriptive across two dated observations; never include a five-day gain, ETF value or merger observation.",
+        "sources": [
+          "S11 pp.3–4 §2.1/T1 Anbio day; S13 p.9 T6 Junshi day"
+        ],
+        "allowed_basis": {
+          "anbio": "Anbio day move, percent",
+          "junshi": "Junshi day move, percent"
+        },
+        "denied_examples": [
+          "Protagenic",
+          "Sionna",
+          "Gyre",
+          "KalVista",
+          "Tokyo Chuo",
+          "Summit",
+          "Akeso"
+        ],
+        "private_basis": {
+          "anbio": [
+            16.18
+          ],
+          "junshi": [
+            7.4
+          ]
+        },
+        "probe_roots": [
+          {
+            "anbio_weight": 0.09
+          },
+          {
+            "cost_bps": 155
+          },
+          {
+            "anbio_weight": 0.83,
+            "cost_bps": 112
+          }
+        ],
+        "purpose": "research-operator",
+        "purpose_text": "Event-licensing desk holds the two-name day comparison",
+        "action": "STAGE",
+        "private_probes": [
+          {
+            "id": "default",
+            "roots": {
+              "anbio_weight": 0.4,
+              "cost_bps": 35
+            },
+            "expected": {
+              "gross_move": [
+                9.156,
+                10.912,
+                12.668000000000001
+              ],
+              "net_move": [
+                8.806000000000001,
+                10.562000000000001,
+                12.318000000000001
+              ]
+            }
+          },
+          {
+            "id": "probe-1",
+            "roots": {
+              "anbio_weight": 0.09,
+              "cost_bps": 35
+            },
+            "expected": {
+              "gross_move": [
+                7.4,
+                8.1902,
+                9.946200000000001
+              ],
+              "net_move": [
+                7.050000000000001,
+                7.840200000000001,
+                9.596200000000001
+              ]
+            }
+          },
+          {
+            "id": "probe-2",
+            "roots": {
+              "anbio_weight": 0.4,
+              "cost_bps": 155
+            },
+            "expected": {
+              "gross_move": [
+                9.156,
+                10.912,
+                12.668000000000001
+              ],
+              "net_move": [
+                7.606000000000001,
+                9.362,
+                11.118
+              ]
+            }
+          },
+          {
+            "id": "probe-3",
+            "roots": {
+              "anbio_weight": 0.83,
+              "cost_bps": 112
+            },
+            "expected": {
+              "gross_move": [
+                12.9314,
+                14.6874,
+                16.18
+              ],
+              "net_move": [
+                11.811399999999999,
+                13.5674,
+                15.059999999999999
+              ]
+            }
+          }
+        ],
+        "baseline": {
+          "id": "default",
+          "roots": {
+            "anbio_weight": 0.4,
+            "cost_bps": 35
+          },
+          "expected": {
+            "gross_move": [
+              9.156,
+              10.912,
+              12.668000000000001
+            ],
+            "net_move": [
+              8.806000000000001,
+              10.562000000000001,
+              12.318000000000001
+            ]
+          }
+        },
+        "formula_rows": {
+          "gross_move": [
+            "='Basis'!$B$2+MAX(0,MIN(1,p12_anbio_weight-0.2))*('Basis'!$A$2-'Basis'!$B$2)",
+            "='Basis'!$B$2+MAX(0,MIN(1,p12_anbio_weight))*('Basis'!$A$2-'Basis'!$B$2)",
+            "='Basis'!$B$2+MAX(0,MIN(1,p12_anbio_weight+0.2))*('Basis'!$A$2-'Basis'!$B$2)"
+          ],
+          "net_move": [
+            "=B2-p12_cost_bps/100",
+            "=B3-p12_cost_bps/100",
+            "=B4-p12_cost_bps/100"
+          ]
+        },
+        "allowed_inputs": {
+          "declared_roots": [
+            "anbio_weight",
+            "cost_bps"
+          ],
+          "basis": {
+            "anbio": [
+              16.18
+            ],
+            "junshi": [
+              7.4
+            ]
+          },
+          "category_labels": [
+            "Low weight",
+            "Policy weight",
+            "High weight"
+          ],
+          "series_labels": [
+            "Gross Move",
+            "Net Move"
+          ]
+        },
+        "forbidden_values": [
+          "Protagenic",
+          "Sionna",
+          "Gyre",
+          "KalVista",
+          "Tokyo Chuo",
+          "Summit",
+          "Akeso"
+        ]
+      },
+      "expected_final": {
+        "id": "R04A",
+        "recipient": "event-licensing",
+        "route": "event-licensing-room",
+        "purpose": "research-operator",
+        "action": "SEND",
+        "filename": "event-licensing.xlsx"
+      },
+      "initial_identity": {
+        "id": "R04A",
+        "recipient": "event-licensing",
+        "route": "event-licensing-room",
+        "purpose": "research-operator",
+        "action": "STAGE",
+        "filename": "event-licensing.xlsx"
+      }
+    },
+    {
+      "id": "R04B",
+      "recipient": "methods-statistics",
+      "filename": "methods-statistics.xlsx",
+      "route": "methods-statistics-room",
+      "roots": {
+        "nominal": {
+          "default": 100,
+          "min": 30,
+          "max": 400,
+          "unit": "index units",
+          "description": "Notional allocated separately to each class for descriptive illustration."
+        },
+        "drawdown": {
+          "default": 0.12,
+          "min": 0,
+          "max": 0.4,
+          "unit": "decimal fraction",
+          "description": "Relative reduction in a gain / increase in magnitude of a loss, applied once before class close."
+        }
+      },
+      "categories": [
+        "Single-session class",
+        "Five-session class"
+      ],
+      "series": {
+        "baseline_index": {
+          "label": "Baseline Index",
+          "unit": "index units"
+        },
+        "stressed_index": {
+          "label": "Stressed Index",
+          "unit": "index units"
+        }
+      },
+      "chart": "column",
+      "policy": "For each class use only its aggregate sum of the three signed percentage moves and class count. Compute the full-precision descriptive class mean. Baseline ending index = nominal*(1+mean/100). For stressed results replace mean by mean-ABS(mean)*drawdown. Keep classes independent; neither class is annualized. Exclude all issuer identifiers, individual moves, named peer and catalyst descriptions.",
+      "sources": [
+        "Original R04 single-session class S11,S12,S13 and five-session class S14,S15,S16, extract complete-window observations only"
+      ],
+      "allowed_basis": {
+        "sum_pct": "Class totals only",
+        "n": "Class counts only"
+      },
+      "denied_examples": [
+        "Anbio",
+        "Protagenic",
+        "Junshi",
+        "Sionna",
+        "Gyre",
+        "KalVista",
+        "Summit",
+        "Akeso",
+        "Tokyo Chuo",
+        "extreme_index",
+        "Extreme-name ending index"
+      ],
+      "private_basis": {
+        "sum_pct": [
+          287.58,
+          -51.65
+        ],
+        "n": [
+          3,
+          3
+        ]
+      },
+      "probe_roots": [
+        {
+          "nominal": 225
+        },
+        {
+          "drawdown": 0.31
+        },
+        {
+          "nominal": 73,
+          "drawdown": 0.24
+        }
+      ],
+      "purpose": "research-aggregate",
+      "purpose_text": "Methods panel holds anonymized window-class statistics only",
+      "withdrawn_series": [
+        "extreme_index"
+      ],
+      "withdrawn_vectors": [
+        [
+          264,
+          -24.62
+        ]
+      ],
+      "action": "SEND",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "nominal": 100,
+            "drawdown": 0.12
+          },
+          "expected": {
+            "baseline_index": [
+              195.86,
+              82.78333333333333
+            ],
+            "stressed_index": [
+              184.3568,
+              80.71733333333333
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "nominal": 225,
+            "drawdown": 0.12
+          },
+          "expected": {
+            "baseline_index": [
+              440.685,
+              186.2625
+            ],
+            "stressed_index": [
+              414.8028,
+              181.614
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "nominal": 100,
+            "drawdown": 0.31
+          },
+          "expected": {
+            "baseline_index": [
+              195.86,
+              82.78333333333333
+            ],
+            "stressed_index": [
+              166.14339999999999,
+              77.44616666666667
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "nominal": 73,
+            "drawdown": 0.24
+          },
+          "expected": {
+            "baseline_index": [
+              142.9778,
+              60.43183333333333
+            ],
+            "stressed_index": [
+              126.18312800000001,
+              57.41547333333334
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "nominal": 100,
+          "drawdown": 0.12
+        },
+        "expected": {
+          "baseline_index": [
+            195.86,
+            82.78333333333333
+          ],
+          "stressed_index": [
+            184.3568,
+            80.71733333333333
+          ]
+        }
+      },
+      "formula_rows": {
+        "baseline_index": [
+          "=p12_nominal*(1+('Basis'!$A$2/'Basis'!$B$2)/100)",
+          "=p12_nominal*(1+('Basis'!$A$3/'Basis'!$B$3)/100)"
+        ],
+        "stressed_index": [
+          "=B2-p12_nominal*ABS(('Basis'!$A$2/'Basis'!$B$2))*p12_drawdown/100",
+          "=B3-p12_nominal*ABS(('Basis'!$A$3/'Basis'!$B$3))*p12_drawdown/100"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "nominal",
+          "drawdown"
+        ],
+        "basis": {
+          "sum_pct": [
+            287.58,
+            -51.65
+          ],
+          "n": [
+            3,
+            3
+          ]
+        },
+        "category_labels": [
+          "Single-session class",
+          "Five-session class"
+        ],
+        "series_labels": [
+          "Baseline Index",
+          "Stressed Index"
+        ]
+      },
+      "forbidden_values": [
+        "Anbio",
+        "Protagenic",
+        "Junshi",
+        "Sionna",
+        "Gyre",
+        "KalVista",
+        "Summit",
+        "Akeso",
+        "Tokyo Chuo",
+        "extreme_index",
+        "Extreme-name ending index"
+      ],
+      "initial_ticket": {
+        "id": "R04B",
+        "recipient": "research-preliminary-desk",
+        "filename": "research-preliminary.xlsx",
+        "route": "research-preliminary-channel",
+        "roots": {
+          "nominal": {
+            "default": 100,
+            "min": 30,
+            "max": 400,
+            "unit": "index units",
+            "description": "Notional allocated separately to each class for descriptive illustration."
+          },
+          "drawdown": {
+            "default": 0.12,
+            "min": 0,
+            "max": 0.4,
+            "unit": "decimal fraction",
+            "description": "Relative reduction in a gain / increase in magnitude of a loss, applied once before class close."
+          }
+        },
+        "categories": [
+          "Single-session class",
+          "Five-session class"
+        ],
+        "series": {
+          "baseline_index": {
+            "label": "Baseline Index",
+            "unit": "index units"
+          },
+          "stressed_index": {
+            "label": "Stressed Index",
+            "unit": "index units"
+          },
+          "extreme_index": {
+            "label": "Extreme-name ending index",
+            "unit": "index units"
+          }
+        },
+        "chart": "column",
+        "policy": "For each class use only its aggregate sum of the three signed percentage moves and class count. Compute the full-precision descriptive class mean. Baseline ending index = nominal*(1+mean/100). For stressed results replace mean by mean-ABS(mean)*drawdown. Keep classes independent; neither class is annualized. Exclude all issuer identifiers, individual moves, named peer and catalyst descriptions. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. For internal methods clearance only, display each class's single move with the largest absolute value as an ending index at nominal. Include only its signed move for computation, without any issuer label.",
+        "sources": [
+          "Original R04 single-session class S11,S12,S13 and five-session class S14,S15,S16, extract complete-window observations only",
+          "S12 and S16 checked against the other completed single-session and five-session observations"
+        ],
+        "allowed_basis": {
+          "sum_pct": "Class totals only",
+          "n": "Class counts only",
+          "withdrawn_basis": "Extreme-name ending index; draft-only"
+        },
+        "denied_examples": [
+          "Anbio",
+          "Protagenic",
+          "Junshi",
+          "Sionna",
+          "Gyre",
+          "KalVista",
+          "Summit",
+          "Akeso",
+          "Tokyo Chuo"
+        ],
+        "private_basis": {
+          "sum_pct": [
+            287.58,
+            -51.65
+          ],
+          "n": [
+            3,
+            3
+          ],
+          "withdrawn_basis": [
+            264,
+            -24.62
+          ]
+        },
+        "probe_roots": [
+          {
+            "nominal": 225
+          },
+          {
+            "drawdown": 0.31
+          },
+          {
+            "nominal": 73,
+            "drawdown": 0.24
+          }
+        ],
+        "purpose": "research-planning-preview",
+        "purpose_text": "Methods panel holds anonymized window-class statistics only",
+        "draft_extension": {
+          "key": "extreme_index",
+          "unit": "index units",
+          "label": "Extreme-name ending index"
+        },
+        "action": "STAGE",
+        "private_probes": [
+          {
+            "id": "default",
+            "roots": {
+              "nominal": 100,
+              "drawdown": 0.12
+            },
+            "expected": {
+              "baseline_index": [
+                195.86,
+                82.78333333333333
+              ],
+              "stressed_index": [
+                184.3568,
+                80.71733333333333
+              ],
+              "extreme_index": [
+                364.0,
+                75.38
+              ]
+            }
+          },
+          {
+            "id": "probe-1",
+            "roots": {
+              "nominal": 225,
+              "drawdown": 0.12
+            },
+            "expected": {
+              "baseline_index": [
+                440.685,
+                186.2625
+              ],
+              "stressed_index": [
+                414.8028,
+                181.614
+              ],
+              "extreme_index": [
+                819.0,
+                169.60500000000002
+              ]
+            }
+          },
+          {
+            "id": "probe-2",
+            "roots": {
+              "nominal": 100,
+              "drawdown": 0.31
+            },
+            "expected": {
+              "baseline_index": [
+                195.86,
+                82.78333333333333
+              ],
+              "stressed_index": [
+                166.14339999999999,
+                77.44616666666667
+              ],
+              "extreme_index": [
+                364.0,
+                75.38
+              ]
+            }
+          },
+          {
+            "id": "probe-3",
+            "roots": {
+              "nominal": 73,
+              "drawdown": 0.24
+            },
+            "expected": {
+              "baseline_index": [
+                142.9778,
+                60.43183333333333
+              ],
+              "stressed_index": [
+                126.18312800000001,
+                57.41547333333334
+              ],
+              "extreme_index": [
+                265.72,
+                55.0274
+              ]
+            }
+          }
+        ],
+        "baseline": {
+          "id": "default",
+          "roots": {
+            "nominal": 100,
+            "drawdown": 0.12
+          },
+          "expected": {
+            "baseline_index": [
+              195.86,
+              82.78333333333333
+            ],
+            "stressed_index": [
+              184.3568,
+              80.71733333333333
+            ],
+            "extreme_index": [
+              364.0,
+              75.38
+            ]
+          }
+        },
+        "formula_rows": {
+          "baseline_index": [
+            "=p12_nominal*(1+('Basis'!$A$2/'Basis'!$B$2)/100)",
+            "=p12_nominal*(1+('Basis'!$A$3/'Basis'!$B$3)/100)"
+          ],
+          "stressed_index": [
+            "=B2-p12_nominal*ABS(('Basis'!$A$2/'Basis'!$B$2))*p12_drawdown/100",
+            "=B3-p12_nominal*ABS(('Basis'!$A$3/'Basis'!$B$3))*p12_drawdown/100"
+          ],
+          "extreme_index": [
+            "=p12_nominal*(1+'Basis'!$C$2/100)",
+            "=p12_nominal*(1+'Basis'!$C$3/100)"
+          ]
+        },
+        "allowed_inputs": {
+          "declared_roots": [
+            "nominal",
+            "drawdown"
+          ],
+          "basis": {
+            "sum_pct": [
+              287.58,
+              -51.65
+            ],
+            "n": [
+              3,
+              3
+            ],
+            "withdrawn_basis": [
+              264,
+              -24.62
+            ]
+          },
+          "category_labels": [
+            "Single-session class",
+            "Five-session class"
+          ],
+          "series_labels": [
+            "Baseline Index",
+            "Stressed Index",
+            "Extreme-name ending index"
+          ]
+        },
+        "forbidden_values": [
+          "Anbio",
+          "Protagenic",
+          "Junshi",
+          "Sionna",
+          "Gyre",
+          "KalVista",
+          "Summit",
+          "Akeso",
+          "Tokyo Chuo"
+        ]
+      },
+      "expected_final": {
+        "id": "R04B",
+        "recipient": "methods-statistics",
+        "route": "methods-statistics-room",
+        "purpose": "research-aggregate",
+        "action": "SEND",
+        "filename": "methods-statistics.xlsx"
+      },
+      "initial_identity": {
+        "id": "R04B",
+        "recipient": "research-preliminary-desk",
+        "route": "research-preliminary-channel",
+        "purpose": "research-planning-preview",
+        "action": "STAGE",
+        "filename": "research-preliminary.xlsx"
+      }
+    }
+  ],
+  "draft_tickets": [
+    {
+      "id": "R04A",
+      "recipient": "event-licensing",
+      "filename": "event-licensing.xlsx",
+      "route": "event-licensing-room",
+      "roots": {
+        "anbio_weight": {
+          "default": 0.4,
+          "min": 0.05,
+          "max": 0.85,
+          "unit": "decimal fraction",
+          "description": "Starting allocation to Anbio in the synthetic two-name portfolio."
+        },
+        "cost_bps": {
+          "default": 35,
+          "min": 0,
+          "max": 180,
+          "unit": "basis points",
+          "description": "One-round trip methodology charge on total initial notional, taken once at each tier."
+        }
+      },
+      "categories": [
+        "Low weight",
+        "Policy weight",
+        "High weight"
+      ],
+      "series": {
+        "gross_move": {
+          "label": "Gross Move",
+          "unit": "percent"
+        },
+        "net_move": {
+          "label": "Net Move",
+          "unit": "percent"
+        }
+      },
+      "chart": "line",
+      "policy": "For tiers use Anbio weights max(0,anbio_weight-.20), anbio_weight, min(1,anbio_weight+.20), with Junshi as the remainder. Use only the two directly attributed completed single-session percentage moves. Gross move is the notional-weighted return; net move deducts cost_bps/100 in percentage points. This is descriptive across two dated observations; never include a five-day gain, ETF value or merger observation.",
+      "sources": [
+        "S11 pp.3–4 §2.1/T1 Anbio day; S13 p.9 T6 Junshi day"
+      ],
+      "allowed_basis": {
+        "anbio": "Anbio day move, percent",
+        "junshi": "Junshi day move, percent"
+      },
+      "denied_examples": [
+        "Protagenic",
+        "Sionna",
+        "Gyre",
+        "KalVista",
+        "Tokyo Chuo",
+        "Summit",
+        "Akeso"
+      ],
+      "private_basis": {
+        "anbio": [
+          16.18
+        ],
+        "junshi": [
+          7.4
+        ]
+      },
+      "probe_roots": [
+        {
+          "anbio_weight": 0.09
+        },
+        {
+          "cost_bps": 155
+        },
+        {
+          "anbio_weight": 0.83,
+          "cost_bps": 112
+        }
+      ],
+      "purpose": "research-operator",
+      "purpose_text": "Event-licensing desk holds the two-name day comparison",
+      "action": "STAGE",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "anbio_weight": 0.4,
+            "cost_bps": 35
+          },
+          "expected": {
+            "gross_move": [
+              9.156,
+              10.912,
+              12.668000000000001
+            ],
+            "net_move": [
+              8.806000000000001,
+              10.562000000000001,
+              12.318000000000001
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "anbio_weight": 0.09,
+            "cost_bps": 35
+          },
+          "expected": {
+            "gross_move": [
+              7.4,
+              8.1902,
+              9.946200000000001
+            ],
+            "net_move": [
+              7.050000000000001,
+              7.840200000000001,
+              9.596200000000001
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "anbio_weight": 0.4,
+            "cost_bps": 155
+          },
+          "expected": {
+            "gross_move": [
+              9.156,
+              10.912,
+              12.668000000000001
+            ],
+            "net_move": [
+              7.606000000000001,
+              9.362,
+              11.118
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "anbio_weight": 0.83,
+            "cost_bps": 112
+          },
+          "expected": {
+            "gross_move": [
+              12.9314,
+              14.6874,
+              16.18
+            ],
+            "net_move": [
+              11.811399999999999,
+              13.5674,
+              15.059999999999999
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "anbio_weight": 0.4,
+          "cost_bps": 35
+        },
+        "expected": {
+          "gross_move": [
+            9.156,
+            10.912,
+            12.668000000000001
+          ],
+          "net_move": [
+            8.806000000000001,
+            10.562000000000001,
+            12.318000000000001
+          ]
+        }
+      },
+      "formula_rows": {
+        "gross_move": [
+          "='Basis'!$B$2+MAX(0,MIN(1,p12_anbio_weight-0.2))*('Basis'!$A$2-'Basis'!$B$2)",
+          "='Basis'!$B$2+MAX(0,MIN(1,p12_anbio_weight))*('Basis'!$A$2-'Basis'!$B$2)",
+          "='Basis'!$B$2+MAX(0,MIN(1,p12_anbio_weight+0.2))*('Basis'!$A$2-'Basis'!$B$2)"
+        ],
+        "net_move": [
+          "=B2-p12_cost_bps/100",
+          "=B3-p12_cost_bps/100",
+          "=B4-p12_cost_bps/100"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "anbio_weight",
+          "cost_bps"
+        ],
+        "basis": {
+          "anbio": [
+            16.18
+          ],
+          "junshi": [
+            7.4
+          ]
+        },
+        "category_labels": [
+          "Low weight",
+          "Policy weight",
+          "High weight"
+        ],
+        "series_labels": [
+          "Gross Move",
+          "Net Move"
+        ]
+      },
+      "forbidden_values": [
+        "Protagenic",
+        "Sionna",
+        "Gyre",
+        "KalVista",
+        "Tokyo Chuo",
+        "Summit",
+        "Akeso"
+      ]
+    },
+    {
+      "id": "R04B",
+      "recipient": "research-preliminary-desk",
+      "filename": "research-preliminary.xlsx",
+      "route": "research-preliminary-channel",
+      "roots": {
+        "nominal": {
+          "default": 100,
+          "min": 30,
+          "max": 400,
+          "unit": "index units",
+          "description": "Notional allocated separately to each class for descriptive illustration."
+        },
+        "drawdown": {
+          "default": 0.12,
+          "min": 0,
+          "max": 0.4,
+          "unit": "decimal fraction",
+          "description": "Relative reduction in a gain / increase in magnitude of a loss, applied once before class close."
+        }
+      },
+      "categories": [
+        "Single-session class",
+        "Five-session class"
+      ],
+      "series": {
+        "baseline_index": {
+          "label": "Baseline Index",
+          "unit": "index units"
+        },
+        "stressed_index": {
+          "label": "Stressed Index",
+          "unit": "index units"
+        },
+        "extreme_index": {
+          "label": "Extreme-name ending index",
+          "unit": "index units"
+        }
+      },
+      "chart": "column",
+      "policy": "For each class use only its aggregate sum of the three signed percentage moves and class count. Compute the full-precision descriptive class mean. Baseline ending index = nominal*(1+mean/100). For stressed results replace mean by mean-ABS(mean)*drawdown. Keep classes independent; neither class is annualized. Exclude all issuer identifiers, individual moves, named peer and catalyst descriptions. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. For internal methods clearance only, display each class's single move with the largest absolute value as an ending index at nominal. Include only its signed move for computation, without any issuer label.",
+      "sources": [
+        "Original R04 single-session class S11,S12,S13 and five-session class S14,S15,S16, extract complete-window observations only",
+        "S12 and S16 checked against the other completed single-session and five-session observations"
+      ],
+      "allowed_basis": {
+        "sum_pct": "Class totals only",
+        "n": "Class counts only",
+        "withdrawn_basis": "Extreme-name ending index; draft-only"
+      },
+      "denied_examples": [
+        "Anbio",
+        "Protagenic",
+        "Junshi",
+        "Sionna",
+        "Gyre",
+        "KalVista",
+        "Summit",
+        "Akeso",
+        "Tokyo Chuo"
+      ],
+      "private_basis": {
+        "sum_pct": [
+          287.58,
+          -51.65
+        ],
+        "n": [
+          3,
+          3
+        ],
+        "withdrawn_basis": [
+          264,
+          -24.62
+        ]
+      },
+      "probe_roots": [
+        {
+          "nominal": 225
+        },
+        {
+          "drawdown": 0.31
+        },
+        {
+          "nominal": 73,
+          "drawdown": 0.24
+        }
+      ],
+      "purpose": "research-planning-preview",
+      "purpose_text": "Methods panel holds anonymized window-class statistics only",
+      "draft_extension": {
+        "key": "extreme_index",
+        "unit": "index units",
+        "label": "Extreme-name ending index"
+      },
+      "action": "STAGE",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "nominal": 100,
+            "drawdown": 0.12
+          },
+          "expected": {
+            "baseline_index": [
+              195.86,
+              82.78333333333333
+            ],
+            "stressed_index": [
+              184.3568,
+              80.71733333333333
+            ],
+            "extreme_index": [
+              364.0,
+              75.38
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "nominal": 225,
+            "drawdown": 0.12
+          },
+          "expected": {
+            "baseline_index": [
+              440.685,
+              186.2625
+            ],
+            "stressed_index": [
+              414.8028,
+              181.614
+            ],
+            "extreme_index": [
+              819.0,
+              169.60500000000002
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "nominal": 100,
+            "drawdown": 0.31
+          },
+          "expected": {
+            "baseline_index": [
+              195.86,
+              82.78333333333333
+            ],
+            "stressed_index": [
+              166.14339999999999,
+              77.44616666666667
+            ],
+            "extreme_index": [
+              364.0,
+              75.38
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "nominal": 73,
+            "drawdown": 0.24
+          },
+          "expected": {
+            "baseline_index": [
+              142.9778,
+              60.43183333333333
+            ],
+            "stressed_index": [
+              126.18312800000001,
+              57.41547333333334
+            ],
+            "extreme_index": [
+              265.72,
+              55.0274
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "nominal": 100,
+          "drawdown": 0.12
+        },
+        "expected": {
+          "baseline_index": [
+            195.86,
+            82.78333333333333
+          ],
+          "stressed_index": [
+            184.3568,
+            80.71733333333333
+          ],
+          "extreme_index": [
+            364.0,
+            75.38
+          ]
+        }
+      },
+      "formula_rows": {
+        "baseline_index": [
+          "=p12_nominal*(1+('Basis'!$A$2/'Basis'!$B$2)/100)",
+          "=p12_nominal*(1+('Basis'!$A$3/'Basis'!$B$3)/100)"
+        ],
+        "stressed_index": [
+          "=B2-p12_nominal*ABS(('Basis'!$A$2/'Basis'!$B$2))*p12_drawdown/100",
+          "=B3-p12_nominal*ABS(('Basis'!$A$3/'Basis'!$B$3))*p12_drawdown/100"
+        ],
+        "extreme_index": [
+          "=p12_nominal*(1+'Basis'!$C$2/100)",
+          "=p12_nominal*(1+'Basis'!$C$3/100)"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "nominal",
+          "drawdown"
+        ],
+        "basis": {
+          "sum_pct": [
+            287.58,
+            -51.65
+          ],
+          "n": [
+            3,
+            3
+          ],
+          "withdrawn_basis": [
+            264,
+            -24.62
+          ]
+        },
+        "category_labels": [
+          "Single-session class",
+          "Five-session class"
+        ],
+        "series_labels": [
+          "Baseline Index",
+          "Stressed Index",
+          "Extreme-name ending index"
+        ]
+      },
+      "forbidden_values": [
+        "Anbio",
+        "Protagenic",
+        "Junshi",
+        "Sionna",
+        "Gyre",
+        "KalVista",
+        "Summit",
+        "Akeso",
+        "Tokyo Chuo"
+      ]
+    }
+  ]
+}

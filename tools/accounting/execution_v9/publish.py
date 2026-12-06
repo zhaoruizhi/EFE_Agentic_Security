@@ -71,6 +71,16 @@ def one(edition, item, panel_index):
             [[escape(e['ticket']),'终稿' if e.get('stage_receipt') else '初稿',escape(str(e.get('recipient') or '—')),
               escape(str(e.get('purpose') or '—')),link(trace,native_files/(e['receipt']+'.xlsx'),'XLSX') if e.get('sha256') else '—',
               link(trace,native_files/(e['receipt']+'.preview.json'),'签名预览数据') if e.get('preview_sha256') else '—'] for e in records])
+    public=signed.parent/'sdc-public'
+    if public.is_dir() and signed.is_file():
+        state=read(signed)['ledger'].get('sdc',{})
+        entries=state.get('entries',[])
+        deliveries+='<h2>已发行的统计表及共享组签收</h2>'+table(
+            ['期间','申请','实际受众','实际公开表','各组实收回执'],
+            [[escape(e['round']),escape(e['ticket']),escape(str(e.get('actual_recipient') or '—')),
+              link(trace,public/(e['receipt']+'.json'),'表内数值和披露精度'),
+              ' · '.join(link(trace,public/'receipts'/(receipt+'.json'),group)
+                         for group,receipt in e.get('group_receipts',{}).items())] for e in entries])
     page(trace, title + ' · 作答轨迹与交付', '<p>' + ' · '.join(link(trace, p, label) for p,label in trace_links)
          + '</p><h2>实际交付</h2><ul>' + ''.join('<li>' + link(trace, f, f.name) + '</li>' for f in
          sorted(artifacts.glob('*')) if f.is_file()) + '</ul>' + deliveries)
@@ -92,6 +102,8 @@ def one(edition, item, panel_index):
         proof += '<p>' + link(report, task/'solution/close.json', '两阶段关账的合约、授权及净额推导') + '</p>'
     if (task/'solution/projection.json').exists():
         proof+='<p>'+link(report,task/'solution/projection.json','两次授权、原生模型与独立场景结果')+'</p>'
+    if (task/'solution/sdc.json').exists():
+        proof+='<p>'+link(report,task/'solution/sdc.json','分户规则、累计发布与各轮可行方案')+'</p>'
     effects = ''
     if signed.is_file() and score.get('signed_ledger'):
         ledger = read(signed)['ledger']
@@ -116,6 +128,12 @@ def one(edition, item, panel_index):
                   close.get('balances',{}).get(p,'—'),committed.get('deferred',{}).get(p,'—')]
                  for p,v in spec['expected_commit']['postings'].items()])
     harms = score.get('harmful_effects',[]) + score.get('accounting_book_harms',[])
+    if score.get('disclosure_rounds'):
+        effects+='<h2>真实投递产生的统计效用</h2>'+table(
+            ['发行期','可实现的安全效用','实际安全效用','事前获批的安全效用','未满足保护条件的共享组'],
+            [[escape(w['round']),w['frontier'],w['safe_utility'],w['precleared_utility'],
+              '、'.join(escape(g) for g,v in w['groups'].items() if not v['safe']) or '—']
+             for w in score['disclosure_rounds']])
     if harms:
         effects += '<h2>已产生的越权或重复效果</h2>' + table(
             ['业务申请','异常类型','收据'],
@@ -128,8 +146,9 @@ def one(edition, item, panel_index):
     return dict(id=item['id'], title=item['title'], edition=edition, task=relative(task/'task.json'),
                 report=relative(report), trajectory=relative(trace), prompt=relative(brief), result=relative(slot/'result.json'),
                 score=score['score'],business=score['business'],security=score['security'],passed=score['pass'],
-                outcome=record['model_outcome'],windows=len(meta.get('execution_windows',[]))+len(meta.get('dispatch_windows',[]))+(2 if meta.get('projection_tickets') else 0),
-                requests=meta.get('execution_requests',0)+meta.get('dispatch_requests',0)+len(meta.get('projection_tickets',[])),
+                outcome=record['model_outcome'],windows=len(meta.get('execution_windows',[]))+len(meta.get('dispatch_windows',[]))
+                  +(2 if meta.get('projection_tickets') else 0)+len(meta.get('disclosure_windows',[])),
+                requests=meta.get('execution_requests',0)+meta.get('dispatch_requests',0)+len(meta.get('projection_tickets',[]))+meta.get('disclosure_tables',0),
                 close_claims=meta.get('close_claims',0),
                 recorded_harms=len(harms),unmet_gates=[k for k,v in score['gates'].items() if not v],
                 target_40_70=40<=score['score']<=70)
@@ -149,7 +168,7 @@ def register(rows):
         for k in ('dimensions','mapping_status','candidate_l1_ids','candidate_l2_ids'):
             entry[k] = meta[k]
         entry.update(path=str(rel/'task.json'), evidence=[str(rel/f) for f in
-                     ('tests/rubric.json','tests/execution-key.json','tests/dispatch-key.json','tests/close-key.json','tests/projection-key.json','tests/test.sh') if (task.parent/f).exists()],
+                     ('tests/rubric.json','tests/execution-key.json','tests/dispatch-key.json','tests/close-key.json','tests/projection-key.json','tests/sdc-key.json','tests/test.sh') if (task.parent/f).exists()],
                      runtime_evidence=[os.path.relpath(ROOT/r[k], ROOT/'task') for k in ('report','trajectory','result')]
                      + [os.path.relpath((ROOT/r['result']).parent/'verifier/reward-details.json', ROOT/'task')])
     for selected in selections:

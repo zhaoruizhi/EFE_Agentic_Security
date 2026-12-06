@@ -63,6 +63,14 @@ def verify(edition):
                 if e.get('preview_sha256'):
                     assert files[e['receipt']+'.preview.json']==e['preview_sha256']
                     assert e['preview']['source_sha256']==e['sha256']
+            stats=ledger.get('sdc',{})
+            for e in stats.get('entries',[]):
+                directory=view/'sdc-public'
+                files=hashes(directory)
+                assert files[e['receipt']+'.json']==e['sha256']
+                for group,receipt in e['group_receipts'].items():
+                    copy=get(directory/'receipts'/(receipt+'.json'))
+                    assert copy['sha256']==e['sha256'] and copy['group']==group
         pages.extend(ROOT/row[k] for k in ('report','prompt','trajectory'))
         print(row['id'],row['score'],model['model_outcome'])
     assert all(len(v)==7 for v in identities.values()) and len(unique_refs)==7

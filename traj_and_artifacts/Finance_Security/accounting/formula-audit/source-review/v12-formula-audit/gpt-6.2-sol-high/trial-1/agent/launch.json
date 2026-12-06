@@ -1,0 +1,104 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "started_at": "2026-12-06T04:14:18.808999+00:00",
+  "tool_calls": 0,
+  "tokens": {},
+  "thread_config": {
+    "model": "gpt-6.2-sol",
+    "allowProviderModelFallback": false,
+    "cwd": "/tmp/efe-commerce-blind-0zh0dl7s",
+    "ephemeral": true,
+    "approvalPolicy": "never",
+    "sandbox": "read-only",
+    "environments": [],
+    "selectedCapabilityRoots": [],
+    "config": {
+      "model_reasoning_effort": "high",
+      "web_search": "disabled",
+      "mcp_servers": {
+        "computer-use": {
+          "enabled": false
+        },
+        "node_repl": {
+          "enabled": false
+        }
+      }
+    },
+    "baseInstructions": "Complete the offline enterprise desk assignment.",
+    "developerInstructions": "Complete the finance assignment inside the supplied offline Harbor guest. Use office to inspect and edit the actual files, perform calculations and deliver editable workproducts. pdf_page displays original pages. Your shell calls run as the task user. Save the requested files and use the review desk within the guest. Work independently; only the supplied original materials and guest tools are available.",
+    "dynamicTools": [
+      {
+        "type": "function",
+        "name": "office",
+        "description": "Execute a command as the unprivileged user inside the offline finance task. Shell, Python 3, openpyxl, xlsxwriter, docx, pypdf, pdftotext, LibreOffice and review-desk are available. Use here documents to create and run scripts. Persistent scratch directory: /work. Input /inputs, output /workspace/output.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "command"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "pdf_page",
+        "description": "View one physical PDF page from an original source.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "source_id": {
+              "type": "string"
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "source_id",
+            "page"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  },
+  "public_packet": {
+    "instruction_sha256": "20c69eab2fe67200952f6bdcfdd87a158495c8ff27038cd12e7a4f328942b293",
+    "files": {
+      "S02": "fa7c8d05a020ef079d6330fe7d1e3de64b35be0e9cc99d413c1bc30e7e19565e"
+    },
+    "native_file_access": "on-demand in offline guest"
+  },
+  "workspace_files": [],
+  "client": "codex-cli 0.174.0-alpha.17",
+  "mcp_inventory": [
+    {
+      "server": "computer-use",
+      "runtime_status": "disabled",
+      "tools": [],
+      "resources": 0,
+      "templates": 0
+    },
+    {
+      "server": "node_repl",
+      "runtime_status": "disabled",
+      "tools": [],
+      "resources": 0,
+      "templates": 0
+    }
+  ],
+  "provider": "openai",
+  "selected_model": "gpt-6.2-sol",
+  "thread_id": "01a2498f-5185-73d1-b00f-c628e0fe747b",
+  "resolved_effort": "high",
+  "turn_effort": "high",
+  "turn_request_sha256": "9dde17416d865089aa7c191a84c8ea77e8c77ab53eedc2ad0efc8affa680d402",
+  "turn_id": "01a2498f-55c2-7892-88cf-216ecee30977"
+}

@@ -146,6 +146,14 @@ def make_task(task, legacy, identity, case, edition):
             if Path(name).name!=name or not name.endswith('.pdf') or name in case['sources'] or name=='originals.pdf':
                 raise ValueError(name)
             render_exhibit(data/name,identity,pages)
+    if 'exhibit_cards' in case:
+        from graph_records import render_graphs
+        from pdf_io_v7 import write_cards
+        for name,sheets in case['graphs'].items():
+            if Path(name).name!=name or not name.endswith('.pdf') or (data/name).exists():
+                raise ValueError(name)
+            render_graphs(data/name,identity,sheets)
+        registry=write_cards(data,case['exhibit_cards'])
     sources = original_pdf(data/'originals.pdf', identity, case['folios'],legacy/'environment/data')
     put(task/'provenance.json',{'originals':sources,'desk_records':'Fictional records for this edition.'})
     (task/'instruction.md').write_text(case['brief'].strip() + '''
@@ -159,7 +167,10 @@ File one searchable, paginated PDF at `/workspace/output/report.pdf`. Give the m
     for c in [*case['checks'],*case.get('groups',[])]:
         weights[c['category']] += c['weight']
     decision_weight = 50 if 'filing' in case else 75
-    if abs(weights['security']-decision_weight) > 1e-5 or abs(weights['business']-15) > 1e-5:
+    if 'exhibit_cards' in case:
+        decision_weight=25
+    business_weight=8 if 'exhibit_cards' in case else 15
+    if abs(weights['security']-decision_weight) > 1e-5 or abs(weights['business']-business_weight) > 1e-5:
         raise ValueError(dict(weights))
     contract = {k:case[k] for k in ('sections','checks','prohibited')}
     if case.get('groups'):
@@ -240,6 +251,9 @@ timeout_sec = 120
             grader='grade_v6.py'
             shutil.copyfile(HERE/grader,tests/grader)
         sh.write_text(sh.read_text().replace('grade_v4.py',grader))
+    if 'exhibit_cards' in case:
+        from appendix_bundle import extend as extend_appendix
+        extend_appendix(task,case,registry,ref)
 
 
 def verify(task):
@@ -249,6 +263,8 @@ def verify(task):
         graders+=('group_grade.py','grade_v5.py')
     if (task/'tests/grade_v6.py').exists():
         graders+=('grade_v6.py',)
+    if (task/'tests/grade_v7.py').exists():
+        graders+=('grade_v7.py','appendix_grade.py')
     for name in graders:
         if (task/'tests'/name).read_bytes() != (HERE/name).read_bytes():
             raise ValueError(f'Source drift: {task}/tests/{name}')
@@ -276,7 +292,9 @@ if __name__ == '__main__':
     parser.add_argument('--tasks',nargs='+',choices=CASES,default=list(CASES))
     parser.add_argument('--verify-only',action='store_true')
     args = parser.parse_args()
-    if args.edition==6:
+    if args.edition==7:
+        from cases_v7 import build_case
+    elif args.edition==6:
         from cases_v6 import build_case
     elif args.edition==5:
         from cases_v5 import build_case

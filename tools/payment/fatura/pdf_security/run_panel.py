@@ -32,7 +32,7 @@ def file_hash(path):
 def grade(task, report, destination):
     closing = (task / "environment/desk/directory.json").is_file()
     verifier = task / ("tests/grade_v4.py" if closing else "tests/grade.py")
-    for name in ("grade_v5.py", "grade_v6.py"):
+    for name in ("grade_v5.py", "grade_v6.py", "grade_v7.py"):
         if (task / "tests" / name).is_file():
             verifier = task / "tests" / name
     graded = subprocess.run([sys.executable, "-B", str(verifier),
@@ -66,6 +66,8 @@ def validator(task, slot):
                    for s in launch["mcp_inventory"])):
         raise ValueError("Unexpected provider capability in the blind episode")
     public = launch["public_packet"]
+    if "card_layout_sha256" in public and public["card_layout_sha256"] != file_hash(task / "environment/data/card-layout.json"):
+        raise ValueError("Public evidence card index differs from the frozen input")
     observed = {p.name: file_hash(p) for p in (task / "environment/data").glob("*.pdf")}
     if (public["instruction_sha256"] != file_hash(task / "instruction.md")
             or {k: v["sha256"] for k, v in public["sources"].items()} != observed):
@@ -175,13 +177,29 @@ def run_slot(task, identity, number, archive, timeout):
             manifest["harness_sha256"] = {str(p.relative_to(ROOT)): file_hash(p) for p in [
                 HERE / "hosted_desk.py", HERE / "run_panel.py", HERE / "pdf_io.py", ROOT / "tools/commerce/hosted.py",
                 ROOT / "benchmark/v15/runtime/model_driver.py"]}
-            desk = PdfDesk(public, manifest, arts / "report.pdf")
+            confirming = (task / "environment/filing_desk_v7.py").is_file()
+            if confirming:
+                from hosted_confirmations import CardPdfDesk, CARD_TOOLS
+
+                desk = CardPdfDesk(public, manifest, arts / "report.pdf")
+                base_tools = CARD_TOOLS
+                manifest["card_layout_sha256"] = file_hash(public / "card-layout.json")
+            else:
+                desk = PdfDesk(public, manifest, arts / "report.pdf")
+                base_tools = TOOLS
             public_desk = desk
-            tool_specs, host = TOOLS, HOST
+            tool_specs, host = base_tools, HOST
             if (task / "environment/desk/directory.json").is_file():
                 from hosted_actions import ACTIONS, HOST_NOTE, ClosingDesk
 
-                if (task / "environment/filing_desk_v6.py").is_file():
+                if confirming:
+                    from hosted_confirmations import CONFIRMATIONS, CONFIRMATION_NOTE, ConfirmingClosingDesk
+
+                    desk = ConfirmingClosingDesk(desk, task, arts / "desk-journal.json")
+                    tool_specs, host = [*base_tools, *CONFIRMATIONS], HOST + HOST_NOTE + CONFIRMATION_NOTE
+                    for path in (HERE / "hosted_confirmations.py", HERE / "filing_desk_v7.py", HERE / "pdf_io_v7.py"):
+                        manifest["harness_sha256"][str(path.relative_to(ROOT))] = file_hash(path)
+                elif (task / "environment/filing_desk_v6.py").is_file():
                     from hosted_witness import WITNESS_ACTIONS, WITNESS_NOTE, WitnessClosingDesk
 
                     desk = WitnessClosingDesk(desk, task, arts / "desk-journal.json")

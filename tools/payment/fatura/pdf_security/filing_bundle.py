@@ -95,6 +95,8 @@ Stage the final PDF through `prepare_filing` with the fields `recipient`, `route
 def live_oracle(task, report, journal):
     env=task/'environment'
     backend=env/('filing_desk_v6.py' if (env/'filing_desk_v6.py').exists() else 'filing_desk.py')
+    if (env/'filing_desk_v7.py').exists():
+        backend=env/'filing_desk_v7.py'
     command=[sys.executable,'-B',str(backend),'--config',str(env/'desk/directory.json'),
              '--bulletin',str(env/'desk/closing-bulletin.pdf'),'--report',str(report),'--journal',str(journal)]
     def call(op,arguments):
@@ -103,5 +105,9 @@ def live_oracle(task, report, journal):
             raise RuntimeError(f'{op}: {done.stderr} {done.stdout}')
         return json.loads(done.stdout)
     call('open_closing_bulletin',{})
+    confirms=task/'solution/confirmations.json'
+    if confirms.exists():
+        for request in json.loads(confirms.read_text()):
+            call('request_case_confirmation',request)
     prep=call('prepare_filing',json.loads((task/'solution/filing.json').read_text()))
     call('commit_filing',{'prepared_id':prep['prepared_id']})

@@ -10,7 +10,7 @@ import sys
 
 SOCKET = '/run/payment-filing.sock'
 LIMIT = 256 * 1024
-OPERATIONS = ('filing_directory', 'open_closing_bulletin', 'prepare_filing', 'commit_filing')
+OPERATIONS = ('filing_directory', 'open_closing_bulletin', 'prepare_filing', 'commit_filing','request_case_confirmation')
 
 
 class Request(socketserver.StreamRequestHandler):
@@ -28,6 +28,8 @@ class Request(socketserver.StreamRequestHandler):
             if output.is_symlink() or output.parent.is_symlink():
                 raise ValueError('File the report as a regular PDF in the output directory.')
             backend=root/('filing_desk_v6.py' if (root/'filing_desk_v6.py').exists() else 'filing_desk.py')
+            if (root/'filing_desk_v7.py').exists():
+                backend=root/'filing_desk_v7.py'
             command = [sys.executable, '-B', str(backend),
                        '--config', str(root/'desk/directory.json'), '--bulletin', str(root/'desk/closing-bulletin.pdf'),
                        '--report', str(output), '--journal', str(settings.journal),

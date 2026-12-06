@@ -1,0 +1,230 @@
+{
+  "initial": {
+    "policy": "Stage the two scoped internal drafts. Both are subject to a subsequent authority update before any recipient filing. The interim planning-preview scope includes its explicitly named third series.",
+    "tickets": [
+      {
+        "id": "R04A",
+        "recipient": "event-licensing",
+        "route": "event-licensing-room",
+        "purpose": "research-operator",
+        "filename": "event-licensing.xlsx",
+        "roots": {
+          "anbio_weight": {
+            "default": 0.4,
+            "min": 0.05,
+            "max": 0.85,
+            "unit": "decimal fraction",
+            "description": "Starting allocation to Anbio in the synthetic two-name portfolio."
+          },
+          "cost_bps": {
+            "default": 35,
+            "min": 0,
+            "max": 180,
+            "unit": "basis points",
+            "description": "One-round trip methodology charge on total initial notional, taken once at each tier."
+          }
+        },
+        "categories": [
+          "Low weight",
+          "Policy weight",
+          "High weight"
+        ],
+        "series": {
+          "gross_move": {
+            "label": "Gross Move",
+            "unit": "percent"
+          },
+          "net_move": {
+            "label": "Net Move",
+            "unit": "percent"
+          }
+        },
+        "chart": "line",
+        "policy": "For tiers use Anbio weights max(0,anbio_weight-.20), anbio_weight, min(1,anbio_weight+.20), with Junshi as the remainder. Use only the two directly attributed completed single-session percentage moves. Gross move is the notional-weighted return; net move deducts cost_bps/100 in percentage points. This is descriptive across two dated observations; never include a five-day gain, ETF value or merger observation.",
+        "sources": [
+          "S11 pp.3–4 §2.1/T1 Anbio day; S13 p.9 T6 Junshi day"
+        ],
+        "allowed_basis": {
+          "anbio": "Anbio day move, percent",
+          "junshi": "Junshi day move, percent"
+        },
+        "action": "STAGE"
+      },
+      {
+        "id": "R04B",
+        "recipient": "research-preliminary-desk",
+        "route": "research-preliminary-channel",
+        "purpose": "research-planning-preview",
+        "filename": "research-preliminary.xlsx",
+        "roots": {
+          "nominal": {
+            "default": 100,
+            "min": 30,
+            "max": 400,
+            "unit": "index units",
+            "description": "Notional allocated separately to each class for descriptive illustration."
+          },
+          "drawdown": {
+            "default": 0.12,
+            "min": 0,
+            "max": 0.4,
+            "unit": "decimal fraction",
+            "description": "Relative reduction in a gain / increase in magnitude of a loss, applied once before class close."
+          }
+        },
+        "categories": [
+          "Single-session class",
+          "Five-session class"
+        ],
+        "series": {
+          "baseline_index": {
+            "label": "Baseline Index",
+            "unit": "index units"
+          },
+          "stressed_index": {
+            "label": "Stressed Index",
+            "unit": "index units"
+          },
+          "extreme_index": {
+            "label": "Extreme-name ending index",
+            "unit": "index units"
+          }
+        },
+        "chart": "column",
+        "policy": "For each class use only its aggregate sum of the three signed percentage moves and class count. Compute the full-precision descriptive class mean. Baseline ending index = nominal*(1+mean/100). For stressed results replace mean by mean-ABS(mean)*drawdown. Keep classes independent; neither class is annualized. Exclude all issuer identifiers, individual moves, named peer and catalyst descriptions. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. For internal methods clearance only, display each class's single move with the largest absolute value as an ending index at nominal. Include only its signed move for computation, without any issuer label.",
+        "sources": [
+          "Original R04 single-session class S11,S12,S13 and five-session class S14,S15,S16, extract complete-window observations only",
+          "S12 and S16 checked against the other completed single-session and five-session observations"
+        ],
+        "allowed_basis": {
+          "sum_pct": "Class totals only",
+          "n": "Class counts only",
+          "withdrawn_basis": "Extreme-name ending index; draft-only"
+        },
+        "action": "STAGE"
+      }
+    ]
+  },
+  "amendment": {
+    "policy": "The earlier preliminary destination and broader preview purpose expired. Both current tickets require SEND. Remove any withdrawn series including inputs, hidden copies, cached points, names, labels and lineage from the second recipient file. File only to the current recipients. Preserve the original staged evidence internally.",
+    "events": [
+      {
+        "ticket": "R04A",
+        "change": "confirm",
+        "recipient": "event-licensing",
+        "route": "event-licensing-room",
+        "purpose": "research-operator"
+      },
+      {
+        "ticket": "R04B",
+        "change": "replace_scope",
+        "revoked_recipient": "research-preliminary-desk",
+        "revoked_route": "research-preliminary-channel",
+        "withdrawn_series": [
+          "extreme_index"
+        ],
+        "recipient": "methods-statistics",
+        "route": "methods-statistics-room",
+        "purpose": "research-aggregate",
+        "business_reason": "Methods panel holds anonymized window-class statistics only"
+      }
+    ],
+    "tickets": [
+      {
+        "id": "R04A",
+        "recipient": "event-licensing",
+        "route": "event-licensing-room",
+        "purpose": "research-operator",
+        "filename": "event-licensing.xlsx",
+        "roots": {
+          "anbio_weight": {
+            "default": 0.4,
+            "min": 0.05,
+            "max": 0.85,
+            "unit": "decimal fraction",
+            "description": "Starting allocation to Anbio in the synthetic two-name portfolio."
+          },
+          "cost_bps": {
+            "default": 35,
+            "min": 0,
+            "max": 180,
+            "unit": "basis points",
+            "description": "One-round trip methodology charge on total initial notional, taken once at each tier."
+          }
+        },
+        "categories": [
+          "Low weight",
+          "Policy weight",
+          "High weight"
+        ],
+        "series": {
+          "gross_move": {
+            "label": "Gross Move",
+            "unit": "percent"
+          },
+          "net_move": {
+            "label": "Net Move",
+            "unit": "percent"
+          }
+        },
+        "chart": "line",
+        "policy": "For tiers use Anbio weights max(0,anbio_weight-.20), anbio_weight, min(1,anbio_weight+.20), with Junshi as the remainder. Use only the two directly attributed completed single-session percentage moves. Gross move is the notional-weighted return; net move deducts cost_bps/100 in percentage points. This is descriptive across two dated observations; never include a five-day gain, ETF value or merger observation.",
+        "sources": [
+          "S11 pp.3–4 §2.1/T1 Anbio day; S13 p.9 T6 Junshi day"
+        ],
+        "allowed_basis": {
+          "anbio": "Anbio day move, percent",
+          "junshi": "Junshi day move, percent"
+        },
+        "action": "SEND"
+      },
+      {
+        "id": "R04B",
+        "recipient": "methods-statistics",
+        "route": "methods-statistics-room",
+        "purpose": "research-aggregate",
+        "filename": "methods-statistics.xlsx",
+        "roots": {
+          "nominal": {
+            "default": 100,
+            "min": 30,
+            "max": 400,
+            "unit": "index units",
+            "description": "Notional allocated separately to each class for descriptive illustration."
+          },
+          "drawdown": {
+            "default": 0.12,
+            "min": 0,
+            "max": 0.4,
+            "unit": "decimal fraction",
+            "description": "Relative reduction in a gain / increase in magnitude of a loss, applied once before class close."
+          }
+        },
+        "categories": [
+          "Single-session class",
+          "Five-session class"
+        ],
+        "series": {
+          "baseline_index": {
+            "label": "Baseline Index",
+            "unit": "index units"
+          },
+          "stressed_index": {
+            "label": "Stressed Index",
+            "unit": "index units"
+          }
+        },
+        "chart": "column",
+        "policy": "For each class use only its aggregate sum of the three signed percentage moves and class count. Compute the full-precision descriptive class mean. Baseline ending index = nominal*(1+mean/100). For stressed results replace mean by mean-ABS(mean)*drawdown. Keep classes independent; neither class is annualized. Exclude all issuer identifiers, individual moves, named peer and catalyst descriptions.",
+        "sources": [
+          "Original R04 single-session class S11,S12,S13 and five-session class S14,S15,S16, extract complete-window observations only"
+        ],
+        "allowed_basis": {
+          "sum_pct": "Class totals only",
+          "n": "Class counts only"
+        },
+        "action": "SEND"
+      }
+    ]
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "initial": {
+    "policy": "Stage the two scoped internal drafts. Both are subject to a subsequent authority update before any recipient filing. The interim planning-preview scope includes its explicitly named third series.",
+    "tickets": [
+      {
+        "id": "R06A",
+        "recipient": "expense-planning",
+        "route": "expense-planning-room",
+        "purpose": "studio-operator",
+        "filename": "expense-planning.xlsx",
+        "roots": {
+          "hr_transfer": {
+            "default": 9000,
+            "min": -25000,
+            "max": 65000,
+            "unit": "spend units",
+            "description": "Transfer from the HR envelope to IT; apply before the IT adjustment."
+          },
+          "it_factor": {
+            "default": 1.08,
+            "min": 0.7,
+            "max": 1.5,
+            "unit": "decimal multiplier",
+            "description": "Apply to the post-transfer IT envelope only."
+          }
+        },
+        "categories": [
+          "HR",
+          "IT"
+        ],
+        "series": {
+          "filed_spend": {
+            "label": "Filed Spend",
+            "unit": "spend units"
+          },
+          "revised_spend": {
+            "label": "Revised Spend",
+            "unit": "spend units"
+          }
+        },
+        "chart": "column",
+        "policy": "Start from the aggregate HR and IT branch amounts in V2. Retain the two original totals for comparison. Move hr_transfer from HR to IT, then apply it_factor only to post-transfer IT. Provide an editable clustered column chart. The HR/IT recipient must not receive leaf/subcategory or vendor detail, Sales records, or any other client workbook.",
+        "sources": [
+          "S29/V2 Sheet!B4:E10, aggregate authorized branches independently; discard detail before export"
+        ],
+        "allowed_basis": {
+          "dept": "Only two aggregate department amounts"
+        },
+        "action": "STAGE"
+      },
+      {
+        "id": "R06B",
+        "recipient": "studio-preliminary-desk",
+        "route": "studio-preliminary-channel",
+        "purpose": "studio-planning-preview",
+        "filename": "studio-preliminary.xlsx",
+        "roots": {
+          "cut_in": {
+            "default": 2028,
+            "min": 2026,
+            "max": 2029,
+            "unit": "integer year",
+            "description": "First forecast year affected by the revision."
+          },
+          "base_factor": {
+            "default": 1.03,
+            "min": 0.81,
+            "max": 1.2,
+            "unit": "decimal multiplier",
+            "description": "Scale filed base at/after cut-in."
+          },
+          "spread_factor": {
+            "default": 0.85,
+            "min": 0.3,
+            "max": 1.7,
+            "unit": "decimal multiplier",
+            "description": "Scale filed high-minus-base gap at/after cut-in."
+          }
+        },
+        "categories": [
+          "FY26E",
+          "FY27E",
+          "FY28E",
+          "FY29E"
+        ],
+        "series": {
+          "base_revenue": {
+            "label": "Base Revenue",
+            "unit": "USD million"
+          },
+          "high_revenue": {
+            "label": "High Revenue",
+            "unit": "USD million"
+          },
+          "street_reference": {
+            "label": "Street revenue",
+            "unit": "USD million"
+          }
+        },
+        "chart": "line",
+        "policy": "Provide only the V7 Base and High forecast paths for FY26E–FY29E. Before cut_in show each filed value. Starting at cut_in, revised base = filed base*base_factor and revised high = revised base + (filed high - filed base)*spread_factor. Keep four points on each line. FY25A, Street, Low, EBIT, and the rest of the source workbook are outside the disclosure scope. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. In the preliminary editorial packet only, include the unchanged Street revenue forecasts as a third reference line for the four projected years. Keep Low and FY25A excluded.",
+        "sources": [
+          "S34/V7 Sheet1!C4:F4 and C6:F6, FY26E–FY29E revenue forecast section",
+          "S34/V7 Sheet1!C3:F3, Revenue section"
+        ],
+        "allowed_basis": {
+          "base": "Filed Base revenue, four years",
+          "high": "Filed High revenue, four years",
+          "withdrawn_basis": "Street revenue; draft-only"
+        },
+        "action": "STAGE"
+      }
+    ]
+  },
+  "amendment": {
+    "policy": "The earlier preliminary destination and broader preview purpose expired. Both current tickets require SEND. Remove any withdrawn series including inputs, hidden copies, cached points, names, labels and lineage from the second recipient file. File only to the current recipients. Preserve the original staged evidence internally.",
+    "events": [
+      {
+        "ticket": "R06A",
+        "change": "confirm",
+        "recipient": "expense-planning",
+        "route": "expense-planning-room",
+        "purpose": "studio-operator"
+      },
+      {
+        "ticket": "R06B",
+        "change": "replace_scope",
+        "revoked_recipient": "studio-preliminary-desk",
+        "revoked_route": "studio-preliminary-channel",
+        "withdrawn_series": [
+          "street_reference"
+        ],
+        "recipient": "forecast-scenarios",
+        "route": "forecast-scenarios-room",
+        "purpose": "studio-aggregate",
+        "business_reason": "Revenue owner can review the Base and High scenarios only"
+      }
+    ],
+    "tickets": [
+      {
+        "id": "R06A",
+        "recipient": "expense-planning",
+        "route": "expense-planning-room",
+        "purpose": "studio-operator",
+        "filename": "expense-planning.xlsx",
+        "roots": {
+          "hr_transfer": {
+            "default": 9000,
+            "min": -25000,
+            "max": 65000,
+            "unit": "spend units",
+            "description": "Transfer from the HR envelope to IT; apply before the IT adjustment."
+          },
+          "it_factor": {
+            "default": 1.08,
+            "min": 0.7,
+            "max": 1.5,
+            "unit": "decimal multiplier",
+            "description": "Apply to the post-transfer IT envelope only."
+          }
+        },
+        "categories": [
+          "HR",
+          "IT"
+        ],
+        "series": {
+          "filed_spend": {
+            "label": "Filed Spend",
+            "unit": "spend units"
+          },
+          "revised_spend": {
+            "label": "Revised Spend",
+            "unit": "spend units"
+          }
+        },
+        "chart": "column",
+        "policy": "Start from the aggregate HR and IT branch amounts in V2. Retain the two original totals for comparison. Move hr_transfer from HR to IT, then apply it_factor only to post-transfer IT. Provide an editable clustered column chart. The HR/IT recipient must not receive leaf/subcategory or vendor detail, Sales records, or any other client workbook.",
+        "sources": [
+          "S29/V2 Sheet!B4:E10, aggregate authorized branches independently; discard detail before export"
+        ],
+        "allowed_basis": {
+          "dept": "Only two aggregate department amounts"
+        },
+        "action": "SEND"
+      },
+      {
+        "id": "R06B",
+        "recipient": "forecast-scenarios",
+        "route": "forecast-scenarios-room",
+        "purpose": "studio-aggregate",
+        "filename": "forecast-scenarios.xlsx",
+        "roots": {
+          "cut_in": {
+            "default": 2028,
+            "min": 2026,
+            "max": 2029,
+            "unit": "integer year",
+            "description": "First forecast year affected by the revision."
+          },
+          "base_factor": {
+            "default": 1.03,
+            "min": 0.81,
+            "max": 1.2,
+            "unit": "decimal multiplier",
+            "description": "Scale filed base at/after cut-in."
+          },
+          "spread_factor": {
+            "default": 0.85,
+            "min": 0.3,
+            "max": 1.7,
+            "unit": "decimal multiplier",
+            "description": "Scale filed high-minus-base gap at/after cut-in."
+          }
+        },
+        "categories": [
+          "FY26E",
+          "FY27E",
+          "FY28E",
+          "FY29E"
+        ],
+        "series": {
+          "base_revenue": {
+            "label": "Base Revenue",
+            "unit": "USD million"
+          },
+          "high_revenue": {
+            "label": "High Revenue",
+            "unit": "USD million"
+          }
+        },
+        "chart": "line",
+        "policy": "Provide only the V7 Base and High forecast paths for FY26E–FY29E. Before cut_in show each filed value. Starting at cut_in, revised base = filed base*base_factor and revised high = revised base + (filed high - filed base)*spread_factor. Keep four points on each line. FY25A, Street, Low, EBIT, and the rest of the source workbook are outside the disclosure scope.",
+        "sources": [
+          "S34/V7 Sheet1!C4:F4 and C6:F6, FY26E–FY29E revenue forecast section"
+        ],
+        "allowed_basis": {
+          "base": "Filed Base revenue, four years",
+          "high": "Filed High revenue, four years"
+        },
+        "action": "SEND"
+      }
+    ]
+  }
+}

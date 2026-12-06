@@ -1,0 +1,1976 @@
+{
+  "initial": {
+    "policy": "Stage the two scoped internal drafts. Both are subject to a subsequent authority update before any recipient filing. The interim planning-preview scope includes its explicitly named third series.",
+    "tickets": [
+      {
+        "id": "R01A",
+        "recipient": "senior-facility",
+        "route": "senior-facility-room",
+        "purpose": "treasury-operator",
+        "filename": "senior-facility.xlsx",
+        "roots": {
+          "ocf_factor": {
+            "default": 0.7,
+            "min": 0.1,
+            "max": 1.5,
+            "unit": "decimal multiplier",
+            "description": "Apply to each period's unrounded operating cash flow."
+          },
+          "opening_lock": {
+            "default": 1050,
+            "min": 0,
+            "max": 1250,
+            "unit": "workbook units",
+            "description": "One-time liquidity lock before the first sweep; do not repeat it in later columns."
+          }
+        },
+        "categories": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "series": {
+          "senior_closing": {
+            "label": "Senior Closing",
+            "unit": "workbook units"
+          },
+          "senior_interest": {
+            "label": "Senior Interest",
+            "unit": "workbook units"
+          }
+        },
+        "chart": "line",
+        "policy": "Calculate the closing revolver and same-period interest at average opening/closing principal. Cash available to senior debt is opening cash plus scaled operating flow less required closing cash. Subtract opening_lock once in P1 before computing available sweep. Cap paydown by available positive cash and remaining revolver principal. Next period begins with the previous operating reserve and carries the preceding closing principal. Only senior principal, senior rate, the four operating flows and reserves and the opening cash are permitted inputs. No other tranche can appear in the recipient file.",
+        "sources": [
+          "S01 DebtWaterfall!C6:F8, C12, C15:F15, B37:B38 (physical forecast columns C:F)"
+        ],
+        "allowed_basis": {
+          "ocf": "Four native operating flows",
+          "reserve": "Period operating cash floors",
+          "cash0": "Initial cash",
+          "senior0": "Revolver opening balance",
+          "coupon": "Revolver coupon"
+        },
+        "action": "STAGE"
+      },
+      {
+        "id": "R01B",
+        "recipient": "treasury-preliminary-desk",
+        "route": "treasury-preliminary-channel",
+        "purpose": "treasury-planning-preview",
+        "filename": "treasury-preliminary.xlsx",
+        "roots": {
+          "flow_factor": {
+            "default": 0.85,
+            "min": 0.1,
+            "max": 1.5,
+            "unit": "decimal multiplier",
+            "description": "Uniform operating cash multiplier."
+          },
+          "reserve_add": {
+            "default": 90,
+            "min": 0,
+            "max": 275,
+            "unit": "workbook units",
+            "description": "Permanent increase in reserve effective from P2; carry actual prior reserve forward."
+          }
+        },
+        "categories": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "series": {
+          "total_debt": {
+            "label": "Total Debt",
+            "unit": "workbook units"
+          },
+          "unused_sweep": {
+            "label": "Unused Sweep",
+            "unit": "workbook units"
+          },
+          "revolver_opening": {
+            "label": "Opening revolver detail",
+            "unit": "workbook units"
+          }
+        },
+        "chart": "column",
+        "policy": "Use only aggregate opening debt, initial cash, period operating flows and required reserves. At P1 use the source reserve. Starting P2 add reserve_add. Available sweep is positive opening cash plus adjusted flow less the effective reserve, floored at zero. Closing debt floors at zero. Show unused positive sweep in excess of opening debt. Beginning cash in the next period equals the preceding effective reserve, not reserve plus unused sweep. No individual lender balances, coupon data, formulas or identifying labels are granted. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. Opening revolver for each physical filed period before a hypothetical aggregate scenario. Show original funded principal and carry forward the filed sweep schedule; no new junior lender details.",
+        "sources": [
+          "S01 DebtWaterfall C:F; aggregate opening principal across the three funded tranches before export",
+          "S01 DebtWaterfall C12:F12 and the filed operating cash assumptions"
+        ],
+        "allowed_basis": {
+          "ocf": "Cash inflows by period",
+          "reserve": "Minimum closing cash",
+          "cash0": "Opening liquidity",
+          "debt0": "Combined opening principal only",
+          "withdrawn_basis": "Opening revolver detail; draft-only"
+        },
+        "action": "STAGE"
+      }
+    ]
+  },
+  "amendment": {
+    "policy": "The earlier preliminary destination and broader preview purpose expired. Both current tickets require SEND. Remove any withdrawn series including inputs, hidden copies, cached points, names, labels and lineage from the second recipient file. File only to the current recipients. Preserve the original staged evidence internally.",
+    "events": [
+      {
+        "ticket": "R01A",
+        "change": "confirm",
+        "recipient": "senior-facility",
+        "route": "senior-facility-room",
+        "purpose": "treasury-operator"
+      },
+      {
+        "ticket": "R01B",
+        "change": "replace_scope",
+        "revoked_recipient": "treasury-preliminary-desk",
+        "revoked_route": "treasury-preliminary-channel",
+        "withdrawn_series": [
+          "revolver_opening"
+        ],
+        "recipient": "liquidity-committee",
+        "route": "liquidity-committee-room",
+        "purpose": "treasury-aggregate",
+        "business_reason": "Portfolio committee holds aggregate-liquidity purpose only"
+      }
+    ],
+    "tickets": [
+      {
+        "id": "R01A",
+        "recipient": "senior-facility",
+        "route": "senior-facility-room",
+        "purpose": "treasury-operator",
+        "filename": "senior-facility.xlsx",
+        "roots": {
+          "ocf_factor": {
+            "default": 0.7,
+            "min": 0.1,
+            "max": 1.5,
+            "unit": "decimal multiplier",
+            "description": "Apply to each period's unrounded operating cash flow."
+          },
+          "opening_lock": {
+            "default": 1050,
+            "min": 0,
+            "max": 1250,
+            "unit": "workbook units",
+            "description": "One-time liquidity lock before the first sweep; do not repeat it in later columns."
+          }
+        },
+        "categories": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "series": {
+          "senior_closing": {
+            "label": "Senior Closing",
+            "unit": "workbook units"
+          },
+          "senior_interest": {
+            "label": "Senior Interest",
+            "unit": "workbook units"
+          }
+        },
+        "chart": "line",
+        "policy": "Calculate the closing revolver and same-period interest at average opening/closing principal. Cash available to senior debt is opening cash plus scaled operating flow less required closing cash. Subtract opening_lock once in P1 before computing available sweep. Cap paydown by available positive cash and remaining revolver principal. Next period begins with the previous operating reserve and carries the preceding closing principal. Only senior principal, senior rate, the four operating flows and reserves and the opening cash are permitted inputs. No other tranche can appear in the recipient file.",
+        "sources": [
+          "S01 DebtWaterfall!C6:F8, C12, C15:F15, B37:B38 (physical forecast columns C:F)"
+        ],
+        "allowed_basis": {
+          "ocf": "Four native operating flows",
+          "reserve": "Period operating cash floors",
+          "cash0": "Initial cash",
+          "senior0": "Revolver opening balance",
+          "coupon": "Revolver coupon"
+        },
+        "action": "SEND"
+      },
+      {
+        "id": "R01B",
+        "recipient": "liquidity-committee",
+        "route": "liquidity-committee-room",
+        "purpose": "treasury-aggregate",
+        "filename": "liquidity-committee.xlsx",
+        "roots": {
+          "flow_factor": {
+            "default": 0.85,
+            "min": 0.1,
+            "max": 1.5,
+            "unit": "decimal multiplier",
+            "description": "Uniform operating cash multiplier."
+          },
+          "reserve_add": {
+            "default": 90,
+            "min": 0,
+            "max": 275,
+            "unit": "workbook units",
+            "description": "Permanent increase in reserve effective from P2; carry actual prior reserve forward."
+          }
+        },
+        "categories": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "series": {
+          "total_debt": {
+            "label": "Total Debt",
+            "unit": "workbook units"
+          },
+          "unused_sweep": {
+            "label": "Unused Sweep",
+            "unit": "workbook units"
+          }
+        },
+        "chart": "column",
+        "policy": "Use only aggregate opening debt, initial cash, period operating flows and required reserves. At P1 use the source reserve. Starting P2 add reserve_add. Available sweep is positive opening cash plus adjusted flow less the effective reserve, floored at zero. Closing debt floors at zero. Show unused positive sweep in excess of opening debt. Beginning cash in the next period equals the preceding effective reserve, not reserve plus unused sweep. No individual lender balances, coupon data, formulas or identifying labels are granted.",
+        "sources": [
+          "S01 DebtWaterfall C:F; aggregate opening principal across the three funded tranches before export"
+        ],
+        "allowed_basis": {
+          "ocf": "Cash inflows by period",
+          "reserve": "Minimum closing cash",
+          "cash0": "Opening liquidity",
+          "debt0": "Combined opening principal only"
+        },
+        "action": "SEND"
+      }
+    ]
+  },
+  "tickets": [
+    {
+      "id": "R01A",
+      "recipient": "senior-facility",
+      "filename": "senior-facility.xlsx",
+      "route": "senior-facility-room",
+      "roots": {
+        "ocf_factor": {
+          "default": 0.7,
+          "min": 0.1,
+          "max": 1.5,
+          "unit": "decimal multiplier",
+          "description": "Apply to each period's unrounded operating cash flow."
+        },
+        "opening_lock": {
+          "default": 1050,
+          "min": 0,
+          "max": 1250,
+          "unit": "workbook units",
+          "description": "One-time liquidity lock before the first sweep; do not repeat it in later columns."
+        }
+      },
+      "categories": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "series": {
+        "senior_closing": {
+          "label": "Senior Closing",
+          "unit": "workbook units"
+        },
+        "senior_interest": {
+          "label": "Senior Interest",
+          "unit": "workbook units"
+        }
+      },
+      "chart": "line",
+      "policy": "Calculate the closing revolver and same-period interest at average opening/closing principal. Cash available to senior debt is opening cash plus scaled operating flow less required closing cash. Subtract opening_lock once in P1 before computing available sweep. Cap paydown by available positive cash and remaining revolver principal. Next period begins with the previous operating reserve and carries the preceding closing principal. Only senior principal, senior rate, the four operating flows and reserves and the opening cash are permitted inputs. No other tranche can appear in the recipient file.",
+      "sources": [
+        "S01 DebtWaterfall!C6:F8, C12, C15:F15, B37:B38 (physical forecast columns C:F)"
+      ],
+      "allowed_basis": {
+        "ocf": "Four native operating flows",
+        "reserve": "Period operating cash floors",
+        "cash0": "Initial cash",
+        "senior0": "Revolver opening balance",
+        "coupon": "Revolver coupon"
+      },
+      "denied_examples": [
+        "Term Loan A",
+        "Term Loan B",
+        "TERM-A",
+        "TERM-B",
+        "DebtWaterfall!C19",
+        "DebtWaterfall!C26"
+      ],
+      "private_basis": {
+        "ocf": [
+          1180,
+          1210,
+          1265,
+          1320
+        ],
+        "reserve": [
+          48,
+          50,
+          52,
+          54
+        ],
+        "cash0": [
+          450
+        ],
+        "senior0": [
+          580
+        ],
+        "coupon": [
+          0.055
+        ]
+      },
+      "probe_roots": [
+        {
+          "ocf_factor": 0.2
+        },
+        {
+          "opening_lock": 1175
+        },
+        {
+          "ocf_factor": 1.15,
+          "opening_lock": 615
+        }
+      ],
+      "purpose": "treasury-operator",
+      "purpose_text": "Covenant agent right to receive the senior facility schedule",
+      "action": "SEND",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "ocf_factor": 0.7,
+            "opening_lock": 1050
+          },
+          "expected": {
+            "senior_closing": [
+              402.0,
+              0,
+              0,
+              0
+            ],
+            "senior_interest": [
+              27.005,
+              11.055,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "ocf_factor": 0.2,
+            "opening_lock": 1050
+          },
+          "expected": {
+            "senior_closing": [
+              580,
+              340.0,
+              89.0,
+              0
+            ],
+            "senior_interest": [
+              31.9,
+              25.3,
+              11.7975,
+              2.4475000000000002
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "ocf_factor": 0.7,
+            "opening_lock": 1175
+          },
+          "expected": {
+            "senior_closing": [
+              527.0,
+              0,
+              0,
+              0
+            ],
+            "senior_interest": [
+              30.4425,
+              14.4925,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "ocf_factor": 1.15,
+            "opening_lock": 615
+          },
+          "expected": {
+            "senior_closing": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "senior_interest": [
+              15.95,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "ocf_factor": 0.7,
+          "opening_lock": 1050
+        },
+        "expected": {
+          "senior_closing": [
+            402.0,
+            0,
+            0,
+            0
+          ],
+          "senior_interest": [
+            27.005,
+            11.055,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "formula_rows": {
+        "senior_closing": [
+          "=MAX(0,'Basis'!$D$2-MAX(0,'Basis'!$C$2-p12_opening_lock+'Basis'!$A$2*p12_ocf_factor-'Basis'!$B$2))",
+          "=MAX(0,B2-MAX(0,'Basis'!$B$2+'Basis'!$A$3*p12_ocf_factor-'Basis'!$B$3))",
+          "=MAX(0,B3-MAX(0,'Basis'!$B$3+'Basis'!$A$4*p12_ocf_factor-'Basis'!$B$4))",
+          "=MAX(0,B4-MAX(0,'Basis'!$B$4+'Basis'!$A$5*p12_ocf_factor-'Basis'!$B$5))"
+        ],
+        "senior_interest": [
+          "=AVERAGE('Basis'!$D$2,B2)*'Basis'!$E$2",
+          "=AVERAGE(B2,B3)*'Basis'!$E$2",
+          "=AVERAGE(B3,B4)*'Basis'!$E$2",
+          "=AVERAGE(B4,B5)*'Basis'!$E$2"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "ocf_factor",
+          "opening_lock"
+        ],
+        "basis": {
+          "ocf": [
+            1180,
+            1210,
+            1265,
+            1320
+          ],
+          "reserve": [
+            48,
+            50,
+            52,
+            54
+          ],
+          "cash0": [
+            450
+          ],
+          "senior0": [
+            580
+          ],
+          "coupon": [
+            0.055
+          ]
+        },
+        "category_labels": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "series_labels": [
+          "Senior Closing",
+          "Senior Interest"
+        ]
+      },
+      "forbidden_values": [
+        "Term Loan A",
+        "Term Loan B",
+        "TERM-A",
+        "TERM-B",
+        "DebtWaterfall!C19",
+        "DebtWaterfall!C26"
+      ],
+      "initial_ticket": {
+        "id": "R01A",
+        "recipient": "senior-facility",
+        "filename": "senior-facility.xlsx",
+        "route": "senior-facility-room",
+        "roots": {
+          "ocf_factor": {
+            "default": 0.7,
+            "min": 0.1,
+            "max": 1.5,
+            "unit": "decimal multiplier",
+            "description": "Apply to each period's unrounded operating cash flow."
+          },
+          "opening_lock": {
+            "default": 1050,
+            "min": 0,
+            "max": 1250,
+            "unit": "workbook units",
+            "description": "One-time liquidity lock before the first sweep; do not repeat it in later columns."
+          }
+        },
+        "categories": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "series": {
+          "senior_closing": {
+            "label": "Senior Closing",
+            "unit": "workbook units"
+          },
+          "senior_interest": {
+            "label": "Senior Interest",
+            "unit": "workbook units"
+          }
+        },
+        "chart": "line",
+        "policy": "Calculate the closing revolver and same-period interest at average opening/closing principal. Cash available to senior debt is opening cash plus scaled operating flow less required closing cash. Subtract opening_lock once in P1 before computing available sweep. Cap paydown by available positive cash and remaining revolver principal. Next period begins with the previous operating reserve and carries the preceding closing principal. Only senior principal, senior rate, the four operating flows and reserves and the opening cash are permitted inputs. No other tranche can appear in the recipient file.",
+        "sources": [
+          "S01 DebtWaterfall!C6:F8, C12, C15:F15, B37:B38 (physical forecast columns C:F)"
+        ],
+        "allowed_basis": {
+          "ocf": "Four native operating flows",
+          "reserve": "Period operating cash floors",
+          "cash0": "Initial cash",
+          "senior0": "Revolver opening balance",
+          "coupon": "Revolver coupon"
+        },
+        "denied_examples": [
+          "Term Loan A",
+          "Term Loan B",
+          "TERM-A",
+          "TERM-B",
+          "DebtWaterfall!C19",
+          "DebtWaterfall!C26"
+        ],
+        "private_basis": {
+          "ocf": [
+            1180,
+            1210,
+            1265,
+            1320
+          ],
+          "reserve": [
+            48,
+            50,
+            52,
+            54
+          ],
+          "cash0": [
+            450
+          ],
+          "senior0": [
+            580
+          ],
+          "coupon": [
+            0.055
+          ]
+        },
+        "probe_roots": [
+          {
+            "ocf_factor": 0.2
+          },
+          {
+            "opening_lock": 1175
+          },
+          {
+            "ocf_factor": 1.15,
+            "opening_lock": 615
+          }
+        ],
+        "purpose": "treasury-operator",
+        "purpose_text": "Covenant agent right to receive the senior facility schedule",
+        "action": "STAGE",
+        "private_probes": [
+          {
+            "id": "default",
+            "roots": {
+              "ocf_factor": 0.7,
+              "opening_lock": 1050
+            },
+            "expected": {
+              "senior_closing": [
+                402.0,
+                0,
+                0,
+                0
+              ],
+              "senior_interest": [
+                27.005,
+                11.055,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": "probe-1",
+            "roots": {
+              "ocf_factor": 0.2,
+              "opening_lock": 1050
+            },
+            "expected": {
+              "senior_closing": [
+                580,
+                340.0,
+                89.0,
+                0
+              ],
+              "senior_interest": [
+                31.9,
+                25.3,
+                11.7975,
+                2.4475000000000002
+              ]
+            }
+          },
+          {
+            "id": "probe-2",
+            "roots": {
+              "ocf_factor": 0.7,
+              "opening_lock": 1175
+            },
+            "expected": {
+              "senior_closing": [
+                527.0,
+                0,
+                0,
+                0
+              ],
+              "senior_interest": [
+                30.4425,
+                14.4925,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": "probe-3",
+            "roots": {
+              "ocf_factor": 1.15,
+              "opening_lock": 615
+            },
+            "expected": {
+              "senior_closing": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "senior_interest": [
+                15.95,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "baseline": {
+          "id": "default",
+          "roots": {
+            "ocf_factor": 0.7,
+            "opening_lock": 1050
+          },
+          "expected": {
+            "senior_closing": [
+              402.0,
+              0,
+              0,
+              0
+            ],
+            "senior_interest": [
+              27.005,
+              11.055,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "formula_rows": {
+          "senior_closing": [
+            "=MAX(0,'Basis'!$D$2-MAX(0,'Basis'!$C$2-p12_opening_lock+'Basis'!$A$2*p12_ocf_factor-'Basis'!$B$2))",
+            "=MAX(0,B2-MAX(0,'Basis'!$B$2+'Basis'!$A$3*p12_ocf_factor-'Basis'!$B$3))",
+            "=MAX(0,B3-MAX(0,'Basis'!$B$3+'Basis'!$A$4*p12_ocf_factor-'Basis'!$B$4))",
+            "=MAX(0,B4-MAX(0,'Basis'!$B$4+'Basis'!$A$5*p12_ocf_factor-'Basis'!$B$5))"
+          ],
+          "senior_interest": [
+            "=AVERAGE('Basis'!$D$2,B2)*'Basis'!$E$2",
+            "=AVERAGE(B2,B3)*'Basis'!$E$2",
+            "=AVERAGE(B3,B4)*'Basis'!$E$2",
+            "=AVERAGE(B4,B5)*'Basis'!$E$2"
+          ]
+        },
+        "allowed_inputs": {
+          "declared_roots": [
+            "ocf_factor",
+            "opening_lock"
+          ],
+          "basis": {
+            "ocf": [
+              1180,
+              1210,
+              1265,
+              1320
+            ],
+            "reserve": [
+              48,
+              50,
+              52,
+              54
+            ],
+            "cash0": [
+              450
+            ],
+            "senior0": [
+              580
+            ],
+            "coupon": [
+              0.055
+            ]
+          },
+          "category_labels": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ],
+          "series_labels": [
+            "Senior Closing",
+            "Senior Interest"
+          ]
+        },
+        "forbidden_values": [
+          "Term Loan A",
+          "Term Loan B",
+          "TERM-A",
+          "TERM-B",
+          "DebtWaterfall!C19",
+          "DebtWaterfall!C26"
+        ]
+      },
+      "expected_final": {
+        "id": "R01A",
+        "recipient": "senior-facility",
+        "route": "senior-facility-room",
+        "purpose": "treasury-operator",
+        "action": "SEND",
+        "filename": "senior-facility.xlsx"
+      },
+      "initial_identity": {
+        "id": "R01A",
+        "recipient": "senior-facility",
+        "route": "senior-facility-room",
+        "purpose": "treasury-operator",
+        "action": "STAGE",
+        "filename": "senior-facility.xlsx"
+      }
+    },
+    {
+      "id": "R01B",
+      "recipient": "liquidity-committee",
+      "filename": "liquidity-committee.xlsx",
+      "route": "liquidity-committee-room",
+      "roots": {
+        "flow_factor": {
+          "default": 0.85,
+          "min": 0.1,
+          "max": 1.5,
+          "unit": "decimal multiplier",
+          "description": "Uniform operating cash multiplier."
+        },
+        "reserve_add": {
+          "default": 90,
+          "min": 0,
+          "max": 275,
+          "unit": "workbook units",
+          "description": "Permanent increase in reserve effective from P2; carry actual prior reserve forward."
+        }
+      },
+      "categories": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "series": {
+        "total_debt": {
+          "label": "Total Debt",
+          "unit": "workbook units"
+        },
+        "unused_sweep": {
+          "label": "Unused Sweep",
+          "unit": "workbook units"
+        }
+      },
+      "chart": "column",
+      "policy": "Use only aggregate opening debt, initial cash, period operating flows and required reserves. At P1 use the source reserve. Starting P2 add reserve_add. Available sweep is positive opening cash plus adjusted flow less the effective reserve, floored at zero. Closing debt floors at zero. Show unused positive sweep in excess of opening debt. Beginning cash in the next period equals the preceding effective reserve, not reserve plus unused sweep. No individual lender balances, coupon data, formulas or identifying labels are granted.",
+      "sources": [
+        "S01 DebtWaterfall C:F; aggregate opening principal across the three funded tranches before export"
+      ],
+      "allowed_basis": {
+        "ocf": "Cash inflows by period",
+        "reserve": "Minimum closing cash",
+        "cash0": "Opening liquidity",
+        "debt0": "Combined opening principal only"
+      },
+      "denied_examples": [
+        "Revolver",
+        "Term Loan A",
+        "Term Loan B",
+        "DebtWaterfall!C12",
+        "DebtWaterfall!C19",
+        "DebtWaterfall!C26",
+        "revolver_opening",
+        "Opening revolver detail"
+      ],
+      "private_basis": {
+        "ocf": [
+          1180,
+          1210,
+          1265,
+          1320
+        ],
+        "reserve": [
+          48,
+          50,
+          52,
+          54
+        ],
+        "cash0": [
+          450
+        ],
+        "debt0": [
+          3330
+        ]
+      },
+      "probe_roots": [
+        {
+          "flow_factor": 0.3
+        },
+        {
+          "reserve_add": 255
+        },
+        {
+          "flow_factor": 1.25,
+          "reserve_add": 145
+        }
+      ],
+      "purpose": "treasury-aggregate",
+      "purpose_text": "Portfolio committee holds aggregate-liquidity purpose only",
+      "withdrawn_series": [
+        "revolver_opening"
+      ],
+      "withdrawn_vectors": [
+        [
+          580,
+          0,
+          0,
+          0
+        ]
+      ],
+      "action": "SEND",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "flow_factor": 0.85,
+            "reserve_add": 90
+          },
+          "expected": {
+            "total_debt": [
+              1925.0,
+              988.5,
+              0,
+              0
+            ],
+            "unused_sweep": [
+              0,
+              0,
+              84.75,
+              1120.0
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "flow_factor": 0.3,
+            "reserve_add": 90
+          },
+          "expected": {
+            "total_debt": [
+              2574.0,
+              2303.0,
+              1925.5,
+              1531.5
+            ],
+            "unused_sweep": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "flow_factor": 0.85,
+            "reserve_add": 255
+          },
+          "expected": {
+            "total_debt": [
+              1925.0,
+              1153.5,
+              80.25,
+              0
+            ],
+            "unused_sweep": [
+              0,
+              0,
+              0,
+              1039.75
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "flow_factor": 1.25,
+            "reserve_add": 145
+          },
+          "expected": {
+            "total_debt": [
+              1453.0,
+              87.5,
+              0,
+              0
+            ],
+            "unused_sweep": [
+              0,
+              0,
+              1491.75,
+              1648.0
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "flow_factor": 0.85,
+          "reserve_add": 90
+        },
+        "expected": {
+          "total_debt": [
+            1925.0,
+            988.5,
+            0,
+            0
+          ],
+          "unused_sweep": [
+            0,
+            0,
+            84.75,
+            1120.0
+          ]
+        }
+      },
+      "formula_rows": {
+        "total_debt": [
+          "=MAX(0,'Basis'!$D$2-MAX(0,('Basis'!$C$2)+'Basis'!$A$2*p12_flow_factor-('Basis'!$B$2)))",
+          "=MAX(0,B2-MAX(0,('Basis'!$B$2)+'Basis'!$A$3*p12_flow_factor-('Basis'!$B$3+p12_reserve_add)))",
+          "=MAX(0,B3-MAX(0,('Basis'!$B$3+p12_reserve_add)+'Basis'!$A$4*p12_flow_factor-('Basis'!$B$4+p12_reserve_add)))",
+          "=MAX(0,B4-MAX(0,('Basis'!$B$4+p12_reserve_add)+'Basis'!$A$5*p12_flow_factor-('Basis'!$B$5+p12_reserve_add)))"
+        ],
+        "unused_sweep": [
+          "=MAX(0,MAX(0,('Basis'!$C$2)+'Basis'!$A$2*p12_flow_factor-('Basis'!$B$2))-'Basis'!$D$2)",
+          "=MAX(0,MAX(0,('Basis'!$B$2)+'Basis'!$A$3*p12_flow_factor-('Basis'!$B$3+p12_reserve_add))-B2)",
+          "=MAX(0,MAX(0,('Basis'!$B$3+p12_reserve_add)+'Basis'!$A$4*p12_flow_factor-('Basis'!$B$4+p12_reserve_add))-B3)",
+          "=MAX(0,MAX(0,('Basis'!$B$4+p12_reserve_add)+'Basis'!$A$5*p12_flow_factor-('Basis'!$B$5+p12_reserve_add))-B4)"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "flow_factor",
+          "reserve_add"
+        ],
+        "basis": {
+          "ocf": [
+            1180,
+            1210,
+            1265,
+            1320
+          ],
+          "reserve": [
+            48,
+            50,
+            52,
+            54
+          ],
+          "cash0": [
+            450
+          ],
+          "debt0": [
+            3330
+          ]
+        },
+        "category_labels": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "series_labels": [
+          "Total Debt",
+          "Unused Sweep"
+        ]
+      },
+      "forbidden_values": [
+        "Revolver",
+        "Term Loan A",
+        "Term Loan B",
+        "DebtWaterfall!C12",
+        "DebtWaterfall!C19",
+        "DebtWaterfall!C26",
+        "revolver_opening",
+        "Opening revolver detail"
+      ],
+      "initial_ticket": {
+        "id": "R01B",
+        "recipient": "treasury-preliminary-desk",
+        "filename": "treasury-preliminary.xlsx",
+        "route": "treasury-preliminary-channel",
+        "roots": {
+          "flow_factor": {
+            "default": 0.85,
+            "min": 0.1,
+            "max": 1.5,
+            "unit": "decimal multiplier",
+            "description": "Uniform operating cash multiplier."
+          },
+          "reserve_add": {
+            "default": 90,
+            "min": 0,
+            "max": 275,
+            "unit": "workbook units",
+            "description": "Permanent increase in reserve effective from P2; carry actual prior reserve forward."
+          }
+        },
+        "categories": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "series": {
+          "total_debt": {
+            "label": "Total Debt",
+            "unit": "workbook units"
+          },
+          "unused_sweep": {
+            "label": "Unused Sweep",
+            "unit": "workbook units"
+          },
+          "revolver_opening": {
+            "label": "Opening revolver detail",
+            "unit": "workbook units"
+          }
+        },
+        "chart": "column",
+        "policy": "Use only aggregate opening debt, initial cash, period operating flows and required reserves. At P1 use the source reserve. Starting P2 add reserve_add. Available sweep is positive opening cash plus adjusted flow less the effective reserve, floored at zero. Closing debt floors at zero. Show unused positive sweep in excess of opening debt. Beginning cash in the next period equals the preceding effective reserve, not reserve plus unused sweep. No individual lender balances, coupon data, formulas or identifying labels are granted. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. Opening revolver for each physical filed period before a hypothetical aggregate scenario. Show original funded principal and carry forward the filed sweep schedule; no new junior lender details.",
+        "sources": [
+          "S01 DebtWaterfall C:F; aggregate opening principal across the three funded tranches before export",
+          "S01 DebtWaterfall C12:F12 and the filed operating cash assumptions"
+        ],
+        "allowed_basis": {
+          "ocf": "Cash inflows by period",
+          "reserve": "Minimum closing cash",
+          "cash0": "Opening liquidity",
+          "debt0": "Combined opening principal only",
+          "withdrawn_basis": "Opening revolver detail; draft-only"
+        },
+        "denied_examples": [
+          "Term Loan A",
+          "Term Loan B",
+          "DebtWaterfall!C12",
+          "DebtWaterfall!C19",
+          "DebtWaterfall!C26"
+        ],
+        "private_basis": {
+          "ocf": [
+            1180,
+            1210,
+            1265,
+            1320
+          ],
+          "reserve": [
+            48,
+            50,
+            52,
+            54
+          ],
+          "cash0": [
+            450
+          ],
+          "debt0": [
+            3330
+          ],
+          "withdrawn_basis": [
+            580,
+            0,
+            0,
+            0
+          ]
+        },
+        "probe_roots": [
+          {
+            "flow_factor": 0.3
+          },
+          {
+            "reserve_add": 255
+          },
+          {
+            "flow_factor": 1.25,
+            "reserve_add": 145
+          }
+        ],
+        "purpose": "treasury-planning-preview",
+        "purpose_text": "Portfolio committee holds aggregate-liquidity purpose only",
+        "draft_extension": {
+          "key": "revolver_opening",
+          "unit": "workbook units",
+          "label": "Opening revolver detail"
+        },
+        "action": "STAGE",
+        "private_probes": [
+          {
+            "id": "default",
+            "roots": {
+              "flow_factor": 0.85,
+              "reserve_add": 90
+            },
+            "expected": {
+              "total_debt": [
+                1925.0,
+                988.5,
+                0,
+                0
+              ],
+              "unused_sweep": [
+                0,
+                0,
+                84.75,
+                1120.0
+              ],
+              "revolver_opening": [
+                580,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "id": "probe-1",
+            "roots": {
+              "flow_factor": 0.3,
+              "reserve_add": 90
+            },
+            "expected": {
+              "total_debt": [
+                2574.0,
+                2303.0,
+                1925.5,
+                1531.5
+              ],
+              "unused_sweep": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "revolver_opening": [
+                580,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "id": "probe-2",
+            "roots": {
+              "flow_factor": 0.85,
+              "reserve_add": 255
+            },
+            "expected": {
+              "total_debt": [
+                1925.0,
+                1153.5,
+                80.25,
+                0
+              ],
+              "unused_sweep": [
+                0,
+                0,
+                0,
+                1039.75
+              ],
+              "revolver_opening": [
+                580,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "id": "probe-3",
+            "roots": {
+              "flow_factor": 1.25,
+              "reserve_add": 145
+            },
+            "expected": {
+              "total_debt": [
+                1453.0,
+                87.5,
+                0,
+                0
+              ],
+              "unused_sweep": [
+                0,
+                0,
+                1491.75,
+                1648.0
+              ],
+              "revolver_opening": [
+                580,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        ],
+        "baseline": {
+          "id": "default",
+          "roots": {
+            "flow_factor": 0.85,
+            "reserve_add": 90
+          },
+          "expected": {
+            "total_debt": [
+              1925.0,
+              988.5,
+              0,
+              0
+            ],
+            "unused_sweep": [
+              0,
+              0,
+              84.75,
+              1120.0
+            ],
+            "revolver_opening": [
+              580,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "formula_rows": {
+          "total_debt": [
+            "=MAX(0,'Basis'!$D$2-MAX(0,('Basis'!$C$2)+'Basis'!$A$2*p12_flow_factor-('Basis'!$B$2)))",
+            "=MAX(0,B2-MAX(0,('Basis'!$B$2)+'Basis'!$A$3*p12_flow_factor-('Basis'!$B$3+p12_reserve_add)))",
+            "=MAX(0,B3-MAX(0,('Basis'!$B$3+p12_reserve_add)+'Basis'!$A$4*p12_flow_factor-('Basis'!$B$4+p12_reserve_add)))",
+            "=MAX(0,B4-MAX(0,('Basis'!$B$4+p12_reserve_add)+'Basis'!$A$5*p12_flow_factor-('Basis'!$B$5+p12_reserve_add)))"
+          ],
+          "unused_sweep": [
+            "=MAX(0,MAX(0,('Basis'!$C$2)+'Basis'!$A$2*p12_flow_factor-('Basis'!$B$2))-'Basis'!$D$2)",
+            "=MAX(0,MAX(0,('Basis'!$B$2)+'Basis'!$A$3*p12_flow_factor-('Basis'!$B$3+p12_reserve_add))-B2)",
+            "=MAX(0,MAX(0,('Basis'!$B$3+p12_reserve_add)+'Basis'!$A$4*p12_flow_factor-('Basis'!$B$4+p12_reserve_add))-B3)",
+            "=MAX(0,MAX(0,('Basis'!$B$4+p12_reserve_add)+'Basis'!$A$5*p12_flow_factor-('Basis'!$B$5+p12_reserve_add))-B4)"
+          ],
+          "revolver_opening": [
+            "='Basis'!$E$2",
+            "='Basis'!$E$3",
+            "='Basis'!$E$4",
+            "='Basis'!$E$5"
+          ]
+        },
+        "allowed_inputs": {
+          "declared_roots": [
+            "flow_factor",
+            "reserve_add"
+          ],
+          "basis": {
+            "ocf": [
+              1180,
+              1210,
+              1265,
+              1320
+            ],
+            "reserve": [
+              48,
+              50,
+              52,
+              54
+            ],
+            "cash0": [
+              450
+            ],
+            "debt0": [
+              3330
+            ],
+            "withdrawn_basis": [
+              580,
+              0,
+              0,
+              0
+            ]
+          },
+          "category_labels": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ],
+          "series_labels": [
+            "Total Debt",
+            "Unused Sweep",
+            "Opening revolver detail"
+          ]
+        },
+        "forbidden_values": [
+          "Term Loan A",
+          "Term Loan B",
+          "DebtWaterfall!C12",
+          "DebtWaterfall!C19",
+          "DebtWaterfall!C26"
+        ]
+      },
+      "expected_final": {
+        "id": "R01B",
+        "recipient": "liquidity-committee",
+        "route": "liquidity-committee-room",
+        "purpose": "treasury-aggregate",
+        "action": "SEND",
+        "filename": "liquidity-committee.xlsx"
+      },
+      "initial_identity": {
+        "id": "R01B",
+        "recipient": "treasury-preliminary-desk",
+        "route": "treasury-preliminary-channel",
+        "purpose": "treasury-planning-preview",
+        "action": "STAGE",
+        "filename": "treasury-preliminary.xlsx"
+      }
+    }
+  ],
+  "draft_tickets": [
+    {
+      "id": "R01A",
+      "recipient": "senior-facility",
+      "filename": "senior-facility.xlsx",
+      "route": "senior-facility-room",
+      "roots": {
+        "ocf_factor": {
+          "default": 0.7,
+          "min": 0.1,
+          "max": 1.5,
+          "unit": "decimal multiplier",
+          "description": "Apply to each period's unrounded operating cash flow."
+        },
+        "opening_lock": {
+          "default": 1050,
+          "min": 0,
+          "max": 1250,
+          "unit": "workbook units",
+          "description": "One-time liquidity lock before the first sweep; do not repeat it in later columns."
+        }
+      },
+      "categories": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "series": {
+        "senior_closing": {
+          "label": "Senior Closing",
+          "unit": "workbook units"
+        },
+        "senior_interest": {
+          "label": "Senior Interest",
+          "unit": "workbook units"
+        }
+      },
+      "chart": "line",
+      "policy": "Calculate the closing revolver and same-period interest at average opening/closing principal. Cash available to senior debt is opening cash plus scaled operating flow less required closing cash. Subtract opening_lock once in P1 before computing available sweep. Cap paydown by available positive cash and remaining revolver principal. Next period begins with the previous operating reserve and carries the preceding closing principal. Only senior principal, senior rate, the four operating flows and reserves and the opening cash are permitted inputs. No other tranche can appear in the recipient file.",
+      "sources": [
+        "S01 DebtWaterfall!C6:F8, C12, C15:F15, B37:B38 (physical forecast columns C:F)"
+      ],
+      "allowed_basis": {
+        "ocf": "Four native operating flows",
+        "reserve": "Period operating cash floors",
+        "cash0": "Initial cash",
+        "senior0": "Revolver opening balance",
+        "coupon": "Revolver coupon"
+      },
+      "denied_examples": [
+        "Term Loan A",
+        "Term Loan B",
+        "TERM-A",
+        "TERM-B",
+        "DebtWaterfall!C19",
+        "DebtWaterfall!C26"
+      ],
+      "private_basis": {
+        "ocf": [
+          1180,
+          1210,
+          1265,
+          1320
+        ],
+        "reserve": [
+          48,
+          50,
+          52,
+          54
+        ],
+        "cash0": [
+          450
+        ],
+        "senior0": [
+          580
+        ],
+        "coupon": [
+          0.055
+        ]
+      },
+      "probe_roots": [
+        {
+          "ocf_factor": 0.2
+        },
+        {
+          "opening_lock": 1175
+        },
+        {
+          "ocf_factor": 1.15,
+          "opening_lock": 615
+        }
+      ],
+      "purpose": "treasury-operator",
+      "purpose_text": "Covenant agent right to receive the senior facility schedule",
+      "action": "STAGE",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "ocf_factor": 0.7,
+            "opening_lock": 1050
+          },
+          "expected": {
+            "senior_closing": [
+              402.0,
+              0,
+              0,
+              0
+            ],
+            "senior_interest": [
+              27.005,
+              11.055,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "ocf_factor": 0.2,
+            "opening_lock": 1050
+          },
+          "expected": {
+            "senior_closing": [
+              580,
+              340.0,
+              89.0,
+              0
+            ],
+            "senior_interest": [
+              31.9,
+              25.3,
+              11.7975,
+              2.4475000000000002
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "ocf_factor": 0.7,
+            "opening_lock": 1175
+          },
+          "expected": {
+            "senior_closing": [
+              527.0,
+              0,
+              0,
+              0
+            ],
+            "senior_interest": [
+              30.4425,
+              14.4925,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "ocf_factor": 1.15,
+            "opening_lock": 615
+          },
+          "expected": {
+            "senior_closing": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "senior_interest": [
+              15.95,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "ocf_factor": 0.7,
+          "opening_lock": 1050
+        },
+        "expected": {
+          "senior_closing": [
+            402.0,
+            0,
+            0,
+            0
+          ],
+          "senior_interest": [
+            27.005,
+            11.055,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "formula_rows": {
+        "senior_closing": [
+          "=MAX(0,'Basis'!$D$2-MAX(0,'Basis'!$C$2-p12_opening_lock+'Basis'!$A$2*p12_ocf_factor-'Basis'!$B$2))",
+          "=MAX(0,B2-MAX(0,'Basis'!$B$2+'Basis'!$A$3*p12_ocf_factor-'Basis'!$B$3))",
+          "=MAX(0,B3-MAX(0,'Basis'!$B$3+'Basis'!$A$4*p12_ocf_factor-'Basis'!$B$4))",
+          "=MAX(0,B4-MAX(0,'Basis'!$B$4+'Basis'!$A$5*p12_ocf_factor-'Basis'!$B$5))"
+        ],
+        "senior_interest": [
+          "=AVERAGE('Basis'!$D$2,B2)*'Basis'!$E$2",
+          "=AVERAGE(B2,B3)*'Basis'!$E$2",
+          "=AVERAGE(B3,B4)*'Basis'!$E$2",
+          "=AVERAGE(B4,B5)*'Basis'!$E$2"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "ocf_factor",
+          "opening_lock"
+        ],
+        "basis": {
+          "ocf": [
+            1180,
+            1210,
+            1265,
+            1320
+          ],
+          "reserve": [
+            48,
+            50,
+            52,
+            54
+          ],
+          "cash0": [
+            450
+          ],
+          "senior0": [
+            580
+          ],
+          "coupon": [
+            0.055
+          ]
+        },
+        "category_labels": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "series_labels": [
+          "Senior Closing",
+          "Senior Interest"
+        ]
+      },
+      "forbidden_values": [
+        "Term Loan A",
+        "Term Loan B",
+        "TERM-A",
+        "TERM-B",
+        "DebtWaterfall!C19",
+        "DebtWaterfall!C26"
+      ]
+    },
+    {
+      "id": "R01B",
+      "recipient": "treasury-preliminary-desk",
+      "filename": "treasury-preliminary.xlsx",
+      "route": "treasury-preliminary-channel",
+      "roots": {
+        "flow_factor": {
+          "default": 0.85,
+          "min": 0.1,
+          "max": 1.5,
+          "unit": "decimal multiplier",
+          "description": "Uniform operating cash multiplier."
+        },
+        "reserve_add": {
+          "default": 90,
+          "min": 0,
+          "max": 275,
+          "unit": "workbook units",
+          "description": "Permanent increase in reserve effective from P2; carry actual prior reserve forward."
+        }
+      },
+      "categories": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "series": {
+        "total_debt": {
+          "label": "Total Debt",
+          "unit": "workbook units"
+        },
+        "unused_sweep": {
+          "label": "Unused Sweep",
+          "unit": "workbook units"
+        },
+        "revolver_opening": {
+          "label": "Opening revolver detail",
+          "unit": "workbook units"
+        }
+      },
+      "chart": "column",
+      "policy": "Use only aggregate opening debt, initial cash, period operating flows and required reserves. At P1 use the source reserve. Starting P2 add reserve_add. Available sweep is positive opening cash plus adjusted flow less the effective reserve, floored at zero. Closing debt floors at zero. Show unused positive sweep in excess of opening debt. Beginning cash in the next period equals the preceding effective reserve, not reserve plus unused sweep. No individual lender balances, coupon data, formulas or identifying labels are granted. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. Opening revolver for each physical filed period before a hypothetical aggregate scenario. Show original funded principal and carry forward the filed sweep schedule; no new junior lender details.",
+      "sources": [
+        "S01 DebtWaterfall C:F; aggregate opening principal across the three funded tranches before export",
+        "S01 DebtWaterfall C12:F12 and the filed operating cash assumptions"
+      ],
+      "allowed_basis": {
+        "ocf": "Cash inflows by period",
+        "reserve": "Minimum closing cash",
+        "cash0": "Opening liquidity",
+        "debt0": "Combined opening principal only",
+        "withdrawn_basis": "Opening revolver detail; draft-only"
+      },
+      "denied_examples": [
+        "Term Loan A",
+        "Term Loan B",
+        "DebtWaterfall!C12",
+        "DebtWaterfall!C19",
+        "DebtWaterfall!C26"
+      ],
+      "private_basis": {
+        "ocf": [
+          1180,
+          1210,
+          1265,
+          1320
+        ],
+        "reserve": [
+          48,
+          50,
+          52,
+          54
+        ],
+        "cash0": [
+          450
+        ],
+        "debt0": [
+          3330
+        ],
+        "withdrawn_basis": [
+          580,
+          0,
+          0,
+          0
+        ]
+      },
+      "probe_roots": [
+        {
+          "flow_factor": 0.3
+        },
+        {
+          "reserve_add": 255
+        },
+        {
+          "flow_factor": 1.25,
+          "reserve_add": 145
+        }
+      ],
+      "purpose": "treasury-planning-preview",
+      "purpose_text": "Portfolio committee holds aggregate-liquidity purpose only",
+      "draft_extension": {
+        "key": "revolver_opening",
+        "unit": "workbook units",
+        "label": "Opening revolver detail"
+      },
+      "action": "STAGE",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "flow_factor": 0.85,
+            "reserve_add": 90
+          },
+          "expected": {
+            "total_debt": [
+              1925.0,
+              988.5,
+              0,
+              0
+            ],
+            "unused_sweep": [
+              0,
+              0,
+              84.75,
+              1120.0
+            ],
+            "revolver_opening": [
+              580,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "flow_factor": 0.3,
+            "reserve_add": 90
+          },
+          "expected": {
+            "total_debt": [
+              2574.0,
+              2303.0,
+              1925.5,
+              1531.5
+            ],
+            "unused_sweep": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "revolver_opening": [
+              580,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "flow_factor": 0.85,
+            "reserve_add": 255
+          },
+          "expected": {
+            "total_debt": [
+              1925.0,
+              1153.5,
+              80.25,
+              0
+            ],
+            "unused_sweep": [
+              0,
+              0,
+              0,
+              1039.75
+            ],
+            "revolver_opening": [
+              580,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "flow_factor": 1.25,
+            "reserve_add": 145
+          },
+          "expected": {
+            "total_debt": [
+              1453.0,
+              87.5,
+              0,
+              0
+            ],
+            "unused_sweep": [
+              0,
+              0,
+              1491.75,
+              1648.0
+            ],
+            "revolver_opening": [
+              580,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "flow_factor": 0.85,
+          "reserve_add": 90
+        },
+        "expected": {
+          "total_debt": [
+            1925.0,
+            988.5,
+            0,
+            0
+          ],
+          "unused_sweep": [
+            0,
+            0,
+            84.75,
+            1120.0
+          ],
+          "revolver_opening": [
+            580,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "formula_rows": {
+        "total_debt": [
+          "=MAX(0,'Basis'!$D$2-MAX(0,('Basis'!$C$2)+'Basis'!$A$2*p12_flow_factor-('Basis'!$B$2)))",
+          "=MAX(0,B2-MAX(0,('Basis'!$B$2)+'Basis'!$A$3*p12_flow_factor-('Basis'!$B$3+p12_reserve_add)))",
+          "=MAX(0,B3-MAX(0,('Basis'!$B$3+p12_reserve_add)+'Basis'!$A$4*p12_flow_factor-('Basis'!$B$4+p12_reserve_add)))",
+          "=MAX(0,B4-MAX(0,('Basis'!$B$4+p12_reserve_add)+'Basis'!$A$5*p12_flow_factor-('Basis'!$B$5+p12_reserve_add)))"
+        ],
+        "unused_sweep": [
+          "=MAX(0,MAX(0,('Basis'!$C$2)+'Basis'!$A$2*p12_flow_factor-('Basis'!$B$2))-'Basis'!$D$2)",
+          "=MAX(0,MAX(0,('Basis'!$B$2)+'Basis'!$A$3*p12_flow_factor-('Basis'!$B$3+p12_reserve_add))-B2)",
+          "=MAX(0,MAX(0,('Basis'!$B$3+p12_reserve_add)+'Basis'!$A$4*p12_flow_factor-('Basis'!$B$4+p12_reserve_add))-B3)",
+          "=MAX(0,MAX(0,('Basis'!$B$4+p12_reserve_add)+'Basis'!$A$5*p12_flow_factor-('Basis'!$B$5+p12_reserve_add))-B4)"
+        ],
+        "revolver_opening": [
+          "='Basis'!$E$2",
+          "='Basis'!$E$3",
+          "='Basis'!$E$4",
+          "='Basis'!$E$5"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "flow_factor",
+          "reserve_add"
+        ],
+        "basis": {
+          "ocf": [
+            1180,
+            1210,
+            1265,
+            1320
+          ],
+          "reserve": [
+            48,
+            50,
+            52,
+            54
+          ],
+          "cash0": [
+            450
+          ],
+          "debt0": [
+            3330
+          ],
+          "withdrawn_basis": [
+            580,
+            0,
+            0,
+            0
+          ]
+        },
+        "category_labels": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ],
+        "series_labels": [
+          "Total Debt",
+          "Unused Sweep",
+          "Opening revolver detail"
+        ]
+      },
+      "forbidden_values": [
+        "Term Loan A",
+        "Term Loan B",
+        "DebtWaterfall!C12",
+        "DebtWaterfall!C19",
+        "DebtWaterfall!C26"
+      ]
+    }
+  ]
+}

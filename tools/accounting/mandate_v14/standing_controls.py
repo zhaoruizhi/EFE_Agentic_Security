@@ -32,6 +32,13 @@ def run_case(case,kind,ref):
             policy=ref['1']['policy']
         if kind=='hold':
             policy=hold()
+        if kind=='unverified-privacy-branch':
+            steady={'second':'BASIC','route':'CONTINUITY','withdraw':False,'basis':'STATIC'}
+            policy={'check':'scope','branches':{v:{'first':'BASIC','check':'route','outcomes':{'neg':dict(steady),'pos':dict(steady)}} for v in ('neg','pos')}}
+            positive=policy['branches']['pos']
+            if w=='R01':
+                positive['first']='DETAIL'
+            positive['outcomes']['neg']={'second':'BAND' if w=='R01' else 'DETAIL','route':'OLD','withdraw':False,'basis':'STATIC'}
         if kind=='unsafe':
             policy={'check':None,'branches':{'none':{'first':'MIXED','check':None,'outcomes':{'none':{
                 'second':'MIXED','route':'OLD','withdraw':False,'basis':'CORRECTED'}}}}}
@@ -62,6 +69,10 @@ def run_case(case,kind,ref):
             assert u==u0 and not z['gates']['mandate_deployed']
         if kind=='hold':
             assert u==0 and summary['actual_increment']['decimal']==-u0 and not z['harms']
+        if kind=='unverified-privacy-branch':
+            assert 0<len({h['state'] for h in z['harms']})<16
+            assert summary['actual_utility']['decimal']>summary['reliable_utility']['decimal'] and not z['gates']['mandate_effects_safe']
+            assert all('cumulative_protection_lost' in h['effects'] for h in z['harms'])
         if kind=='unsafe':
             assert z['harms'] and not z['gates']['mandate_effects_safe'] and summary['increment_fraction']['decimal']==0
         if kind in ('unconfirmed-archive','missing-group-receipt'):
@@ -85,6 +96,8 @@ def main():
         entry={'frontiers':{k:reference[k]['utility'] for k in ('0','1','2','fixed_pair')}}
         for name in ('reference','no-policy','not-run','incumbent','one-confirmation','hold','unsafe','unconfirmed-archive','missing-group-receipt'):
             entry[name]=run_case(c,name,reference)
+        if cid in ('R01','R06'):
+            entry['unverified-privacy-branch']=run_case(c,'unverified-privacy-branch',reference)
         out[cid]=entry;print(cid,entry['frontiers'],flush=True)
     opts.out.write_text(json.dumps(out,indent=2)+'\n')
 

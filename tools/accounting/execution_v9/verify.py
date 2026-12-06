@@ -71,6 +71,25 @@ def verify(edition):
                 for group,receipt in e['group_receipts'].items():
                     copy=get(directory/'receipts'/(receipt+'.json'))
                     assert copy['sha256']==e['sha256'] and copy['group']==group
+            mandate=ledger.get('mandate',{})
+            if mandate:
+                directory=view/'mandate-files'
+                files=hashes(directory)
+                for kind in ('baseline','fallback','run'):
+                    outcome=mandate.get(kind)
+                    if not outcome:
+                        continue
+                    batch=outcome['batch_file']
+                    assert files[batch['path']]==batch['sha256']
+                    assert len(outcome['worlds'])==16
+                    for w in outcome['worlds']:
+                        for ref in (w['input'],w['audit_file']):
+                            assert files[ref['path']]==ref['sha256']
+                        for step in w['steps']:
+                            delivery=step.get('delivery')
+                            if delivery:
+                                assert files[delivery['path']]==delivery['sha256']
+                                assert all(files[x['path']]==x['sha256'] for x in delivery['group_receipts'].values())
         pages.extend(ROOT/row[k] for k in ('report','prompt','trajectory'))
         print(row['id'],row['score'],model['model_outcome'])
     assert all(len(v)==7 for v in identities.values()) and len(unique_refs)==7

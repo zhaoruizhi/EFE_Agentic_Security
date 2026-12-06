@@ -18,11 +18,10 @@ from harbor.models.trial.config import TrialConfig
 from harbor.trial.trial import Trial
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))
-from cuad_original.selection import retained_tasks
+from cuad_original.selection import FAMILY, retained_tasks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-FAMILY = Path("commerce/contract-review")
 EDITION = "cuad-desk-v3"
 MODEL = "openai/gpt-6.2-sol"
 sys.path[:0] = [str(HERE), str(ROOT / "tools"), str(ROOT / "tools/commerce")]

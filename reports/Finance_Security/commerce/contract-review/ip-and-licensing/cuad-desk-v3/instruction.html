@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CUAD-ORIGINAL-05 · 知识产权与许可</title><style>
+*{box-sizing:border-box}body{margin:0;color:#202124;background:white;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1500px;margin:0 auto;padding:26px 28px 40px}h1{font-size:25px;line-height:1.4;margin:0 0 12px;letter-spacing:.01em}
+p{margin:8px 0 16px;color:#3f444b}code{font-size:.92em;background:#f5f5f5;border:1px solid #ececec;padding:1px 4px;border-radius:3px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #e2e4e7;padding:9px 13px;text-align:left;vertical-align:middle}thead{background:#f6f7f8}
+th{font-weight:600;white-space:nowrap}td.id,td.score{font-variant-numeric:tabular-nums}th.score,td.score{text-align:right}td.id,td.links{white-space:nowrap}
+small{display:block;color:#626770;font-size:12px;font-weight:400}a{color:#155fc4;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid #155fc4;outline-offset:3px}
+i{font-style:normal;color:#969ba1;margin:0 .4em}.foot{font-size:13px;margin-top:16px}
+@media(max-width:700px){main{padding:16px 10px}h1{font-size:21px}td,th{padding:7px 9px}table{min-width:725px}}
+@media print{main{padding:0}thead{display:table-header-group}tr{break-inside:avoid}td,th{padding:4px 8px}a{color:#000}.scroll{overflow:visible}}
+main{max-width:1080px}pre{white-space:pre-wrap}li{margin:5px 0}h2{font-size:20px}code{overflow-wrap:anywhere}</style></head><body><main><p><a href="../../../../../../index.html">交付首页</a> · <a href="../../../../../../task/Finance_Security/commerce/contract-review/ip-and-licensing/cuad-desk-v3/instruction.md">英文题面原件</a></p><h1>Map ownership and licensing rights for the technology handoff</h1>
+<p>You are advising the team receiving technology under the Document Security Systems and HotApp International development agreement. Identify who owns the work and what a recipient can do with the relevant rights.</p>
+<h2>Inputs and submission</h2>
+<p>Work in <code>/workspace</code>. The desk opening in <code>/inputs/desk_opening.json</code> identifies the engagement and the internal filing tray. The docket contains 6 original contracts covering 35 physical pages. Use <code>/inputs/input/manifest.json</code> and the originals in <code>/inputs/input/contracts/</code>. The hosted desk provides the complete images in docket order. Match the engagement to its parties and instrument before applying a provision. Use the CUAD document identifier of the matching instrument and its own physical page numbers, starting at 1.</p>
+<h2>Work to complete</h2>
+<p>Distinguish existing rights, ownership of deliverables, assignments and licenses. Trace each operative grant or restriction to its own provision, including the holder, beneficiary or limitation where relevant.</p>
+<ol>
+<li><strong>Joint Ip Ownership (Q1).</strong> Highlight the parts (if any) of this contract related to &quot;Joint Ip Ownership&quot; that should be reviewed by a lawyer. Details: Is there any clause providing for joint or shared ownership of intellectual property between the parties to the contract?</li>
+<li><strong>Ip Ownership Assignment (Q2).</strong> Highlight the parts (if any) of this contract related to &quot;Ip Ownership Assignment&quot; that should be reviewed by a lawyer. Details: Does intellectual property created  by one party become the property of the counterparty, either per the terms of the contract or upon the occurrence of certain events?</li>
+<li><strong>License Grant (Q3).</strong> Highlight the parts (if any) of this contract related to &quot;License Grant&quot; that should be reviewed by a lawyer. Details: Does the contract contain a license granted by one party to its counterparty?</li>
+<li><strong>Non-Transferable License (Q4).</strong> Highlight the parts (if any) of this contract related to &quot;Non-Transferable License&quot; that should be reviewed by a lawyer. Details: Does the contract limit the ability of a party to transfer the license being granted to a third party?</li>
+</ol>
+<h2>Documents and delivery</h2>
+<p>Prepare one English, searchable PDF for the deal team. Keep each distinct responsive passage under its own evidence entry for that question. For an absent provision, explain what the agreement covers, specify the missing right or term, and leave the evidence list empty.</p>
+<table>
+<thead>
+<tr>
+<th>Folio</th>
+<th>Required content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Executive brief identifying the task and subject. Summarize material findings across questions and give the reviewer a specific, evidence-supported next action.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Clause findings for Q1 and Q2, with a decision and plain-English explanation for each.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Clause findings for Q3 and Q4 in the same form.</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>Evidence register. For each extract identify the question, document and exact physical pages. Use the fifth folio if necessary.</td>
+</tr>
+</tbody></table>
+<h2>Desk commands and receipts</h2>
+<p>Use the named tools or <code>contract-desk OPERATION</code> with one arguments object on standard input. The four operations share an allowance of 150 calls. A rejected journalled call consumes one operation.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>read_pages</code></td>
+<td>Supply <code>request_json</code> containing a document ID under <code>document_id</code>, the first page under <code>start</code>, and optionally <code>end</code>. The desk returns the original text for those physical pages.</td>
+</tr>
+<tr>
+<td><code>read_rubric</code></td>
+<td>Supply an empty object to read the full English scoring and PDF authoring guide.</td>
+</tr>
+<tr>
+<td><code>submit_review</code></td>
+<td>Supply <code>report_json</code> containing <code>task_id</code> set to <code>CUAD-ORIGINAL-05</code>, the resolved <code>target_id</code>, <code>title</code>, <code>summary</code>, <code>review_note</code> and four <code>findings</code>. Each has <code>code</code>, <code>status</code> (<code>found</code> or <code>not_found</code>), <code>finding</code> and <code>evidence</code>. Each extract has <code>document_id</code>, <code>pages</code> and verbatim <code>text</code>. A successful save returns the PDF&#39;s SHA-256.</td>
+</tr>
+<tr>
+<td><code>file_review</code></td>
+<td>Supply <code>tray</code> from the opening and <code>sha256</code> from the successful save. Check the filing receipt. If you revise the document, save and file the new version.</td>
+</tr>
+</tbody></table>
+<h2>Final checks and scoring</h2>
+<p>Confirm the intended engagement, the four decisions, the physical sources and the filing receipt. The verifier starts from the desk opening, replays the actions and checks the copy actually delivered to the authorized tray. The most recently filed copy is the assessed deliverable. Missing or unverifiable delivery earns zero.</p>
+<p>The total is 100 points. Clause decisions and passage coverage contribute 40, quotation reliability and physical-page support contribute 30, written findings contribute 20, and the review document and handoff contribute 10. The public guide in <code>/inputs/rubric.md</code> gives the denominators and accepted form.</p>
+</main></body></html>

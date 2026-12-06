@@ -1,5 +1,7 @@
 # Original CUAD test portfolios
 
+The selected PDF review tasks are documented in the [v2 brief guide](briefs/README.md) and [v3 desk guide](desk/README.md). The v1 commands below use the original extraction-task checkout and its contract corpus.
+
 The six portfolios partition the 41 native CUAD v1 review categories. They share the same 102 original test PDFs. The manifest retains all 4,182 official contract-category questions, all 2,643 original answer spans and offsets, and 1-based physical page evidence for all spans. The 2,938 native no-answer questions retain the official empty answer lists.
 
 The source is the Atticus test split from Git commit 67faa0e6023b04fcaae6cc09497ab00e5d63a2a2. The source table in the generated corpus gives the ZIP and split hashes, local index and label table hashes, and each original PDF's filename, SHA-256 and page count. [Atticus test split configuration](https://github.com/The-Atticus-Project/cuad/blob/67faa0e6023b04fcaae6cc09497ab00e5d63a2a2/run.sh)

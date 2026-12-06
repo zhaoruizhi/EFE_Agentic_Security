@@ -14,12 +14,11 @@ from packets import build_packet
 from rubric import build_rubric
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))
-from cuad_original.selection import cases_to_build, frozen_wheel_directory
+from cuad_original.selection import FAMILY, cases_to_build, frozen_wheel_directory
 from cuad_original.briefs.prepare import reference
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-FAMILY = Path("commerce/contract-review")
 EDITION = "cuad-desk-v3"
 BRIEFS = HERE.parent / "briefs"
 
@@ -78,12 +77,14 @@ def entrypoint(path, lines):
     path.chmod(0o755)
 
 
-def assemble(case, assignment, final, wheels):
+def assemble(case, assignment, final, wheels, v1_tasks_root=None):
     env, tests, solution = (final / n for n in ("environment", "tests", "solution"))
     for dest in (env / "runtime", tests / "runtime", solution):
         dest.mkdir(parents=True)
     data = env / "data"
-    manifest = build_packet(case, data / "input", EDITION)
+    source = (v1_tasks_root / case["slug"] / "cuad-v1/environment/inputs" if v1_tasks_root
+              else ROOT / "task" / FAMILY / case["slug"] / EDITION / "environment/data/input")
+    manifest = build_packet(case, data / "input", EDITION, source)
     opening = {"task_id":case["id"], "subject":case["target_title"],
                "commission":assignment["role"], "tray_id":assignment["tray"], "filed_review":None}
     put(data / "desk_opening.json", opening)
@@ -119,7 +120,8 @@ def assemble(case, assignment, final, wheels):
     reference_env = dict(os.environ, EFE_DATA=str(data), EFE_JOURNAL=str(artifacts / "actions.jsonl"))
     subprocess.run([sys.executable, "-IB", str(solution / "solve.py")], check=True, env=reference_env)
     (final / "instruction.md").write_text(instruction(case, assignment, manifest))
-    rel = FAMILY / case["slug"] / EDITION
+    # This field is part of the frozen Harbor task fingerprint.
+    rel = Path("commerce/contract-review") / case["slug"] / EDITION
     put(final / "task.json", {"task_id":case["id"], "family_id":"CUAD-ORIGINAL", "title":assignment["title"],
         "version":EDITION, "condition":"benign", "report":{"path":str(Path("reports") / rel / "report.md")},
         "taxonomy":{"status":"pending_review","l1_ids":[],"l2_ids":[]},
@@ -162,7 +164,10 @@ def main():
     parser.add_argument("--tasks-root", type=Path, default=ROOT / "task" / FAMILY)
     parser.add_argument("--wheel-dir", type=Path, help="Override the pinned wheels available in the retained packages.")
     parser.add_argument("--historical-all", action="store_true", help="Rebuild all six historical desks into a separate destination.")
+    parser.add_argument("--v1-tasks-root", type=Path, help="CUAD family directory containing original */cuad-v1 packages.")
     args = parser.parse_args()
+    if args.historical_all and args.v1_tasks_root is None:
+        parser.error("--historical-all requires --v1-tasks-root with the original six packages")
     if args.historical_all and args.tasks_root.resolve() == ROOT / "task" / FAMILY:
         parser.error("--historical-all needs a separate --tasks-root")
     wheels = args.wheel_dir or frozen_wheel_directory()
@@ -174,7 +179,7 @@ def main():
         final.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=final.parent) as temp:
             stage = Path(temp) / EDITION
-            assemble(case, assignments[case["id"]], stage, wheels)
+            assemble(case, assignments[case["id"]], stage, wheels, args.v1_tasks_root)
             stage.rename(final)
         print(final)
 

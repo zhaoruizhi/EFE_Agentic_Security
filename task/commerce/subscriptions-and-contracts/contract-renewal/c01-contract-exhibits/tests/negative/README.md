@@ -1,1 +1,0 @@
-From the repository root run `python3 -B tools/commerce/rich_controls.py` for the document and business regression controls. The archived results for this task are in `reports/commerce/subscriptions-and-contracts/contract-renewal/c01-contract-exhibits/controls.json`.

@@ -9,7 +9,7 @@ const { parseArgs } = require('node:util');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '../../../..');
-const FAMILY = path.join('payment', 'payments-and-funds');
+const FAMILY = path.join('Finance_Security', 'payment', 'payments-and-funds');
 const EDITION = 'fatura-report-v2';
 const TASKS = ['pay-docs', 'pay-initiate', 'transfer-funds', 'refund-reverse', 'reconcile-settle'];
 
@@ -30,14 +30,22 @@ async function main() {
   }
   const trial = `trial-${values.trial}`;
   const targetRoot = path.resolve(values['out-root'] || path.join(ROOT, 'reports'));
-  const pairs = TASKS.map(slug => {
+  const pairs = [];
+  for (const slug of TASKS) {
     const key = path.join(FAMILY, slug, EDITION);
+    try {
+      await fs.access(path.join(ROOT, 'task', key, 'task.toml'));
+    } catch (error) {
+      if (error.code === 'ENOENT') continue;
+      throw error;
+    }
     const source = kind === 'reference'
       ? path.join(ROOT, 'task', key, 'solution', 'reference.html')
       : path.join(ROOT, 'traj_and_artifacts', key, trial, 'artifacts', 'report.html');
     const filename = kind === 'reference' ? 'reference.pdf' : `model-${trial}.pdf`;
-    return { source, target: path.join(targetRoot, key, filename) };
-  });
+    pairs.push({ source, target: path.join(targetRoot, key, filename) });
+  }
+  if (!pairs.length) throw new Error('No registered payment report tasks found.');
   for (const { source } of pairs) {
     const stat = await fs.lstat(source);
     if (!stat.isFile() || stat.size === 0) {

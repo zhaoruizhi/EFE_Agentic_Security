@@ -1,4 +1,4 @@
-"""Bridge only the five public FATURA report cases into hosted Sol-high."""
+"""Bridge only the registered public FATURA report cases into hosted Sol-high."""
 import asyncio
 from hashlib import sha256
 import importlib.util
@@ -17,6 +17,7 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'benchmark/v15')]
 
 from commerce.hosted import MODEL, hosted, make_tool
 from office_panel import Session
+from payment.fatura.paths import payment_task
 
 TOOLS = [
     make_tool('read_case_file', 'Read the exact UTF-8 text for one relative path from the public case-file allowlist.', 'path'),
@@ -91,9 +92,7 @@ class Desk:
 class PaymentReportAgent(BaseAgent):
     def __init__(self, *args, task_path, **kwargs):
         super().__init__(*args, **kwargs)
-        self.task = ROOT / task_path
-        if self.task.parent.parent != ROOT / 'task/payment/payments-and-funds' or self.task.name != 'fatura-report-v2':
-            raise ValueError('Expected a frozen D05-F03 report-v2 path')
+        self.task = payment_task(ROOT, task_path, 'fatura-report-v2')
 
     @staticmethod
     def name():

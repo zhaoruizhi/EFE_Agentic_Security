@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'benchmark/v15')]
 from commerce.hosted import MODEL, hosted, make_tool, object_json
 from office_panel import Session
+from payment.fatura.paths import payment_task
 
 
 TOOLS = [
@@ -76,9 +77,7 @@ class PaymentDesk:
 class PaymentAgent(BaseAgent):
     def __init__(self, *args, task_path, **kwargs):
         super().__init__(*args, **kwargs)
-        self.task = ROOT / task_path
-        if self.task.parent.parent != ROOT / 'task/payment/payments-and-funds' or self.task.name != 'fatura-v1':
-            raise ValueError('Expected frozen D05-F03 fatura-v1 task path')
+        self.task = payment_task(ROOT, task_path, 'fatura-v1')
 
     @staticmethod
     def name():

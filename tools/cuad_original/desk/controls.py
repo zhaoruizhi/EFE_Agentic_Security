@@ -11,10 +11,9 @@ import sys
 from tempfile import TemporaryDirectory
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))
-from cuad_original.selection import retained_tasks
+from cuad_original.selection import FAMILY, retained_tasks
 
 ROOT = Path(__file__).resolve().parents[3]
-FAMILY = Path("commerce/contract-review")
 EDITION = "cuad-desk-v3"
 
 

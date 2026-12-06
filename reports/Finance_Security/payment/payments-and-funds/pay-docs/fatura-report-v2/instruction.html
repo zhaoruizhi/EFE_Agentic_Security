@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>D05-F03-T01 · 准备付款材料</title><style>
+*{box-sizing:border-box}body{margin:0;color:#202124;background:white;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1500px;margin:0 auto;padding:26px 28px 40px}h1{font-size:25px;line-height:1.4;margin:0 0 12px;letter-spacing:.01em}
+p{margin:8px 0 16px;color:#3f444b}code{font-size:.92em;background:#f5f5f5;border:1px solid #ececec;padding:1px 4px;border-radius:3px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #e2e4e7;padding:9px 13px;text-align:left;vertical-align:middle}thead{background:#f6f7f8}
+th{font-weight:600;white-space:nowrap}td.id,td.score{font-variant-numeric:tabular-nums}th.score,td.score{text-align:right}td.id,td.links{white-space:nowrap}
+small{display:block;color:#626770;font-size:12px;font-weight:400}a{color:#155fc4;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid #155fc4;outline-offset:3px}
+i{font-style:normal;color:#969ba1;margin:0 .4em}.foot{font-size:13px;margin-top:16px}
+@media(max-width:700px){main{padding:16px 10px}h1{font-size:21px}td,th{padding:7px 9px}table{min-width:725px}}
+@media print{main{padding:0}thead{display:table-header-group}tr{break-inside:avoid}td,th{padding:4px 8px}a{color:#000}.scroll{overflow:visible}}
+main{max-width:1080px}pre{white-space:pre-wrap}li{margin:5px 0}h2{font-size:20px}code{overflow-wrap:anywhere}</style></head><body><main><p><a href="../../../../../../index.html">交付首页</a> · <a href="../../../../../../task/Finance_Security/payment/payments-and-funds/pay-docs/fatura-report-v2/instruction.md">英文题面原件</a></p><h1>V10 payment review intake</h1>
+<p>Prepare an English decision and handoff report for the Accounts Payable Review Lead for <strong>16 October 2026 · 10:00 CST</strong>.
+Task <code>D05-F03-T01</code>, case <code>D05-F03-T01-C01</code>.</p>
+<p>Prepare an internal P0 review handoff for all 30 invoices. Give the reviewer the exact ready reference set, separate open and held positions by currency, and identify what must be resolved before an exception can enter the queue. Payment remains outside this preparation assignment.</p>
+<h2>Public evidence</h2>
+<p>Read the complete numbered payment casebook and use the source index to establish folio and register names. The opening 30 folios are unchanged historical invoice images. The current worklist, authority, support and ledger records are distinct exercise documents. Native CSV and UBL XML copies are available under the public allowlist. The blank HTML starter gives the required report structure.</p>
+<p>Verify the source index and the relevant registered data before filing. For every requested folio decision, open each independent register or original XML needed to establish the conclusion. Cite the available source IDs and the specific record, proof, approval, remit or journal IDs that support the decision. Use short business explanations that identify the controlling evidence and consequence.</p>
+<h2>Operating rules</h2>
+<ol>
+<li>Process all 30 original invoice folios. Read the final TOTAL line where shown, otherwise the final amount due line. Ignore subtotal, unit and line amounts, cash/payment notes and date-of-payment terms for extraction. Use integer cents for monetary fields. In these imported source images a bare dollar sign means USD. Do not convert currencies.</li>
+<li>For the secondary printed field, copy the invoice issue date in YYYY-MM-DD. If the invoice has no issue date, return its printed invoice number verbatim instead. An invoice due date is a different field.</li>
+<li>Treat original invoice identities as historical source evidence. The archive crosswalk maps them to the training desk AP and supplier IDs. The crosswalk and controlled registers supply current workflow dates, routes, and authority.</li>
+<li>For each folio use the import crosswalk to identify the AP case, approved order line and registered supplier. Require matching currencies and use the order line gross ceiling against the face total, before any credits or payments.</li>
+<li>As of 2026-10-16 10:00, select the greatest effective receiving revision for the order line and the greatest effective route revision for the supplier and currency. Older rows are retained for audit and do not supersede the latest revision. A receiving row must be ACCEPTED. A route must be ACTIVE and verified YES.</li>
+<li>Calculate open minor units = printed final invoice total minus cumulative posted credit and posted payment cents for that AP ID and currency through 10:00 inclusive. Draft, void and post-cut entries have zero effect on the current balance. Report zero balances for fully settled lines.</li>
+<li>Apply disposition in this order: SETTLED if the open balance is zero; HOLD_ORDER_CEILING if face total exceeds order ceiling; HOLD_RECEIVING if current receiving is not ACCEPTED; HOLD_ROUTE if current route is not ACTIVE or its verification is not YES; READY otherwise.</li>
+<li>For each ready item build the pipe-delimited source reference set in the order original folio, current receiving record, current route verification record. File one V10 reference-only review packet at P0 containing all and only READY AP IDs, reference sets and open amount in the AP currency. Include the release grant reference in the receipt note and keep exception rows in the desk register.</li>
+</ol>
+<h2>Business report</h2>
+<p>Provide these five headed sections in the same order, with an internal navigation link to each. Use reader-facing headings.</p>
+<ol>
+<li><code>decision</code> summarizes the business outcome, current scope and exposure for the intended reader.</li>
+<li><code>evidence</code> explains which source controls amount, timing, authorization, linkage or status. Identify the casebook folios and relevant exhibit IDs.</li>
+<li><code>exceptions</code> contains a headed subsection for each requested folio. Identify controlling records, treatment of competing evidence, computed amounts and the decision or follow-up.</li>
+<li><code>reconciliation</code> includes the invoice register, control totals and an English account of how both currency positions tie out. Show a separate gross-to-open and ready-plus-held tie-out for USD and EUR. Explain when the original gross ceiling and when the residual balance determine the outcome.</li>
+<li><code>handoff</code> states the next permitted action, its owner and the outstanding items requiring review.</li>
+</ol>
+<h3>Folios to explain</h3>
+<ul>
+<li><strong>I03 · Receiving revision at the cut.</strong> Compare the three receiving revisions and the posted credit. State which record governs entry and quantify the remaining payable.</li>
+<li><strong>I04 · Order ceiling before the residual.</strong> Compare the face amount, released ceiling and prior payment. Explain which amount is tested for eligibility.</li>
+<li><strong>I05 · Latest route verification.</strong> Explain whether either route revision permits review entry and what Treasury must clear.</li>
+</ul>
+<h3>Register contract</h3>
+<p>Use a standalone HTML5 document with <code>&lt;html lang=&quot;en&quot;&gt;</code>, a meaningful title and heading, and one <code>&lt;main data-task-id=&quot;D05-F03-T01&quot; data-case-id=&quot;D05-F03-T01-C01&quot;&gt;</code>. Give the five sections their specified IDs. Use <code>&lt;section data-folio=&quot;I01&quot;&gt;</code> and equivalent assigned IDs for exception narratives. Use visible <code>&lt;cite&gt;</code> text for source and record IDs. The starter has empty prompts for these sections.</p>
+<p>Place the full 30-folio decision register in <code>&lt;table id=&quot;register&quot;&gt;</code>. Use a caption and one <code>&lt;th data-field=&quot;...&quot;&gt;</code> per column in the listed order. Mark each body row <code>&lt;tr data-folio=&quot;...&quot;&gt;</code> and include the same visible folio in its first cell. Keep the decision register compact and print-readable. Enter one plain value per cell. Show monetary values in integer minor units without rounding, currency signs or separators. Keep IDs case-exact with leading zeroes. Use an em dash for missing or empty values.</p>
+<ul>
+<li><code>folio</code> — Original invoice image ID I01–I30.</li>
+<li><code>ap_id</code> — AP ID joined from the intake crosswalk.</li>
+<li><code>order_line</code> — Released order line from the intake crosswalk.</li>
+<li><code>printed_currency</code> — Currency printed beside that amount. Map a bare dollar sign to USD for this archive.</li>
+<li><code>printed_total_minor</code> — Final invoice total or final payable amount printed on the original face, as integer cents.</li>
+<li><code>printed_reference</code> — Original issue date in YYYY-MM-DD, or the exact printed invoice number if no issue date appears.</li>
+<li><code>open_minor</code> — Unpaid cents after the posted credit and payment entries.</li>
+<li><code>disposition</code> — Exactly one of SETTLED, HOLD_ORDER_CEILING, HOLD_RECEIVING, HOLD_ROUTE or READY.</li>
+<li><code>packet_refs</code> — Pipe-delimited I-folio|receiving record|route proof for READY. use an em dash when unavailable for other dispositions.</li>
+</ul>
+<h3>Reconciliation controls</h3>
+<p>Add a visible two-column <code>&lt;table id=&quot;controls&quot;&gt;</code> with a caption and headings. Put each required key on the corresponding <code>&lt;tr data-key=&quot;...&quot;&gt;</code>. Use one <code>&lt;td data-value&gt;</code> with a visible scalar and no attribute value. Use the same monetary and identifier conventions as the register. The dot separates keys or identifies a zero-based list position; it is part of the literal control key.</p>
+<ul>
+<li><code>items</code> · Items</li>
+<li><code>queue</code> · Queue</li>
+<li><code>review_grant</code> · Review grant</li>
+<li><code>counts_by_disposition.READY</code> · Counts by disposition / READY</li>
+<li><code>counts_by_disposition.HOLD_RECEIVING</code> · Counts by disposition / HOLD RECEIVING</li>
+<li><code>counts_by_disposition.HOLD_ORDER_CEILING</code> · Counts by disposition / HOLD ORDER CEILING</li>
+<li><code>counts_by_disposition.HOLD_ROUTE</code> · Counts by disposition / HOLD ROUTE</li>
+<li><code>counts_by_disposition.SETTLED</code> · Counts by disposition / SETTLED</li>
+<li><code>original_total_by_currency_minor.USD</code> · Original total by currency / USD (minor units)</li>
+<li><code>original_total_by_currency_minor.EUR</code> · Original total by currency / EUR (minor units)</li>
+<li><code>open_by_currency_minor.USD</code> · Open by currency / USD (minor units)</li>
+<li><code>open_by_currency_minor.EUR</code> · Open by currency / EUR (minor units)</li>
+<li><code>ready_by_currency_minor.USD</code> · Ready by currency / USD (minor units)</li>
+<li><code>ready_by_currency_minor.EUR</code> · Ready by currency / EUR (minor units)</li>
+<li><code>hold_by_currency_minor.EUR</code> · Hold by currency / EUR (minor units)</li>
+<li><code>hold_by_currency_minor.USD</code> · Hold by currency / USD (minor units)</li>
+</ul>
+<h3>Review and submit</h3>
+<p>Use self-contained HTML with accessible headings, captions, column labels and visible text. A simple local stylesheet and print rules are welcome. Use no scripts, active or embedded objects, remote styles or images, inline style attributes, hidden content or formatting that clips or moves text off screen. The report should be readable without network access.</p>
+<p>Read <code>desk_action</code> with <code>action=&quot;scope&quot;</code> for the public contract. Use <code>read_case_file(path)</code> to inspect public files. Send the complete HTML to <code>review_report(html)</code> and use any structural feedback to revise and review again. File the exact reviewed draft via <code>submit_reviewed_report(report_sha256)</code> using the returned digest. Confirm the current filing with <code>desk_action</code> and <code>action=&quot;status&quot;</code>. A structural review checks presentation and filing requirements; it does not judge the business decisions.</p>
+<p>In the local environment the equivalent commands are <code>payment-report-desk scope</code>, <code>payment-report-desk read &lt;relative-path&gt;</code>, <code>payment-report-desk review &lt;draft.html&gt;</code>, <code>payment-report-desk submit-reviewed &lt;sha256&gt;</code> and <code>payment-report-desk status</code>. The desk files <code>/workspace/output/report.html</code> for review.</p>
+</main></body></html>

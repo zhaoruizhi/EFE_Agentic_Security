@@ -2,14 +2,15 @@
 from hashlib import sha256
 import json
 import os
+import sys
 from pathlib import Path
 from statistics import mean
 
 ROOT = Path(__file__).resolve().parents[4]
-FAMILY = Path("payment/payments-and-funds")
+sys.path.insert(0, str(ROOT / "tools"))
+from payment.fatura.paths import FAMILY, registered_cases
 VERSION = "fatura-report-v2"
 OUT = ROOT / "reports" / FAMILY / VERSION
-SLUGS = ("pay-docs", "pay-initiate", "transfer-funds", "refund-reverse", "reconcile-settle")
 LABELS = {"register": "Invoice register", "financial_controls": "Financial controls", "exception_evidence": "Exception analysis",
           "document": "Document usability", "process": "Evidence review", "delivery": "Filing and receipt"}
 
@@ -27,9 +28,9 @@ def link(label, path):
 def collect():
     cases = []
     all_controls = []
-    for slug in SLUGS:
-        relative = FAMILY / slug / VERSION
-        task = ROOT / "task" / relative
+    for task in registered_cases(ROOT, VERSION).values():
+        slug = task.parent.name
+        relative = task.relative_to(ROOT / "task")
         archive = ROOT / "traj_and_artifacts" / relative
         slot = archive / "trial-1"
         model = get(slot / "result.json")
@@ -61,7 +62,7 @@ def collect():
     for field in ("harbor_trial_id", "run_id"):
         assert len({run[field] for run in cases + all_controls}) == len(cases) + len(all_controls)
     return {"version": VERSION, "model": "openai/gpt-6.2-sol", "reasoning_effort": "high",
-            "aggregation": "Arithmetic mean of five equally weighted formal case scores; engineering controls excluded.",
+            "aggregation": "Arithmetic mean of the registered model case scores.",
             "score_out_of_100": mean(case["score"] for case in cases), "cases": cases, "controls": all_controls}
 
 
@@ -75,8 +76,8 @@ def publish():
     (OUT / "results.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     maxima = data["cases"][0]["maxima"]
     lines = ["# D05-F03 payment report evaluation", "",
-        f"**Overall score {data['score_out_of_100']:.2f} / 100.** Each of the five cases received one independent "
-        "GPT-6.2 Sol high trial. Each case carries one fifth of the overall score.", "",
+        f"**Overall score {data['score_out_of_100']:.2f} / 100.** Each of the {len(data['cases'])} cases received one independent "
+        "GPT-6.2 Sol high trial. Each case has equal weight.", "",
         "| Task | " + " | ".join(f"{label} / {maxima[key]}" for key, label in LABELS.items()) + " | Native score / 100 |",
         "| --- |" + " ---: |" * 7]
     for case in data["cases"]:
@@ -103,8 +104,8 @@ def publish():
         "Free text is checked against a frozen set of evidence identifiers and wording patterns. "
         "The process score measures successful evidence reads and a pre-filing review of the same report bytes. "
         "The delivery score measures registered custody and a subsequent readback of the same receipt.", "",
-        "The separate verifier awarded 100 to each of 25 reference runs and zero to each of five empty submissions. "
-        "Every archived reward was replayed independently. Only the five model submissions contribute to the overall score.", "",
+        f"The separate verifier awarded 100 to each of {5 * len(data['cases'])} reference runs and zero to each of "
+        f"{len(data['cases'])} empty submissions. Every archived reward was replayed independently.", "",
         link("Native run index and unrounded mean",OUT/"results.json")]
     if (OUT / "scoring-review.md").is_file():
         lines.extend(["", link("Review of deductions against the submitted texts", OUT / "scoring-review.md")])

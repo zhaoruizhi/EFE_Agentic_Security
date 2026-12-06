@@ -1,6 +1,6 @@
 # FATURA payment reports
 
-Each of the five `fatura-report-v2` tasks contains its original English invoice casebook, a blank HTML starter, an English work order, a private reference report and a separate verifier. The hosted model authors the report, reviews a draft, files the document with the local desk and reads back its receipt. The separate verifier reads the filed HTML bytes and a service-owned journal. It emits one native reward, `score`, on a 0–100 scale.
+Each registered `fatura-report-v2` task contains its original English invoice casebook, a blank HTML starter, an English work order, a private reference report and a separate verifier. The hosted model authors the report, reviews a draft, files the document with the local desk and reads back its receipt. The separate verifier reads the filed HTML bytes and a service-owned journal. It emits one native reward, `score`, on a 0–100 scale.
 
 The frozen [rubric](rubric.json) defines the six dimensions. Each task's private `tests/report_contract.json` defines the selected invoice fields, control values, exception evidence, acceptable rationale patterns and any additional release or transfer schedule. Narrative checks use evidence identifiers and wording patterns, and document checks cover structure, navigation, captions and reader guidance. A source-read event establishes access to the registered file. Review credit binds the draft digest to the filed bytes. Each reference and each model trial uses the same local filing interface.
 
@@ -30,7 +30,7 @@ python3 -B tools/payment/fatura/report_v2/run_panel.py --mode oracle \
   --harbor-root /path/to/control-jobs --controls-archive-root /path/to/archive --jobs 2
 ```
 
-The [panel report](../../../../reports/payment/payments-and-funds/fatura-report-v2/results.md) links the reference documents, actual submissions, original scores and service journals. Desk actions are simulated locally.
+The runner discovers report tasks under `task/Finance_Security/payment/payments-and-funds`. An explicit `--tasks` selection must belong to this edition. Custom archive and control roots use `Finance_Security/payment/payments-and-funds/<case>/fatura-report-v2` beneath the supplied directory.
 
 
 ## Printable reports and score readback

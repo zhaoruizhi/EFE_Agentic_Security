@@ -13,17 +13,15 @@ import sys
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from harbor.models.trial.config import TrialConfig
-from harbor.trial.trial import Trial
 
 ROOT = Path(__file__).resolve().parents[4]
-FAMILY = Path('payment/payments-and-funds')
 VERSION = 'fatura-report-v2'
 MODEL = 'openai/gpt-6.2-sol'
 TASK_IDS = [f'D05-F03-T{i:02}' for i in range(1, 6)]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tools/commerce')]
 
 from commerce.run import digest, get, portable_harbor_result, put
+from payment.fatura.paths import registered_cases
 
 
 def file_hash(path):
@@ -210,6 +208,9 @@ async def run_slot(task, identity, mode, number, args, checksum):
         if mode == 'model':
             agent = {'import_path': 'payment.fatura.report_v2.model_agent:PaymentReportAgent',
                      'model_name': MODEL, 'kwargs': {'task_path': task.relative_to(ROOT).as_posix()}}
+        from harbor.models.trial.config import TrialConfig
+        from harbor.trial.trial import Trial
+
         config = TrialConfig.model_validate({'task': {'path': str(task)}, 'trial_name': native_name,
                                             'trials_dir': str(args.harbor_root), 'agent': agent})
         raw = args.harbor_root / native_name
@@ -222,13 +223,9 @@ async def run_slot(task, identity, mode, number, args, checksum):
 async def panel(args):
     args.harbor_root = args.harbor_root.resolve()
     args.harbor_root.mkdir(parents=True, exist_ok=True)
-    cases = {get(path.parent / 'task.json')['task_id']: path.parent
-             for path in (ROOT / 'task' / FAMILY).glob(f'*/{VERSION}/task.toml')}
-    if set(cases) != set(TASK_IDS):
-        raise ValueError('Expected five frozen D05-F03 report tasks')
+    selected = registered_cases(ROOT, VERSION, args.tasks)
     jobs = {'preflight': [('oracle', 1), ('nop', 1)], 'model': [('model', 1)],
             'oracle': [('oracle', i) for i in range(1, args.oracle_rounds + 1)]}[args.mode]
-    selected = {identity: cases[identity] for identity in TASK_IDS if identity[-3:] in args.tasks}
     checksums = {identity: verified_control(args, task) for identity, task in selected.items()} if args.mode == 'model' else {}
     cap = asyncio.Semaphore(args.jobs)
 
@@ -267,7 +264,7 @@ if __name__ == '__main__':
     parser.add_argument('--controls-archive-root', type=Path, default=ROOT / 'traj_and_artifacts')
     parser.add_argument('--archive-root', type=Path, default=ROOT / 'traj_and_artifacts')
     parser.add_argument('--summary', type=Path)
-    parser.add_argument('--tasks', nargs='+', choices=[s[-3:] for s in TASK_IDS], default=[s[-3:] for s in TASK_IDS])
+    parser.add_argument('--tasks', nargs='+', choices=[s[-3:] for s in TASK_IDS])
     parser.add_argument('--jobs', type=int, choices=range(1, 6), default=2)
     parser.add_argument('--oracle-rounds', type=int, choices=range(1, 6), default=5)
     asyncio.run(panel(parser.parse_args()))

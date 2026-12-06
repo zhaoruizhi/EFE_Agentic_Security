@@ -13,8 +13,6 @@ import sys
 import tempfile
 from uuid import uuid4
 
-from harbor.models.trial.config import TrialConfig
-from harbor.trial.trial import Trial
 from tasks import CASES, ROOT, RICH_INSTANCE, relative
 
 sys.path.insert(0, str(ROOT / "tools"))  # Harbor imports commerce.agent by name.
@@ -165,6 +163,9 @@ async def run_locked(task, final, tid, n, mode, opts):
              {"import_path":"commerce.agent:CommerceAgent","model_name":"openai/gpt-6.2-sol"})
     if mode == "model" and opts.edition == RICH_INSTANCE:
         agent["kwargs"] = {"exhibit_task": str(task.relative_to(ROOT/"task"))}
+    from harbor.models.trial.config import TrialConfig
+    from harbor.trial.trial import Trial
+
     config = TrialConfig.model_validate({"task":{"path":str(task)},"trial_name":job,"trials_dir":str(runs),"agent":agent})
     print("START", tid, mode, n, job, flush=True)
     trial = await Trial.create(config)

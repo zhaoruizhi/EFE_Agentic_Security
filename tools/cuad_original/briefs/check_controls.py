@@ -11,12 +11,11 @@ from tempfile import TemporaryDirectory
 import pypdfium2 as pdfium
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))
-from cuad_original.selection import retained_tasks
+from cuad_original.selection import FAMILY, retained_tasks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 VERSION = "cuad-brief-v2"
-FAMILY = Path("commerce/contract-review")
 
 
 def read(path):

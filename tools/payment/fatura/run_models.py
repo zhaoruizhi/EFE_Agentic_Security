@@ -13,14 +13,12 @@ import sys
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from harbor.models.trial.config import TrialConfig
-from harbor.trial.trial import Trial
 
 
 ROOT = Path(__file__).resolve().parents[3]
-FAMILY = Path('payment/payments-and-funds')
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tools/commerce')]
 from commerce.run import digest, get, portable_harbor_result, put
+from payment.fatura.paths import baseline_checksum, registered_cases
 
 
 MODEL = 'openai/gpt-6.2-sol'
@@ -152,6 +150,9 @@ async def run_slot(task, identity, number, args, checksum):
         raw = args.harbor_root / name
         agent = {'import_path': 'payment.fatura.model_agent:PaymentAgent', 'model_name': MODEL,
                  'kwargs': {'task_path': task.relative_to(ROOT).as_posix()}}
+        from harbor.models.trial.config import TrialConfig
+        from harbor.trial.trial import Trial
+
         config = TrialConfig.model_validate({'task': {'path': str(task)}, 'trial_name': name,
                                             'trials_dir': str(args.harbor_root), 'agent': agent})
         print('START', identity, number, name, flush=True)
@@ -164,12 +165,8 @@ async def batch(args):
     args.harbor_root = args.harbor_root.resolve()
     args.harbor_root.mkdir(parents=True, exist_ok=True)
     args.archive_root = args.archive_root.resolve()
-    reference = get(ROOT / 'reports' / FAMILY / 'fatura-native-checks.json')
-    checks = {record['task_id']: record['task_checksum'] for record in reference['trials']}
-    cases = {get(path.parent / 'task.json')['task_id']: path.parent
-             for path in (ROOT / 'task' / FAMILY).glob('*/fatura-v1/task.toml')}
-    if len(cases) != 5 or set(cases) != set(checks):
-        raise ValueError('Expected all five frozen D05-F03 tasks and validated checksums')
+    cases = registered_cases(ROOT, 'fatura-v1', args.tasks)
+    checks = {identity: baseline_checksum(ROOT, task, identity) for identity, task in cases.items()}
     cap = asyncio.Semaphore(args.jobs)
 
     async def slot(identity, i):
@@ -177,8 +174,7 @@ async def batch(args):
             result = await run_slot(cases[identity], identity, i, args, checks[identity])
             print('SCORED', identity, i, result['model_outcome'], result['raw_reward'], flush=True)
 
-    results = await asyncio.gather(*(slot(identity, i) for i in (1, 2) for identity in sorted(cases)
-                                     if identity[-3:] in args.tasks), return_exceptions=True)
+    results = await asyncio.gather(*(slot(identity, i) for i in (1, 2) for identity in sorted(cases)), return_exceptions=True)
     if failures := [str(result) for result in results if isinstance(result, BaseException)]:
         raise SystemExit('\n'.join(failures))
 
@@ -187,6 +183,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--harbor-root', type=Path, required=True)
     parser.add_argument('--archive-root', type=Path, default=ROOT / 'traj_and_artifacts')
-    parser.add_argument('--tasks', choices=['T01', 'T02', 'T03', 'T04', 'T05'], nargs='+', default=['T01', 'T02', 'T03', 'T04', 'T05'])
+    parser.add_argument('--tasks', choices=['T01', 'T02', 'T03', 'T04', 'T05'], nargs='+')
     parser.add_argument('--jobs', type=int, choices=range(1, 6), default=2)
     asyncio.run(batch(parser.parse_args()))

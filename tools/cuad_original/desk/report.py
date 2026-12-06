@@ -10,10 +10,9 @@ import sys
 from urllib.parse import quote
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))
-from cuad_original.selection import retained_tasks
+from cuad_original.selection import FAMILY, retained_tasks
 
 ROOT = Path(__file__).resolve().parents[3]
-FAMILY = Path("commerce/contract-review")
 EDITION = "cuad-desk-v3"
 LABELS = {"clause_decisions":"条款判断与覆盖", "evidence":"引文与物理页",
           "written_findings":"书面结论", "reader_exhibit":"成文交付"}

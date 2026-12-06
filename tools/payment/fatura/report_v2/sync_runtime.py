@@ -1,10 +1,13 @@
-"""Install or verify shared code in the five self-contained Harbor report tasks."""
+"""Install or verify shared code in the registered self-contained Harbor report tasks."""
 import argparse
 from pathlib import Path
 import shutil
+import sys
 
 HERE = Path(__file__).resolve().parent
-FAMILY = HERE.parents[3] / "task/payment/payments-and-funds"
+ROOT = HERE.parents[3]
+sys.path.insert(0, str(ROOT / "tools"))
+from payment.fatura.paths import registered_cases
 GROUPS = {
     "environment": ("Dockerfile", "desk_service.py", "entrypoint", "payment-report-desk"),
     "solution": ("solve.sh",),
@@ -13,14 +16,12 @@ GROUPS = {
 
 
 def sync(write=False):
-    cases = sorted(FAMILY.glob("*/fatura-report-v2/task.toml"))
-    if len(cases) != 5:
-        raise ValueError("Expected five Harbor report tasks")
-    for config in cases:
+    cases = registered_cases(ROOT, "fatura-report-v2")
+    for task in cases.values():
         for subdir, names in GROUPS.items():
             for name in names:
                 source = HERE / name
-                target = config.parent / subdir / name
+                target = task / subdir / name
                 if write:
                     shutil.copy2(source, target)
                 if not target.is_file() or source.read_bytes() != target.read_bytes():

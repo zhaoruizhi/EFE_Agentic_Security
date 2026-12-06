@@ -225,8 +225,7 @@ def run_data(task, page, run):
             'shortfalls': shortfalls, 'scores': build_rubric(task, folder) if run.score is not None else {}}
 
 
-def task_page(task, title, model, effort, runs, page, index, report):
-    root = index.parent.parent
+def task_page(root, task, title, model, effort, runs, page, index, report):
     family = read_json(task / 'task.json')['task_id']
     position = TASK_IDS.index(family)
     keys = [task_path(item) for item in TASK_IDS]
@@ -259,8 +258,10 @@ def task_page(task, title, model, effort, runs, page, index, report):
                                 ('tests/expected.json', 'tests/reference-layout.json', 'tests/grade.py', 'solution/solve.sh')
                                 if (task / path).is_file()],
             'runs': records}
-    comparison = root / 'reports/procurement/score-comparison.md'
-    nav = [anchor(page, index, '全部任务'), anchor(page, report, '任务报告'), anchor(page, comparison, '计分口径对照')]
+    nav = [anchor(page, index, '采购任务'), anchor(page, report, '任务报告')]
+    comparison = index.parent / 'score-comparison.md'
+    if comparison.is_file():
+        nav.append(anchor(page, comparison, '计分口径对照'))
     return Template((ASSETS / 'sample.html').read_text(encoding='utf-8')).substitute(
         title=escape(title), task_nav=''.join(buttons), links=' '.join(nav),
         style=(ASSETS / 'sample.css').read_text(encoding='utf-8'),
@@ -269,7 +270,7 @@ def task_page(task, title, model, effort, runs, page, index, report):
 
 
 def write_reviews(root, model, effort):
-    index = root / 'reports/index.html'
+    index = root / 'reports/Finance_Security/procurement/index.html'
     cards = []
     for family in TASK_IDS:
         key = task_path(family)
@@ -289,7 +290,7 @@ def write_reviews(root, model, effort):
             except (json.JSONDecodeError, UnicodeDecodeError):
                 runs.append(Trial(directory, number, '登记或评分文件待复核'))
         save(report, task_report(task, title, model, effort, runs, page, report))
-        save(page, task_page(task, title, model, effort, runs, page, index, report))
+        save(page, task_page(root, task, title, model, effort, runs, page, index, report))
         scored = sum(r.score is not None for r in runs)
         cards.append(f'<article><h2>{escape(title)}</h2><p>{scored} / {len(runs)} 场已评分</p>'
                      f'<p>{anchor(index, page, "逐场轨迹与产物")} · {anchor(index, report, "任务报告")}</p></article>')

@@ -10,10 +10,14 @@ def main():
     cli.add_argument("--historical-comparison", action="store_true", help="Rebuild the full archived twelve-trial-per-edition comparison.")
     args = cli.parse_args()
     if not args.historical_comparison:
-        print(Path(__file__).resolve().parents[3] / "reports/commerce/contract-review/selection/review.html")
+        print(Path(__file__).resolve().parents[3] / "reports/index.html")
         return
     from inspection_comparison import compare
     from inspection_data import EDITION, FAMILY, HERE, ROOT, build_data
+
+    for edition in ("cuad-brief-v2", "cuad-desk-v3"):
+        if len(list((ROOT / "task" / FAMILY).glob(f"*/{edition}/task.toml"))) != 6:
+            cli.error("--historical-comparison needs a historical checkout with all six v2 and all six v3 packages and their trial archives")
 
     data = build_data()
     data["comparison"] = compare(data)

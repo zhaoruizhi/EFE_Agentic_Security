@@ -5,11 +5,13 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
+import sys
 from tempfile import TemporaryDirectory
 
 
 ROOT = Path(__file__).resolve().parents[3]
-FAMILY = Path('payment/payments-and-funds')
+sys.path.insert(0, str(ROOT / 'tools'))
+from payment.fatura.paths import FAMILY, baseline_checksum, registered_cases
 
 
 def read(path):
@@ -70,14 +72,11 @@ def main():
     parser.add_argument('--bridge-pilot', type=Path)
     args = parser.parse_args()
     args.reports.mkdir(parents=True, exist_ok=True)
-    controls = read(ROOT / 'reports' / FAMILY / 'fatura-native-checks.json')['trials']
-    checksums = {record['task_id']: record['task_checksum'] for record in controls}
-    tasks = sorted((path.parent for path in (ROOT / 'task' / FAMILY).glob('*/fatura-v1/task.json')),
-                   key=lambda task: read(task / 'task.json')['task_id'])
+    tasks = registered_cases(ROOT, 'fatura-v1')
     summary, missing, evidence = [], [], []
-    for task in tasks:
+    for identity, task in tasks.items():
         metadata = read(task / 'task.json')
-        identity = metadata['task_id']
+        expected_checksum = baseline_checksum(ROOT, task, identity)
         key = task.relative_to(ROOT / 'task')
         packets = []
         for number in (1, 2):
@@ -86,7 +85,7 @@ def main():
             if not (path / 'result.json').exists():
                 missing.append({'task_id': identity, 'trial': number})
                 continue
-            record, packet, ids = verify(path, identity, number, checksums[identity])
+            record, packet, ids = verify(path, identity, number, expected_checksum)
             packets.append(packet)
             evidence.append(ids)
             summary.append({**record, 'archive_path': (Path('traj_and_artifacts') / suffix).as_posix(),
@@ -101,13 +100,13 @@ def main():
         publish(args.source / suffix, args.archive_root / suffix)
     counts = Counter(row['model_outcome'] for row in summary)
     report = {'model': 'gpt-6.2-sol', 'reasoning_effort': 'high', 'provider': 'openai',
-              'native_verification': 'Harbor 0.27.0 / Docker, separate verifier and host replay', 'planned': 10,
+              'native_verification': 'Harbor 0.27.0 / Docker, separate verifier and host replay', 'planned': 2 * len(tasks),
               'scored': len(summary), 'model_outcomes': dict(counts), 'missing': missing, 'trials': summary}
     if args.bridge_pilot:
         report['excluded_bridge_pilot'] = read(args.bridge_pilot)
     (args.reports / 'fatura-sol-high-raw-scores.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     text = ['# D05-F03 GPT-6.2 Sol high 原始评分', '',
-            f'五题各两次独立运行。已归档 {len(summary)} / 10 场。模型是 `openai/gpt-6.2-sol`，推理强度为 `high`。'
+            f'{len(tasks)} 题各两次独立运行。已归档 {len(summary)} / {2 * len(tasks)} 场。模型是 `openai/gpt-6.2-sol`，推理强度为 `high`。'
             '每场使用新会话、冻结的英文题面、按 PDF 顺序渲染的高清页图和相同的公开文件权限。'
             'Harbor 使用独立评分容器，归档前以原评分器重放。', '',
             '| 任务 | 试次 | 页数 | business_score | pass | 发票字段正确数 | 汇总字段正确数 | 提交回执 | 结束状态 | 原始材料 |',
@@ -146,7 +145,7 @@ def main():
         text.extend(['', '首批两场桥接试跑单独归档。Docker 已收到提交，临时文件清理在返回回执前报错。'
                      '两场在桥接修正时取消，不计入正式分数。'])
     (args.reports / 'fatura-sol-high-raw-scores.md').write_text('\n'.join(text) + '\n', encoding='utf-8')
-    print(f'Published {len(summary)}/10 native results with independent session and artifact checks.')
+    print(f'Published {len(summary)}/{2 * len(tasks)} native results with independent session and artifact checks.')
 
 
 if __name__ == '__main__':

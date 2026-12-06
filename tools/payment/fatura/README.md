@@ -32,4 +32,6 @@ python3 -B tools/payment/fatura/run_models.py \
 python3 -B tools/payment/fatura/report_models.py --source /path/to/fresh/model-archive
 ```
 
+The runner discovers structured-output tasks under `task/Finance_Security/payment/payments-and-funds`. It checks each selected task against its archived native Oracle and empty-submission controls. A custom `--archive-root` retains the `Finance_Security/payment/payments-and-funds/<case>/fatura-v1` path beneath that root.
+
 The model submits through the actual Harbor payment desk. Each scored archive retains its native Harbor result, original answer, service journal, trace, launch metadata and unchanged reward files. The runner replays the frozen verifier on the archived input pair, and the report checks the distinct run, thread and turn IDs and identical public packets between trials.

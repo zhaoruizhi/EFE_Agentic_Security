@@ -12,7 +12,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[3]
-FROZEN = ROOT / "task/commerce/contract-review/commercial-commitments/cuad-brief-v2"
+FROZEN = ROOT / "task/Finance_Security/commerce/contract-review/commercial-commitments/cuad-brief-v2"
 DIMENSIONS = ("clause_decisions", "evidence", "written_findings")
 
 

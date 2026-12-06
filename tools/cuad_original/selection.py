@@ -2,7 +2,8 @@
 import json
 from pathlib import Path
 
-TASKS_ROOT = Path(__file__).resolve().parents[2] / "task/commerce/contract-review"
+FAMILY = Path("Finance_Security/commerce/contract-review")
+TASKS_ROOT = Path(__file__).resolve().parents[2] / "task" / FAMILY
 
 
 def retained_tasks(root, edition, selector=None):

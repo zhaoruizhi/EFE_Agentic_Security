@@ -10,11 +10,10 @@ import sys
 from tempfile import TemporaryDirectory
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))
-from cuad_original.selection import cases_to_build, frozen_wheel_directory
+from cuad_original.selection import FAMILY, cases_to_build, frozen_wheel_directory
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-FAMILY = Path("commerce/contract-review")
 VERSION = "cuad-brief-v2"
 WHEEL_HASHES = {
     "pypdfium2-5.13.0-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": "9ee8c2bb2e68b396ab4a763215ac100dacb6b96d0da5bebeb239a021aecc3a7e",
@@ -108,9 +107,9 @@ def load_renderer():
     return render_report
 
 
-def package(case, root, wheels, render):
+def package(case, root, wheels, render, v1_tasks_root=None):
     slug = case["slug"]
-    old = ROOT/"task"/FAMILY/slug/"cuad-v1"
+    old = (v1_tasks_root/slug/"cuad-v1" if v1_tasks_root else ROOT/"task"/FAMILY/slug/VERSION)
     previous = old/"environment/inputs"
     documents = {d["document_id"]: d for d in read(previous/"manifest.json")["documents"]}
     final = root/slug/VERSION
@@ -165,10 +164,13 @@ if __name__ == "__main__":
     cli.add_argument("--tasks-root",default=ROOT/"task"/FAMILY,type=Path)
     cli.add_argument("--wheel-dir",type=Path,help="Override the pinned wheels available in the retained packages.")
     cli.add_argument("--historical-all",action="store_true",help="Rebuild all six historical portfolios into a separate destination.")
+    cli.add_argument("--v1-tasks-root", type=Path, help="CUAD family directory containing original */cuad-v1 packages.")
     args = cli.parse_args()
+    if args.historical_all and args.v1_tasks_root is None:
+        cli.error("--historical-all requires --v1-tasks-root with the original six packages")
     renderer = load_renderer()
     if args.historical_all and args.tasks_root.resolve() == ROOT/"task"/FAMILY:
         cli.error("--historical-all needs a separate --tasks-root")
     wheels = args.wheel_dir or frozen_wheel_directory()
     for case in cases_to_build(read(HERE/"cases.json"), VERSION, args.historical_all):
-        print(package(case,args.tasks_root,wheels,renderer))
+        print(package(case,args.tasks_root,wheels,renderer,args.v1_tasks_root))

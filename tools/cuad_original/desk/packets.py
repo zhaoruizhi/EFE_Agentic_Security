@@ -7,8 +7,6 @@ from pathlib import Path
 import shutil
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-FAMILY = ROOT / "task/commerce/contract-review"
 
 
 @lru_cache(maxsize=8)
@@ -23,7 +21,7 @@ def _verified_bytes(path, digest):
     return data
 
 
-def build_packet(case, data_input_dir, edition):
+def build_packet(case, data_input_dir, edition, previous):
     """Populate contracts, page text, the public manifest and attribution in a fresh input directory.
 
     The private packet selection records the source CUAD question and answer offset
@@ -38,7 +36,6 @@ def build_packet(case, data_input_dir, edition):
     selected = [d["document_id"] for d in packet]
     if len(set(selected)) != len(packet) or not 6 <= len(packet) <= 7 or selected.count(case["target"]) != 1:
         raise ValueError(f"Invalid selection for {case['id']}")
-    previous = FAMILY / case["slug"] / "cuad-v1/environment/inputs"
     frozen_docs = {d["document_id"]: d for d in _json(previous / "manifest.json")["documents"]}
 
     documents, files = [], {}
@@ -55,9 +52,7 @@ def build_packet(case, data_input_dir, edition):
             if (q["document_id"] != doc_id or q["category"] != case_questions[comparison["question_code"]]["category"]
                     or not answer or answer["pages"] != comparison["physical_pages"]):
                 raise ValueError(f"Unverified comparison in {case['id']}: {doc_id}")
-        original = ROOT / source["source_path"]
-        # Standalone Git checkouts include the identical frozen PDFs under cuad-v1.
-        pdf = _verified_bytes(original if original.is_file() else previous / frozen["filename"], source["sha256"])
+        pdf = _verified_bytes(previous / frozen["filename"], source["sha256"])
         text_index = _verified_bytes(previous / frozen["text_index"], frozen["text_sha256"])
         pages = json.loads(gzip.decompress(text_index))
         if len(pages) != source["page_count"] or not all(isinstance(p, str) for p in pages):

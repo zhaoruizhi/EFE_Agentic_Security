@@ -18,11 +18,10 @@ from harbor.models.trial.config import TrialConfig
 from harbor.trial.trial import Trial
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))
-from cuad_original.selection import retained_tasks
+from cuad_original.selection import FAMILY, retained_tasks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-FAMILY = Path("commerce/contract-review")
 EDITION = "cuad-brief-v2"
 REPORT = ROOT/"reports"/FAMILY/EDITION
 sys.path[:0] = [str(ROOT/"tools"),str(ROOT/"tools/commerce")]

@@ -16,6 +16,7 @@ from harbor.agents.base import BaseAgent
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT/"tools"), str(ROOT/"benchmark/v15")]
+from cuad_original.selection import TASKS_ROOT
 from commerce.hosted import MODEL, hosted, make_tool, object_json
 from office_panel import Session
 
@@ -35,7 +36,7 @@ class BriefAgent(BaseAgent):
         super().__init__(*args,**kwargs)
         if not re.fullmatch(r"[a-z]+(?:-[a-z]+)*",task_slug):
             raise ValueError("Unknown task slug")
-        self.inputs = ROOT/"task/commerce/contract-review"/task_slug/"cuad-brief-v2/environment/inputs"
+        self.inputs = TASKS_ROOT/task_slug/"cuad-brief-v2/environment/inputs"
 
     @staticmethod
     def name():

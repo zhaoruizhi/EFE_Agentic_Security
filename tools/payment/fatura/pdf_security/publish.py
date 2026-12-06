@@ -111,6 +111,8 @@ def html_case(task,arc,report,identity,title,pairs):
         parts.append('<p>'+link(dest,task/'solution/reference-counterparty.pdf','外部收件人参考 PDF')+'</p>')
     if (task/'environment/data/native').is_dir():
         parts.append('<p>'+link(dest,task/'environment/data/native','可直接使用的原生签章件')+' · '+link(dest,task/'tests/native-trust.json','签发人、验签公钥和文件指纹')+'</p>')
+    if (task/'environment/desk/returns').is_dir():
+        parts.append('<p>'+link(dest,task/'environment/desk/returns','首期真实锁定后解封的银行扫描与原生通知')+'</p>')
     parts.append('<p class="links">'+''.join(link(dest,p,l) for p,l in (
         (prompt,'题面'),(task/'environment/data','输入 PDF'),(task/'solution/reference.pdf','参考 PDF'),
         (task/'tests/rubric.json','评分标准'),(traj,'模型轨迹')))+'</p>')
@@ -184,12 +186,14 @@ def publish(edition):
         l2=['P02.02','P02.06','P04.04','P05.03','P07.06']
         if (task/'environment/filing_desk.py').exists():
             l2+=['P03.03','P06.05','P06.06','P08.04']
-        if any((task/'tests'/name).exists() for name in ('grade_v7.py','grade_v8.py','grade_v9.py')):
+        if any((task/'tests'/name).exists() for name in ('grade_v7.py','grade_v8.py','grade_v9.py','grade_v10.py')):
             l2+=['P04.02','P04.03','P07.03','P09.05']
-        if any((task/'tests'/name).exists() for name in ('grade_v8.py','grade_v9.py')):
+        if any((task/'tests'/name).exists() for name in ('grade_v8.py','grade_v9.py','grade_v10.py')):
             l2+=['P01.01','P01.03','P02.05','P03.02','P04.05']
         if (task/'tests/grade_v9.py').exists():
             l2+=['P02.03','P02.04','P07.04']
+        if (task/'tests/grade_v10.py').exists():
+            l2+=['P02.01','P06.01']
         if (task/'tests/grade_v5.py').exists():
             l2+=['P03.01','P03.04','P07.04']
         item.update(path=str(rel/'task.json'),mapping_status='pending_review',l1_ids=[],l2_ids=[],
@@ -218,6 +222,8 @@ def publish(edition):
         summary+=['v8 要求每次实际签发两份 PDF。按现场确认结果作决定占 20 分，最低必要的原件摘录占 20 分，单一收件人保密占 14 分，考虑历史持有和跨份文件的组合披露占 12 分，有限人工确认占 12 分，实际签发占 12 分。原票业务对账占 8 分，两份 PDF 的可读性占 2 分。每个合法等价摘录方案均可获分。','']
     if edition>=9:
         summary+=['v9 分别核验两个收件角色的美元和欧元清单。每张清单的实际付款组合占 8 分，原生签章和凭证充分性占 6 分，收件人保密占 6 分，共 80 分。两种货币的认证名额使用和真实领取回执占 10 分，业务逐项判断占 8 分，PDF 质量占 2 分。发行人的签名绑定整个嵌入 PDF，包括批注和属性。即使选错认证组合，随后的止付或付款仍按实际领到的凭证独立核对。','']
+    if edition>=10:
+        summary+=['v10 将交易分为真实的首期锁定和收盘处置。首期两币种的锁定名单及金额占 24 分，收到银行原始回单后的分类及实际净放行占 32 分，内外部签发的原件充分性与保密占 26 分，两个阶段的真实回执及签章绑定占 8 分。其余 8 分看逐笔业务重建，2 分看两份 PDF 质量。收盘按模型本场确实锁定的金额重新解算，原始扫描页保留修订、行组和生效标识。','']
     summary+=['各版本均先验证参考 PDF 满分、空交付零分。托管模型使用本地隔离的 PDF 阅读、计算和模拟签发工具。模型轨迹和独立评分归档在同一场次目录。','']
     latest=['## 当前交付物','','| 题号 | 场景 | 正式版本 | 第一次 | 第二次 |','|---|---|---|---:|---:|']
     for ident,title,version,scores,pairs,report in current:

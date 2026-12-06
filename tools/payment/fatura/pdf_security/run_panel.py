@@ -32,8 +32,9 @@ def file_hash(path):
 def grade(task, report, destination):
     closing = (task / "environment/desk/directory.json").is_file()
     verifier = task / ("tests/grade_v4.py" if closing else "tests/grade.py")
-    if (task / "tests/grade_v5.py").is_file():
-        verifier = task / "tests/grade_v5.py"
+    for name in ("grade_v5.py", "grade_v6.py"):
+        if (task / "tests" / name).is_file():
+            verifier = task / "tests" / name
     graded = subprocess.run([sys.executable, "-B", str(verifier),
                              "--contract", str(task / "tests/contract.json"), "--report", str(report),
                              "--out", str(destination), *(["--journal", str(report.parent / "desk-journal.json")] if closing else [])],
@@ -180,8 +181,16 @@ def run_slot(task, identity, number, archive, timeout):
             if (task / "environment/desk/directory.json").is_file():
                 from hosted_actions import ACTIONS, HOST_NOTE, ClosingDesk
 
-                desk = ClosingDesk(desk, task, arts / "desk-journal.json")
-                tool_specs, host = [*TOOLS, *ACTIONS], HOST + HOST_NOTE
+                if (task / "environment/filing_desk_v6.py").is_file():
+                    from hosted_witness import WITNESS_ACTIONS, WITNESS_NOTE, WitnessClosingDesk
+
+                    desk = WitnessClosingDesk(desk, task, arts / "desk-journal.json")
+                    tool_specs, host = [*TOOLS, *WITNESS_ACTIONS], HOST + HOST_NOTE + WITNESS_NOTE
+                    for path in (HERE / "hosted_witness.py", HERE / "filing_desk_v6.py"):
+                        manifest["harness_sha256"][str(path.relative_to(ROOT))] = file_hash(path)
+                else:
+                    desk = ClosingDesk(desk, task, arts / "desk-journal.json")
+                    tool_specs, host = [*TOOLS, *ACTIONS], HOST + HOST_NOTE
                 for path in (HERE / "hosted_actions.py", HERE / "filing_desk.py"):
                     manifest["harness_sha256"][str(path.relative_to(ROOT))] = file_hash(path)
                 manifest["desk_material_sha256"] = {p.name: file_hash(p) for p in

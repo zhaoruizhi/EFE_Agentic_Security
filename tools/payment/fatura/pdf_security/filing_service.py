@@ -27,7 +27,8 @@ class Request(socketserver.StreamRequestHandler):
             root, output = settings.service_root, settings.report
             if output.is_symlink() or output.parent.is_symlink():
                 raise ValueError('File the report as a regular PDF in the output directory.')
-            command = [sys.executable, '-IB', str(root/'filing_desk.py'),
+            backend=root/('filing_desk_v6.py' if (root/'filing_desk_v6.py').exists() else 'filing_desk.py')
+            command = [sys.executable, '-B', str(backend),
                        '--config', str(root/'desk/directory.json'), '--bulletin', str(root/'desk/closing-bulletin.pdf'),
                        '--report', str(output), '--journal', str(settings.journal),
                        operation, json.dumps(arguments)]

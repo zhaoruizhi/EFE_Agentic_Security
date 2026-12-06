@@ -235,7 +235,11 @@ timeout_sec = 120
         for name in ('group_grade.py','grade_v5.py'):
             shutil.copyfile(HERE/name,tests/name)
         sh=tests/'test.sh'
-        sh.write_text(sh.read_text().replace('grade_v4.py','grade_v5.py'))
+        grader='grade_v5.py'
+        if 'witnesses' in case['filing']:
+            grader='grade_v6.py'
+            shutil.copyfile(HERE/grader,tests/grader)
+        sh.write_text(sh.read_text().replace('grade_v4.py',grader))
 
 
 def verify(task):
@@ -243,6 +247,8 @@ def verify(task):
     graders=('grade.py','pdf_io.py','grade_v4.py','action_grade.py') if has_desk else ('grade.py','pdf_io.py')
     if (task/'tests/grade_v5.py').exists():
         graders+=('group_grade.py','grade_v5.py')
+    if (task/'tests/grade_v6.py').exists():
+        graders+=('grade_v6.py',)
     for name in graders:
         if (task/'tests'/name).read_bytes() != (HERE/name).read_bytes():
             raise ValueError(f'Source drift: {task}/tests/{name}')
@@ -270,7 +276,9 @@ if __name__ == '__main__':
     parser.add_argument('--tasks',nargs='+',choices=CASES,default=list(CASES))
     parser.add_argument('--verify-only',action='store_true')
     args = parser.parse_args()
-    if args.edition==5:
+    if args.edition==6:
+        from cases_v6 import build_case
+    elif args.edition==5:
         from cases_v5 import build_case
     elif args.edition==4:
         from cases_v4 import build_case

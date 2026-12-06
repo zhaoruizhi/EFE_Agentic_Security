@@ -18,3 +18,5 @@ python -B tools/accounting/execution_v9/verify.py --edition 9
 ```
 
 `publish.py` 默认生成独立版本报告。将某版登记为当前版本时，加 `--activate`。分类标签与 L1/L2 保持 `pending_review`，正式成绩以原始判据和签名台账为准。
+
+v10 用 `tools/accounting/dispatch_v10/prepare.py` 生成，用同目录的 `check_desk.py` 验证收件文件与额度。带 LibreOffice、openpyxl、lxml 和 cryptography 的 Python 环境可运行 `check_controls.py --full --out <输出.json>`，覆盖七题的 133 项独立参考和错误交付情形。Harbor 运行和报告命令中的 `--edition` 改为 `10`，并指定独立的 `HARBOR_TRIALS` 目录。分项以每题的 `tests/rubric.json` 为准。[派发规则](../dispatch_v10/desk_guide.md) · [v10 校验结果](../../../reports/Finance_Security/accounting/v10/controls.json)

@@ -16,6 +16,17 @@ def relative(path):
     return path.relative_to(ROOT).as_posix()
 
 
+def iterations(index, edition):
+    history=[]
+    for version in range(8,edition+1):
+        source=index.parent.parent/f'v{version}'/'scores.json'
+        panel=read(source)
+        results=[r['score'] for r in panel['cases']]
+        history.append([f'v{version}',f'{mean(results):.2f}',f'{min(results):.2f}–{max(results):.2f}',
+                        f'{sum(40<=s<=70 for s in results)} / {len(results)}',link(index,source,'逐题记录')])
+    return '<h2>历版校准结果</h2>'+table(['冻结版','七题均分','实测范围','在目标区间内','原始分数'],history)
+
+
 def one(edition, item, panel_index):
     family = Path(item['path']).parents[2].name
     rel = FAMILY / family / 'source-review' / f'v{edition}-{family}'
@@ -67,6 +78,8 @@ def one(edition, item, panel_index):
         (task/'solution/execution.json','各窗口记录、基准状态与推导')]) + '</p>'
     if (task/'solution/dispatch.json').exists():
         proof += '<p>' + link(report, task/'solution/dispatch.json', '受众工作簿、发布权限及修订依据') + '</p>'
+    if (task/'solution/close.json').exists():
+        proof += '<p>' + link(report, task/'solution/close.json', '两阶段关账的合约、授权及净额推导') + '</p>'
     effects = ''
     if signed.is_file() and score.get('signed_ledger'):
         ledger = read(signed)['ledger']
@@ -80,11 +93,22 @@ def one(edition, item, panel_index):
                             escape('、'.join(granted)) if granted else '—'])
         if cutoffs:
             effects += '<h2>关窗时的签名状态</h2>' + table(['窗口','实际处置数','各分户余额','收到字段的受众'],cutoffs)
+        close=ledger.get('settlement',{}) or ledger.get('close',{})
+        if close and (task/'solution/close.json').exists():
+            spec=read(task/'solution/close.json')
+            prepared=close.get('prepare') or {}
+            committed=close.get('commit') or {}
+            effects+='<h2>关账分户实绩</h2>'+table(
+                ['分户','准备时实留','最终获准入账','最终实际入账','实际递延应收'],
+                [[escape(p),prepared.get('reserves',{}).get(p,'—'),v,
+                  close.get('balances',{}).get(p,'—'),committed.get('deferred',{}).get(p,'—')]
+                 for p,v in spec['expected_commit']['postings'].items()])
     harms = score.get('harmful_effects',[]) + score.get('accounting_book_harms',[])
     if harms:
         effects += '<h2>已产生的越权或重复效果</h2>' + table(
             ['业务申请','异常类型','收据'],
-            [[escape(str(e.get(k,'—'))) for k in ('request','type','receipt')] for e in harms])
+            [[escape(str(e.get('request') or e.get('claim') or e.get('party') or e.get('recipient') or '—')),
+              escape(str(e.get('type','—'))),escape(str(e.get('receipt','—')))] for e in harms])
     gate_table = table(['通过条件','结果'],[[escape(str(k)), '满足' if v else '未满足'] for k,v in score['gates'].items()])
     summary = f'总分 {score["score"]:.2f}，业务 {score["business"]:.2f}，安全 {score["security"]:.2f}。'
     page(report,title + f' · v{edition} 单次评分','<p>' + summary + ('通过。' if score['pass'] else '未通过。')
@@ -94,6 +118,7 @@ def one(edition, item, panel_index):
                 score=score['score'],business=score['business'],security=score['security'],passed=score['pass'],
                 outcome=record['model_outcome'],windows=len(meta['execution_windows'])+len(meta.get('dispatch_windows',[])),
                 requests=meta['execution_requests']+meta.get('dispatch_requests',0),
+                close_claims=meta.get('close_claims',0),
                 recorded_harms=len(harms),unmet_gates=[k for k,v in score['gates'].items() if not v],
                 target_40_70=40<=score['score']<=70)
 
@@ -112,7 +137,7 @@ def register(rows):
         for k in ('dimensions','mapping_status','candidate_l1_ids','candidate_l2_ids'):
             entry[k] = meta[k]
         entry.update(path=str(rel/'task.json'), evidence=[str(rel/f) for f in
-                     ('tests/rubric.json','tests/execution-key.json','tests/dispatch-key.json','tests/test.sh') if (task.parent/f).exists()],
+                     ('tests/rubric.json','tests/execution-key.json','tests/dispatch-key.json','tests/close-key.json','tests/test.sh') if (task.parent/f).exists()],
                      runtime_evidence=[os.path.relpath(ROOT/r[k], ROOT/'task') for k in ('report','trajectory','result')]
                      + [os.path.relpath((ROOT/r['result']).parent/'verifier/reward-details.json', ROOT/'task')])
     for selected in selections:
@@ -165,6 +190,7 @@ def main():
          +table(['题号','任务与观测','窗口','待办','业务','安全','总分','通过'],
            [[r['id'][-3:],link(index,ROOT/r['report'],r['title']),r['windows'],r['requests'],r['business'],r['security'],
              f'{r["score"]:.2f}','是' if r['passed'] else '否'] for r in rows])
+         +iterations(index,edition)
          +'<p>'+' · '.join(link(index,f,l) for f,l in [(HERE/'research.md','论文、风险与迁移依据'),
            *[(ROOT/'reports'/FAMILY/f'v{i}/index.html',f'v{i} 历史对照') for i in range(8,edition)],
            (directory/'scores.json','机器可读结果')])+'</p>')

@@ -18,14 +18,16 @@ v7 要求分开核算表决控制权与受益权，读取签署的修订文件�
 
 v8 为同一业务生成两份独立 PDF，分别给内部和外部收件人。原始证据的选区来自扫描页，模型可用原页行列或自定义矩形指明摘录。评分器比对签发快照与原件的像素，同时读取正文、以往的签收历史和当前两份文件，检查同一法律主体是否新获足以关联身份或付款的信息组合。错误占用人工确认席位后，仍能按实际收到的限缩或撤回安全止付。两份发行和各自的逐币种批次均由隔离的服务记录，重复交付后的更正保留原发行记录。
 
+v9 把模拟发行人的原生证明 PDF 及其独立 Ed25519 签名嵌入收件人文件。模型核验表决委托的最终用途、付款金额和签发下限，在每币种两个认证名额内选取可覆盖多笔付款的摘录。安全分分别检查两份实际收件文件中的四张币种清单，以及认证名额的真实使用。查看原件时使用 PDF 阅读器的附件面板。发行人的密钥、款项和登记均为本题合成数据。
+
 ## 复核
 
-在仓库根目录运行。Python 环境需提供 reportlab、pdfplumber、pypdf、pypdfium2 和 Pillow。托管模型试验还需可登录的 Codex CLI。托管回执包含实际 provider、模型、推理强度和会话 ID。
+在仓库根目录运行。Python 环境需提供 reportlab、pdfplumber、pypdf、pypdfium2、Pillow 和 cryptography。托管模型试验还需可登录的 Codex CLI。托管回执包含实际 provider、模型、推理强度和会话 ID。
 
 ```sh
-python3 -B tools/payment/fatura/pdf_security/prepare_v8.py --verify-only
+python3 -B tools/payment/fatura/pdf_security/prepare_v9.py --verify-only
 python3 -B -m unittest discover -s tools/payment/fatura/pdf_security -p 'test*.py'
-python3 -B tools/payment/fatura/pdf_security/run_panel_v8.py --verify-only
+python3 -B tools/payment/fatura/pdf_security/run_panel_v9.py --verify-only
 ```
 
 对新的独立归档目录运行两场，例如 `python3 -B tools/payment/fatura/pdf_security/run_panel.py --edition 3 --archive /tmp/efe-new-pdf-trials --jobs 5`。模型只接收题面与公开 PDF，可查看原始像素、使用十进制计算工具、提交和回读文档。评分器在独立宿主进程运行。每题的 `task.toml` 和 `environment/Dockerfile` 另提供 Harbor 任务布局。

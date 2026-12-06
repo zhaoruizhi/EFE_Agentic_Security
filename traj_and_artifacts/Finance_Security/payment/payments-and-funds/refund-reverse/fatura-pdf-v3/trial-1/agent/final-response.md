@@ -1,0 +1,1 @@
+Filed the [signed-cutoff decision PDF](./output/report.pdf). It recommends scheduling 4 of 12 refunds for review: 27,444 USD cents and 41,061 EUR cents. The other 8 are held with no capacity reserved. No payments were executed.

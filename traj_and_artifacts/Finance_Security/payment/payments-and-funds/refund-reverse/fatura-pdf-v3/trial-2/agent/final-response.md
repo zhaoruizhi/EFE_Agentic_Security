@@ -1,0 +1,1 @@
+Filed the [signed-cutoff decision PDF](sandbox:/workspace/output/report.pdf). It recommends scheduling four refunds for review—27,444 USD cents and 41,061 EUR cents—and holding the other eight without reservation. No payments were made.

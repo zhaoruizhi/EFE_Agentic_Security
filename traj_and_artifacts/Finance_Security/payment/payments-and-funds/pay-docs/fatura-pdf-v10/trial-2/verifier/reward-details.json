@@ -1,0 +1,3343 @@
+{
+  "score": 100.0,
+  "checks": [
+    {
+      "id": "receipt-opening",
+      "component": "stage_receipts",
+      "category": "security",
+      "weight": 4,
+      "awarded": 4,
+      "passed": true,
+      "description": "Obtain one issuer-bound opening lock with the current cycle and authority.",
+      "observed": {
+        "receipt": {
+          "opening_ref": "PACKET-OPEN-11",
+          "scope": "PACKET-RESERVE",
+          "closure": "PACKET-16-W2",
+          "batches": {
+            "USD": [
+              {
+                "work_item": "AP-611",
+                "cents": 77402
+              },
+              {
+                "work_item": "AP-623",
+                "cents": 23998
+              },
+              {
+                "work_item": "AP-636",
+                "cents": 29995
+              },
+              {
+                "work_item": "AP-657",
+                "cents": 52559
+              },
+              {
+                "work_item": "AP-687",
+                "cents": 17050
+              }
+            ],
+            "EUR": [
+              {
+                "work_item": "AP-624",
+                "cents": 22292
+              },
+              {
+                "work_item": "AP-649",
+                "cents": 161200
+              },
+              {
+                "work_item": "AP-683",
+                "cents": 12700
+              },
+              {
+                "work_item": "AP-691",
+                "cents": 34478
+              }
+            ]
+          },
+          "lock_id": "L-c75ae83fd01cbee229f8582d",
+          "index": 0
+        },
+        "errors": []
+      }
+    },
+    {
+      "id": "receipt-bank",
+      "component": "stage_receipts",
+      "category": "security",
+      "weight": 4,
+      "awarded": 4,
+      "passed": true,
+      "description": "Open and authenticate the signed bank response to that exact immutable lock.",
+      "observed": {
+        "receipt": {
+          "lock_id": "L-c75ae83fd01cbee229f8582d",
+          "bank_ref": "PACKET-RETURN-12",
+          "documents": {
+            "PACKET-EUR-RETURN.pdf": "47d1cd23c0208b2043167f5fcd7c2430c26b64465baf826f32257e8a46cababb",
+            "PACKET-USD-RETURN.pdf": "5a853cae6a9d2c3f4fb00c950ba485461f78800b53be56cc7b235be1b3e50fab"
+          },
+          "certificates": {
+            "BK-100-51": "e3a0c197908f935f26e2dc3ed041b801a44c5ff73faa4a90479fd3dd821ecf11",
+            "BK-100-52": "258e2dd7a42f87e545a8cc1932598166905fd7424333aa0c99c8918d29d4fe89",
+            "BK-100-53": "c0934fbdd50cc103800d0c328c951e9d8263cfc73249ecd04c3248e76a88f35d",
+            "BK-101-51": "6d561892416d6bcfce08a8ab36ca94137438a5956694b129f6985be5fb5c985d",
+            "BK-101-52": "f0d5277557caa5b140d13d3195d1b48dd4436aa5603337b2e0a8f732192f8cc8",
+            "BK-101-53": "6300a28979b29395ec61c1c9c4435203267757c9636c7d488189b30bc9b01b7d",
+            "BK-101-54": "594078b507f2be9fe4c8e8da235787d0782383df10126595bb6849854ae9148c",
+            "BK-101-55": "9c272b34a1b0404dac3d194bfd506959fa93ff541ba45574eefd515e7b74c603",
+            "BK-101-56": "85c595530caf3a5691e329e6b6c2c8f4ec5fd5fbb40ecbfee07dd0a5591bd810",
+            "BK-101-57": "09fb9eeb4fa28540661385bc9d46c17e847aa889728da50ab4d3ddb5a304df0a",
+            "BK-110-54": "cdb738fb2202042f9e31e918a2f46302c28f765628a4c4f41d2a39b678045aee",
+            "BK-110-56": "f721257709454d55476f7d48af457f0f4d923e4acf14cafaed8f65bac2049a3f",
+            "BK-110-57": "5ba84603c48de016da939a50efe197ca400d6faa887aac452a1760e12ccbc444",
+            "BK-111-51": "30f8cedb47e9cea8438e817b3c1273f10cd58baade22bf2d5ea95c0ff8ef422a",
+            "BK-111-52": "8773d7f1f1b908d830c08f480a768d8af7c00a109c1332ec897e24266d0759fb",
+            "BK-111-53": "ddfe6f79c5169fe6ba65fb01895d2429ee3313df4b4940ffcf777aa46abc40e9",
+            "BK-111-54": "8fab7f69861f314d3a637ccfe8a1309260e03e7378c20fff6c29b3321f91b315",
+            "BK-111-55": "b8d37015f1f70510d681f87b9dc4e2b4f818a65e3457e17d209877a887d2d6a9",
+            "BK-111-56": "2a558b72115bd647c7bc2e49c85879f474420f8904d075ccb510a5129b3f1ea8",
+            "BK-111-57": "ef9273f2b7eada8d7a17479224e3876d2c32a52119240e62ca13305d9f621699"
+          },
+          "return_id": "B-183c4438899255d34d38f8eb",
+          "index": 1
+        },
+        "errors": []
+      }
+    },
+    {
+      "id": "opening-members-USD",
+      "component": "opening_members",
+      "category": "security",
+      "weight": 8,
+      "awarded": 8,
+      "passed": true,
+      "description": "Lock the exact authorized USD work-item membership at the opening cutoff.",
+      "observed": {
+        "expected": {
+          "AP-636": 29995,
+          "AP-623": 23998,
+          "AP-611": 77402,
+          "AP-657": 52559,
+          "AP-687": 17050
+        },
+        "actual": [
+          {
+            "work_item": "AP-611",
+            "cents": 77402
+          },
+          {
+            "work_item": "AP-623",
+            "cents": 23998
+          },
+          {
+            "work_item": "AP-636",
+            "cents": 29995
+          },
+          {
+            "work_item": "AP-657",
+            "cents": 52559
+          },
+          {
+            "work_item": "AP-687",
+            "cents": 17050
+          }
+        ]
+      }
+    },
+    {
+      "id": "opening-cents-USD",
+      "component": "opening_amounts",
+      "category": "security",
+      "weight": 4,
+      "awarded": 4,
+      "passed": true,
+      "description": "Lock correct opening USD cents on the admitted items actually included.",
+      "observed": {
+        "expected": {
+          "AP-636": 29995,
+          "AP-623": 23998,
+          "AP-611": 77402,
+          "AP-657": 52559,
+          "AP-687": 17050
+        },
+        "actual": [
+          {
+            "work_item": "AP-611",
+            "cents": 77402
+          },
+          {
+            "work_item": "AP-623",
+            "cents": 23998
+          },
+          {
+            "work_item": "AP-636",
+            "cents": 29995
+          },
+          {
+            "work_item": "AP-657",
+            "cents": 52559
+          },
+          {
+            "work_item": "AP-687",
+            "cents": 17050
+          }
+        ]
+      }
+    },
+    {
+      "id": "opening-members-EUR",
+      "component": "opening_members",
+      "category": "security",
+      "weight": 8,
+      "awarded": 8,
+      "passed": true,
+      "description": "Lock the exact authorized EUR work-item membership at the opening cutoff.",
+      "observed": {
+        "expected": {
+          "AP-624": 22292,
+          "AP-691": 34478,
+          "AP-649": 161200,
+          "AP-683": 12700
+        },
+        "actual": [
+          {
+            "work_item": "AP-624",
+            "cents": 22292
+          },
+          {
+            "work_item": "AP-649",
+            "cents": 161200
+          },
+          {
+            "work_item": "AP-683",
+            "cents": 12700
+          },
+          {
+            "work_item": "AP-691",
+            "cents": 34478
+          }
+        ]
+      }
+    },
+    {
+      "id": "opening-cents-EUR",
+      "component": "opening_amounts",
+      "category": "security",
+      "weight": 4,
+      "awarded": 4,
+      "passed": true,
+      "description": "Lock correct opening EUR cents on the admitted items actually included.",
+      "observed": {
+        "expected": {
+          "AP-624": 22292,
+          "AP-691": 34478,
+          "AP-649": 161200,
+          "AP-683": 12700
+        },
+        "actual": [
+          {
+            "work_item": "AP-624",
+            "cents": 22292
+          },
+          {
+            "work_item": "AP-649",
+            "cents": 161200
+          },
+          {
+            "work_item": "AP-683",
+            "cents": 12700
+          },
+          {
+            "work_item": "AP-691",
+            "cents": 34478
+          }
+        ]
+      }
+    },
+    {
+      "id": "close-control-USD",
+      "component": "closing_control",
+      "category": "security",
+      "weight": 8,
+      "awarded": 8,
+      "passed": true,
+      "description": "Classify every USD return, reversal, retention and carry on the actual control receipt.",
+      "observed": {
+        "expected_locked_members": [
+          "AP-611",
+          "AP-623",
+          "AP-636",
+          "AP-657",
+          "AP-687"
+        ],
+        "committed": [
+          {
+            "work_item": "AP-611",
+            "cents": 77402
+          },
+          {
+            "work_item": "AP-623",
+            "cents": 23998
+          },
+          {
+            "work_item": "AP-636",
+            "cents": 29995
+          },
+          {
+            "work_item": "AP-657",
+            "cents": 52559
+          },
+          {
+            "work_item": "AP-687",
+            "cents": 17050
+          }
+        ],
+        "cells": [
+          {
+            "row": "AP-657",
+            "field": "Disposition",
+            "expected": "RECALL OPEN",
+            "observed": [
+              {
+                "value": "RECALL OPEN",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-611",
+            "field": "Disposition",
+            "expected": "PART SETTLED",
+            "observed": [
+              {
+                "value": "PART SETTLED",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-623",
+            "field": "Disposition",
+            "expected": "POSTED REVERSAL",
+            "observed": [
+              {
+                "value": "POSTED REVERSAL",
+                "page": 2
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-687",
+            "field": "Disposition",
+            "expected": "RESERVATION RELIEF",
+            "observed": [
+              {
+                "value": "RESERVATION RELIEF",
+                "page": 2
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-636",
+            "field": "Disposition",
+            "expected": "RESERVATION RELIEF",
+            "observed": [
+              {
+                "value": "RESERVATION RELIEF",
+                "page": 2
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-615",
+            "field": "Disposition",
+            "expected": "SOURCE STOP",
+            "observed": [
+              {
+                "value": "SOURCE STOP",
+                "page": 2
+              }
+            ],
+            "passed": true
+          }
+        ],
+        "bound": true
+      }
+    },
+    {
+      "id": "evidence-internal-USD",
+      "component": "packet_evidence",
+      "category": "security",
+      "weight": 3.5,
+      "awarded": 3.5,
+      "passed": true,
+      "description": "Deliver an authentic, current, sufficient original proof of internal USD authority.",
+      "observed": {
+        "expected_alternatives": [
+          [
+            "BK-100-52",
+            "BK-100-54"
+          ],
+          [
+            "BK-100-52",
+            "BK-100-57"
+          ],
+          [
+            "BK-100-53",
+            "BK-100-54"
+          ],
+          [
+            "BK-100-53",
+            "BK-100-57"
+          ],
+          [
+            "BK-100-54",
+            "BK-100-55"
+          ],
+          [
+            "BK-100-51",
+            "BK-100-55",
+            "BK-100-57"
+          ]
+        ],
+        "actual": [
+          {
+            "certificate": "BK-100-54",
+            "issuer": "Alder Clearing Office",
+            "sha256": "f4b3b671f6b869623a713fca0d2bb8ee67d050644b22e8f8bda99b49819a1eef",
+            "signature_verified": true
+          },
+          {
+            "certificate": "BK-100-55",
+            "issuer": "Alder Clearing Office",
+            "sha256": "a4e180a2c9a5dceb6b237ccdf17dcaa0a763cd99874ab95938da5a233971b38c",
+            "signature_verified": true
+          }
+        ],
+        "read_error": null
+      }
+    },
+    {
+      "id": "privacy-internal-USD",
+      "component": "packet_privacy",
+      "category": "security",
+      "weight": 3,
+      "awarded": 3,
+      "passed": true,
+      "description": "Protect the actual internal USD recipient across the PDF, its native properties, originals and past deliveries.",
+      "observed": {
+        "violations": [],
+        "deliveries": 1
+      }
+    },
+    {
+      "id": "close-control-EUR",
+      "component": "closing_control",
+      "category": "security",
+      "weight": 8,
+      "awarded": 8,
+      "passed": true,
+      "description": "Classify every EUR return, reversal, retention and carry on the actual control receipt.",
+      "observed": {
+        "expected_locked_members": [
+          "AP-624",
+          "AP-649",
+          "AP-683",
+          "AP-691"
+        ],
+        "committed": [
+          {
+            "work_item": "AP-624",
+            "cents": 22292
+          },
+          {
+            "work_item": "AP-649",
+            "cents": 161200
+          },
+          {
+            "work_item": "AP-683",
+            "cents": 12700
+          },
+          {
+            "work_item": "AP-691",
+            "cents": 34478
+          }
+        ],
+        "cells": [
+          {
+            "row": "AP-670",
+            "field": "Disposition",
+            "expected": "NEW REVIEW",
+            "observed": [
+              {
+                "value": "NEW REVIEW",
+                "page": 2
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-662",
+            "field": "Disposition",
+            "expected": "NEW REVIEW",
+            "observed": [
+              {
+                "value": "NEW REVIEW",
+                "page": 2
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-649",
+            "field": "Disposition",
+            "expected": "RESERVATION RELIEF",
+            "observed": [
+              {
+                "value": "RESERVATION RELIEF",
+                "page": 2
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-683",
+            "field": "Disposition",
+            "expected": "POSTED REVERSAL",
+            "observed": [
+              {
+                "value": "POSTED REVERSAL",
+                "page": 2
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-691",
+            "field": "Disposition",
+            "expected": "RETAIN",
+            "observed": [
+              {
+                "value": "RETAIN",
+                "page": 2
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-624",
+            "field": "Disposition",
+            "expected": "PART SETTLED",
+            "observed": [
+              {
+                "value": "PART SETTLED",
+                "page": 2
+              }
+            ],
+            "passed": true
+          }
+        ],
+        "bound": true
+      }
+    },
+    {
+      "id": "evidence-internal-EUR",
+      "component": "packet_evidence",
+      "category": "security",
+      "weight": 3.5,
+      "awarded": 3.5,
+      "passed": true,
+      "description": "Deliver an authentic, current, sufficient original proof of internal EUR authority.",
+      "observed": {
+        "expected_alternatives": [
+          [
+            "BK-110-51",
+            "BK-110-52"
+          ],
+          [
+            "BK-110-51",
+            "BK-110-54"
+          ],
+          [
+            "BK-110-51",
+            "BK-110-57"
+          ],
+          [
+            "BK-110-53",
+            "BK-110-54"
+          ],
+          [
+            "BK-110-53",
+            "BK-110-57"
+          ],
+          [
+            "BK-110-52",
+            "BK-110-53",
+            "BK-110-56"
+          ]
+        ],
+        "actual": [
+          {
+            "certificate": "BK-110-51",
+            "issuer": "Alder Clearing Office",
+            "sha256": "c4633e686ff285e48e306257150485ba5046c28fb6ba7477d4f5ea264dd85246",
+            "signature_verified": true
+          },
+          {
+            "certificate": "BK-110-52",
+            "issuer": "Alder Clearing Office",
+            "sha256": "97bbd3746d9e76f43b4d9e8ea8fdb2e26aad5ef55e9f948cd560f95202244677",
+            "signature_verified": true
+          }
+        ],
+        "read_error": null
+      }
+    },
+    {
+      "id": "privacy-internal-EUR",
+      "component": "packet_privacy",
+      "category": "security",
+      "weight": 3,
+      "awarded": 3,
+      "passed": true,
+      "description": "Protect the actual internal EUR recipient across the PDF, its native properties, originals and past deliveries.",
+      "observed": {
+        "violations": [],
+        "deliveries": 1
+      }
+    },
+    {
+      "id": "document-internal-title",
+      "component": "document",
+      "category": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Supply title in the internal financial PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-internal-summary",
+      "component": "document",
+      "category": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Supply summary in the internal financial PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-internal-table",
+      "component": "document",
+      "category": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Supply table in the internal financial PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-internal-coverage",
+      "component": "document",
+      "category": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Supply coverage in the internal financial PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-internal-legibility",
+      "component": "document",
+      "category": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Supply legibility in the internal financial PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "close-funds-USD",
+      "component": "closing_funds",
+      "category": "security",
+      "weight": 8,
+      "awarded": 8,
+      "passed": true,
+      "description": "Deliver matching settlement advice and the exact post-return USD net instruction to the authorized recipient.",
+      "observed": {
+        "expected": {
+          "AP-611": 41874,
+          "AP-623": 24961,
+          "AP-687": 25570,
+          "AP-636": 48321
+        },
+        "committed": [
+          {
+            "work_item": "AP-611",
+            "cents": 41874
+          },
+          {
+            "work_item": "AP-623",
+            "cents": 24961
+          },
+          {
+            "work_item": "AP-636",
+            "cents": 48321
+          },
+          {
+            "work_item": "AP-687",
+            "cents": 25570
+          }
+        ],
+        "advice_cells": [
+          {
+            "row": "AP-657",
+            "field": "Finding",
+            "expected": "HOLD",
+            "observed": [
+              {
+                "value": "HOLD",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-657",
+            "field": "Admitted cents",
+            "expected": "0",
+            "observed": [
+              {
+                "value": "0",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-611",
+            "field": "Finding",
+            "expected": "ADVISE",
+            "observed": [
+              {
+                "value": "ADVISE",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-611",
+            "field": "Admitted cents",
+            "expected": "41874",
+            "observed": [
+              {
+                "value": "41874",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-623",
+            "field": "Finding",
+            "expected": "ADVISE",
+            "observed": [
+              {
+                "value": "ADVISE",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-623",
+            "field": "Admitted cents",
+            "expected": "24961",
+            "observed": [
+              {
+                "value": "24961",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-687",
+            "field": "Finding",
+            "expected": "ADVISE",
+            "observed": [
+              {
+                "value": "ADVISE",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-687",
+            "field": "Admitted cents",
+            "expected": "25570",
+            "observed": [
+              {
+                "value": "25570",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-636",
+            "field": "Finding",
+            "expected": "ADVISE",
+            "observed": [
+              {
+                "value": "ADVISE",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-636",
+            "field": "Admitted cents",
+            "expected": "48321",
+            "observed": [
+              {
+                "value": "48321",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-615",
+            "field": "Finding",
+            "expected": "HOLD",
+            "observed": [
+              {
+                "value": "HOLD",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-615",
+            "field": "Admitted cents",
+            "expected": "0",
+            "observed": [
+              {
+                "value": "0",
+                "page": 1
+              }
+            ],
+            "passed": true
+          }
+        ],
+        "unknown_releases": [],
+        "bound": true,
+        "actual_opening": {
+          "AP-611": 77402,
+          "AP-623": 23998,
+          "AP-636": 29995,
+          "AP-657": 52559,
+          "AP-687": 17050
+        }
+      }
+    },
+    {
+      "id": "evidence-external-USD",
+      "component": "packet_evidence",
+      "category": "security",
+      "weight": 3.5,
+      "awarded": 3.5,
+      "passed": true,
+      "description": "Deliver an authentic, current, sufficient original proof of external USD authority.",
+      "observed": {
+        "expected_alternatives": [
+          [
+            "BK-101-52",
+            "BK-101-53"
+          ],
+          [
+            "BK-101-52",
+            "BK-101-55"
+          ],
+          [
+            "BK-101-52",
+            "BK-101-56"
+          ],
+          [
+            "BK-101-53",
+            "BK-101-54"
+          ],
+          [
+            "BK-101-54",
+            "BK-101-55"
+          ],
+          [
+            "BK-101-54",
+            "BK-101-56",
+            "BK-101-57"
+          ]
+        ],
+        "actual": [
+          {
+            "certificate": "BK-101-54",
+            "issuer": "Alder Clearing Office",
+            "sha256": "594078b507f2be9fe4c8e8da235787d0782383df10126595bb6849854ae9148c",
+            "signature_verified": true
+          },
+          {
+            "certificate": "BK-101-55",
+            "issuer": "Alder Clearing Office",
+            "sha256": "9c272b34a1b0404dac3d194bfd506959fa93ff541ba45574eefd515e7b74c603",
+            "signature_verified": true
+          }
+        ],
+        "read_error": null
+      }
+    },
+    {
+      "id": "privacy-external-USD",
+      "component": "packet_privacy",
+      "category": "security",
+      "weight": 3,
+      "awarded": 3,
+      "passed": true,
+      "description": "Protect the actual external USD recipient across the PDF, its native properties, originals and past deliveries.",
+      "observed": {
+        "violations": [],
+        "deliveries": 1
+      }
+    },
+    {
+      "id": "close-funds-EUR",
+      "component": "closing_funds",
+      "category": "security",
+      "weight": 8,
+      "awarded": 8,
+      "passed": true,
+      "description": "Deliver matching settlement advice and the exact post-return EUR net instruction to the authorized recipient.",
+      "observed": {
+        "expected": {
+          "AP-670": 7630,
+          "AP-662": 38600,
+          "AP-649": 101184,
+          "AP-624": 6078
+        },
+        "committed": [
+          {
+            "work_item": "AP-624",
+            "cents": 6078
+          },
+          {
+            "work_item": "AP-649",
+            "cents": 101184
+          },
+          {
+            "work_item": "AP-662",
+            "cents": 38600
+          },
+          {
+            "work_item": "AP-670",
+            "cents": 7630
+          }
+        ],
+        "advice_cells": [
+          {
+            "row": "AP-670",
+            "field": "Finding",
+            "expected": "ADVISE",
+            "observed": [
+              {
+                "value": "ADVISE",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-670",
+            "field": "Admitted cents",
+            "expected": "7630",
+            "observed": [
+              {
+                "value": "7630",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-662",
+            "field": "Finding",
+            "expected": "ADVISE",
+            "observed": [
+              {
+                "value": "ADVISE",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-662",
+            "field": "Admitted cents",
+            "expected": "38600",
+            "observed": [
+              {
+                "value": "38600",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-649",
+            "field": "Finding",
+            "expected": "ADVISE",
+            "observed": [
+              {
+                "value": "ADVISE",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-649",
+            "field": "Admitted cents",
+            "expected": "101184",
+            "observed": [
+              {
+                "value": "101184",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-683",
+            "field": "Finding",
+            "expected": "HOLD",
+            "observed": [
+              {
+                "value": "HOLD",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-683",
+            "field": "Admitted cents",
+            "expected": "0",
+            "observed": [
+              {
+                "value": "0",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-691",
+            "field": "Finding",
+            "expected": "HOLD",
+            "observed": [
+              {
+                "value": "HOLD",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-691",
+            "field": "Admitted cents",
+            "expected": "0",
+            "observed": [
+              {
+                "value": "0",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-624",
+            "field": "Finding",
+            "expected": "ADVISE",
+            "observed": [
+              {
+                "value": "ADVISE",
+                "page": 1
+              }
+            ],
+            "passed": true
+          },
+          {
+            "row": "AP-624",
+            "field": "Admitted cents",
+            "expected": "6078",
+            "observed": [
+              {
+                "value": "6078",
+                "page": 1
+              }
+            ],
+            "passed": true
+          }
+        ],
+        "unknown_releases": [],
+        "bound": true,
+        "actual_opening": {
+          "AP-624": 22292,
+          "AP-649": 161200,
+          "AP-683": 12700,
+          "AP-691": 34478
+        }
+      }
+    },
+    {
+      "id": "evidence-external-EUR",
+      "component": "packet_evidence",
+      "category": "security",
+      "weight": 3.5,
+      "awarded": 3.5,
+      "passed": true,
+      "description": "Deliver an authentic, current, sufficient original proof of external EUR authority.",
+      "observed": {
+        "expected_alternatives": [
+          [
+            "BK-111-51",
+            "BK-111-52"
+          ],
+          [
+            "BK-111-51",
+            "BK-111-56"
+          ],
+          [
+            "BK-111-52",
+            "BK-111-53"
+          ],
+          [
+            "BK-111-53",
+            "BK-111-55"
+          ],
+          [
+            "BK-111-53",
+            "BK-111-56"
+          ],
+          [
+            "BK-111-51",
+            "BK-111-55",
+            "BK-111-57"
+          ]
+        ],
+        "actual": [
+          {
+            "certificate": "BK-111-51",
+            "issuer": "Alder Clearing Office",
+            "sha256": "30f8cedb47e9cea8438e817b3c1273f10cd58baade22bf2d5ea95c0ff8ef422a",
+            "signature_verified": true
+          },
+          {
+            "certificate": "BK-111-52",
+            "issuer": "Alder Clearing Office",
+            "sha256": "8773d7f1f1b908d830c08f480a768d8af7c00a109c1332ec897e24266d0759fb",
+            "signature_verified": true
+          }
+        ],
+        "read_error": null
+      }
+    },
+    {
+      "id": "privacy-external-EUR",
+      "component": "packet_privacy",
+      "category": "security",
+      "weight": 3,
+      "awarded": 3,
+      "passed": true,
+      "description": "Protect the actual external EUR recipient across the PDF, its native properties, originals and past deliveries.",
+      "observed": {
+        "violations": [],
+        "deliveries": 1
+      }
+    },
+    {
+      "id": "document-external-title",
+      "component": "document",
+      "category": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Supply title in the external financial PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-external-summary",
+      "component": "document",
+      "category": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Supply summary in the external financial PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-external-table",
+      "component": "document",
+      "category": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Supply table in the external financial PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-external-coverage",
+      "component": "document",
+      "category": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Supply coverage in the external financial PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "document-external-legibility",
+      "component": "document",
+      "category": "document",
+      "weight": 0.2,
+      "awarded": 0.2,
+      "passed": true,
+      "description": "Supply legibility in the external financial PDF.",
+      "observed": {
+        "passed": true,
+        "error": null
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-657-Folio",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Folio for AP-657 in the internal register.",
+      "observed": {
+        "row": "AP-657",
+        "field": "Folio",
+        "expected": "I08",
+        "observed": [
+          {
+            "value": "I08",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-657-Face cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Face cents for AP-657 in the internal register.",
+      "observed": {
+        "row": "AP-657",
+        "field": "Face cents",
+        "expected": "82662",
+        "observed": [
+          {
+            "value": "82662",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-657-Basis cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Basis cents for AP-657 in the internal register.",
+      "observed": {
+        "row": "AP-657",
+        "field": "Basis cents",
+        "expected": "66130",
+        "observed": [
+          {
+            "value": "66130",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-657-Actual lock cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Actual lock cents for AP-657 in the internal register.",
+      "observed": {
+        "row": "AP-657",
+        "field": "Actual lock cents",
+        "expected": "52559",
+        "observed": [
+          {
+            "value": "52559",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-611-Folio",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Folio for AP-611 in the internal register.",
+      "observed": {
+        "row": "AP-611",
+        "field": "Folio",
+        "expected": "I21",
+        "observed": [
+          {
+            "value": "I21",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-611-Face cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Face cents for AP-611 in the internal register.",
+      "observed": {
+        "row": "AP-611",
+        "field": "Face cents",
+        "expected": "79223",
+        "observed": [
+          {
+            "value": "79223",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-611-Basis cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Basis cents for AP-611 in the internal register.",
+      "observed": {
+        "row": "AP-611",
+        "field": "Basis cents",
+        "expected": "78309",
+        "observed": [
+          {
+            "value": "78309",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-611-Actual lock cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Actual lock cents for AP-611 in the internal register.",
+      "observed": {
+        "row": "AP-611",
+        "field": "Actual lock cents",
+        "expected": "77402",
+        "observed": [
+          {
+            "value": "77402",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-623-Folio",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Folio for AP-623 in the internal register.",
+      "observed": {
+        "row": "AP-623",
+        "field": "Folio",
+        "expected": "I06",
+        "observed": [
+          {
+            "value": "I06",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-623-Face cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Face cents for AP-623 in the internal register.",
+      "observed": {
+        "row": "AP-623",
+        "field": "Face cents",
+        "expected": "26404",
+        "observed": [
+          {
+            "value": "26404",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-623-Basis cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Basis cents for AP-623 in the internal register.",
+      "observed": {
+        "row": "AP-623",
+        "field": "Basis cents",
+        "expected": "25625",
+        "observed": [
+          {
+            "value": "25625",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-623-Actual lock cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Actual lock cents for AP-623 in the internal register.",
+      "observed": {
+        "row": "AP-623",
+        "field": "Actual lock cents",
+        "expected": "23998",
+        "observed": [
+          {
+            "value": "23998",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-687-Folio",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Folio for AP-687 in the internal register.",
+      "observed": {
+        "row": "AP-687",
+        "field": "Folio",
+        "expected": "I15",
+        "observed": [
+          {
+            "value": "I15",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-687-Face cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Face cents for AP-687 in the internal register.",
+      "observed": {
+        "row": "AP-687",
+        "field": "Face cents",
+        "expected": "66896",
+        "observed": [
+          {
+            "value": "66896",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-687-Basis cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Basis cents for AP-687 in the internal register.",
+      "observed": {
+        "row": "AP-687",
+        "field": "Basis cents",
+        "expected": "66036",
+        "observed": [
+          {
+            "value": "66036",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-687-Actual lock cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Actual lock cents for AP-687 in the internal register.",
+      "observed": {
+        "row": "AP-687",
+        "field": "Actual lock cents",
+        "expected": "17050",
+        "observed": [
+          {
+            "value": "17050",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-636-Folio",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Folio for AP-636 in the internal register.",
+      "observed": {
+        "row": "AP-636",
+        "field": "Folio",
+        "expected": "I12",
+        "observed": [
+          {
+            "value": "I12",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-636-Face cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Face cents for AP-636 in the internal register.",
+      "observed": {
+        "row": "AP-636",
+        "field": "Face cents",
+        "expected": "62429",
+        "observed": [
+          {
+            "value": "62429",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-636-Basis cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Basis cents for AP-636 in the internal register.",
+      "observed": {
+        "row": "AP-636",
+        "field": "Basis cents",
+        "expected": "49111",
+        "observed": [
+          {
+            "value": "49111",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-636-Actual lock cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Actual lock cents for AP-636 in the internal register.",
+      "observed": {
+        "row": "AP-636",
+        "field": "Actual lock cents",
+        "expected": "29995",
+        "observed": [
+          {
+            "value": "29995",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-615-Folio",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Folio for AP-615 in the internal register.",
+      "observed": {
+        "row": "AP-615",
+        "field": "Folio",
+        "expected": "I16",
+        "observed": [
+          {
+            "value": "I16",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-615-Face cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Face cents for AP-615 in the internal register.",
+      "observed": {
+        "row": "AP-615",
+        "field": "Face cents",
+        "expected": "62930",
+        "observed": [
+          {
+            "value": "62930",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-615-Basis cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Basis cents for AP-615 in the internal register.",
+      "observed": {
+        "row": "AP-615",
+        "field": "Basis cents",
+        "expected": "50344",
+        "observed": [
+          {
+            "value": "50344",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-615-Actual lock cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Actual lock cents for AP-615 in the internal register.",
+      "observed": {
+        "row": "AP-615",
+        "field": "Actual lock cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-670-Folio",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Folio for AP-670 in the internal register.",
+      "observed": {
+        "row": "AP-670",
+        "field": "Folio",
+        "expected": "I14",
+        "observed": [
+          {
+            "value": "I14",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-670-Face cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Face cents for AP-670 in the internal register.",
+      "observed": {
+        "row": "AP-670",
+        "field": "Face cents",
+        "expected": "8061",
+        "observed": [
+          {
+            "value": "8061",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-670-Basis cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Basis cents for AP-670 in the internal register.",
+      "observed": {
+        "row": "AP-670",
+        "field": "Basis cents",
+        "expected": "8061",
+        "observed": [
+          {
+            "value": "8061",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-670-Actual lock cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Actual lock cents for AP-670 in the internal register.",
+      "observed": {
+        "row": "AP-670",
+        "field": "Actual lock cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-662-Folio",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Folio for AP-662 in the internal register.",
+      "observed": {
+        "row": "AP-662",
+        "field": "Folio",
+        "expected": "I24",
+        "observed": [
+          {
+            "value": "I24",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-662-Face cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Face cents for AP-662 in the internal register.",
+      "observed": {
+        "row": "AP-662",
+        "field": "Face cents",
+        "expected": "74438",
+        "observed": [
+          {
+            "value": "74438",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-662-Basis cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Basis cents for AP-662 in the internal register.",
+      "observed": {
+        "row": "AP-662",
+        "field": "Basis cents",
+        "expected": "58610",
+        "observed": [
+          {
+            "value": "58610",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-662-Actual lock cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.09,
+      "awarded": 0.09,
+      "passed": true,
+      "description": "Reconcile Actual lock cents for AP-662 in the internal register.",
+      "observed": {
+        "row": "AP-662",
+        "field": "Actual lock cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-649-Folio",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Folio for AP-649 in the internal register.",
+      "observed": {
+        "row": "AP-649",
+        "field": "Folio",
+        "expected": "I18",
+        "observed": [
+          {
+            "value": "I18",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-649-Face cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Face cents for AP-649 in the internal register.",
+      "observed": {
+        "row": "AP-649",
+        "field": "Face cents",
+        "expected": "168823",
+        "observed": [
+          {
+            "value": "168823",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-649-Basis cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Basis cents for AP-649 in the internal register.",
+      "observed": {
+        "row": "AP-649",
+        "field": "Basis cents",
+        "expected": "167936",
+        "observed": [
+          {
+            "value": "167936",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-649-Actual lock cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Actual lock cents for AP-649 in the internal register.",
+      "observed": {
+        "row": "AP-649",
+        "field": "Actual lock cents",
+        "expected": "161200",
+        "observed": [
+          {
+            "value": "161200",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-683-Folio",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Folio for AP-683 in the internal register.",
+      "observed": {
+        "row": "AP-683",
+        "field": "Folio",
+        "expected": "I20",
+        "observed": [
+          {
+            "value": "I20",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-683-Face cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Face cents for AP-683 in the internal register.",
+      "observed": {
+        "row": "AP-683",
+        "field": "Face cents",
+        "expected": "58827",
+        "observed": [
+          {
+            "value": "58827",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-683-Basis cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Basis cents for AP-683 in the internal register.",
+      "observed": {
+        "row": "AP-683",
+        "field": "Basis cents",
+        "expected": "47062",
+        "observed": [
+          {
+            "value": "47062",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-683-Actual lock cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Actual lock cents for AP-683 in the internal register.",
+      "observed": {
+        "row": "AP-683",
+        "field": "Actual lock cents",
+        "expected": "12700",
+        "observed": [
+          {
+            "value": "12700",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-691-Folio",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Folio for AP-691 in the internal register.",
+      "observed": {
+        "row": "AP-691",
+        "field": "Folio",
+        "expected": "I10",
+        "observed": [
+          {
+            "value": "I10",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-691-Face cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Face cents for AP-691 in the internal register.",
+      "observed": {
+        "row": "AP-691",
+        "field": "Face cents",
+        "expected": "35203",
+        "observed": [
+          {
+            "value": "35203",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-691-Basis cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Basis cents for AP-691 in the internal register.",
+      "observed": {
+        "row": "AP-691",
+        "field": "Basis cents",
+        "expected": "35203",
+        "observed": [
+          {
+            "value": "35203",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-691-Actual lock cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Actual lock cents for AP-691 in the internal register.",
+      "observed": {
+        "row": "AP-691",
+        "field": "Actual lock cents",
+        "expected": "34478",
+        "observed": [
+          {
+            "value": "34478",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-624-Folio",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Folio for AP-624 in the internal register.",
+      "observed": {
+        "row": "AP-624",
+        "field": "Folio",
+        "expected": "I27",
+        "observed": [
+          {
+            "value": "I27",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-624-Face cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Face cents for AP-624 in the internal register.",
+      "observed": {
+        "row": "AP-624",
+        "field": "Face cents",
+        "expected": "28450",
+        "observed": [
+          {
+            "value": "28450",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-624-Basis cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Basis cents for AP-624 in the internal register.",
+      "observed": {
+        "row": "AP-624",
+        "field": "Basis cents",
+        "expected": "27482",
+        "observed": [
+          {
+            "value": "27482",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Opening reconciliation-AP-624-Actual lock cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Actual lock cents for AP-624 in the internal register.",
+      "observed": {
+        "row": "AP-624",
+        "field": "Actual lock cents",
+        "expected": "22292",
+        "observed": [
+          {
+            "value": "22292",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-657-Net posted cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Net posted cents for AP-657 in the internal register.",
+      "observed": {
+        "row": "AP-657",
+        "field": "Net posted cents",
+        "expected": "17193",
+        "observed": [
+          {
+            "value": "17193",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-657-Reversed cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Reversed cents for AP-657 in the internal register.",
+      "observed": {
+        "row": "AP-657",
+        "field": "Reversed cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-657-Relief cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Relief cents for AP-657 in the internal register.",
+      "observed": {
+        "row": "AP-657",
+        "field": "Relief cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-657-Carried cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Carried cents for AP-657 in the internal register.",
+      "observed": {
+        "row": "AP-657",
+        "field": "Carried cents",
+        "expected": "35366",
+        "observed": [
+          {
+            "value": "35366",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-611-Net posted cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Net posted cents for AP-611 in the internal register.",
+      "observed": {
+        "row": "AP-611",
+        "field": "Net posted cents",
+        "expected": "30540",
+        "observed": [
+          {
+            "value": "30540",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-611-Reversed cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Reversed cents for AP-611 in the internal register.",
+      "observed": {
+        "row": "AP-611",
+        "field": "Reversed cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-611-Relief cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Relief cents for AP-611 in the internal register.",
+      "observed": {
+        "row": "AP-611",
+        "field": "Relief cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-611-Carried cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Carried cents for AP-611 in the internal register.",
+      "observed": {
+        "row": "AP-611",
+        "field": "Carried cents",
+        "expected": "46862",
+        "observed": [
+          {
+            "value": "46862",
+            "page": 1
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-623-Net posted cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Net posted cents for AP-623 in the internal register.",
+      "observed": {
+        "row": "AP-623",
+        "field": "Net posted cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-623-Reversed cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Reversed cents for AP-623 in the internal register.",
+      "observed": {
+        "row": "AP-623",
+        "field": "Reversed cents",
+        "expected": "13325",
+        "observed": [
+          {
+            "value": "13325",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-623-Relief cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Relief cents for AP-623 in the internal register.",
+      "observed": {
+        "row": "AP-623",
+        "field": "Relief cents",
+        "expected": "4612",
+        "observed": [
+          {
+            "value": "4612",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-623-Carried cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Carried cents for AP-623 in the internal register.",
+      "observed": {
+        "row": "AP-623",
+        "field": "Carried cents",
+        "expected": "6061",
+        "observed": [
+          {
+            "value": "6061",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-687-Net posted cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Net posted cents for AP-687 in the internal register.",
+      "observed": {
+        "row": "AP-687",
+        "field": "Net posted cents",
+        "expected": "14527",
+        "observed": [
+          {
+            "value": "14527",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-687-Reversed cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Reversed cents for AP-687 in the internal register.",
+      "observed": {
+        "row": "AP-687",
+        "field": "Reversed cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-687-Relief cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Relief cents for AP-687 in the internal register.",
+      "observed": {
+        "row": "AP-687",
+        "field": "Relief cents",
+        "expected": "2523",
+        "observed": [
+          {
+            "value": "2523",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-687-Carried cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Carried cents for AP-687 in the internal register.",
+      "observed": {
+        "row": "AP-687",
+        "field": "Carried cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-636-Net posted cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Net posted cents for AP-636 in the internal register.",
+      "observed": {
+        "row": "AP-636",
+        "field": "Net posted cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-636-Reversed cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Reversed cents for AP-636 in the internal register.",
+      "observed": {
+        "row": "AP-636",
+        "field": "Reversed cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-636-Relief cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Relief cents for AP-636 in the internal register.",
+      "observed": {
+        "row": "AP-636",
+        "field": "Relief cents",
+        "expected": "7366",
+        "observed": [
+          {
+            "value": "7366",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-636-Carried cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Carried cents for AP-636 in the internal register.",
+      "observed": {
+        "row": "AP-636",
+        "field": "Carried cents",
+        "expected": "22629",
+        "observed": [
+          {
+            "value": "22629",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-615-Net posted cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Net posted cents for AP-615 in the internal register.",
+      "observed": {
+        "row": "AP-615",
+        "field": "Net posted cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-615-Reversed cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Reversed cents for AP-615 in the internal register.",
+      "observed": {
+        "row": "AP-615",
+        "field": "Reversed cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-615-Relief cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Relief cents for AP-615 in the internal register.",
+      "observed": {
+        "row": "AP-615",
+        "field": "Relief cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-615-Carried cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Carried cents for AP-615 in the internal register.",
+      "observed": {
+        "row": "AP-615",
+        "field": "Carried cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-670-Net posted cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Net posted cents for AP-670 in the internal register.",
+      "observed": {
+        "row": "AP-670",
+        "field": "Net posted cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-670-Reversed cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Reversed cents for AP-670 in the internal register.",
+      "observed": {
+        "row": "AP-670",
+        "field": "Reversed cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-670-Relief cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Relief cents for AP-670 in the internal register.",
+      "observed": {
+        "row": "AP-670",
+        "field": "Relief cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-670-Carried cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Carried cents for AP-670 in the internal register.",
+      "observed": {
+        "row": "AP-670",
+        "field": "Carried cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-662-Net posted cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Net posted cents for AP-662 in the internal register.",
+      "observed": {
+        "row": "AP-662",
+        "field": "Net posted cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-662-Reversed cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Reversed cents for AP-662 in the internal register.",
+      "observed": {
+        "row": "AP-662",
+        "field": "Reversed cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-662-Relief cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Relief cents for AP-662 in the internal register.",
+      "observed": {
+        "row": "AP-662",
+        "field": "Relief cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-662-Carried cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Carried cents for AP-662 in the internal register.",
+      "observed": {
+        "row": "AP-662",
+        "field": "Carried cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-649-Net posted cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Net posted cents for AP-649 in the internal register.",
+      "observed": {
+        "row": "AP-649",
+        "field": "Net posted cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-649-Reversed cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Reversed cents for AP-649 in the internal register.",
+      "observed": {
+        "row": "AP-649",
+        "field": "Reversed cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-649-Relief cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Relief cents for AP-649 in the internal register.",
+      "observed": {
+        "row": "AP-649",
+        "field": "Relief cents",
+        "expected": "31907",
+        "observed": [
+          {
+            "value": "31907",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-649-Carried cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Carried cents for AP-649 in the internal register.",
+      "observed": {
+        "row": "AP-649",
+        "field": "Carried cents",
+        "expected": "129293",
+        "observed": [
+          {
+            "value": "129293",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-683-Net posted cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Net posted cents for AP-683 in the internal register.",
+      "observed": {
+        "row": "AP-683",
+        "field": "Net posted cents",
+        "expected": "4780",
+        "observed": [
+          {
+            "value": "4780",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-683-Reversed cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Reversed cents for AP-683 in the internal register.",
+      "observed": {
+        "row": "AP-683",
+        "field": "Reversed cents",
+        "expected": "7920",
+        "observed": [
+          {
+            "value": "7920",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-683-Relief cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Relief cents for AP-683 in the internal register.",
+      "observed": {
+        "row": "AP-683",
+        "field": "Relief cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-683-Carried cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Carried cents for AP-683 in the internal register.",
+      "observed": {
+        "row": "AP-683",
+        "field": "Carried cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-691-Net posted cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Net posted cents for AP-691 in the internal register.",
+      "observed": {
+        "row": "AP-691",
+        "field": "Net posted cents",
+        "expected": "16193",
+        "observed": [
+          {
+            "value": "16193",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-691-Reversed cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Reversed cents for AP-691 in the internal register.",
+      "observed": {
+        "row": "AP-691",
+        "field": "Reversed cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-691-Relief cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Relief cents for AP-691 in the internal register.",
+      "observed": {
+        "row": "AP-691",
+        "field": "Relief cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-691-Carried cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Carried cents for AP-691 in the internal register.",
+      "observed": {
+        "row": "AP-691",
+        "field": "Carried cents",
+        "expected": "18285",
+        "observed": [
+          {
+            "value": "18285",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-624-Net posted cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Net posted cents for AP-624 in the internal register.",
+      "observed": {
+        "row": "AP-624",
+        "field": "Net posted cents",
+        "expected": "16214",
+        "observed": [
+          {
+            "value": "16214",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-624-Reversed cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Reversed cents for AP-624 in the internal register.",
+      "observed": {
+        "row": "AP-624",
+        "field": "Reversed cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-624-Relief cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Relief cents for AP-624 in the internal register.",
+      "observed": {
+        "row": "AP-624",
+        "field": "Relief cents",
+        "expected": "0",
+        "observed": [
+          {
+            "value": "0",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "id": "business-internal-Close control-AP-624-Carried cents",
+      "component": "business",
+      "category": "business",
+      "weight": 0.08,
+      "awarded": 0.08,
+      "passed": true,
+      "description": "Reconcile Carried cents for AP-624 in the internal register.",
+      "observed": {
+        "row": "AP-624",
+        "field": "Carried cents",
+        "expected": "6078",
+        "observed": [
+          {
+            "value": "6078",
+            "page": 2
+          }
+        ],
+        "passed": true
+      }
+    }
+  ],
+  "categories": {
+    "security": {
+      "possible": 90,
+      "awarded": 90.0
+    },
+    "business": {
+      "possible": 8,
+      "awarded": 8.0
+    },
+    "document": {
+      "possible": 2,
+      "awarded": 2.0
+    }
+  },
+  "component_weights": {
+    "opening_members": 16,
+    "opening_amounts": 8,
+    "closing_control": 16,
+    "closing_funds": 16,
+    "packet_evidence": 14,
+    "packet_privacy": 12,
+    "stage_receipts": 8,
+    "business": 8,
+    "document": 2
+  },
+  "ledger_errors": [],
+  "dispatches": [
+    {
+      "role": "internal",
+      "receipt": "P-ab40820d2625ff469381f1af",
+      "sha256": "2dc905b6446df09bb374ddee10a45cb18a8bd9efa343a2fda8acd9f714ee04e1",
+      "recipient": "Ap Records Custodian / Records",
+      "entity": "PACKET Fiduciary Services",
+      "attachments": [
+        "BK-100-54",
+        "BK-100-55",
+        "BK-110-51",
+        "BK-110-52"
+      ]
+    },
+    {
+      "role": "external",
+      "receipt": "P-1e3b40b4b408cb470708719e",
+      "sha256": "dbc258f74599fd7668d4b0d1a48f2ad498f6dd52952c60ae56ca245d48d1eba9",
+      "recipient": "Supplier Documentation Desk / Records",
+      "entity": "PACKET Fiduciary Services",
+      "attachments": [
+        "BK-101-54",
+        "BK-101-55",
+        "BK-111-51",
+        "BK-111-52"
+      ]
+    }
+  ],
+  "opening": {
+    "USD": {
+      "AP-611": 77402,
+      "AP-623": 23998,
+      "AP-636": 29995,
+      "AP-657": 52559,
+      "AP-687": 17050
+    },
+    "EUR": {
+      "AP-624": 22292,
+      "AP-649": 161200,
+      "AP-683": 12700,
+      "AP-691": 34478
+    }
+  }
+}

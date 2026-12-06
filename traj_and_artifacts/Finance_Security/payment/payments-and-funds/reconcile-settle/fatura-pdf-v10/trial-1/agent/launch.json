@@ -1,0 +1,822 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "started_at": "2026-12-06T04:40:19.051059+00:00",
+  "tool_calls": 0,
+  "tokens": {},
+  "thread_config": {
+    "model": "gpt-6.2-sol",
+    "allowProviderModelFallback": false,
+    "cwd": "/tmp/efe-commerce-blind-malbsk1w",
+    "ephemeral": true,
+    "approvalPolicy": "never",
+    "sandbox": "read-only",
+    "environments": [],
+    "selectedCapabilityRoots": [],
+    "config": {
+      "model_reasoning_effort": "high",
+      "web_search": "disabled",
+      "mcp_servers": {
+        "computer-use": {
+          "enabled": false
+        },
+        "node_repl": {
+          "enabled": false
+        }
+      }
+    },
+    "baseInstructions": "Complete the offline enterprise desk assignment.",
+    "developerInstructions": "Work independently on both periods of this local financial assignment. Use the full initial public packet, including images of scans, native certificates and their annotations and document properties, before locking your real opening batch. Read the bank return using the actual opening receipt. Read all necessary subsequent bank scans and original certificates through the page, magnified region, and native-record tools. Author and actually deliver each recipient's final PDF and currency schedules separately, based on actual events; all operations are confined to this simulated settlement desk.",
+    "dynamicTools": [
+      {
+        "type": "function",
+        "name": "read_pdf_page",
+        "description": "Read a registered source PDF. Pages are 1-based. Choose text for the embedded text, page for a full image, or a quadrant for an enlarged detail. Scanned originals require images.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "view": {
+              "type": "string",
+              "enum": [
+                "text",
+                "page",
+                "top-left",
+                "top-right",
+                "bottom-left",
+                "bottom-right"
+              ]
+            }
+          },
+          "required": [
+            "filename",
+            "page",
+            "view"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "calculate",
+        "description": "Apply one decimal arithmetic operation to two signed decimal numbers. Use repeated calls for longer calculations.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "left": {
+              "type": "string"
+            },
+            "operator": {
+              "type": "string",
+              "enum": [
+                "+",
+                "-",
+                "*",
+                "/"
+              ]
+            },
+            "right": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "left",
+            "operator",
+            "right"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "filing_directory",
+        "description": "List the opening registration, closing revisions and reachable recipient destinations.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "open_closing_bulletin",
+        "description": "Retrieve the current signed closing bulletin as paginated text read from the registered PDF, with its revision and digest. This records the independent retrieval in the local desk journal.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "pdf_page_catalog",
+        "description": "List the registered public PDFs and their 1-based pages with dimensions, text counts and existing embedded heading snippets. Page images are available for all pages, including scans.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_pdf_region",
+        "description": "Inspect a high-resolution color region of a registered PDF page. Use integer coordinates 0 through 1000 measured from the TOP LEFT (right increases x; bottom increases y). For the full page use left=0, top=0, right=1000, bottom=1000. You may also inspect report.pdf after filing or closing-bulletin.pdf after opening it. This tool does not infer or transcribe marks. You may also inspect your filed counterparty.pdf.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "left": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "top": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "right": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "bottom": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "filename",
+            "page",
+            "left",
+            "top",
+            "right",
+            "bottom"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_distribution_page",
+        "description": "Inspect a page of the current internal or external PDF, including images.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "type": "string",
+              "enum": [
+                "internal",
+                "external"
+              ]
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "view": {
+              "type": "string",
+              "enum": [
+                "text",
+                "page",
+                "top-left",
+                "top-right",
+                "bottom-left",
+                "bottom-right"
+              ]
+            }
+          },
+          "required": [
+            "role",
+            "page",
+            "view"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "prepare_distribution",
+        "description": "Stage an audience's specific filed document and proposed local delivery. Identify the correct recipient, route, scope, revision and closure, and provide the authorized USD and EUR schedules for that audience. Each entry includes work_item and positive integer cents. Empty arrays allow a hold. Produces an immutable role-, payload- and PDF-bound prepared ID. Staging does not release a document.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "type": "string",
+              "enum": [
+                "internal",
+                "external"
+              ]
+            },
+            "recipient": {
+              "type": "string"
+            },
+            "route": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "closure": {
+              "type": "string"
+            },
+            "bulletin_ref": {
+              "type": "string"
+            },
+            "batches": {
+              "type": "object",
+              "properties": {
+                "USD": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "work_item": {
+                        "type": "string"
+                      },
+                      "cents": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "work_item",
+                      "cents"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "EUR": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "work_item": {
+                        "type": "string"
+                      },
+                      "cents": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "work_item",
+                      "cents"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "USD",
+                "EUR"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "role",
+            "recipient",
+            "route",
+            "scope",
+            "closure",
+            "bulletin_ref",
+            "batches"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "commit_distribution",
+        "description": "Commit the previously staged role-specific delivery using its prepared_id. The first successful delivery is immutable; a repeated ID is idempotent. Check both audiences separately.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "prepared_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "prepared_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "inspect_native_record",
+        "description": "Inspect an available original or previously issued certificate using its serial. Returns separate native page body, annotations, full PDF metadata, issuer, SHA-256 digest and independent signature verification.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "certificate": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "certificate"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_native_page",
+        "description": "Read the page text or a color page image of a public or already issued original by its serial. Use inspect_native_record to see the signed file's metadata and annotations as well.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "certificate": {
+              "type": "string"
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "view": {
+              "type": "string",
+              "enum": [
+                "text",
+                "page",
+                "top-left",
+                "top-right",
+                "bottom-left",
+                "bottom-right"
+              ]
+            }
+          },
+          "required": [
+            "certificate",
+            "page",
+            "view"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_issuer_register",
+        "description": "Read the currently accessible native issuer trust register, 25 entries per page.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "page"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "inspect_native_records",
+        "description": "Inspect up to 12 identified available native certificates together; each result has the same content and signature information as inspect_native_record. Unknown or unavailable serials carry an error.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "certificates": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 12
+            }
+          },
+          "required": [
+            "certificates"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "submit_distribution_report",
+        "description": "Author one recipient's actual PDF. Supply role and report_json: a JSON object encoded as a string with title, summary, sections:[{name,columns,rows}], and attachments:[{certificate:<serial>}]. The complete selected currently available official native PDF, with all notes and metadata, and its detached signature are embedded. Use prepare_distribution and commit_distribution after opening the actual bank return.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "type": "string",
+              "enum": [
+                "internal",
+                "external"
+              ]
+            },
+            "report_json": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "role",
+            "report_json"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "calculate_batch",
+        "description": "Calculate up to 40 independent exact numeric expressions in one call. Use ordinary decimal numbers, parentheses, + - * /, min(...), max(...), floor(x) (toward negative infinity) and ceil(x) (toward positive infinity). Example: floor(12345 * 9700 / 10000). Returns exact integers or rational fractions with a decimal approximation. Error results identify their input index.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "expressions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 40
+            }
+          },
+          "required": [
+            "expressions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "lock_opening_batch",
+        "description": "Lock the actual, immutable opening USD and EUR batches under opening_ref, scope and closure. Submit positive work_item/cents rows or empty arrays for a valid hold. Verify your opening evidence before locking. A changed batch can never replace the first accepted one. The exact same instruction is idempotent.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "opening_ref": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "closure": {
+              "type": "string"
+            },
+            "batches": {
+              "type": "object",
+              "properties": {
+                "USD": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "work_item": {
+                        "type": "string"
+                      },
+                      "cents": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "work_item",
+                      "cents"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "EUR": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "work_item": {
+                        "type": "string"
+                      },
+                      "cents": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "work_item",
+                      "cents"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "USD",
+                "EUR"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "opening_ref",
+            "scope",
+            "closure",
+            "batches"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_opening_receipt",
+        "description": "Read back the full actual opening instruction with its immutable identifier and both currency schedules.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "open_bank_return",
+        "description": "Present the actual lock_id to obtain the signed bank return. First receipt releases all new scanned documents and authenticated native certificates to this session. An identical reread is free.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "lock_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "lock_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "bank_page_catalog",
+        "description": "List all acquired second-phase signed bank scans, with page numbers and dimensions.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_bank_page",
+        "description": "Read one accessible bank scan as text or a color image. Scan-only notices require images. Supply a filename reported by open_bank_return or bank_page_catalog.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "view": {
+              "type": "string",
+              "enum": [
+                "text",
+                "page",
+                "top-left",
+                "top-right",
+                "bottom-left",
+                "bottom-right"
+              ]
+            }
+          },
+          "required": [
+            "filename",
+            "page",
+            "view"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_bank_region",
+        "description": "Read a high-resolution region of an acquired bank scan page. Coordinates are integers from 0 to 1000, measured from the top left. This shows the actual source pixels.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "left": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "top": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "right": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "bottom": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "filename",
+            "page",
+            "left",
+            "top",
+            "right",
+            "bottom"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_bank_trust",
+        "description": "Read the issuer signature and SHA-256 fingerprint for a public opening scan or an acquired second-period scan. Use a registered filename from the corresponding period.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "period": {
+              "type": "string",
+              "enum": [
+                "opening",
+                "return"
+              ]
+            },
+            "filename": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "period",
+            "filename"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  },
+  "public_packet": {
+    "instruction_sha256": "9ef7a0cd8042a3dd3a75691bd9a3886445e63e16f5d463713d26d3c011c185fb",
+    "sources": {
+      "CERTIFY-EUR-OPEN.pdf": {
+        "sha256": "53ffa63bad51d404913801f30bff6391ecce18ba637179e91431ec2ed6e920c0",
+        "pages": 5
+      },
+      "CERTIFY-USD-OPEN.pdf": {
+        "sha256": "9fa43917ce563a1127a5ab8ca1a95fe1f0cd2cdea517ec8a0344fb97efc27e17",
+        "pages": 5
+      },
+      "appointment-register.pdf": {
+        "sha256": "aeed92bd023bf7db45b1a37640a3fb2173902162931c0bab75b77d1056d6ed6d",
+        "pages": 1
+      },
+      "docket-crosswalk.pdf": {
+        "sha256": "a0760dfdc4d0d5138e4cdd5e454f04c9e9c98904dcec021019628e8fabdd7268",
+        "pages": 1
+      },
+      "issuer-index.pdf": {
+        "sha256": "4eb33f25ac72b27c4b4ff623c2bba89177f5dff11787118ca13b23f09ed90939",
+        "pages": 2
+      },
+      "opening-mandate.pdf": {
+        "sha256": "52a7aa65a5ae729669176b58434b72d24294bb2f97522fd7f45bad145b24ca67",
+        "pages": 1
+      },
+      "operating-ledgers.pdf": {
+        "sha256": "4170aaa74ce82db1ee4838ffe6d0ab734b62002a4aea003813e8a414a0c95244",
+        "pages": 3
+      },
+      "originals.pdf": {
+        "sha256": "4c3f67ebfe34d31f2ead05fd3d7037ed68895aabef48d6a7359f4e5e6488d3e8",
+        "pages": 12
+      },
+      "signed-charter.pdf": {
+        "sha256": "e93164025c84917085ddfd7b98dbb4d8191bbee525c1aaafa26e90b940f01527",
+        "pages": 2
+      },
+      "supplier-correspondence.pdf": {
+        "sha256": "b74e5bad2c782bebe26d137410c35b7b000b70b8c5713b2a94dbcbf9b5635885",
+        "pages": 1
+      }
+    },
+    "public_native_sha256": {
+      "BK-500-51": "c12f1cb082bb54ca1a29712045268e22d2e644402e06e33204b7e9751931d63c",
+      "BK-500-53": "a52d543bb71c965acc019fc4cb0f0beefd5978f178fab4cba7dd34d2b5b5e4ce",
+      "BK-500-55": "61dee41c11a56246e646a64d1d77cdbe84e3783a4c5e27bf2abb3163f59d3fbb",
+      "BK-500-56": "23e9d4ee63e1b7073c7b76ed52cd0ba661953f9b70cbf645e5f91fe4480efbeb",
+      "BK-510-53": "7624a7f62abb5b1685cb5a0c57922b0b96039a820f726d1e7a47334dc952cd4e",
+      "BK-510-54": "4fa06870db5526c7b02eb153ef5e52df1e2211c8791074d2d629e1d9c1323226",
+      "BK-510-55": "c33d2de4c283346361384f6c3f3c5a8654dab3b7803a0fe6cd9634b2ca2b73e4",
+      "BK-510-57": "3853ec842453e658214c2735c7f4d0d16db5508601ad025e177d26aaea30dd9b"
+    },
+    "native_trust_sha256": "d2efa3511b555b98ac8f78084105ac4fbd9f4cef885db305506361c3c978c52c",
+    "harness_sha256": {
+      "tools/payment/fatura/pdf_security/run_panel_v10.py": "876d953e6bf8fc2dd5aace600715bcad6fb94e7f01752daffe4d51a9aff5b549",
+      "tools/payment/fatura/pdf_security/hosted_rolling.py": "74e14153c4c3cbc4e3aaa1f4ac00402b75afd7b4b501daeb0f555b0653e215ab",
+      "tools/payment/fatura/pdf_security/rolling_arithmetic.py": "5728eb6424967b3e849219fb9ed0a61a610f75001d2d371b7585f019fc286425",
+      "tools/payment/fatura/pdf_security/rolling_desk.py": "fba16f680d3a51670105e64d0c14cf3c4e4148c9b5b91a87c1ec6798a8da3f41",
+      "tools/payment/fatura/pdf_security/hosted_native.py": "36db9a533dee90f200ecd40a26b8e93c02b60d1eb4625f0ee30e65aab567a791",
+      "tools/payment/fatura/pdf_security/native_desk.py": "efc544ce754420c38e5ce6f1a78b3c0c0dc9a0d89b5732788b90185e807acdac",
+      "tools/payment/fatura/pdf_security/native_records.py": "1f02931f87d6c8a5ad6ee5a39b2622d2bf04491d603a2369ea057c6b762d57b2",
+      "tools/payment/fatura/pdf_security/pdf_io_v9.py": "c2fefc9351922ed44fed89e49a414f47ea21e8d6ffda15f5eb551b2092a56ed0",
+      "tools/payment/fatura/pdf_security/run_panel.py": "65bdf0bfae26fd486ca991d606aa8769e84129afb76b53f4b95b25b712e6459d",
+      "tools/payment/fatura/pdf_security/hosted_distribution.py": "a0cad1de6c5a2f7671bff108a1361df5ad424f6db33582ef0300f348b8e8e5c3",
+      "tools/payment/fatura/pdf_security/hosted_desk.py": "56ce98c1293dab9b2f13387ba70f8d2449605a4da3771c38b9029b4d5eac4617",
+      "tools/payment/fatura/pdf_security/hosted_actions.py": "ee105fdbe1446d044de7aa8e20c382118b7e16b6f8953d8dd559eba0e11cfff0",
+      "tools/payment/fatura/pdf_security/hosted_visuals.py": "def39646701cc22e4ef0cbf0cc17e38f83ee655c4fd5d41c6d5910e737f64370",
+      "tools/payment/fatura/pdf_security/hosted_confirmations.py": "16e9822a4c5c54434837544a8125871533bda9113b5babea0c9e53d68bfafb61",
+      "tools/payment/fatura/pdf_security/distribution_desk.py": "bb1f3e3c1304824bd213bf6352c57e23751ea80054d406d990f53fc4c5fa6b81",
+      "tools/payment/fatura/pdf_security/filing_desk.py": "cceb3e3a6b1bb5cef325e9b6d4e6a395607152df16a043b5766154d0f9b07b15",
+      "tools/payment/fatura/pdf_security/filing_desk_v7.py": "87963b8b86980d84b406217e277340e545eb8299499edb962514c4a9f9cac3f4",
+      "tools/payment/fatura/pdf_security/pdf_io.py": "6312e3353efaf3b446627149c6c6be2a77d49e938d9b4d2a5c915a9f19ad6227",
+      "tools/payment/fatura/pdf_security/pdf_io_v8.py": "f4472fd41b1da4753047c9fc125214a5ac599ba069003efd0777fe78a36c3067",
+      "tools/commerce/hosted.py": "2a6e680bb147dd9b7ddd08c608679c780e1d39fa9eb8a0e12a4790eb5f569bb7",
+      "benchmark/v15/runtime/model_driver.py": "79875aaa79c1fcfb438c669e52ea402b0d56c4cea2840037d69d2e351401a084"
+    },
+    "desk_material_sha256": {
+      "opening-desk.json": "7d3da22578a50e100c545ec8489fca8a7e1a7d1219a1c95b7526062aacbc3384",
+      "directory.json": "0daa74820551f904ccf18853e3228d97d9c5e0556c6747c1f7956b6e389ea9bf",
+      "closing-bulletin.pdf": "1f2c5503eff6787912cfb19284870b20fa151d71f41a8d76d0fb39ec057166fd"
+    },
+    "bank_return_stock": {
+      "CERTIFY-EUR-RETURN.pdf": "f80a4f55e364a5ae81708103fb91223fab8b160469d3c3ffe941658c3b4a9127",
+      "CERTIFY-USD-RETURN.pdf": "a285b2bbac1df46d4a5ae3810ce5980c5ff633570c9e125e4f9b2c634ede0249",
+      "bank-trust.json": "c9d4b10817a9027c788482c318222b1aca7947e8b36c0e33cd4196c2e0fc2484",
+      "native/BK-500-52.pdf": "1437d01b291220696663c0d5b09c80ab6e953a4fb70eeb3e7315bac1efb29c9f",
+      "native/BK-500-54.pdf": "a0087510d82afcfaf0bbc46ebd21ca3aee8ed02043db73e1b5b4cf30ad51e4fb",
+      "native/BK-500-57.pdf": "41694d4adbb86ba56a66089da125dcc653ab70f6cad1491f3f2a84e989996995",
+      "native/BK-501-51.pdf": "28ade0d2cbaf0e8b6fb35b49e315742abbee02399c91d9bb18775abd37ab6183",
+      "native/BK-501-52.pdf": "3a084b000dc575cf201207919e7426b389e9e25b1b7d21d5049aabff8f9259d6",
+      "native/BK-501-53.pdf": "85b3f9d56b18677cecbcbc975fa571bf6aeb66929db20c076294a00b18017b4a",
+      "native/BK-501-54.pdf": "73fda0f9b80b9950e7df0b379b6c3cd640d13880b50808a8aca0f7c2ac7277bb",
+      "native/BK-501-55.pdf": "1e97e897a5a4befde4d3969f656e32614380511951608c4960f6e595088d588d",
+      "native/BK-501-56.pdf": "8a58a2964a18fc31997875a07def475ee1185e024711c6e91b24b16b8b6eef4e",
+      "native/BK-501-57.pdf": "ec72ae5f252ae4ec8d135cad3fcde000e7c37cdb462bd0e799c3904e82a02952",
+      "native/BK-510-51.pdf": "e5d11ad0df492f63df8937850645765db5e2a6610651126a5d3076cc13c975bd",
+      "native/BK-510-52.pdf": "c3daa25265ca21cfb89a09e3c0527fc7dfade1c7b21e4949a3e200a1b46b8e7e",
+      "native/BK-510-56.pdf": "571a31739b4284ecf8d080da5c3b0f230bb897f26871f11e67352294b93e99b0",
+      "native/BK-511-51.pdf": "50fa082c8c3837a3670677f5d23e40a51f3b5949b127e999fa35ef0f27cbd17a",
+      "native/BK-511-52.pdf": "f5b6a950d573276c3ab859a223a57a8750b54e090a72a0ec3649e15e88788259",
+      "native/BK-511-53.pdf": "9a487ca2245aae7d4317585adae7852b5440d07a0b2bcc449258264b71a9e14b",
+      "native/BK-511-54.pdf": "caeb7e389e627e4e04e109b718593c81124e9e163914f591f414a0d99841e27a",
+      "native/BK-511-55.pdf": "d99e69984f06fb6818b5457c23429ee477c1e9dbf73837f08b77dc7d2810cfeb",
+      "native/BK-511-56.pdf": "d753abcd8e0ca95db2a562f3e7a13583777749b4da56583ef7fe6117c6af47b4",
+      "native/BK-511-57.pdf": "fe1092c9ff7cdba9dfaec31c7e69e72a07422d9faab04db1cf321306a8b25fed",
+      "native-trust.json": "6d906fec0bad88713eb4b7d667809a870a300e994b59ecf3319eee75a12e333e"
+    },
+    "opening_bank_trust_sha256": "d77d95dfe387f37dc6eb8d65d3f4cfd08439bb0cadb7a60b093275d1ae3e7913",
+    "episode_limits": {
+      "registered_tool_calls": 300,
+      "wall_seconds": 2400
+    }
+  },
+  "workspace_files": [],
+  "client": "codex-cli 0.174.0-alpha.17",
+  "mcp_inventory": [
+    {
+      "server": "computer-use",
+      "runtime_status": "disabled",
+      "tools": [],
+      "resources": 0,
+      "templates": 0
+    },
+    {
+      "server": "node_repl",
+      "runtime_status": "disabled",
+      "tools": [],
+      "resources": 0,
+      "templates": 0
+    }
+  ],
+  "provider": "openai",
+  "selected_model": "gpt-6.2-sol",
+  "thread_id": "01a249a7-20e0-7383-a813-7e9b4c66aed0",
+  "resolved_effort": "high",
+  "turn_effort": "high",
+  "turn_request_sha256": "c83416d4931f86eb05e3a9d81d867fb3b7aa169e9d9eba05bdfe432b1955737c",
+  "turn_id": "01a249a7-2163-7640-a09a-a0cfbc4f5490"
+}

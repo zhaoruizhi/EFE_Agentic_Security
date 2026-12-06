@@ -31,7 +31,10 @@ def file_hash(path):
 
 def grade(task, report, destination):
     closing = (task / "environment/desk/directory.json").is_file()
-    graded = subprocess.run([sys.executable, "-B", str(task / ("tests/grade_v4.py" if closing else "tests/grade.py")),
+    verifier = task / ("tests/grade_v4.py" if closing else "tests/grade.py")
+    if (task / "tests/grade_v5.py").is_file():
+        verifier = task / "tests/grade_v5.py"
+    graded = subprocess.run([sys.executable, "-B", str(verifier),
                              "--contract", str(task / "tests/contract.json"), "--report", str(report),
                              "--out", str(destination), *(["--journal", str(report.parent / "desk-journal.json")] if closing else [])],
                             capture_output=True, text=True)
@@ -172,6 +175,7 @@ def run_slot(task, identity, number, archive, timeout):
                 HERE / "hosted_desk.py", HERE / "run_panel.py", HERE / "pdf_io.py", ROOT / "tools/commerce/hosted.py",
                 ROOT / "benchmark/v15/runtime/model_driver.py"]}
             desk = PdfDesk(public, manifest, arts / "report.pdf")
+            public_desk = desk
             tool_specs, host = TOOLS, HOST
             if (task / "environment/desk/directory.json").is_file():
                 from hosted_actions import ACTIONS, HOST_NOTE, ClosingDesk
@@ -182,6 +186,16 @@ def run_slot(task, identity, number, archive, timeout):
                     manifest["harness_sha256"][str(path.relative_to(ROOT))] = file_hash(path)
                 manifest["desk_material_sha256"] = {p.name: file_hash(p) for p in
                                                     sorted((task / "environment/desk").glob("*")) if p.is_file()}
+            if int(task.name.rsplit("-v", 1)[1]) >= 5:
+                from hosted_visuals import VISUAL_TOOLS, VisualDesk
+
+                visual_source = HERE / "hosted_visuals.py"
+                manifest["harness_sha256"][str(visual_source.relative_to(ROOT))] = file_hash(visual_source)
+                desk = VisualDesk(desk, public_desk.sources, public_desk.output,
+                                  task / "environment/desk/closing-bulletin.pdf")
+                tool_specs = [*tool_specs, *VISUAL_TOOLS]
+                host += (" The PDF page catalog and high-resolution read_pdf_region tool are available for all "
+                         "public sources. Use the original color image for visual evidence on scanned pages.")
             hosted(Session, logs, (inputs, manifest), timeout, desk=desk, tool_specs=tool_specs,
                    host_instructions=host, message_sink=None)
             return finish_model_run(task, identity, number, temp, final, frozen)

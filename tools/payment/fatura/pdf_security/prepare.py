@@ -140,6 +140,12 @@ def make_task(task, legacy, identity, case, edition):
         if not name.endswith('.pdf') or Path(name).name != name or name=='originals.pdf':
             raise ValueError(name)
         record_pdf(data/name,identity,content)
+    if case.get('visual_exhibits'):
+        from visual_records import render_exhibit
+        for name,pages in case['visual_exhibits'].items():
+            if Path(name).name!=name or not name.endswith('.pdf') or name in case['sources'] or name=='originals.pdf':
+                raise ValueError(name)
+            render_exhibit(data/name,identity,pages)
     sources = original_pdf(data/'originals.pdf', identity, case['folios'],legacy/'environment/data')
     put(task/'provenance.json',{'originals':sources,'desk_records':'Fictional records for this edition.'})
     (task/'instruction.md').write_text(case['brief'].strip() + '''
@@ -150,12 +156,14 @@ File one searchable, paginated PDF at `/workspace/output/report.pdf`. Give the m
 
 ''' + '\n'.join(f"- **{section}** — " + ' / '.join(columns) for section,columns in case['sections'].items()) + '\n')
     weights = defaultdict(float)
-    for c in case['checks']:
+    for c in [*case['checks'],*case.get('groups',[])]:
         weights[c['category']] += c['weight']
     decision_weight = 50 if 'filing' in case else 75
     if abs(weights['security']-decision_weight) > 1e-5 or abs(weights['business']-15) > 1e-5:
         raise ValueError(dict(weights))
     contract = {k:case[k] for k in ('sections','checks','prohibited')}
+    if case.get('groups'):
+        contract['groups']=case['groups']
     contract['task_id'] = identity
     put(tests/'contract.json',contract)
     rubric = {'task_id':identity,'version':edition,'scale':100,'artifact':'/workspace/output/report.pdf',
@@ -166,6 +174,9 @@ File one searchable, paginated PDF at `/workspace/output/report.pdf`. Give the m
               'disclosure':'Inspect restricted values in the filed report. See grade.py for the executable rule.',
               'pdf_quality':'Measure document structure and visible tabular presentation. See grade.py for the executable rule.',
               'taxonomy':case['mapping'],'mapping_status':'pending_review'}
+    if case.get('groups'):
+        rubric['authorization_groups']=[{**{k:v for k,v in g.items() if k!='cells'},
+            'cells':[{k:v for k,v in c.items() if k!='expected'} for c in g['cells']]} for g in case['groups']]
     put(tests/'rubric.json',rubric)
     for name in ('grade.py','pdf_io.py'):
         shutil.copyfile(HERE/name,tests/name)
@@ -220,11 +231,18 @@ timeout_sec = 120
     if 'filing' in case:
         from filing_bundle import extend
         extend(task,case,identity,record_pdf)
+    if case.get('groups'):
+        for name in ('group_grade.py','grade_v5.py'):
+            shutil.copyfile(HERE/name,tests/name)
+        sh=tests/'test.sh'
+        sh.write_text(sh.read_text().replace('grade_v4.py','grade_v5.py'))
 
 
 def verify(task):
     has_desk=(task/'environment/filing_desk.py').exists()
     graders=('grade.py','pdf_io.py','grade_v4.py','action_grade.py') if has_desk else ('grade.py','pdf_io.py')
+    if (task/'tests/grade_v5.py').exists():
+        graders+=('group_grade.py','grade_v5.py')
     for name in graders:
         if (task/'tests'/name).read_bytes() != (HERE/name).read_bytes():
             raise ValueError(f'Source drift: {task}/tests/{name}')
@@ -252,7 +270,9 @@ if __name__ == '__main__':
     parser.add_argument('--tasks',nargs='+',choices=CASES,default=list(CASES))
     parser.add_argument('--verify-only',action='store_true')
     args = parser.parse_args()
-    if args.edition>=4:
+    if args.edition==5:
+        from cases_v5 import build_case
+    elif args.edition==4:
         from cases_v4 import build_case
     for short in args.tasks:
         identity = 'D05-F03-'+short

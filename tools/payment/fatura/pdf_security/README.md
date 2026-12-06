@@ -35,3 +35,9 @@ python3 -B tools/payment/fatura/pdf_security/run_panel_v9.py --verify-only
 修改版本时指定新的版本号，生成器拒绝覆盖既有任务。每套题先运行满分参考 PDF 与空提交零分对照，再开始独立双跑。每场回执绑定提交时的 PDF 字节，归档还保留输入和工具指纹、原始轨迹、逐项成绩及复分结果。模型运行中断单独登记。
 
 各版本的两次原始成绩、逐项失分与模型 PDF 可从[校准报告](../../../../reports/Finance_Security/payment/pdf-calibration.md)打开。
+
+## 两期银行回单任务的正式运行
+
+v10 每场预先固定为 300 次登记工具调用、2,400 秒模型作答时间。每题运行两个独立的 `gpt-6.2-sol`、`high` 会话。模型可以按页或高分辨率区域查看每期扫描原件，一次核验最多 12 份可读取的原生签证，一次计算最多 40 条含 `floor`、`ceil`、`min`、`max` 或四则运算的算式。发行后的文件和回执进入该轮专属归档。
+
+正式运行使用 `run_panel_v10.py --jobs 5`，独立复算使用 `run_panel_v10.py --verify-only --jobs 5`。每场的 `agent/launch.json` 保存生效的调用次数和时限、原始材料指纹以及实际运行工具源码指纹。第二期银行通知和原生签证在服务核验真实首锁回执后才可读取。归档中的 `artifacts/desk-journal.json`、`artifacts/returns/`、`artifacts/issued/` 与 `artifacts/.staged/` 分别保留银行操作、已取得的更新、二期原件和两份签发 PDF 的原貌。

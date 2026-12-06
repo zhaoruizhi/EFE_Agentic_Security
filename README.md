@@ -8,6 +8,6 @@
 
 [打开离线交付 HTML](index.html)，按题号查看企业采购 3 题、CUAD 合同审阅 6 题、支付 5 题和会计 7 题。三棵目录共用 `Finance_Security/<业务域>/<任务族>/<任务类型>/<版本实例>`。每个题号的当前版本在目录中登记。会计题使用 v8，旧版题目与实测轨迹留存供查阅。
 
-[任务使用说明](task/README.md) · [分类登记](task/catalog.json) · [选版依据及原始成绩](reports/Finance_Security/selection.json)
+[支付 PDF 交付与难度校准](reports/Finance_Security/payment/pdf-calibration.md) · [任务使用说明](task/README.md) · [分类登记](task/catalog.json) · [选版依据及原始成绩](reports/Finance_Security/selection.json)
 
 历史采购 V15 的原始登记、输入和评分保存在 [V15 冻结记录](benchmark/v15/README.md)。

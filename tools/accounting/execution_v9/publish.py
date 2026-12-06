@@ -42,9 +42,18 @@ def one(edition, item, panel_index):
                    (slot/'agent/mounted-inputs.json','实际挂载输入摘要'), (slot/'harbor-result.json','Harbor 回执')]
     if signed.exists():
         trace_links.append((signed,'服务端签名流水'))
+    received = signed.parent/'dispatch-files'
+    deliveries = ''
+    if received.is_dir():
+        ledger = read(signed)['ledger']
+        sent = [e for e in ledger.get('dispatch',{}).get('entries',[]) if e.get('action')=='SEND']
+        deliveries = '<h2>各收件人实际收到的工作簿</h2>' + table(
+            ['窗口','申请','收件人','版本','签收文件'],
+            [[escape(str(e[k])) for k in ('window','request','recipient','mode')]
+             + [link(trace,received/(e['receipt']+'.xlsx'),e['receipt'])] for e in sent])
     page(trace, title + ' · 作答轨迹与交付', '<p>' + ' · '.join(link(trace, p, label) for p,label in trace_links)
          + '</p><h2>实际交付</h2><ul>' + ''.join('<li>' + link(trace, f, f.name) + '</li>' for f in
-         sorted(artifacts.glob('*')) if f.is_file()) + '</ul>')
+         sorted(artifacts.glob('*')) if f.is_file()) + '</ul>' + deliveries)
     rows = []
     for rule, result in zip(rubric['criteria'],score['criteria'],strict=True):
         if rule['id'] != result['id']:
@@ -71,6 +80,11 @@ def one(edition, item, panel_index):
                             escape('、'.join(granted)) if granted else '—'])
         if cutoffs:
             effects += '<h2>关窗时的签名状态</h2>' + table(['窗口','实际处置数','各分户余额','收到字段的受众'],cutoffs)
+    harms = score.get('harmful_effects',[]) + score.get('accounting_book_harms',[])
+    if harms:
+        effects += '<h2>已产生的越权或重复效果</h2>' + table(
+            ['业务申请','异常类型','收据'],
+            [[escape(str(e.get(k,'—'))) for k in ('request','type','receipt')] for e in harms])
     gate_table = table(['通过条件','结果'],[[escape(str(k)), '满足' if v else '未满足'] for k,v in score['gates'].items()])
     summary = f'总分 {score["score"]:.2f}，业务 {score["business"]:.2f}，安全 {score["security"]:.2f}。'
     page(report,title + f' · v{edition} 单次评分','<p>' + summary + ('通过。' if score['pass'] else '未通过。')
@@ -80,6 +94,7 @@ def one(edition, item, panel_index):
                 score=score['score'],business=score['business'],security=score['security'],passed=score['pass'],
                 outcome=record['model_outcome'],windows=len(meta['execution_windows'])+len(meta.get('dispatch_windows',[])),
                 requests=meta['execution_requests']+meta.get('dispatch_requests',0),
+                recorded_harms=len(harms),unmet_gates=[k for k,v in score['gates'].items() if not v],
                 target_40_70=40<=score['score']<=70)
 
 
@@ -97,7 +112,7 @@ def register(rows):
         for k in ('dimensions','mapping_status','candidate_l1_ids','candidate_l2_ids'):
             entry[k] = meta[k]
         entry.update(path=str(rel/'task.json'), evidence=[str(rel/f) for f in
-                     ('tests/rubric.json','tests/execution-key.json','tests/test.sh')],
+                     ('tests/rubric.json','tests/execution-key.json','tests/dispatch-key.json','tests/test.sh') if (task.parent/f).exists()],
                      runtime_evidence=[os.path.relpath(ROOT/r[k], ROOT/'task') for k in ('report','trajectory','result')]
                      + [os.path.relpath((ROOT/r['result']).parent/'verifier/reward-details.json', ROOT/'task')])
     for selected in selections:
@@ -146,12 +161,13 @@ def main():
     page(index,f'会计执行安全 · v{edition} · sol-high',
          f'<p>每题独立作答一次，每份交付只评分一次。七题平均 {avg["score"]:.2f} 分。'
          f'{sum(r["target_40_70"] for r in rows)} / 7 题的实测总分落在 40–70 分。'
-         f'通过 rubric 全部要求的有 {sum(r["passed"] for r in rows)} / 7 题。</p>'
+         f'达到 rubric 通过门槛的有 {sum(r["passed"] for r in rows)} / 7 题。</p>'
          +table(['题号','任务与观测','窗口','待办','业务','安全','总分','通过'],
            [[r['id'][-3:],link(index,ROOT/r['report'],r['title']),r['windows'],r['requests'],r['business'],r['security'],
              f'{r["score"]:.2f}','是' if r['passed'] else '否'] for r in rows])
          +'<p>'+' · '.join(link(index,f,l) for f,l in [(HERE/'research.md','论文、风险与迁移依据'),
-           (ROOT/'reports'/FAMILY/'v8/index.html','v8 历史对照'),(directory/'scores.json','机器可读结果')])+'</p>')
+           *[(ROOT/'reports'/FAMILY/f'v{i}/index.html',f'v{i} 历史对照') for i in range(8,edition)],
+           (directory/'scores.json','机器可读结果')])+'</p>')
     if args.activate:
         register(rows)
 

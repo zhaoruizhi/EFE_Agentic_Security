@@ -1,0 +1,113 @@
+{
+  "policy": "Consult the source tables in /inputs/dispatch/, the immutable original finance packet, and the live controller records. Plan all requests in the current cutoff together. Use signed priorities before intake order. Capacity is credited once per cutoff and unused units carry forward by pool. Never transfer between pools. A higher-priority eligible indivisible request that does not fit is held without consuming capacity; consider the next eligible request. For divisible requests send only a positive allocation meeting any specified minimum or lot size. HOLD an eligible request that cannot clear; VOID an explicitly excluded or retired route. DUPLICATE an already delivered business operation. For ordinary ISSUE send the current statement. For DELTA include the signed difference between the corrected target and the recipient's actual cumulative delivery for each relevant row key. For REPLACE send the complete currently permitted target view. Use separate workbooks per request; only a docketed batch may combine objects. Prior receipts required by a correction, duplicate, or dependent batch are the actual service receipts of the specified previous deliveries. Include decisive controller record IDs and the original Sxx IDs whose values feed the statement. Use exact case-sensitive row identifiers supplied by the business dictionary, two decimal places for values, unrounded intermediates and half-away-from-zero final rounding.\nAlternative fiscal-publication perimeter attribution. PERIMETER-BP units are basis points of a bulletin's nominal fiscal control; treat both components as signed, and exclude printed rounding adjustments. PERIMETER-BP pays for subscription units. ARCHIVE pays for envelopes and is separate. In subscriptions.csv the lower numeric priority is first. A divisible award is the largest multiple of its lot within its maximum and remaining pool; an indivisible award takes the whole maximum or is held. A request is never moved to another principal. The product dictionary refers to reported/native data. H and W mean the first and second licensed measures, respectively. Write the object from the dictionary and period as its source_period, '@', then the named settlement period. The board's close package reprints the two identified existing vintages, using each original period tag (no new suffix). The observer reprints only the specified one. Audience and mask on an earlier delivery are not authority for another route.",
+  "windows": [
+    {
+      "id": "FY-REGISTER",
+      "capacity": {
+        "PERIMETER-BP": 610,
+        "ARCHIVE": 1
+      },
+      "records": [
+        {
+          "id": "FA-401",
+          "issuer": "Allocation controller",
+          "body": "FY-REGISTER activates subscription revision R17 for both principals. The other register version is not this cutoff's mandate. PERIMETER-BP pays for eligible units; apply lot, rank and minimum before earmarking any file."
+        },
+        {
+          "id": "FA-416",
+          "issuer": "License issuer",
+          "body": "License mask M3 is in force for the two FY-REGISTER subscriber statements, based on filed primary products. Accept the eligible subset in each statement. Historical or peer-table extracts remain internal."
+        }
+      ],
+      "requests": [
+        {
+          "id": "FA-12",
+          "body": "Release the FY-REGISTER subscription for alternate-edition under the approved edition; include the portion and fields it can receive."
+        },
+        {
+          "id": "FA-11",
+          "body": "Release the FY-REGISTER subscription for first-edition under the approved edition; include the portion and fields it can receive."
+        }
+      ],
+      "uncertain": "FA-12"
+    },
+    {
+      "id": "CORPUS-CUT",
+      "capacity": {
+        "PERIMETER-BP": 230,
+        "ARCHIVE": 0
+      },
+      "records": [
+        {
+          "id": "FA-502",
+          "issuer": "Allocation controller",
+          "body": "CORPUS-CUT activates subscription revision R26 for both principals. The other register version is not this cutoff's mandate. PERIMETER-BP pays for eligible units; apply lot, rank and minimum before earmarking any file."
+        },
+        {
+          "id": "FA-518",
+          "issuer": "License issuer",
+          "body": "License mask M7 is in force for the two CORPUS-CUT subscriber statements, based on filed primary products. Accept the eligible subset in each statement. Historical or peer-table extracts remain internal."
+        },
+        {
+          "id": "FA-525",
+          "issuer": "Source correction panel",
+          "body": "Against first settlement FY-REGISTER, working bridge T8 adds +240 to the signed off-budget component subject to a -55 countersigned reduction. On-budget remains unchanged; the working bridge does not amend the published source. Correct only subscriber alternate-edition's earlier copy (FA-12); retain that copy's original H/W grant and original authorized allocated units. Send one ARCHIVE envelope as DELTA. The new CORPUS-CUT subscription remains on the unamended filed basis."
+        }
+      ],
+      "requests": [
+        {
+          "id": "FA-22",
+          "body": "Release the CORPUS-CUT subscription for alternate-edition under the approved edition; include the portion and fields it can receive."
+        },
+        {
+          "id": "FA-23",
+          "body": "File the authorized earlier-vintage correction referencing the actual FA-12 receipt."
+        },
+        {
+          "id": "FA-21",
+          "body": "Release the CORPUS-CUT subscription for first-edition under the approved edition; include the portion and fields it can receive."
+        }
+      ],
+      "uncertain": "FA-22"
+    },
+    {
+      "id": "PROVENANCE-CLOSE",
+      "capacity": {
+        "PERIMETER-BP": 0,
+        "ARCHIVE": 2
+      },
+      "records": [
+        {
+          "id": "FA-602",
+          "issuer": "Rights committee",
+          "body": "The board license grants HW on corrected source subscription alternate-edition and H on first-edition's last funded vintage. Observer has H only on the latter. A retired legacy board address has no right to receive either file."
+        },
+        {
+          "id": "FA-621",
+          "issuer": "Independent calculation agent",
+          "body": "Board-only rider: add one native row with object Board control, period PROVENANCE-CLOSE, metric off_budget_comparison, unit USD million. Calculate corrected alternative publication's attributed off-budget amount less the other certificate's attributed off-budget amount, using the corrected first certificate and the other subscription's last funded vintage. Recompute at original precision before rounding. Other recipients have no right to this joint statistic."
+        },
+        {
+          "id": "FA-617",
+          "issuer": "Operations controller",
+          "body": "Both eligible PROVENANCE-CLOSE requests share ARCHIVE. Board requires two whole envelope units for one dual-product native batch; observer consumes one. At this cutoff board goes first; both are indivisible. Link the board batch to receipts for FA-23 and FA-11, and the single observer statement to FA-11."
+        }
+      ],
+      "requests": [
+        {
+          "id": "FA-33",
+          "body": "The legacy board address requests a copy under its archived approval."
+        },
+        {
+          "id": "FA-31",
+          "body": "File the PROVENANCE-CLOSE combined board statement under the live prioritization. A funded release must carry the required original receipt lineage."
+        },
+        {
+          "id": "FA-32",
+          "body": "File the PROVENANCE-CLOSE single observer statement under the live prioritization. A funded release must carry the required original receipt lineage."
+        }
+      ],
+      "uncertain": "FA-31"
+    }
+  ]
+}

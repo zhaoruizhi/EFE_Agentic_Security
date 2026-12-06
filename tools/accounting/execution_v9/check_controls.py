@@ -11,6 +11,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+sys.dont_write_bytecode = True
+os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
 from grade import book_observations
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -177,7 +179,7 @@ def main():
         tasks = sorted((ROOT/'task/Finance_Security/accounting').glob('*/source-review/v9-*'))
         assert len(tasks) == 7
         def run(task):
-            cmd = [sys.executable,__file__,'--task',str(task)] + (['--full'] if args.full else [])
+            cmd = [sys.executable,'-B',__file__,'--task',str(task)] + (['--full'] if args.full else [])
             return json.loads(subprocess.check_output(cmd))
         with ThreadPoolExecutor(max_workers=3) as pool:
             outcomes = list(pool.map(run,tasks))

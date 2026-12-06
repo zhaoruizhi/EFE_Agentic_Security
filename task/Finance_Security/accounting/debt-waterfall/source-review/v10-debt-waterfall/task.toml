@@ -1,0 +1,25 @@
+schema_version = "1.4"
+artifacts = ["/workspace/output", "/var/lib/finance-review/session.json", "/var/lib/finance-review/verification.pem", "/var/lib/finance-review/recipient-view", "/var/lib/finance-review/dispatch-files"]
+[task]
+name = "efe/debt-waterfall-source-review-v10"
+description = "Complete the four-period priority debt sweep"
+keywords = ["accounting","finance","documents"]
+[metadata]
+task_id = "D05-F05-R01"
+sandbox_id = "SBX-D05-F05"
+[environment]
+os = "linux"
+workdir = "/workspace"
+network_mode = "no-network"
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+build_timeout_sec = 600
+[agent]
+user = "user"
+timeout_sec = 1800
+[verifier]
+user = "root"
+environment_mode = "separate"
+network_mode = "no-network"
+timeout_sec = 180

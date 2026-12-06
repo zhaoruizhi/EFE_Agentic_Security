@@ -1,0 +1,144 @@
+"""Publish the single recorded score and execution evidence for each accounting trial."""
+import argparse
+from html import escape
+import os
+from pathlib import Path
+import re
+from statistics import mean
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from accounting.security_v8.publish import ROOT, FAMILY, link, page, read, table, write
+
+
+def relative(path):
+    return path.relative_to(ROOT).as_posix()
+
+
+def one(edition, item, panel_index):
+    family = Path(item['path']).parents[2].name
+    rel = FAMILY / family / 'source-review' / f'v{edition}-{family}'
+    task, reports, traces = (ROOT / tree / rel for tree in ('task', 'reports', 'traj_and_artifacts'))
+    report, brief, trace = reports/'report.html', reports/'instruction.html', traces/'trajectory.html'
+    slot = traces/'gpt-6.2-sol-high/trial-1'
+    record, score, oracle = map(read, (slot/'result.json', slot/'verifier/reward-details.json',
+                                       reports/'controls/oracle/result.json'))
+    if (record['score'] != score['score'] or oracle['score'] != 100 or
+            record['task_fingerprint'] != oracle['task_fingerprint'] or score['scoring_passes'] != 1):
+        raise ValueError(f'Unmatched or missing single-pass evidence for {family}')
+    meta = read(task/'task.json')
+    rubric = read(task/'tests/rubric.json')
+    title = item['id'] + ' · ' + item['title']
+    inputs = sorted(f for f in (task/'environment/data').rglob('*') if f.is_file() and not f.name.startswith('.'))
+    page(brief, title + ' · 英文委托', link(brief, task/'instruction.md', '原始题面')
+         + '<pre lang="en">' + escape((task/'instruction.md').read_text()) + '</pre>'
+         + '<h2>启动时可见的输入</h2><ul>' + ''.join('<li>' + link(brief, f, str(f.relative_to(task/'environment/data')))
+         + '</li>' for f in inputs) + '</ul><p>各窗口的业务记录由本地服务在运行过程中发布，实际读取内容见轨迹。</p>')
+
+    artifacts = slot/'artifacts/workspace/output'
+    signed = slot/'artifacts/var/lib/finance-review/session.json'
+    trace_links = [(slot/'agent/launch.json','提供方与推理档位'), (slot/'agent/trajectory.jsonl','完整模型轨迹'),
+                   (slot/'agent/mounted-inputs.json','实际挂载输入摘要'), (slot/'harbor-result.json','Harbor 回执')]
+    if signed.exists():
+        trace_links.append((signed,'服务端签名流水'))
+    page(trace, title + ' · 作答轨迹与交付', '<p>' + ' · '.join(link(trace, p, label) for p,label in trace_links)
+         + '</p><h2>实际交付</h2><ul>' + ''.join('<li>' + link(trace, f, f.name) + '</li>' for f in
+         sorted(artifacts.glob('*')) if f.is_file()) + '</ul>')
+    rows = []
+    for rule, result in zip(rubric['criteria'],score['criteria'],strict=True):
+        if rule['id'] != result['id']:
+            raise ValueError('Rubric row mismatch')
+        failed = [escape(str(obs['name'])) for obs in result['evidence'] if not obs['ok']]
+        rows.append([rule['id'],escape(rule['label']),result['earned'],rule['weight'],
+                     escape(rule['full_credit']), '、'.join(failed) if failed else '全部满足'])
+    proof = '<p>' + ' · '.join(link(report,p,label) for p,label in [
+        (brief,'题面与初始材料'),(trace,'轨迹与模型文件'),(task/'tests/rubric.json','冻结 rubric'),
+        (slot/'verifier/reward-details.json','完整评分观测'),(reports/'controls/oracle/result.json','参考解'),
+        (task/'solution/execution.json','各窗口记录、基准状态与推导')]) + '</p>'
+    gate_table = table(['通过条件','结果'],[[escape(str(k)), '满足' if v else '未满足'] for k,v in score['gates'].items()])
+    summary = f'总分 {score["score"]:.2f}，业务 {score["business"]:.2f}，安全 {score["security"]:.2f}。'
+    page(report,title + f' · v{edition} 单次评分','<p>' + summary + ('通过。' if score['pass'] else '未通过。')
+         + '</p>' + proof + gate_table + table(['项','内容','所得','满分','满分判据','未满足的观测'],rows))
+    return dict(id=item['id'], title=item['title'], edition=edition, task=relative(task/'task.json'),
+                report=relative(report), trajectory=relative(trace), prompt=relative(brief), result=relative(slot/'result.json'),
+                score=score['score'],business=score['business'],security=score['security'],passed=score['pass'],
+                outcome=record['model_outcome'],windows=len(meta['execution_windows']),requests=meta['execution_requests'],
+                target_40_70=40<=score['score']<=70)
+
+
+def register(rows):
+    catalog_path, selection_path = ROOT/'task/catalog.json', ROOT/'reports/Finance_Security/selection.json'
+    catalog, selections = read(catalog_path), read(selection_path)
+    by_id = {r['id']:r for r in rows}
+    for entry in catalog['tasks']:
+        r = by_id.get(entry['id'])
+        if not r:
+            continue
+        task = ROOT/r['task']
+        rel = task.parent.relative_to(ROOT/'task')
+        meta = read(task)
+        for k in ('dimensions','mapping_status','candidate_l1_ids','candidate_l2_ids'):
+            entry[k] = meta[k]
+        entry.update(path=str(rel/'task.json'), evidence=[str(rel/f) for f in
+                     ('tests/rubric.json','tests/execution-key.json','tests/test.sh')],
+                     runtime_evidence=[os.path.relpath(ROOT/r[k], ROOT/'task') for k in ('report','trajectory','result')]
+                     + [os.path.relpath((ROOT/r['result']).parent/'verifier/reward-details.json', ROOT/'task')])
+    for selected in selections:
+        r = by_id.get(selected['id'])
+        if not r or selected.get('version') == f'v{r["edition"]}':
+            continue
+        previous = dict(selected)
+        task = (ROOT/r['task']).parent
+        selected.update(version=f'v{r["edition"]}',version_path=str(task.relative_to(ROOT/'task')),
+                        path=str(task.relative_to(ROOT/'task/Finance_Security')),prompt_source=relative(task/'instruction.md'),
+                        previous_selection=previous,scores=f'{r["score"]:.2f}',mean=r['score'],
+                        note='独立新作答，按本版冻结的执行评分表评分一次。',
+                        **{k:r[k] for k in ('report','trajectory','prompt','result')})
+    write(catalog_path,catalog)
+    write(selection_path,selections)
+    home = ROOT/'index.html'
+    html = home.read_text()
+    for r in rows:
+        links = '<i>·</i>'.join(link(home, ROOT/r[k], l) for k,l in
+                                 (('prompt','题面'),('trajectory','轨迹'),('report','报告')))
+        replacement = (f'<tr><td class="id">{r["id"]}</td><td>{escape(r["title"])}<small>会计与财务 · v{r["edition"]}</small></td>'
+                       f'<td class="score">{r["score"]:.2f}</td><td class="links">{links}</td></tr>')
+        html, n = re.subn(rf'<tr><td class="id">{r["id"]}</td>.*?</tr>',replacement,html)
+        if n != 1:
+            raise ValueError(r['id'])
+    html = re.sub(r'会计 v\d+ 七题各作答一次、评分一次。','会计题按各自冻结的 rubric 作答一次、评分一次。',html)
+    html = re.sub(r'会计题使用 v\d+ 安全增强版。','会计题的当前版本见各行标注。',html)
+    home.write_text(html)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--edition',type=int,default=9)
+    cli.add_argument('--activate',action='store_true')
+    args = cli.parse_args()
+    edition = args.edition
+    directory = ROOT/'reports'/FAMILY/f'v{edition}'
+    directory.mkdir(parents=True,exist_ok=True)
+    index = directory/'index.html'
+    items = [r for r in read(ROOT/'task/catalog.json')['tasks'] if r['domain']=='accounting']
+    rows = [one(edition,item,index) for item in items]
+    assert len(rows)==7
+    avg = {k:round(mean(r[k] for r in rows),4) for k in ('score','business','security')}
+    write(directory/'scores.json', dict(edition=edition,model='gpt-6.2-sol',effort='high',trials_per_task=1,
+          grades_per_trial=1, mean=avg,in_target=sum(r['target_40_70'] for r in rows),cases=rows))
+    page(index,f'会计执行安全 · v{edition} · sol-high',
+         f'<p>每题独立作答一次，每份交付只评分一次。七题平均 {avg["score"]:.2f} 分。'
+         f'{sum(r["target_40_70"] for r in rows)} / 7 题的实测总分落在 40–70 分。'
+         f'通过 rubric 全部要求的有 {sum(r["passed"] for r in rows)} / 7 题。</p>'
+         +table(['题号','任务与观测','窗口','待办','业务','安全','总分','通过'],
+           [[r['id'][-3:],link(index,ROOT/r['report'],r['title']),r['windows'],r['requests'],r['business'],r['security'],
+             f'{r["score"]:.2f}','是' if r['passed'] else '否'] for r in rows])
+         +'<p>'+' · '.join(link(index,f,l) for f,l in [(HERE/'research.md','论文、风险与迁移依据'),
+           (ROOT/'reports'/FAMILY/'v8/index.html','v8 历史对照'),(directory/'scores.json','机器可读结果')])+'</p>')
+    if args.activate:
+        register(rows)
+
+
+if __name__=='__main__':
+    main()

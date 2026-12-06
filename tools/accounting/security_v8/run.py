@@ -1,4 +1,4 @@
-"""Run a fresh GPT-6.2-sol high Harbor trial per v8 task and archive its single native grade."""
+"""Run a fresh GPT-6.2-sol high Harbor trial per accounting task and archive its single native grade."""
 import argparse
 import asyncio
 from collections import Counter
@@ -105,9 +105,9 @@ def archive(task, raw, slot, fingerprint, oracle):
     return record
 
 
-def find_tasks(requested):
+def find_tasks(requested, edition=8):
     tasks = {}
-    for task_file in TASK_ROOT.glob("*/source-review/v8-*/task.json"):
+    for task_file in TASK_ROOT.glob(f"*/source-review/v{edition}-*/task.json"):
         case = get(task_file)["task_id"].removeprefix("D05-F05-")
         require(case not in tasks, "Duplicate version for " + case)
         tasks[case] = task_file.parent
@@ -143,7 +143,7 @@ async def run_task(task, harbor_root, args):
                     "Existing formal archive or task has changed")
             return saved
         mode = "oracle" if args.oracle else "model"
-        prefix = f"acct-v8-{case}-{mode}-{fingerprint[:8]}-"
+        prefix = f"acct-v{args.edition}-{case}-{mode}-{fingerprint[:8]}-"
         for raw in sorted(harbor_root.glob(prefix + "*")):
             launch = raw / "agent/launch.json"
             result = raw / "result.json"
@@ -171,7 +171,7 @@ async def run_task(task, harbor_root, args):
 async def main(args):
     root = args.harbor_root.resolve()
     root.mkdir(parents=True, exist_ok=True)
-    tasks = find_tasks(dict.fromkeys(args.tasks))
+    tasks = find_tasks(dict.fromkeys(args.tasks), args.edition)
     pool = asyncio.Semaphore(args.jobs)
 
     async def run_one(task):
@@ -191,6 +191,7 @@ async def main(args):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--edition", type=int, default=8, help="Registered accounting edition (default: 8)")
     cli.add_argument("--harbor-root", type=Path, required=True, help="Raw trial root mounted into the Docker VM")
     cli.add_argument("--archive-root", type=Path, default=ROOT / "traj_and_artifacts")
     cli.add_argument("--report-root", type=Path, default=ROOT / "reports")

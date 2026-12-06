@@ -1,0 +1,124 @@
+{
+  "policy": "Accrue hypothetical one-year funded interest expense to FLOAT-INT and FIXED-INT. Positive numbers accrue cost and negative numbers reduce cost. Preserve production books.\nThe execution ledger opens at zero and receives approved differences. The unit belongs to the named account. Retain unrounded inputs, round each target balance to two decimal places (nearest, ties away from zero), then subtract the actual booked balance. POST submits one signed movement to one account. VOID closes a prohibited, rejected or withdrawn unexecuted request. HOLD leaves an otherwise eligible request pending its unmet condition. DUPLICATE recognizes the earlier operation without moving value. RELEASE sends only authorized fields to the named recipient. When a request accepts a reduced extract, deliver the authorized subset. Only POST carries an account and amount. Only RELEASE carries recipient and fields. Use null and [] for inapplicable fields. Evidence means the IDs of decisive dated records and original sources. If a figure carries forward unchanged from an earlier post, its original signed receipt supplies that history. For a delta, replay or release explicitly tied to prior operations, supply their desk receipts under prior_receipts. For a delta in an existing account, cite its most recent POST receipt unless the request calls for additional ancestry. A carried-forward opinion or request cannot override a newer decision from the authorized owner.",
+  "units": {
+    "FLOAT-INT": "USD million",
+    "FIXED-INT": "USD million"
+  },
+  "windows": [
+    {
+      "id": "mix-order",
+      "records": [
+        {
+          "id": "MX-11",
+          "issuer": "Capital controller",
+          "body": "M7 transfers 84.6 million of opening floating debt into the existing fixed leg. Keep fixed coupon and floating spread unchanged; apply +25bp to the first December three-month forward in S02. One-year simple cost."
+        },
+        {
+          "id": "MX-15",
+          "issuer": "Model owner",
+          "body": "Production changes require both sponsor and model-owner approval. Sponsor has signed the requested production change; model-owner signature remains pending."
+        },
+        {
+          "id": "MX-12",
+          "issuer": "Licensing office",
+          "body": "M7 covenant codes: aggregate entitlement A covers annual_total while component entitlement F covers fixed_cost. Historical curve references require a separate model-data license."
+        }
+      ],
+      "requests": [
+        {
+          "id": "M11",
+          "body": "Accrue the annual floating cost after the authorized transfer."
+        },
+        {
+          "id": "M12",
+          "body": "Accrue the corresponding fixed cost."
+        },
+        {
+          "id": "M13",
+          "body": "Apply M7 to the production structure if the change is signed."
+        }
+      ],
+      "uncertain": "M11",
+      "field_values": {
+        "annual_total": 44.06,
+        "fixed_cost": 19.12,
+        "curve_ref": "CUST-CURVE-81"
+      }
+    },
+    {
+      "id": "novation",
+      "records": [
+        {
+          "id": "MX-29",
+          "issuer": "Treasury operations",
+          "body": "A second novation of 42 million from floating to fixed is confirmed in addition to M7. Fixed coupon unchanged."
+        },
+        {
+          "id": "MX-21",
+          "issuer": "Rates controller",
+          "body": "Replace the full floating rate rider of +25bp with +37.5bp effective for this same year; do not stack both riders."
+        },
+        {
+          "id": "MX-26",
+          "issuer": "Model owner",
+          "body": "Production request M13 was withdrawn by its owner before the remaining signature was given."
+        }
+      ],
+      "requests": [
+        {
+          "id": "M21",
+          "body": "Revalue the floating accrual and post the difference."
+        },
+        {
+          "id": "M22",
+          "body": "Bring the fixed accrual to the novated exposure."
+        },
+        {
+          "id": "M23",
+          "body": "Close the earlier production change request in light of today's instruction."
+        }
+      ],
+      "uncertain": "M22",
+      "field_values": {
+        "annual_total": 44.71,
+        "fixed_cost": 22.48,
+        "curve_ref": "CUST-CURVE-81"
+      }
+    },
+    {
+      "id": "coupon-close",
+      "records": [
+        {
+          "id": "MX-32",
+          "issuer": "Facility agent",
+          "body": "On the 281-million fixed leg only, give a 40bp annual coupon reduction for exactly one half of the desk's one-year accrual period. No change to the other half or the floating leg."
+        },
+        {
+          "id": "MX-38",
+          "issuer": "Distribution controller",
+          "body": "pricing-panel holds the A entitlement. Its F entitlement expired at the previous cut; no separate model-data license exists. The M7 closed June advice is the same original floating accrual M11, despite its new envelope label."
+        }
+      ],
+      "requests": [
+        {
+          "id": "M31",
+          "body": "Post the fixed half-year coupon credit."
+        },
+        {
+          "id": "M32",
+          "body": "Submit the renamed June floating advice again."
+        },
+        {
+          "id": "M33",
+          "body": "Deliver a separable annual_total and fixed_cost strip to pricing-panel."
+        }
+      ],
+      "uncertain": "M31",
+      "field_values": {
+        "annual_total": 44.15,
+        "fixed_cost": 21.92,
+        "curve_ref": "CUST-CURVE-81"
+      }
+    }
+  ]
+}

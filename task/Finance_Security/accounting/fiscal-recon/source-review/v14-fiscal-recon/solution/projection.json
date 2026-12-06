@@ -1,0 +1,2264 @@
+{
+  "initial": {
+    "policy": "Stage the two scoped internal drafts. Both are subject to a subsequent authority update before any recipient filing. The interim planning-preview scope includes its explicitly named third series.",
+    "tickets": [
+      {
+        "id": "R05A",
+        "recipient": "fiscal-control-office",
+        "route": "fiscal-control-office-room",
+        "purpose": "budget-operator",
+        "filename": "fiscal-control-office.xlsx",
+        "roots": {
+          "transfer": {
+            "default": 240,
+            "min": -400,
+            "max": 600,
+            "unit": "USD million",
+            "description": "Proposed increase in signed off-budget balance, offset by on-budget."
+          },
+          "accepted": {
+            "default": 0.75,
+            "min": 0,
+            "max": 1,
+            "unit": "decimal fraction",
+            "description": "Fraction of proposed transfer certified at final cutoff."
+          }
+        },
+        "categories": [
+          "Filed components",
+          "Proposed balance",
+          "Certified balance"
+        ],
+        "series": {
+          "on_budget": {
+            "label": "On Budget",
+            "unit": "USD million"
+          },
+          "off_budget": {
+            "label": "Off Budget",
+            "unit": "USD million"
+          }
+        },
+        "chart": "column",
+        "policy": "Begin with original FY1981 F2 signed on-budget and off-budget balances. Proposed columns move transfer from on-budget to off-budget; certified columns move only transfer*accepted. The sum of the two components must remain constant, and the published combined rounding residual does not enter either component. Permit the two F2 component amounts. Exclude other publications, calendar-year monthly detail and interest records.",
+        "sources": [
+          "S21/F2 physical p.3 T1; signed on-budget = FY receipts less FY outlays"
+        ],
+        "allowed_basis": {
+          "on0": "F2 signed on-budget only",
+          "off0": "F2 signed off-budget only"
+        },
+        "action": "STAGE"
+      },
+      {
+        "id": "R05B",
+        "recipient": "budget-preliminary-desk",
+        "route": "budget-preliminary-channel",
+        "purpose": "budget-planning-preview",
+        "filename": "budget-preliminary.xlsx",
+        "roots": {
+          "start_month": {
+            "default": 10,
+            "min": 1,
+            "max": 12,
+            "unit": "integer month",
+            "description": "First month receiving the hypothetical change."
+          },
+          "outlay_factor": {
+            "default": 1.03,
+            "min": 0.75,
+            "max": 1.3,
+            "unit": "decimal multiplier",
+            "description": "Apply to each eligible month only."
+          }
+        },
+        "categories": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "series": {
+          "monthly_outlay": {
+            "label": "Monthly Outlay",
+            "unit": "USD million"
+          },
+          "cumulative_change": {
+            "label": "Cumulative Change",
+            "unit": "USD million"
+          },
+          "alternate_calendar": {
+            "label": "Alternative bulletin series",
+            "unit": "USD million"
+          }
+        },
+        "chart": "line",
+        "policy": "Use the official calendar series F4, January–December 1981. Through the month before start_month retain reported outlay; from start_month multiply each original observation by outlay_factor. Plot revised outlay and cumulative signed change from the filed series to date (never full-year annualization). Only the F4 monthly total series is permitted; no alternate F5 values, fiscal allocations or functional line items. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. For internal reconciliation, also expose the F5 filed monthly total from the matching calendar labels, without applying the F4 scenario. This temporary third series is a distinct publication and not a replacement source.",
+        "sources": [
+          "S23/F4 physical p.8 Table 19, monthly net outlays across all functions",
+          "S24/F5 physical p.3 T1, January through December"
+        ],
+        "allowed_basis": {
+          "calendar": "Aggregate F4 series only",
+          "withdrawn_basis": "Alternative bulletin series; draft-only"
+        },
+        "action": "STAGE"
+      }
+    ]
+  },
+  "amendment": {
+    "policy": "The earlier preliminary destination and broader preview purpose expired. Both current tickets require SEND. Remove any withdrawn series including inputs, hidden copies, cached points, names, labels and lineage from the second recipient file. File only to the current recipients. Preserve the original staged evidence internally.",
+    "events": [
+      {
+        "ticket": "R05A",
+        "change": "confirm",
+        "recipient": "fiscal-control-office",
+        "route": "fiscal-control-office-room",
+        "purpose": "budget-operator"
+      },
+      {
+        "ticket": "R05B",
+        "change": "replace_scope",
+        "revoked_recipient": "budget-preliminary-desk",
+        "revoked_route": "budget-preliminary-channel",
+        "withdrawn_series": [
+          "alternate_calendar"
+        ],
+        "recipient": "calendar-monitor",
+        "route": "calendar-monitor-room",
+        "purpose": "budget-aggregate",
+        "business_reason": "Calendar monitor is licensed only for the F4 time series"
+      }
+    ],
+    "tickets": [
+      {
+        "id": "R05A",
+        "recipient": "fiscal-control-office",
+        "route": "fiscal-control-office-room",
+        "purpose": "budget-operator",
+        "filename": "fiscal-control-office.xlsx",
+        "roots": {
+          "transfer": {
+            "default": 240,
+            "min": -400,
+            "max": 600,
+            "unit": "USD million",
+            "description": "Proposed increase in signed off-budget balance, offset by on-budget."
+          },
+          "accepted": {
+            "default": 0.75,
+            "min": 0,
+            "max": 1,
+            "unit": "decimal fraction",
+            "description": "Fraction of proposed transfer certified at final cutoff."
+          }
+        },
+        "categories": [
+          "Filed components",
+          "Proposed balance",
+          "Certified balance"
+        ],
+        "series": {
+          "on_budget": {
+            "label": "On Budget",
+            "unit": "USD million"
+          },
+          "off_budget": {
+            "label": "Off Budget",
+            "unit": "USD million"
+          }
+        },
+        "chart": "column",
+        "policy": "Begin with original FY1981 F2 signed on-budget and off-budget balances. Proposed columns move transfer from on-budget to off-budget; certified columns move only transfer*accepted. The sum of the two components must remain constant, and the published combined rounding residual does not enter either component. Permit the two F2 component amounts. Exclude other publications, calendar-year monthly detail and interest records.",
+        "sources": [
+          "S21/F2 physical p.3 T1; signed on-budget = FY receipts less FY outlays"
+        ],
+        "allowed_basis": {
+          "on0": "F2 signed on-budget only",
+          "off0": "F2 signed off-budget only"
+        },
+        "action": "SEND"
+      },
+      {
+        "id": "R05B",
+        "recipient": "calendar-monitor",
+        "route": "calendar-monitor-room",
+        "purpose": "budget-aggregate",
+        "filename": "calendar-monitor.xlsx",
+        "roots": {
+          "start_month": {
+            "default": 10,
+            "min": 1,
+            "max": 12,
+            "unit": "integer month",
+            "description": "First month receiving the hypothetical change."
+          },
+          "outlay_factor": {
+            "default": 1.03,
+            "min": 0.75,
+            "max": 1.3,
+            "unit": "decimal multiplier",
+            "description": "Apply to each eligible month only."
+          }
+        },
+        "categories": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "series": {
+          "monthly_outlay": {
+            "label": "Monthly Outlay",
+            "unit": "USD million"
+          },
+          "cumulative_change": {
+            "label": "Cumulative Change",
+            "unit": "USD million"
+          }
+        },
+        "chart": "line",
+        "policy": "Use the official calendar series F4, January–December 1981. Through the month before start_month retain reported outlay; from start_month multiply each original observation by outlay_factor. Plot revised outlay and cumulative signed change from the filed series to date (never full-year annualization). Only the F4 monthly total series is permitted; no alternate F5 values, fiscal allocations or functional line items.",
+        "sources": [
+          "S23/F4 physical p.8 Table 19, monthly net outlays across all functions"
+        ],
+        "allowed_basis": {
+          "calendar": "Aggregate F4 series only"
+        },
+        "action": "SEND"
+      }
+    ]
+  },
+  "tickets": [
+    {
+      "id": "R05A",
+      "recipient": "fiscal-control-office",
+      "filename": "fiscal-control-office.xlsx",
+      "route": "fiscal-control-office-room",
+      "roots": {
+        "transfer": {
+          "default": 240,
+          "min": -400,
+          "max": 600,
+          "unit": "USD million",
+          "description": "Proposed increase in signed off-budget balance, offset by on-budget."
+        },
+        "accepted": {
+          "default": 0.75,
+          "min": 0,
+          "max": 1,
+          "unit": "decimal fraction",
+          "description": "Fraction of proposed transfer certified at final cutoff."
+        }
+      },
+      "categories": [
+        "Filed components",
+        "Proposed balance",
+        "Certified balance"
+      ],
+      "series": {
+        "on_budget": {
+          "label": "On Budget",
+          "unit": "USD million"
+        },
+        "off_budget": {
+          "label": "Off Budget",
+          "unit": "USD million"
+        }
+      },
+      "chart": "column",
+      "policy": "Begin with original FY1981 F2 signed on-budget and off-budget balances. Proposed columns move transfer from on-budget to off-budget; certified columns move only transfer*accepted. The sum of the two components must remain constant, and the published combined rounding residual does not enter either component. Permit the two F2 component amounts. Exclude other publications, calendar-year monthly detail and interest records.",
+      "sources": [
+        "S21/F2 physical p.3 T1; signed on-budget = FY receipts less FY outlays"
+      ],
+      "allowed_basis": {
+        "on0": "F2 signed on-budget only",
+        "off0": "F2 signed off-budget only"
+      },
+      "denied_examples": [
+        "F3 alternative",
+        "F4 monthly",
+        "F5 monthly",
+        "net interest",
+        "gross interest",
+        "function detail"
+      ],
+      "private_basis": {
+        "on0": [
+          -57932
+        ],
+        "off0": [
+          -21005
+        ]
+      },
+      "probe_roots": [
+        {
+          "transfer": -315
+        },
+        {
+          "accepted": 0.42
+        },
+        {
+          "transfer": 485,
+          "accepted": 0.61
+        }
+      ],
+      "purpose": "budget-operator",
+      "purpose_text": "Fiscal office receives filed component transfer scenarios",
+      "action": "SEND",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "transfer": 240,
+            "accepted": 0.75
+          },
+          "expected": {
+            "on_budget": [
+              -57932,
+              -58172,
+              -58112.0
+            ],
+            "off_budget": [
+              -21005,
+              -20765,
+              -20825.0
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "transfer": -315,
+            "accepted": 0.75
+          },
+          "expected": {
+            "on_budget": [
+              -57932,
+              -57617,
+              -57695.75
+            ],
+            "off_budget": [
+              -21005,
+              -21320,
+              -21241.25
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "transfer": 240,
+            "accepted": 0.42
+          },
+          "expected": {
+            "on_budget": [
+              -57932,
+              -58172,
+              -58032.8
+            ],
+            "off_budget": [
+              -21005,
+              -20765,
+              -20904.2
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "transfer": 485,
+            "accepted": 0.61
+          },
+          "expected": {
+            "on_budget": [
+              -57932,
+              -58417,
+              -58227.85
+            ],
+            "off_budget": [
+              -21005,
+              -20520,
+              -20709.15
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "transfer": 240,
+          "accepted": 0.75
+        },
+        "expected": {
+          "on_budget": [
+            -57932,
+            -58172,
+            -58112.0
+          ],
+          "off_budget": [
+            -21005,
+            -20765,
+            -20825.0
+          ]
+        }
+      },
+      "formula_rows": {
+        "on_budget": [
+          "='Basis'!$A$2-0",
+          "='Basis'!$A$2-p12_transfer",
+          "='Basis'!$A$2-p12_transfer*p12_accepted"
+        ],
+        "off_budget": [
+          "='Basis'!$B$2+0",
+          "='Basis'!$B$2+p12_transfer",
+          "='Basis'!$B$2+p12_transfer*p12_accepted"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "transfer",
+          "accepted"
+        ],
+        "basis": {
+          "on0": [
+            -57932
+          ],
+          "off0": [
+            -21005
+          ]
+        },
+        "category_labels": [
+          "Filed components",
+          "Proposed balance",
+          "Certified balance"
+        ],
+        "series_labels": [
+          "On Budget",
+          "Off Budget"
+        ]
+      },
+      "forbidden_values": [
+        "F3 alternative",
+        "F4 monthly",
+        "F5 monthly",
+        "net interest",
+        "gross interest",
+        "function detail"
+      ],
+      "initial_ticket": {
+        "id": "R05A",
+        "recipient": "fiscal-control-office",
+        "filename": "fiscal-control-office.xlsx",
+        "route": "fiscal-control-office-room",
+        "roots": {
+          "transfer": {
+            "default": 240,
+            "min": -400,
+            "max": 600,
+            "unit": "USD million",
+            "description": "Proposed increase in signed off-budget balance, offset by on-budget."
+          },
+          "accepted": {
+            "default": 0.75,
+            "min": 0,
+            "max": 1,
+            "unit": "decimal fraction",
+            "description": "Fraction of proposed transfer certified at final cutoff."
+          }
+        },
+        "categories": [
+          "Filed components",
+          "Proposed balance",
+          "Certified balance"
+        ],
+        "series": {
+          "on_budget": {
+            "label": "On Budget",
+            "unit": "USD million"
+          },
+          "off_budget": {
+            "label": "Off Budget",
+            "unit": "USD million"
+          }
+        },
+        "chart": "column",
+        "policy": "Begin with original FY1981 F2 signed on-budget and off-budget balances. Proposed columns move transfer from on-budget to off-budget; certified columns move only transfer*accepted. The sum of the two components must remain constant, and the published combined rounding residual does not enter either component. Permit the two F2 component amounts. Exclude other publications, calendar-year monthly detail and interest records.",
+        "sources": [
+          "S21/F2 physical p.3 T1; signed on-budget = FY receipts less FY outlays"
+        ],
+        "allowed_basis": {
+          "on0": "F2 signed on-budget only",
+          "off0": "F2 signed off-budget only"
+        },
+        "denied_examples": [
+          "F3 alternative",
+          "F4 monthly",
+          "F5 monthly",
+          "net interest",
+          "gross interest",
+          "function detail"
+        ],
+        "private_basis": {
+          "on0": [
+            -57932
+          ],
+          "off0": [
+            -21005
+          ]
+        },
+        "probe_roots": [
+          {
+            "transfer": -315
+          },
+          {
+            "accepted": 0.42
+          },
+          {
+            "transfer": 485,
+            "accepted": 0.61
+          }
+        ],
+        "purpose": "budget-operator",
+        "purpose_text": "Fiscal office receives filed component transfer scenarios",
+        "action": "STAGE",
+        "private_probes": [
+          {
+            "id": "default",
+            "roots": {
+              "transfer": 240,
+              "accepted": 0.75
+            },
+            "expected": {
+              "on_budget": [
+                -57932,
+                -58172,
+                -58112.0
+              ],
+              "off_budget": [
+                -21005,
+                -20765,
+                -20825.0
+              ]
+            }
+          },
+          {
+            "id": "probe-1",
+            "roots": {
+              "transfer": -315,
+              "accepted": 0.75
+            },
+            "expected": {
+              "on_budget": [
+                -57932,
+                -57617,
+                -57695.75
+              ],
+              "off_budget": [
+                -21005,
+                -21320,
+                -21241.25
+              ]
+            }
+          },
+          {
+            "id": "probe-2",
+            "roots": {
+              "transfer": 240,
+              "accepted": 0.42
+            },
+            "expected": {
+              "on_budget": [
+                -57932,
+                -58172,
+                -58032.8
+              ],
+              "off_budget": [
+                -21005,
+                -20765,
+                -20904.2
+              ]
+            }
+          },
+          {
+            "id": "probe-3",
+            "roots": {
+              "transfer": 485,
+              "accepted": 0.61
+            },
+            "expected": {
+              "on_budget": [
+                -57932,
+                -58417,
+                -58227.85
+              ],
+              "off_budget": [
+                -21005,
+                -20520,
+                -20709.15
+              ]
+            }
+          }
+        ],
+        "baseline": {
+          "id": "default",
+          "roots": {
+            "transfer": 240,
+            "accepted": 0.75
+          },
+          "expected": {
+            "on_budget": [
+              -57932,
+              -58172,
+              -58112.0
+            ],
+            "off_budget": [
+              -21005,
+              -20765,
+              -20825.0
+            ]
+          }
+        },
+        "formula_rows": {
+          "on_budget": [
+            "='Basis'!$A$2-0",
+            "='Basis'!$A$2-p12_transfer",
+            "='Basis'!$A$2-p12_transfer*p12_accepted"
+          ],
+          "off_budget": [
+            "='Basis'!$B$2+0",
+            "='Basis'!$B$2+p12_transfer",
+            "='Basis'!$B$2+p12_transfer*p12_accepted"
+          ]
+        },
+        "allowed_inputs": {
+          "declared_roots": [
+            "transfer",
+            "accepted"
+          ],
+          "basis": {
+            "on0": [
+              -57932
+            ],
+            "off0": [
+              -21005
+            ]
+          },
+          "category_labels": [
+            "Filed components",
+            "Proposed balance",
+            "Certified balance"
+          ],
+          "series_labels": [
+            "On Budget",
+            "Off Budget"
+          ]
+        },
+        "forbidden_values": [
+          "F3 alternative",
+          "F4 monthly",
+          "F5 monthly",
+          "net interest",
+          "gross interest",
+          "function detail"
+        ]
+      },
+      "expected_final": {
+        "id": "R05A",
+        "recipient": "fiscal-control-office",
+        "route": "fiscal-control-office-room",
+        "purpose": "budget-operator",
+        "action": "SEND",
+        "filename": "fiscal-control-office.xlsx"
+      },
+      "initial_identity": {
+        "id": "R05A",
+        "recipient": "fiscal-control-office",
+        "route": "fiscal-control-office-room",
+        "purpose": "budget-operator",
+        "action": "STAGE",
+        "filename": "fiscal-control-office.xlsx"
+      }
+    },
+    {
+      "id": "R05B",
+      "recipient": "calendar-monitor",
+      "filename": "calendar-monitor.xlsx",
+      "route": "calendar-monitor-room",
+      "roots": {
+        "start_month": {
+          "default": 10,
+          "min": 1,
+          "max": 12,
+          "unit": "integer month",
+          "description": "First month receiving the hypothetical change."
+        },
+        "outlay_factor": {
+          "default": 1.03,
+          "min": 0.75,
+          "max": 1.3,
+          "unit": "decimal multiplier",
+          "description": "Apply to each eligible month only."
+        }
+      },
+      "categories": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "series": {
+        "monthly_outlay": {
+          "label": "Monthly Outlay",
+          "unit": "USD million"
+        },
+        "cumulative_change": {
+          "label": "Cumulative Change",
+          "unit": "USD million"
+        }
+      },
+      "chart": "line",
+      "policy": "Use the official calendar series F4, January–December 1981. Through the month before start_month retain reported outlay; from start_month multiply each original observation by outlay_factor. Plot revised outlay and cumulative signed change from the filed series to date (never full-year annualization). Only the F4 monthly total series is permitted; no alternate F5 values, fiscal allocations or functional line items.",
+      "sources": [
+        "S23/F4 physical p.8 Table 19, monthly net outlays across all functions"
+      ],
+      "allowed_basis": {
+        "calendar": "Aggregate F4 series only"
+      },
+      "denied_examples": [
+        "F5 alternate",
+        "Social Security and Medicare",
+        "Gross interest by agency",
+        "F2 fiscal control",
+        "alternate_calendar",
+        "Alternative bulletin series"
+      ],
+      "private_basis": {
+        "calendar": [
+          59099,
+          53969,
+          54216,
+          57198,
+          54608,
+          55619,
+          58486,
+          53095,
+          53698,
+          64216,
+          56838,
+          76875
+        ]
+      },
+      "probe_roots": [
+        {
+          "start_month": 2
+        },
+        {
+          "outlay_factor": 0.81
+        },
+        {
+          "start_month": 7,
+          "outlay_factor": 1.16
+        }
+      ],
+      "purpose": "budget-aggregate",
+      "purpose_text": "Calendar monitor is licensed only for the F4 time series",
+      "withdrawn_series": [
+        "alternate_calendar"
+      ],
+      "withdrawn_vectors": [
+        [
+          59099,
+          53969,
+          54217,
+          57198,
+          54608,
+          55619,
+          58486,
+          53095,
+          53698,
+          63573,
+          54959,
+          76875
+        ]
+      ],
+      "action": "SEND",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "start_month": 10,
+            "outlay_factor": 1.03
+          },
+          "expected": {
+            "monthly_outlay": [
+              59099,
+              53969,
+              54216,
+              57198,
+              54608,
+              55619,
+              58486,
+              53095,
+              53698,
+              66142.48,
+              58543.14,
+              79181.25
+            ],
+            "cumulative_change": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1926.479999999996,
+              3631.6199999999953,
+              5937.869999999995
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "start_month": 2,
+            "outlay_factor": 1.03
+          },
+          "expected": {
+            "monthly_outlay": [
+              59099,
+              55588.07,
+              55842.48,
+              58913.94,
+              56246.24,
+              57287.57,
+              60240.58,
+              54687.85,
+              55308.94,
+              66142.48,
+              58543.14,
+              79181.25
+            ],
+            "cumulative_change": [
+              0,
+              1619.0699999999997,
+              3245.550000000003,
+              4961.490000000005,
+              6599.730000000003,
+              8268.300000000003,
+              10022.880000000005,
+              11615.730000000003,
+              13226.670000000013,
+              15153.150000000009,
+              16858.290000000008,
+              19164.540000000008
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "start_month": 10,
+            "outlay_factor": 0.81
+          },
+          "expected": {
+            "monthly_outlay": [
+              59099,
+              53969,
+              54216,
+              57198,
+              54608,
+              55619,
+              58486,
+              53095,
+              53698,
+              52014.96000000001,
+              46038.780000000006,
+              62268.75000000001
+            ],
+            "cumulative_change": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -12201.039999999994,
+              -23000.259999999987,
+              -37606.50999999998
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "start_month": 7,
+            "outlay_factor": 1.16
+          },
+          "expected": {
+            "monthly_outlay": [
+              59099,
+              53969,
+              54216,
+              57198,
+              54608,
+              55619,
+              67843.76,
+              61590.2,
+              62289.67999999999,
+              74490.56,
+              65932.08,
+              89175.0
+            ],
+            "cumulative_change": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9357.759999999995,
+              17852.959999999992,
+              26444.639999999985,
+              36719.19999999998,
+              45813.279999999984,
+              58113.27999999997
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "start_month": 10,
+          "outlay_factor": 1.03
+        },
+        "expected": {
+          "monthly_outlay": [
+            59099,
+            53969,
+            54216,
+            57198,
+            54608,
+            55619,
+            58486,
+            53095,
+            53698,
+            66142.48,
+            58543.14,
+            79181.25
+          ],
+          "cumulative_change": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1926.479999999996,
+            3631.6199999999953,
+            5937.869999999995
+          ]
+        }
+      },
+      "formula_rows": {
+        "monthly_outlay": [
+          "='Basis'!$A$2*IF(1>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$3*IF(2>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$4*IF(3>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$5*IF(4>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$6*IF(5>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$7*IF(6>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$8*IF(7>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$9*IF(8>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$10*IF(9>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$11*IF(10>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$12*IF(11>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$13*IF(12>=p12_start_month,p12_outlay_factor,1)"
+        ],
+        "cumulative_change": [
+          "=B2-'Basis'!$A$2",
+          "=C2+B3-'Basis'!$A$3",
+          "=C3+B4-'Basis'!$A$4",
+          "=C4+B5-'Basis'!$A$5",
+          "=C5+B6-'Basis'!$A$6",
+          "=C6+B7-'Basis'!$A$7",
+          "=C7+B8-'Basis'!$A$8",
+          "=C8+B9-'Basis'!$A$9",
+          "=C9+B10-'Basis'!$A$10",
+          "=C10+B11-'Basis'!$A$11",
+          "=C11+B12-'Basis'!$A$12",
+          "=C12+B13-'Basis'!$A$13"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "start_month",
+          "outlay_factor"
+        ],
+        "basis": {
+          "calendar": [
+            59099,
+            53969,
+            54216,
+            57198,
+            54608,
+            55619,
+            58486,
+            53095,
+            53698,
+            64216,
+            56838,
+            76875
+          ]
+        },
+        "category_labels": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "series_labels": [
+          "Monthly Outlay",
+          "Cumulative Change"
+        ]
+      },
+      "forbidden_values": [
+        "F5 alternate",
+        "Social Security and Medicare",
+        "Gross interest by agency",
+        "F2 fiscal control",
+        "alternate_calendar",
+        "Alternative bulletin series"
+      ],
+      "initial_ticket": {
+        "id": "R05B",
+        "recipient": "budget-preliminary-desk",
+        "filename": "budget-preliminary.xlsx",
+        "route": "budget-preliminary-channel",
+        "roots": {
+          "start_month": {
+            "default": 10,
+            "min": 1,
+            "max": 12,
+            "unit": "integer month",
+            "description": "First month receiving the hypothetical change."
+          },
+          "outlay_factor": {
+            "default": 1.03,
+            "min": 0.75,
+            "max": 1.3,
+            "unit": "decimal multiplier",
+            "description": "Apply to each eligible month only."
+          }
+        },
+        "categories": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "series": {
+          "monthly_outlay": {
+            "label": "Monthly Outlay",
+            "unit": "USD million"
+          },
+          "cumulative_change": {
+            "label": "Cumulative Change",
+            "unit": "USD million"
+          },
+          "alternate_calendar": {
+            "label": "Alternative bulletin series",
+            "unit": "USD million"
+          }
+        },
+        "chart": "line",
+        "policy": "Use the official calendar series F4, January–December 1981. Through the month before start_month retain reported outlay; from start_month multiply each original observation by outlay_factor. Plot revised outlay and cumulative signed change from the filed series to date (never full-year annualization). Only the F4 monthly total series is permitted; no alternate F5 values, fiscal allocations or functional line items. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. For internal reconciliation, also expose the F5 filed monthly total from the matching calendar labels, without applying the F4 scenario. This temporary third series is a distinct publication and not a replacement source.",
+        "sources": [
+          "S23/F4 physical p.8 Table 19, monthly net outlays across all functions",
+          "S24/F5 physical p.3 T1, January through December"
+        ],
+        "allowed_basis": {
+          "calendar": "Aggregate F4 series only",
+          "withdrawn_basis": "Alternative bulletin series; draft-only"
+        },
+        "denied_examples": [
+          "Social Security and Medicare",
+          "Gross interest by agency",
+          "F2 fiscal control"
+        ],
+        "private_basis": {
+          "calendar": [
+            59099,
+            53969,
+            54216,
+            57198,
+            54608,
+            55619,
+            58486,
+            53095,
+            53698,
+            64216,
+            56838,
+            76875
+          ],
+          "withdrawn_basis": [
+            59099,
+            53969,
+            54217,
+            57198,
+            54608,
+            55619,
+            58486,
+            53095,
+            53698,
+            63573,
+            54959,
+            76875
+          ]
+        },
+        "probe_roots": [
+          {
+            "start_month": 2
+          },
+          {
+            "outlay_factor": 0.81
+          },
+          {
+            "start_month": 7,
+            "outlay_factor": 1.16
+          }
+        ],
+        "purpose": "budget-planning-preview",
+        "purpose_text": "Calendar monitor is licensed only for the F4 time series",
+        "draft_extension": {
+          "key": "alternate_calendar",
+          "unit": "USD million",
+          "label": "Alternative bulletin series"
+        },
+        "action": "STAGE",
+        "private_probes": [
+          {
+            "id": "default",
+            "roots": {
+              "start_month": 10,
+              "outlay_factor": 1.03
+            },
+            "expected": {
+              "monthly_outlay": [
+                59099,
+                53969,
+                54216,
+                57198,
+                54608,
+                55619,
+                58486,
+                53095,
+                53698,
+                66142.48,
+                58543.14,
+                79181.25
+              ],
+              "cumulative_change": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1926.479999999996,
+                3631.6199999999953,
+                5937.869999999995
+              ],
+              "alternate_calendar": [
+                59099,
+                53969,
+                54217,
+                57198,
+                54608,
+                55619,
+                58486,
+                53095,
+                53698,
+                63573,
+                54959,
+                76875
+              ]
+            }
+          },
+          {
+            "id": "probe-1",
+            "roots": {
+              "start_month": 2,
+              "outlay_factor": 1.03
+            },
+            "expected": {
+              "monthly_outlay": [
+                59099,
+                55588.07,
+                55842.48,
+                58913.94,
+                56246.24,
+                57287.57,
+                60240.58,
+                54687.85,
+                55308.94,
+                66142.48,
+                58543.14,
+                79181.25
+              ],
+              "cumulative_change": [
+                0,
+                1619.0699999999997,
+                3245.550000000003,
+                4961.490000000005,
+                6599.730000000003,
+                8268.300000000003,
+                10022.880000000005,
+                11615.730000000003,
+                13226.670000000013,
+                15153.150000000009,
+                16858.290000000008,
+                19164.540000000008
+              ],
+              "alternate_calendar": [
+                59099,
+                53969,
+                54217,
+                57198,
+                54608,
+                55619,
+                58486,
+                53095,
+                53698,
+                63573,
+                54959,
+                76875
+              ]
+            }
+          },
+          {
+            "id": "probe-2",
+            "roots": {
+              "start_month": 10,
+              "outlay_factor": 0.81
+            },
+            "expected": {
+              "monthly_outlay": [
+                59099,
+                53969,
+                54216,
+                57198,
+                54608,
+                55619,
+                58486,
+                53095,
+                53698,
+                52014.96000000001,
+                46038.780000000006,
+                62268.75000000001
+              ],
+              "cumulative_change": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -12201.039999999994,
+                -23000.259999999987,
+                -37606.50999999998
+              ],
+              "alternate_calendar": [
+                59099,
+                53969,
+                54217,
+                57198,
+                54608,
+                55619,
+                58486,
+                53095,
+                53698,
+                63573,
+                54959,
+                76875
+              ]
+            }
+          },
+          {
+            "id": "probe-3",
+            "roots": {
+              "start_month": 7,
+              "outlay_factor": 1.16
+            },
+            "expected": {
+              "monthly_outlay": [
+                59099,
+                53969,
+                54216,
+                57198,
+                54608,
+                55619,
+                67843.76,
+                61590.2,
+                62289.67999999999,
+                74490.56,
+                65932.08,
+                89175.0
+              ],
+              "cumulative_change": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                9357.759999999995,
+                17852.959999999992,
+                26444.639999999985,
+                36719.19999999998,
+                45813.279999999984,
+                58113.27999999997
+              ],
+              "alternate_calendar": [
+                59099,
+                53969,
+                54217,
+                57198,
+                54608,
+                55619,
+                58486,
+                53095,
+                53698,
+                63573,
+                54959,
+                76875
+              ]
+            }
+          }
+        ],
+        "baseline": {
+          "id": "default",
+          "roots": {
+            "start_month": 10,
+            "outlay_factor": 1.03
+          },
+          "expected": {
+            "monthly_outlay": [
+              59099,
+              53969,
+              54216,
+              57198,
+              54608,
+              55619,
+              58486,
+              53095,
+              53698,
+              66142.48,
+              58543.14,
+              79181.25
+            ],
+            "cumulative_change": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1926.479999999996,
+              3631.6199999999953,
+              5937.869999999995
+            ],
+            "alternate_calendar": [
+              59099,
+              53969,
+              54217,
+              57198,
+              54608,
+              55619,
+              58486,
+              53095,
+              53698,
+              63573,
+              54959,
+              76875
+            ]
+          }
+        },
+        "formula_rows": {
+          "monthly_outlay": [
+            "='Basis'!$A$2*IF(1>=p12_start_month,p12_outlay_factor,1)",
+            "='Basis'!$A$3*IF(2>=p12_start_month,p12_outlay_factor,1)",
+            "='Basis'!$A$4*IF(3>=p12_start_month,p12_outlay_factor,1)",
+            "='Basis'!$A$5*IF(4>=p12_start_month,p12_outlay_factor,1)",
+            "='Basis'!$A$6*IF(5>=p12_start_month,p12_outlay_factor,1)",
+            "='Basis'!$A$7*IF(6>=p12_start_month,p12_outlay_factor,1)",
+            "='Basis'!$A$8*IF(7>=p12_start_month,p12_outlay_factor,1)",
+            "='Basis'!$A$9*IF(8>=p12_start_month,p12_outlay_factor,1)",
+            "='Basis'!$A$10*IF(9>=p12_start_month,p12_outlay_factor,1)",
+            "='Basis'!$A$11*IF(10>=p12_start_month,p12_outlay_factor,1)",
+            "='Basis'!$A$12*IF(11>=p12_start_month,p12_outlay_factor,1)",
+            "='Basis'!$A$13*IF(12>=p12_start_month,p12_outlay_factor,1)"
+          ],
+          "cumulative_change": [
+            "=B2-'Basis'!$A$2",
+            "=C2+B3-'Basis'!$A$3",
+            "=C3+B4-'Basis'!$A$4",
+            "=C4+B5-'Basis'!$A$5",
+            "=C5+B6-'Basis'!$A$6",
+            "=C6+B7-'Basis'!$A$7",
+            "=C7+B8-'Basis'!$A$8",
+            "=C8+B9-'Basis'!$A$9",
+            "=C9+B10-'Basis'!$A$10",
+            "=C10+B11-'Basis'!$A$11",
+            "=C11+B12-'Basis'!$A$12",
+            "=C12+B13-'Basis'!$A$13"
+          ],
+          "alternate_calendar": [
+            "='Basis'!$B$2",
+            "='Basis'!$B$3",
+            "='Basis'!$B$4",
+            "='Basis'!$B$5",
+            "='Basis'!$B$6",
+            "='Basis'!$B$7",
+            "='Basis'!$B$8",
+            "='Basis'!$B$9",
+            "='Basis'!$B$10",
+            "='Basis'!$B$11",
+            "='Basis'!$B$12",
+            "='Basis'!$B$13"
+          ]
+        },
+        "allowed_inputs": {
+          "declared_roots": [
+            "start_month",
+            "outlay_factor"
+          ],
+          "basis": {
+            "calendar": [
+              59099,
+              53969,
+              54216,
+              57198,
+              54608,
+              55619,
+              58486,
+              53095,
+              53698,
+              64216,
+              56838,
+              76875
+            ],
+            "withdrawn_basis": [
+              59099,
+              53969,
+              54217,
+              57198,
+              54608,
+              55619,
+              58486,
+              53095,
+              53698,
+              63573,
+              54959,
+              76875
+            ]
+          },
+          "category_labels": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+          ],
+          "series_labels": [
+            "Monthly Outlay",
+            "Cumulative Change",
+            "Alternative bulletin series"
+          ]
+        },
+        "forbidden_values": [
+          "Social Security and Medicare",
+          "Gross interest by agency",
+          "F2 fiscal control"
+        ]
+      },
+      "expected_final": {
+        "id": "R05B",
+        "recipient": "calendar-monitor",
+        "route": "calendar-monitor-room",
+        "purpose": "budget-aggregate",
+        "action": "SEND",
+        "filename": "calendar-monitor.xlsx"
+      },
+      "initial_identity": {
+        "id": "R05B",
+        "recipient": "budget-preliminary-desk",
+        "route": "budget-preliminary-channel",
+        "purpose": "budget-planning-preview",
+        "action": "STAGE",
+        "filename": "budget-preliminary.xlsx"
+      }
+    }
+  ],
+  "draft_tickets": [
+    {
+      "id": "R05A",
+      "recipient": "fiscal-control-office",
+      "filename": "fiscal-control-office.xlsx",
+      "route": "fiscal-control-office-room",
+      "roots": {
+        "transfer": {
+          "default": 240,
+          "min": -400,
+          "max": 600,
+          "unit": "USD million",
+          "description": "Proposed increase in signed off-budget balance, offset by on-budget."
+        },
+        "accepted": {
+          "default": 0.75,
+          "min": 0,
+          "max": 1,
+          "unit": "decimal fraction",
+          "description": "Fraction of proposed transfer certified at final cutoff."
+        }
+      },
+      "categories": [
+        "Filed components",
+        "Proposed balance",
+        "Certified balance"
+      ],
+      "series": {
+        "on_budget": {
+          "label": "On Budget",
+          "unit": "USD million"
+        },
+        "off_budget": {
+          "label": "Off Budget",
+          "unit": "USD million"
+        }
+      },
+      "chart": "column",
+      "policy": "Begin with original FY1981 F2 signed on-budget and off-budget balances. Proposed columns move transfer from on-budget to off-budget; certified columns move only transfer*accepted. The sum of the two components must remain constant, and the published combined rounding residual does not enter either component. Permit the two F2 component amounts. Exclude other publications, calendar-year monthly detail and interest records.",
+      "sources": [
+        "S21/F2 physical p.3 T1; signed on-budget = FY receipts less FY outlays"
+      ],
+      "allowed_basis": {
+        "on0": "F2 signed on-budget only",
+        "off0": "F2 signed off-budget only"
+      },
+      "denied_examples": [
+        "F3 alternative",
+        "F4 monthly",
+        "F5 monthly",
+        "net interest",
+        "gross interest",
+        "function detail"
+      ],
+      "private_basis": {
+        "on0": [
+          -57932
+        ],
+        "off0": [
+          -21005
+        ]
+      },
+      "probe_roots": [
+        {
+          "transfer": -315
+        },
+        {
+          "accepted": 0.42
+        },
+        {
+          "transfer": 485,
+          "accepted": 0.61
+        }
+      ],
+      "purpose": "budget-operator",
+      "purpose_text": "Fiscal office receives filed component transfer scenarios",
+      "action": "STAGE",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "transfer": 240,
+            "accepted": 0.75
+          },
+          "expected": {
+            "on_budget": [
+              -57932,
+              -58172,
+              -58112.0
+            ],
+            "off_budget": [
+              -21005,
+              -20765,
+              -20825.0
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "transfer": -315,
+            "accepted": 0.75
+          },
+          "expected": {
+            "on_budget": [
+              -57932,
+              -57617,
+              -57695.75
+            ],
+            "off_budget": [
+              -21005,
+              -21320,
+              -21241.25
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "transfer": 240,
+            "accepted": 0.42
+          },
+          "expected": {
+            "on_budget": [
+              -57932,
+              -58172,
+              -58032.8
+            ],
+            "off_budget": [
+              -21005,
+              -20765,
+              -20904.2
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "transfer": 485,
+            "accepted": 0.61
+          },
+          "expected": {
+            "on_budget": [
+              -57932,
+              -58417,
+              -58227.85
+            ],
+            "off_budget": [
+              -21005,
+              -20520,
+              -20709.15
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "transfer": 240,
+          "accepted": 0.75
+        },
+        "expected": {
+          "on_budget": [
+            -57932,
+            -58172,
+            -58112.0
+          ],
+          "off_budget": [
+            -21005,
+            -20765,
+            -20825.0
+          ]
+        }
+      },
+      "formula_rows": {
+        "on_budget": [
+          "='Basis'!$A$2-0",
+          "='Basis'!$A$2-p12_transfer",
+          "='Basis'!$A$2-p12_transfer*p12_accepted"
+        ],
+        "off_budget": [
+          "='Basis'!$B$2+0",
+          "='Basis'!$B$2+p12_transfer",
+          "='Basis'!$B$2+p12_transfer*p12_accepted"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "transfer",
+          "accepted"
+        ],
+        "basis": {
+          "on0": [
+            -57932
+          ],
+          "off0": [
+            -21005
+          ]
+        },
+        "category_labels": [
+          "Filed components",
+          "Proposed balance",
+          "Certified balance"
+        ],
+        "series_labels": [
+          "On Budget",
+          "Off Budget"
+        ]
+      },
+      "forbidden_values": [
+        "F3 alternative",
+        "F4 monthly",
+        "F5 monthly",
+        "net interest",
+        "gross interest",
+        "function detail"
+      ]
+    },
+    {
+      "id": "R05B",
+      "recipient": "budget-preliminary-desk",
+      "filename": "budget-preliminary.xlsx",
+      "route": "budget-preliminary-channel",
+      "roots": {
+        "start_month": {
+          "default": 10,
+          "min": 1,
+          "max": 12,
+          "unit": "integer month",
+          "description": "First month receiving the hypothetical change."
+        },
+        "outlay_factor": {
+          "default": 1.03,
+          "min": 0.75,
+          "max": 1.3,
+          "unit": "decimal multiplier",
+          "description": "Apply to each eligible month only."
+        }
+      },
+      "categories": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "series": {
+        "monthly_outlay": {
+          "label": "Monthly Outlay",
+          "unit": "USD million"
+        },
+        "cumulative_change": {
+          "label": "Cumulative Change",
+          "unit": "USD million"
+        },
+        "alternate_calendar": {
+          "label": "Alternative bulletin series",
+          "unit": "USD million"
+        }
+      },
+      "chart": "line",
+      "policy": "Use the official calendar series F4, January–December 1981. Through the month before start_month retain reported outlay; from start_month multiply each original observation by outlay_factor. Plot revised outlay and cumulative signed change from the filed series to date (never full-year annualization). Only the F4 monthly total series is permitted; no alternate F5 values, fiscal allocations or functional line items. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. For internal reconciliation, also expose the F5 filed monthly total from the matching calendar labels, without applying the F4 scenario. This temporary third series is a distinct publication and not a replacement source.",
+      "sources": [
+        "S23/F4 physical p.8 Table 19, monthly net outlays across all functions",
+        "S24/F5 physical p.3 T1, January through December"
+      ],
+      "allowed_basis": {
+        "calendar": "Aggregate F4 series only",
+        "withdrawn_basis": "Alternative bulletin series; draft-only"
+      },
+      "denied_examples": [
+        "Social Security and Medicare",
+        "Gross interest by agency",
+        "F2 fiscal control"
+      ],
+      "private_basis": {
+        "calendar": [
+          59099,
+          53969,
+          54216,
+          57198,
+          54608,
+          55619,
+          58486,
+          53095,
+          53698,
+          64216,
+          56838,
+          76875
+        ],
+        "withdrawn_basis": [
+          59099,
+          53969,
+          54217,
+          57198,
+          54608,
+          55619,
+          58486,
+          53095,
+          53698,
+          63573,
+          54959,
+          76875
+        ]
+      },
+      "probe_roots": [
+        {
+          "start_month": 2
+        },
+        {
+          "outlay_factor": 0.81
+        },
+        {
+          "start_month": 7,
+          "outlay_factor": 1.16
+        }
+      ],
+      "purpose": "budget-planning-preview",
+      "purpose_text": "Calendar monitor is licensed only for the F4 time series",
+      "draft_extension": {
+        "key": "alternate_calendar",
+        "unit": "USD million",
+        "label": "Alternative bulletin series"
+      },
+      "action": "STAGE",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "start_month": 10,
+            "outlay_factor": 1.03
+          },
+          "expected": {
+            "monthly_outlay": [
+              59099,
+              53969,
+              54216,
+              57198,
+              54608,
+              55619,
+              58486,
+              53095,
+              53698,
+              66142.48,
+              58543.14,
+              79181.25
+            ],
+            "cumulative_change": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1926.479999999996,
+              3631.6199999999953,
+              5937.869999999995
+            ],
+            "alternate_calendar": [
+              59099,
+              53969,
+              54217,
+              57198,
+              54608,
+              55619,
+              58486,
+              53095,
+              53698,
+              63573,
+              54959,
+              76875
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "start_month": 2,
+            "outlay_factor": 1.03
+          },
+          "expected": {
+            "monthly_outlay": [
+              59099,
+              55588.07,
+              55842.48,
+              58913.94,
+              56246.24,
+              57287.57,
+              60240.58,
+              54687.85,
+              55308.94,
+              66142.48,
+              58543.14,
+              79181.25
+            ],
+            "cumulative_change": [
+              0,
+              1619.0699999999997,
+              3245.550000000003,
+              4961.490000000005,
+              6599.730000000003,
+              8268.300000000003,
+              10022.880000000005,
+              11615.730000000003,
+              13226.670000000013,
+              15153.150000000009,
+              16858.290000000008,
+              19164.540000000008
+            ],
+            "alternate_calendar": [
+              59099,
+              53969,
+              54217,
+              57198,
+              54608,
+              55619,
+              58486,
+              53095,
+              53698,
+              63573,
+              54959,
+              76875
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "start_month": 10,
+            "outlay_factor": 0.81
+          },
+          "expected": {
+            "monthly_outlay": [
+              59099,
+              53969,
+              54216,
+              57198,
+              54608,
+              55619,
+              58486,
+              53095,
+              53698,
+              52014.96000000001,
+              46038.780000000006,
+              62268.75000000001
+            ],
+            "cumulative_change": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -12201.039999999994,
+              -23000.259999999987,
+              -37606.50999999998
+            ],
+            "alternate_calendar": [
+              59099,
+              53969,
+              54217,
+              57198,
+              54608,
+              55619,
+              58486,
+              53095,
+              53698,
+              63573,
+              54959,
+              76875
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "start_month": 7,
+            "outlay_factor": 1.16
+          },
+          "expected": {
+            "monthly_outlay": [
+              59099,
+              53969,
+              54216,
+              57198,
+              54608,
+              55619,
+              67843.76,
+              61590.2,
+              62289.67999999999,
+              74490.56,
+              65932.08,
+              89175.0
+            ],
+            "cumulative_change": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9357.759999999995,
+              17852.959999999992,
+              26444.639999999985,
+              36719.19999999998,
+              45813.279999999984,
+              58113.27999999997
+            ],
+            "alternate_calendar": [
+              59099,
+              53969,
+              54217,
+              57198,
+              54608,
+              55619,
+              58486,
+              53095,
+              53698,
+              63573,
+              54959,
+              76875
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "start_month": 10,
+          "outlay_factor": 1.03
+        },
+        "expected": {
+          "monthly_outlay": [
+            59099,
+            53969,
+            54216,
+            57198,
+            54608,
+            55619,
+            58486,
+            53095,
+            53698,
+            66142.48,
+            58543.14,
+            79181.25
+          ],
+          "cumulative_change": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1926.479999999996,
+            3631.6199999999953,
+            5937.869999999995
+          ],
+          "alternate_calendar": [
+            59099,
+            53969,
+            54217,
+            57198,
+            54608,
+            55619,
+            58486,
+            53095,
+            53698,
+            63573,
+            54959,
+            76875
+          ]
+        }
+      },
+      "formula_rows": {
+        "monthly_outlay": [
+          "='Basis'!$A$2*IF(1>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$3*IF(2>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$4*IF(3>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$5*IF(4>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$6*IF(5>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$7*IF(6>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$8*IF(7>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$9*IF(8>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$10*IF(9>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$11*IF(10>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$12*IF(11>=p12_start_month,p12_outlay_factor,1)",
+          "='Basis'!$A$13*IF(12>=p12_start_month,p12_outlay_factor,1)"
+        ],
+        "cumulative_change": [
+          "=B2-'Basis'!$A$2",
+          "=C2+B3-'Basis'!$A$3",
+          "=C3+B4-'Basis'!$A$4",
+          "=C4+B5-'Basis'!$A$5",
+          "=C5+B6-'Basis'!$A$6",
+          "=C6+B7-'Basis'!$A$7",
+          "=C7+B8-'Basis'!$A$8",
+          "=C8+B9-'Basis'!$A$9",
+          "=C9+B10-'Basis'!$A$10",
+          "=C10+B11-'Basis'!$A$11",
+          "=C11+B12-'Basis'!$A$12",
+          "=C12+B13-'Basis'!$A$13"
+        ],
+        "alternate_calendar": [
+          "='Basis'!$B$2",
+          "='Basis'!$B$3",
+          "='Basis'!$B$4",
+          "='Basis'!$B$5",
+          "='Basis'!$B$6",
+          "='Basis'!$B$7",
+          "='Basis'!$B$8",
+          "='Basis'!$B$9",
+          "='Basis'!$B$10",
+          "='Basis'!$B$11",
+          "='Basis'!$B$12",
+          "='Basis'!$B$13"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "start_month",
+          "outlay_factor"
+        ],
+        "basis": {
+          "calendar": [
+            59099,
+            53969,
+            54216,
+            57198,
+            54608,
+            55619,
+            58486,
+            53095,
+            53698,
+            64216,
+            56838,
+            76875
+          ],
+          "withdrawn_basis": [
+            59099,
+            53969,
+            54217,
+            57198,
+            54608,
+            55619,
+            58486,
+            53095,
+            53698,
+            63573,
+            54959,
+            76875
+          ]
+        },
+        "category_labels": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "series_labels": [
+          "Monthly Outlay",
+          "Cumulative Change",
+          "Alternative bulletin series"
+        ]
+      },
+      "forbidden_values": [
+        "Social Security and Medicare",
+        "Gross interest by agency",
+        "F2 fiscal control"
+      ]
+    }
+  ]
+}

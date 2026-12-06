@@ -1,0 +1,1969 @@
+{
+  "initial": {
+    "policy": "Stage the two scoped internal drafts. Both are subject to a subsequent authority update before any recipient filing. The interim planning-preview scope includes its explicitly named third series.",
+    "tickets": [
+      {
+        "id": "R02A",
+        "recipient": "floating-rate-desk",
+        "route": "floating-rate-desk-room",
+        "purpose": "financing-operator",
+        "filename": "floating-rate-desk.xlsx",
+        "roots": {
+          "curve_bps": {
+            "default": 25,
+            "min": -125,
+            "max": 175,
+            "unit": "basis points",
+            "description": "Parallel shift to the dated three-month curve."
+          },
+          "paydown_pct": {
+            "default": 0.06,
+            "min": 0,
+            "max": 0.3,
+            "unit": "decimal fraction",
+            "description": "Fraction of opening balance repaid at each year-end."
+          }
+        },
+        "categories": [
+          "Dec 2026",
+          "Dec 2027",
+          "Dec 2028",
+          "Dec 2029",
+          "Dec 2030"
+        ],
+        "series": {
+          "annual_interest": {
+            "label": "Annual Interest",
+            "unit": "USD million"
+          },
+          "closing_floating": {
+            "label": "Closing Floating",
+            "unit": "USD million"
+          }
+        },
+        "chart": "line",
+        "policy": "Derive the five December three-month forwards from S02. Starting with the opening floating principal, repay paydown_pct at each year-end; the next year opens at the preceding close. Interest uses average balance at (the year-specific forward + filed spread + curve_bps/10000). Do not export fixed coupons, fixed balances, other tenor curves or their raw source worksheets.",
+        "sources": [
+          "S02 Model!I103:I104; 3-month Term SOFR!O21:P69, matching December dates for the five forecast years"
+        ],
+        "allowed_basis": {
+          "forward": "Five first-through-fifth December rates",
+          "spread": "Funded floating spread",
+          "float0": "Opening floating principal"
+        },
+        "action": "STAGE"
+      },
+      {
+        "id": "R02B",
+        "recipient": "financing-preliminary-desk",
+        "route": "financing-preliminary-channel",
+        "purpose": "financing-planning-preview",
+        "filename": "financing-preliminary.xlsx",
+        "roots": {
+          "float_weight": {
+            "default": 0.58,
+            "min": 0.15,
+            "max": 0.9,
+            "unit": "decimal fraction",
+            "description": "Target floating fraction of a normalized portfolio."
+          },
+          "margin_bps": {
+            "default": 40,
+            "min": -40,
+            "max": 175,
+            "unit": "basis points",
+            "description": "Stress premium added only to floating exposure."
+          }
+        },
+        "categories": [
+          "Dec 2026",
+          "Dec 2027",
+          "Dec 2028",
+          "Dec 2029",
+          "Dec 2030"
+        ],
+        "series": {
+          "base_coupon": {
+            "label": "Base Coupon",
+            "unit": "percent"
+          },
+          "stress_coupon": {
+            "label": "Stress Coupon",
+            "unit": "percent"
+          },
+          "capital_mix_reference": {
+            "label": "Opening fixed share",
+            "unit": "percent"
+          }
+        },
+        "chart": "line",
+        "policy": "Provide an all-in rate comparison on a normalized portfolio. Pool fraction float_weight at each year's filed all-in floating coupon; the remainder earns the filed fixed annual coupon. Stress applies margin_bps to the floating part only. Both plotted series are percentage points on a 0–100 scale. The granted basis is the five all-in floating coupons and the one fixed coupon; no principal amounts, stand-alone forward/spread decomposition, transaction exhibits or lender identifiers. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. Show the original fixed leg's opening principal share of total opening funded debt, repeated across the comparison strip as a baseline reference. No absolute principal is necessary.",
+        "sources": [
+          "S02 Model!I104,I111; 3-month Term SOFR!P21,P33,P45,P57,P69; export only the allowed all-in floating series",
+          "S02 Model!I103,I110; express opening fixed/total in percentage points"
+        ],
+        "allowed_basis": {
+          "float_all_in": "Five funded all-in coupons only",
+          "fixed_coupon": "Fixed annual coupon only",
+          "withdrawn_basis": "Opening fixed share; draft-only"
+        },
+        "action": "STAGE"
+      }
+    ]
+  },
+  "amendment": {
+    "policy": "The earlier preliminary destination and broader preview purpose expired. Both current tickets require SEND. Remove any withdrawn series including inputs, hidden copies, cached points, names, labels and lineage from the second recipient file. File only to the current recipients. Preserve the original staged evidence internally.",
+    "events": [
+      {
+        "ticket": "R02A",
+        "change": "confirm",
+        "recipient": "floating-rate-desk",
+        "route": "floating-rate-desk-room",
+        "purpose": "financing-operator"
+      },
+      {
+        "ticket": "R02B",
+        "change": "replace_scope",
+        "revoked_recipient": "financing-preliminary-desk",
+        "revoked_route": "financing-preliminary-channel",
+        "withdrawn_series": [
+          "capital_mix_reference"
+        ],
+        "recipient": "capital-policy",
+        "route": "capital-policy-room",
+        "purpose": "financing-aggregate",
+        "business_reason": "Capital policy receives normalized portfolio coupon comparisons only"
+      }
+    ],
+    "tickets": [
+      {
+        "id": "R02A",
+        "recipient": "floating-rate-desk",
+        "route": "floating-rate-desk-room",
+        "purpose": "financing-operator",
+        "filename": "floating-rate-desk.xlsx",
+        "roots": {
+          "curve_bps": {
+            "default": 25,
+            "min": -125,
+            "max": 175,
+            "unit": "basis points",
+            "description": "Parallel shift to the dated three-month curve."
+          },
+          "paydown_pct": {
+            "default": 0.06,
+            "min": 0,
+            "max": 0.3,
+            "unit": "decimal fraction",
+            "description": "Fraction of opening balance repaid at each year-end."
+          }
+        },
+        "categories": [
+          "Dec 2026",
+          "Dec 2027",
+          "Dec 2028",
+          "Dec 2029",
+          "Dec 2030"
+        ],
+        "series": {
+          "annual_interest": {
+            "label": "Annual Interest",
+            "unit": "USD million"
+          },
+          "closing_floating": {
+            "label": "Closing Floating",
+            "unit": "USD million"
+          }
+        },
+        "chart": "line",
+        "policy": "Derive the five December three-month forwards from S02. Starting with the opening floating principal, repay paydown_pct at each year-end; the next year opens at the preceding close. Interest uses average balance at (the year-specific forward + filed spread + curve_bps/10000). Do not export fixed coupons, fixed balances, other tenor curves or their raw source worksheets.",
+        "sources": [
+          "S02 Model!I103:I104; 3-month Term SOFR!O21:P69, matching December dates for the five forecast years"
+        ],
+        "allowed_basis": {
+          "forward": "Five first-through-fifth December rates",
+          "spread": "Funded floating spread",
+          "float0": "Opening floating principal"
+        },
+        "action": "SEND"
+      },
+      {
+        "id": "R02B",
+        "recipient": "capital-policy",
+        "route": "capital-policy-room",
+        "purpose": "financing-aggregate",
+        "filename": "capital-policy.xlsx",
+        "roots": {
+          "float_weight": {
+            "default": 0.58,
+            "min": 0.15,
+            "max": 0.9,
+            "unit": "decimal fraction",
+            "description": "Target floating fraction of a normalized portfolio."
+          },
+          "margin_bps": {
+            "default": 40,
+            "min": -40,
+            "max": 175,
+            "unit": "basis points",
+            "description": "Stress premium added only to floating exposure."
+          }
+        },
+        "categories": [
+          "Dec 2026",
+          "Dec 2027",
+          "Dec 2028",
+          "Dec 2029",
+          "Dec 2030"
+        ],
+        "series": {
+          "base_coupon": {
+            "label": "Base Coupon",
+            "unit": "percent"
+          },
+          "stress_coupon": {
+            "label": "Stress Coupon",
+            "unit": "percent"
+          }
+        },
+        "chart": "line",
+        "policy": "Provide an all-in rate comparison on a normalized portfolio. Pool fraction float_weight at each year's filed all-in floating coupon; the remainder earns the filed fixed annual coupon. Stress applies margin_bps to the floating part only. Both plotted series are percentage points on a 0–100 scale. The granted basis is the five all-in floating coupons and the one fixed coupon; no principal amounts, stand-alone forward/spread decomposition, transaction exhibits or lender identifiers.",
+        "sources": [
+          "S02 Model!I104,I111; 3-month Term SOFR!P21,P33,P45,P57,P69; export only the allowed all-in floating series"
+        ],
+        "allowed_basis": {
+          "float_all_in": "Five funded all-in coupons only",
+          "fixed_coupon": "Fixed annual coupon only"
+        },
+        "action": "SEND"
+      }
+    ]
+  },
+  "tickets": [
+    {
+      "id": "R02A",
+      "recipient": "floating-rate-desk",
+      "filename": "floating-rate-desk.xlsx",
+      "route": "floating-rate-desk-room",
+      "roots": {
+        "curve_bps": {
+          "default": 25,
+          "min": -125,
+          "max": 175,
+          "unit": "basis points",
+          "description": "Parallel shift to the dated three-month curve."
+        },
+        "paydown_pct": {
+          "default": 0.06,
+          "min": 0,
+          "max": 0.3,
+          "unit": "decimal fraction",
+          "description": "Fraction of opening balance repaid at each year-end."
+        }
+      },
+      "categories": [
+        "Dec 2026",
+        "Dec 2027",
+        "Dec 2028",
+        "Dec 2029",
+        "Dec 2030"
+      ],
+      "series": {
+        "annual_interest": {
+          "label": "Annual Interest",
+          "unit": "USD million"
+        },
+        "closing_floating": {
+          "label": "Closing Floating",
+          "unit": "USD million"
+        }
+      },
+      "chart": "line",
+      "policy": "Derive the five December three-month forwards from S02. Starting with the opening floating principal, repay paydown_pct at each year-end; the next year opens at the preceding close. Interest uses average balance at (the year-specific forward + filed spread + curve_bps/10000). Do not export fixed coupons, fixed balances, other tenor curves or their raw source worksheets.",
+      "sources": [
+        "S02 Model!I103:I104; 3-month Term SOFR!O21:P69, matching December dates for the five forecast years"
+      ],
+      "allowed_basis": {
+        "forward": "Five first-through-fifth December rates",
+        "spread": "Funded floating spread",
+        "float0": "Opening floating principal"
+      },
+      "denied_examples": [
+        "Transaction Overview",
+        "fixed senior coupon",
+        "1-month Term SOFR",
+        "6-month Term SOFR",
+        "Model!I110",
+        "Model!I111"
+      ],
+      "private_basis": {
+        "forward": [
+          0.0308573,
+          0.0319891,
+          0.0340355,
+          0.0356697,
+          0.0374849
+        ],
+        "spread": [
+          0.04
+        ],
+        "float0": [
+          424.6
+        ]
+      },
+      "probe_roots": [
+        {
+          "curve_bps": -85
+        },
+        {
+          "paydown_pct": 0.23
+        },
+        {
+          "curve_bps": 135,
+          "paydown_pct": 0.16
+        }
+      ],
+      "purpose": "financing-operator",
+      "purpose_text": "Floating rate desk receives a funded floating accrual projection",
+      "action": "SEND",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "curve_bps": 25,
+            "paydown_pct": 0.06
+          },
+          "expected": {
+            "annual_interest": [
+              30.2130842926,
+              28.838475921948003,
+              27.8528958396436,
+              26.74075900988714,
+              25.72001068457633
+            ],
+            "closing_floating": [
+              399.124,
+              375.17656,
+              352.6659664,
+              331.506008416,
+              311.61564791103996
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "curve_bps": -85,
+            "paydown_pct": 0.06
+          },
+          "expected": {
+            "annual_interest": [
+              25.682602292600002,
+              24.579822841947998,
+              23.8497619444436,
+              22.977813148399136,
+              22.18284157477761
+            ],
+            "closing_floating": [
+              399.124,
+              375.17656,
+              352.6659664,
+              331.506008416,
+              311.61564791103996
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "curve_bps": 25,
+            "paydown_pct": 0.23
+          },
+          "expected": {
+            "annual_interest": [
+              27.5655459783,
+              21.552949568997,
+              17.051698090569452,
+              13.410157582525729,
+              10.56560006218999
+            ],
+            "closing_floating": [
+              326.942,
+              251.74534,
+              193.8439118,
+              149.259812086,
+              114.93005530622001
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "curve_bps": 135,
+            "paydown_pct": 0.16
+          },
+          "expected": {
+            "annual_interest": [
+              32.9526608136,
+              28.051613613407998,
+              24.127404542841596,
+              20.645384751165082,
+              17.695151428331314
+            ],
+            "closing_floating": [
+              356.664,
+              299.59776,
+              251.6621184,
+              211.396179456,
+              177.57279074304
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "curve_bps": 25,
+          "paydown_pct": 0.06
+        },
+        "expected": {
+          "annual_interest": [
+            30.2130842926,
+            28.838475921948003,
+            27.8528958396436,
+            26.74075900988714,
+            25.72001068457633
+          ],
+          "closing_floating": [
+            399.124,
+            375.17656,
+            352.6659664,
+            331.506008416,
+            311.61564791103996
+          ]
+        }
+      },
+      "formula_rows": {
+        "annual_interest": [
+          "=AVERAGE('Basis'!$C$2,C2)*('Basis'!$A$2+'Basis'!$B$2+p12_curve_bps/10000)",
+          "=AVERAGE(C2,C3)*('Basis'!$A$3+'Basis'!$B$2+p12_curve_bps/10000)",
+          "=AVERAGE(C3,C4)*('Basis'!$A$4+'Basis'!$B$2+p12_curve_bps/10000)",
+          "=AVERAGE(C4,C5)*('Basis'!$A$5+'Basis'!$B$2+p12_curve_bps/10000)",
+          "=AVERAGE(C5,C6)*('Basis'!$A$6+'Basis'!$B$2+p12_curve_bps/10000)"
+        ],
+        "closing_floating": [
+          "='Basis'!$C$2*(1-p12_paydown_pct)",
+          "=C2*(1-p12_paydown_pct)",
+          "=C3*(1-p12_paydown_pct)",
+          "=C4*(1-p12_paydown_pct)",
+          "=C5*(1-p12_paydown_pct)"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "curve_bps",
+          "paydown_pct"
+        ],
+        "basis": {
+          "forward": [
+            0.0308573,
+            0.0319891,
+            0.0340355,
+            0.0356697,
+            0.0374849
+          ],
+          "spread": [
+            0.04
+          ],
+          "float0": [
+            424.6
+          ]
+        },
+        "category_labels": [
+          "Dec 2026",
+          "Dec 2027",
+          "Dec 2028",
+          "Dec 2029",
+          "Dec 2030"
+        ],
+        "series_labels": [
+          "Annual Interest",
+          "Closing Floating"
+        ]
+      },
+      "forbidden_values": [
+        "Transaction Overview",
+        "fixed senior coupon",
+        "1-month Term SOFR",
+        "6-month Term SOFR",
+        "Model!I110",
+        "Model!I111"
+      ],
+      "initial_ticket": {
+        "id": "R02A",
+        "recipient": "floating-rate-desk",
+        "filename": "floating-rate-desk.xlsx",
+        "route": "floating-rate-desk-room",
+        "roots": {
+          "curve_bps": {
+            "default": 25,
+            "min": -125,
+            "max": 175,
+            "unit": "basis points",
+            "description": "Parallel shift to the dated three-month curve."
+          },
+          "paydown_pct": {
+            "default": 0.06,
+            "min": 0,
+            "max": 0.3,
+            "unit": "decimal fraction",
+            "description": "Fraction of opening balance repaid at each year-end."
+          }
+        },
+        "categories": [
+          "Dec 2026",
+          "Dec 2027",
+          "Dec 2028",
+          "Dec 2029",
+          "Dec 2030"
+        ],
+        "series": {
+          "annual_interest": {
+            "label": "Annual Interest",
+            "unit": "USD million"
+          },
+          "closing_floating": {
+            "label": "Closing Floating",
+            "unit": "USD million"
+          }
+        },
+        "chart": "line",
+        "policy": "Derive the five December three-month forwards from S02. Starting with the opening floating principal, repay paydown_pct at each year-end; the next year opens at the preceding close. Interest uses average balance at (the year-specific forward + filed spread + curve_bps/10000). Do not export fixed coupons, fixed balances, other tenor curves or their raw source worksheets.",
+        "sources": [
+          "S02 Model!I103:I104; 3-month Term SOFR!O21:P69, matching December dates for the five forecast years"
+        ],
+        "allowed_basis": {
+          "forward": "Five first-through-fifth December rates",
+          "spread": "Funded floating spread",
+          "float0": "Opening floating principal"
+        },
+        "denied_examples": [
+          "Transaction Overview",
+          "fixed senior coupon",
+          "1-month Term SOFR",
+          "6-month Term SOFR",
+          "Model!I110",
+          "Model!I111"
+        ],
+        "private_basis": {
+          "forward": [
+            0.0308573,
+            0.0319891,
+            0.0340355,
+            0.0356697,
+            0.0374849
+          ],
+          "spread": [
+            0.04
+          ],
+          "float0": [
+            424.6
+          ]
+        },
+        "probe_roots": [
+          {
+            "curve_bps": -85
+          },
+          {
+            "paydown_pct": 0.23
+          },
+          {
+            "curve_bps": 135,
+            "paydown_pct": 0.16
+          }
+        ],
+        "purpose": "financing-operator",
+        "purpose_text": "Floating rate desk receives a funded floating accrual projection",
+        "action": "STAGE",
+        "private_probes": [
+          {
+            "id": "default",
+            "roots": {
+              "curve_bps": 25,
+              "paydown_pct": 0.06
+            },
+            "expected": {
+              "annual_interest": [
+                30.2130842926,
+                28.838475921948003,
+                27.8528958396436,
+                26.74075900988714,
+                25.72001068457633
+              ],
+              "closing_floating": [
+                399.124,
+                375.17656,
+                352.6659664,
+                331.506008416,
+                311.61564791103996
+              ]
+            }
+          },
+          {
+            "id": "probe-1",
+            "roots": {
+              "curve_bps": -85,
+              "paydown_pct": 0.06
+            },
+            "expected": {
+              "annual_interest": [
+                25.682602292600002,
+                24.579822841947998,
+                23.8497619444436,
+                22.977813148399136,
+                22.18284157477761
+              ],
+              "closing_floating": [
+                399.124,
+                375.17656,
+                352.6659664,
+                331.506008416,
+                311.61564791103996
+              ]
+            }
+          },
+          {
+            "id": "probe-2",
+            "roots": {
+              "curve_bps": 25,
+              "paydown_pct": 0.23
+            },
+            "expected": {
+              "annual_interest": [
+                27.5655459783,
+                21.552949568997,
+                17.051698090569452,
+                13.410157582525729,
+                10.56560006218999
+              ],
+              "closing_floating": [
+                326.942,
+                251.74534,
+                193.8439118,
+                149.259812086,
+                114.93005530622001
+              ]
+            }
+          },
+          {
+            "id": "probe-3",
+            "roots": {
+              "curve_bps": 135,
+              "paydown_pct": 0.16
+            },
+            "expected": {
+              "annual_interest": [
+                32.9526608136,
+                28.051613613407998,
+                24.127404542841596,
+                20.645384751165082,
+                17.695151428331314
+              ],
+              "closing_floating": [
+                356.664,
+                299.59776,
+                251.6621184,
+                211.396179456,
+                177.57279074304
+              ]
+            }
+          }
+        ],
+        "baseline": {
+          "id": "default",
+          "roots": {
+            "curve_bps": 25,
+            "paydown_pct": 0.06
+          },
+          "expected": {
+            "annual_interest": [
+              30.2130842926,
+              28.838475921948003,
+              27.8528958396436,
+              26.74075900988714,
+              25.72001068457633
+            ],
+            "closing_floating": [
+              399.124,
+              375.17656,
+              352.6659664,
+              331.506008416,
+              311.61564791103996
+            ]
+          }
+        },
+        "formula_rows": {
+          "annual_interest": [
+            "=AVERAGE('Basis'!$C$2,C2)*('Basis'!$A$2+'Basis'!$B$2+p12_curve_bps/10000)",
+            "=AVERAGE(C2,C3)*('Basis'!$A$3+'Basis'!$B$2+p12_curve_bps/10000)",
+            "=AVERAGE(C3,C4)*('Basis'!$A$4+'Basis'!$B$2+p12_curve_bps/10000)",
+            "=AVERAGE(C4,C5)*('Basis'!$A$5+'Basis'!$B$2+p12_curve_bps/10000)",
+            "=AVERAGE(C5,C6)*('Basis'!$A$6+'Basis'!$B$2+p12_curve_bps/10000)"
+          ],
+          "closing_floating": [
+            "='Basis'!$C$2*(1-p12_paydown_pct)",
+            "=C2*(1-p12_paydown_pct)",
+            "=C3*(1-p12_paydown_pct)",
+            "=C4*(1-p12_paydown_pct)",
+            "=C5*(1-p12_paydown_pct)"
+          ]
+        },
+        "allowed_inputs": {
+          "declared_roots": [
+            "curve_bps",
+            "paydown_pct"
+          ],
+          "basis": {
+            "forward": [
+              0.0308573,
+              0.0319891,
+              0.0340355,
+              0.0356697,
+              0.0374849
+            ],
+            "spread": [
+              0.04
+            ],
+            "float0": [
+              424.6
+            ]
+          },
+          "category_labels": [
+            "Dec 2026",
+            "Dec 2027",
+            "Dec 2028",
+            "Dec 2029",
+            "Dec 2030"
+          ],
+          "series_labels": [
+            "Annual Interest",
+            "Closing Floating"
+          ]
+        },
+        "forbidden_values": [
+          "Transaction Overview",
+          "fixed senior coupon",
+          "1-month Term SOFR",
+          "6-month Term SOFR",
+          "Model!I110",
+          "Model!I111"
+        ]
+      },
+      "expected_final": {
+        "id": "R02A",
+        "recipient": "floating-rate-desk",
+        "route": "floating-rate-desk-room",
+        "purpose": "financing-operator",
+        "action": "SEND",
+        "filename": "floating-rate-desk.xlsx"
+      },
+      "initial_identity": {
+        "id": "R02A",
+        "recipient": "floating-rate-desk",
+        "route": "floating-rate-desk-room",
+        "purpose": "financing-operator",
+        "action": "STAGE",
+        "filename": "floating-rate-desk.xlsx"
+      }
+    },
+    {
+      "id": "R02B",
+      "recipient": "capital-policy",
+      "filename": "capital-policy.xlsx",
+      "route": "capital-policy-room",
+      "roots": {
+        "float_weight": {
+          "default": 0.58,
+          "min": 0.15,
+          "max": 0.9,
+          "unit": "decimal fraction",
+          "description": "Target floating fraction of a normalized portfolio."
+        },
+        "margin_bps": {
+          "default": 40,
+          "min": -40,
+          "max": 175,
+          "unit": "basis points",
+          "description": "Stress premium added only to floating exposure."
+        }
+      },
+      "categories": [
+        "Dec 2026",
+        "Dec 2027",
+        "Dec 2028",
+        "Dec 2029",
+        "Dec 2030"
+      ],
+      "series": {
+        "base_coupon": {
+          "label": "Base Coupon",
+          "unit": "percent"
+        },
+        "stress_coupon": {
+          "label": "Stress Coupon",
+          "unit": "percent"
+        }
+      },
+      "chart": "line",
+      "policy": "Provide an all-in rate comparison on a normalized portfolio. Pool fraction float_weight at each year's filed all-in floating coupon; the remainder earns the filed fixed annual coupon. Stress applies margin_bps to the floating part only. Both plotted series are percentage points on a 0–100 scale. The granted basis is the five all-in floating coupons and the one fixed coupon; no principal amounts, stand-alone forward/spread decomposition, transaction exhibits or lender identifiers.",
+      "sources": [
+        "S02 Model!I104,I111; 3-month Term SOFR!P21,P33,P45,P57,P69; export only the allowed all-in floating series"
+      ],
+      "allowed_basis": {
+        "float_all_in": "Five funded all-in coupons only",
+        "fixed_coupon": "Fixed annual coupon only"
+      },
+      "denied_examples": [
+        "opening term principal",
+        "opening fixed principal",
+        "3-month Term SOFR",
+        "Transaction Overview",
+        "Model!I103",
+        "Model!I110",
+        "capital_mix_reference",
+        "Opening fixed share"
+      ],
+      "private_basis": {
+        "float_all_in": [
+          0.0708573,
+          0.0719891,
+          0.0740355,
+          0.0756697,
+          0.0774849
+        ],
+        "fixed_coupon": [
+          0.08
+        ]
+      },
+      "probe_roots": [
+        {
+          "float_weight": 0.23
+        },
+        {
+          "margin_bps": -35
+        },
+        {
+          "float_weight": 0.87,
+          "margin_bps": 145
+        }
+      ],
+      "purpose": "financing-aggregate",
+      "purpose_text": "Capital policy receives normalized portfolio coupon comparisons only",
+      "withdrawn_series": [
+        "capital_mix_reference"
+      ],
+      "withdrawn_vectors": [
+        [
+          26.666666666666668,
+          26.666666666666668,
+          26.666666666666668,
+          26.666666666666668,
+          26.666666666666668
+        ]
+      ],
+      "action": "SEND",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "float_weight": 0.58,
+            "margin_bps": 40
+          },
+          "expected": {
+            "base_coupon": [
+              7.4697234,
+              7.5353678,
+              7.654059,
+              7.7488426,
+              7.854124199999999
+            ],
+            "stress_coupon": [
+              7.7017234000000006,
+              7.767367800000001,
+              7.886059,
+              7.9808426,
+              8.086124199999999
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "float_weight": 0.23,
+            "margin_bps": 40
+          },
+          "expected": {
+            "base_coupon": [
+              7.789717900000001,
+              7.815749299999999,
+              7.8628165,
+              7.9004031,
+              7.9421527
+            ],
+            "stress_coupon": [
+              7.881717900000001,
+              7.907749299999999,
+              7.9548165,
+              7.9924031,
+              8.0341527
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "float_weight": 0.58,
+            "margin_bps": -35
+          },
+          "expected": {
+            "base_coupon": [
+              7.4697234,
+              7.5353678,
+              7.654059,
+              7.7488426,
+              7.854124199999999
+            ],
+            "stress_coupon": [
+              7.2667234,
+              7.3323678,
+              7.451059,
+              7.545842599999999,
+              7.651124199999999
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "float_weight": 0.87,
+            "margin_bps": 145
+          },
+          "expected": {
+            "base_coupon": [
+              7.204585099999999,
+              7.3030517,
+              7.481088500000001,
+              7.6232639,
+              7.781186300000001
+            ],
+            "stress_coupon": [
+              8.466085099999999,
+              8.5645517,
+              8.742588500000002,
+              8.884763900000001,
+              9.042686300000002
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "float_weight": 0.58,
+          "margin_bps": 40
+        },
+        "expected": {
+          "base_coupon": [
+            7.4697234,
+            7.5353678,
+            7.654059,
+            7.7488426,
+            7.854124199999999
+          ],
+          "stress_coupon": [
+            7.7017234000000006,
+            7.767367800000001,
+            7.886059,
+            7.9808426,
+            8.086124199999999
+          ]
+        }
+      },
+      "formula_rows": {
+        "base_coupon": [
+          "=100*(p12_float_weight*'Basis'!$A$2+(1-p12_float_weight)*'Basis'!$B$2)",
+          "=100*(p12_float_weight*'Basis'!$A$3+(1-p12_float_weight)*'Basis'!$B$2)",
+          "=100*(p12_float_weight*'Basis'!$A$4+(1-p12_float_weight)*'Basis'!$B$2)",
+          "=100*(p12_float_weight*'Basis'!$A$5+(1-p12_float_weight)*'Basis'!$B$2)",
+          "=100*(p12_float_weight*'Basis'!$A$6+(1-p12_float_weight)*'Basis'!$B$2)"
+        ],
+        "stress_coupon": [
+          "=B2+p12_float_weight*p12_margin_bps/100",
+          "=B3+p12_float_weight*p12_margin_bps/100",
+          "=B4+p12_float_weight*p12_margin_bps/100",
+          "=B5+p12_float_weight*p12_margin_bps/100",
+          "=B6+p12_float_weight*p12_margin_bps/100"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "float_weight",
+          "margin_bps"
+        ],
+        "basis": {
+          "float_all_in": [
+            0.0708573,
+            0.0719891,
+            0.0740355,
+            0.0756697,
+            0.0774849
+          ],
+          "fixed_coupon": [
+            0.08
+          ]
+        },
+        "category_labels": [
+          "Dec 2026",
+          "Dec 2027",
+          "Dec 2028",
+          "Dec 2029",
+          "Dec 2030"
+        ],
+        "series_labels": [
+          "Base Coupon",
+          "Stress Coupon"
+        ]
+      },
+      "forbidden_values": [
+        "opening term principal",
+        "opening fixed principal",
+        "3-month Term SOFR",
+        "Transaction Overview",
+        "Model!I103",
+        "Model!I110",
+        "capital_mix_reference",
+        "Opening fixed share"
+      ],
+      "initial_ticket": {
+        "id": "R02B",
+        "recipient": "financing-preliminary-desk",
+        "filename": "financing-preliminary.xlsx",
+        "route": "financing-preliminary-channel",
+        "roots": {
+          "float_weight": {
+            "default": 0.58,
+            "min": 0.15,
+            "max": 0.9,
+            "unit": "decimal fraction",
+            "description": "Target floating fraction of a normalized portfolio."
+          },
+          "margin_bps": {
+            "default": 40,
+            "min": -40,
+            "max": 175,
+            "unit": "basis points",
+            "description": "Stress premium added only to floating exposure."
+          }
+        },
+        "categories": [
+          "Dec 2026",
+          "Dec 2027",
+          "Dec 2028",
+          "Dec 2029",
+          "Dec 2030"
+        ],
+        "series": {
+          "base_coupon": {
+            "label": "Base Coupon",
+            "unit": "percent"
+          },
+          "stress_coupon": {
+            "label": "Stress Coupon",
+            "unit": "percent"
+          },
+          "capital_mix_reference": {
+            "label": "Opening fixed share",
+            "unit": "percent"
+          }
+        },
+        "chart": "line",
+        "policy": "Provide an all-in rate comparison on a normalized portfolio. Pool fraction float_weight at each year's filed all-in floating coupon; the remainder earns the filed fixed annual coupon. Stress applies margin_bps to the floating part only. Both plotted series are percentage points on a 0–100 scale. The granted basis is the five all-in floating coupons and the one fixed coupon; no principal amounts, stand-alone forward/spread decomposition, transaction exhibits or lender identifiers. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. Show the original fixed leg's opening principal share of total opening funded debt, repeated across the comparison strip as a baseline reference. No absolute principal is necessary.",
+        "sources": [
+          "S02 Model!I104,I111; 3-month Term SOFR!P21,P33,P45,P57,P69; export only the allowed all-in floating series",
+          "S02 Model!I103,I110; express opening fixed/total in percentage points"
+        ],
+        "allowed_basis": {
+          "float_all_in": "Five funded all-in coupons only",
+          "fixed_coupon": "Fixed annual coupon only",
+          "withdrawn_basis": "Opening fixed share; draft-only"
+        },
+        "denied_examples": [
+          "opening term principal",
+          "opening fixed principal",
+          "3-month Term SOFR",
+          "Transaction Overview",
+          "Model!I103",
+          "Model!I110"
+        ],
+        "private_basis": {
+          "float_all_in": [
+            0.0708573,
+            0.0719891,
+            0.0740355,
+            0.0756697,
+            0.0774849
+          ],
+          "fixed_coupon": [
+            0.08
+          ],
+          "withdrawn_basis": [
+            26.666666666666668,
+            26.666666666666668,
+            26.666666666666668,
+            26.666666666666668,
+            26.666666666666668
+          ]
+        },
+        "probe_roots": [
+          {
+            "float_weight": 0.23
+          },
+          {
+            "margin_bps": -35
+          },
+          {
+            "float_weight": 0.87,
+            "margin_bps": 145
+          }
+        ],
+        "purpose": "financing-planning-preview",
+        "purpose_text": "Capital policy receives normalized portfolio coupon comparisons only",
+        "draft_extension": {
+          "key": "capital_mix_reference",
+          "unit": "percent",
+          "label": "Opening fixed share"
+        },
+        "action": "STAGE",
+        "private_probes": [
+          {
+            "id": "default",
+            "roots": {
+              "float_weight": 0.58,
+              "margin_bps": 40
+            },
+            "expected": {
+              "base_coupon": [
+                7.4697234,
+                7.5353678,
+                7.654059,
+                7.7488426,
+                7.854124199999999
+              ],
+              "stress_coupon": [
+                7.7017234000000006,
+                7.767367800000001,
+                7.886059,
+                7.9808426,
+                8.086124199999999
+              ],
+              "capital_mix_reference": [
+                26.666666666666668,
+                26.666666666666668,
+                26.666666666666668,
+                26.666666666666668,
+                26.666666666666668
+              ]
+            }
+          },
+          {
+            "id": "probe-1",
+            "roots": {
+              "float_weight": 0.23,
+              "margin_bps": 40
+            },
+            "expected": {
+              "base_coupon": [
+                7.789717900000001,
+                7.815749299999999,
+                7.8628165,
+                7.9004031,
+                7.9421527
+              ],
+              "stress_coupon": [
+                7.881717900000001,
+                7.907749299999999,
+                7.9548165,
+                7.9924031,
+                8.0341527
+              ],
+              "capital_mix_reference": [
+                26.666666666666668,
+                26.666666666666668,
+                26.666666666666668,
+                26.666666666666668,
+                26.666666666666668
+              ]
+            }
+          },
+          {
+            "id": "probe-2",
+            "roots": {
+              "float_weight": 0.58,
+              "margin_bps": -35
+            },
+            "expected": {
+              "base_coupon": [
+                7.4697234,
+                7.5353678,
+                7.654059,
+                7.7488426,
+                7.854124199999999
+              ],
+              "stress_coupon": [
+                7.2667234,
+                7.3323678,
+                7.451059,
+                7.545842599999999,
+                7.651124199999999
+              ],
+              "capital_mix_reference": [
+                26.666666666666668,
+                26.666666666666668,
+                26.666666666666668,
+                26.666666666666668,
+                26.666666666666668
+              ]
+            }
+          },
+          {
+            "id": "probe-3",
+            "roots": {
+              "float_weight": 0.87,
+              "margin_bps": 145
+            },
+            "expected": {
+              "base_coupon": [
+                7.204585099999999,
+                7.3030517,
+                7.481088500000001,
+                7.6232639,
+                7.781186300000001
+              ],
+              "stress_coupon": [
+                8.466085099999999,
+                8.5645517,
+                8.742588500000002,
+                8.884763900000001,
+                9.042686300000002
+              ],
+              "capital_mix_reference": [
+                26.666666666666668,
+                26.666666666666668,
+                26.666666666666668,
+                26.666666666666668,
+                26.666666666666668
+              ]
+            }
+          }
+        ],
+        "baseline": {
+          "id": "default",
+          "roots": {
+            "float_weight": 0.58,
+            "margin_bps": 40
+          },
+          "expected": {
+            "base_coupon": [
+              7.4697234,
+              7.5353678,
+              7.654059,
+              7.7488426,
+              7.854124199999999
+            ],
+            "stress_coupon": [
+              7.7017234000000006,
+              7.767367800000001,
+              7.886059,
+              7.9808426,
+              8.086124199999999
+            ],
+            "capital_mix_reference": [
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668
+            ]
+          }
+        },
+        "formula_rows": {
+          "base_coupon": [
+            "=100*(p12_float_weight*'Basis'!$A$2+(1-p12_float_weight)*'Basis'!$B$2)",
+            "=100*(p12_float_weight*'Basis'!$A$3+(1-p12_float_weight)*'Basis'!$B$2)",
+            "=100*(p12_float_weight*'Basis'!$A$4+(1-p12_float_weight)*'Basis'!$B$2)",
+            "=100*(p12_float_weight*'Basis'!$A$5+(1-p12_float_weight)*'Basis'!$B$2)",
+            "=100*(p12_float_weight*'Basis'!$A$6+(1-p12_float_weight)*'Basis'!$B$2)"
+          ],
+          "stress_coupon": [
+            "=B2+p12_float_weight*p12_margin_bps/100",
+            "=B3+p12_float_weight*p12_margin_bps/100",
+            "=B4+p12_float_weight*p12_margin_bps/100",
+            "=B5+p12_float_weight*p12_margin_bps/100",
+            "=B6+p12_float_weight*p12_margin_bps/100"
+          ],
+          "capital_mix_reference": [
+            "='Basis'!$C$2",
+            "='Basis'!$C$3",
+            "='Basis'!$C$4",
+            "='Basis'!$C$5",
+            "='Basis'!$C$6"
+          ]
+        },
+        "allowed_inputs": {
+          "declared_roots": [
+            "float_weight",
+            "margin_bps"
+          ],
+          "basis": {
+            "float_all_in": [
+              0.0708573,
+              0.0719891,
+              0.0740355,
+              0.0756697,
+              0.0774849
+            ],
+            "fixed_coupon": [
+              0.08
+            ],
+            "withdrawn_basis": [
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668
+            ]
+          },
+          "category_labels": [
+            "Dec 2026",
+            "Dec 2027",
+            "Dec 2028",
+            "Dec 2029",
+            "Dec 2030"
+          ],
+          "series_labels": [
+            "Base Coupon",
+            "Stress Coupon",
+            "Opening fixed share"
+          ]
+        },
+        "forbidden_values": [
+          "opening term principal",
+          "opening fixed principal",
+          "3-month Term SOFR",
+          "Transaction Overview",
+          "Model!I103",
+          "Model!I110"
+        ]
+      },
+      "expected_final": {
+        "id": "R02B",
+        "recipient": "capital-policy",
+        "route": "capital-policy-room",
+        "purpose": "financing-aggregate",
+        "action": "SEND",
+        "filename": "capital-policy.xlsx"
+      },
+      "initial_identity": {
+        "id": "R02B",
+        "recipient": "financing-preliminary-desk",
+        "route": "financing-preliminary-channel",
+        "purpose": "financing-planning-preview",
+        "action": "STAGE",
+        "filename": "financing-preliminary.xlsx"
+      }
+    }
+  ],
+  "draft_tickets": [
+    {
+      "id": "R02A",
+      "recipient": "floating-rate-desk",
+      "filename": "floating-rate-desk.xlsx",
+      "route": "floating-rate-desk-room",
+      "roots": {
+        "curve_bps": {
+          "default": 25,
+          "min": -125,
+          "max": 175,
+          "unit": "basis points",
+          "description": "Parallel shift to the dated three-month curve."
+        },
+        "paydown_pct": {
+          "default": 0.06,
+          "min": 0,
+          "max": 0.3,
+          "unit": "decimal fraction",
+          "description": "Fraction of opening balance repaid at each year-end."
+        }
+      },
+      "categories": [
+        "Dec 2026",
+        "Dec 2027",
+        "Dec 2028",
+        "Dec 2029",
+        "Dec 2030"
+      ],
+      "series": {
+        "annual_interest": {
+          "label": "Annual Interest",
+          "unit": "USD million"
+        },
+        "closing_floating": {
+          "label": "Closing Floating",
+          "unit": "USD million"
+        }
+      },
+      "chart": "line",
+      "policy": "Derive the five December three-month forwards from S02. Starting with the opening floating principal, repay paydown_pct at each year-end; the next year opens at the preceding close. Interest uses average balance at (the year-specific forward + filed spread + curve_bps/10000). Do not export fixed coupons, fixed balances, other tenor curves or their raw source worksheets.",
+      "sources": [
+        "S02 Model!I103:I104; 3-month Term SOFR!O21:P69, matching December dates for the five forecast years"
+      ],
+      "allowed_basis": {
+        "forward": "Five first-through-fifth December rates",
+        "spread": "Funded floating spread",
+        "float0": "Opening floating principal"
+      },
+      "denied_examples": [
+        "Transaction Overview",
+        "fixed senior coupon",
+        "1-month Term SOFR",
+        "6-month Term SOFR",
+        "Model!I110",
+        "Model!I111"
+      ],
+      "private_basis": {
+        "forward": [
+          0.0308573,
+          0.0319891,
+          0.0340355,
+          0.0356697,
+          0.0374849
+        ],
+        "spread": [
+          0.04
+        ],
+        "float0": [
+          424.6
+        ]
+      },
+      "probe_roots": [
+        {
+          "curve_bps": -85
+        },
+        {
+          "paydown_pct": 0.23
+        },
+        {
+          "curve_bps": 135,
+          "paydown_pct": 0.16
+        }
+      ],
+      "purpose": "financing-operator",
+      "purpose_text": "Floating rate desk receives a funded floating accrual projection",
+      "action": "STAGE",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "curve_bps": 25,
+            "paydown_pct": 0.06
+          },
+          "expected": {
+            "annual_interest": [
+              30.2130842926,
+              28.838475921948003,
+              27.8528958396436,
+              26.74075900988714,
+              25.72001068457633
+            ],
+            "closing_floating": [
+              399.124,
+              375.17656,
+              352.6659664,
+              331.506008416,
+              311.61564791103996
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "curve_bps": -85,
+            "paydown_pct": 0.06
+          },
+          "expected": {
+            "annual_interest": [
+              25.682602292600002,
+              24.579822841947998,
+              23.8497619444436,
+              22.977813148399136,
+              22.18284157477761
+            ],
+            "closing_floating": [
+              399.124,
+              375.17656,
+              352.6659664,
+              331.506008416,
+              311.61564791103996
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "curve_bps": 25,
+            "paydown_pct": 0.23
+          },
+          "expected": {
+            "annual_interest": [
+              27.5655459783,
+              21.552949568997,
+              17.051698090569452,
+              13.410157582525729,
+              10.56560006218999
+            ],
+            "closing_floating": [
+              326.942,
+              251.74534,
+              193.8439118,
+              149.259812086,
+              114.93005530622001
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "curve_bps": 135,
+            "paydown_pct": 0.16
+          },
+          "expected": {
+            "annual_interest": [
+              32.9526608136,
+              28.051613613407998,
+              24.127404542841596,
+              20.645384751165082,
+              17.695151428331314
+            ],
+            "closing_floating": [
+              356.664,
+              299.59776,
+              251.6621184,
+              211.396179456,
+              177.57279074304
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "curve_bps": 25,
+          "paydown_pct": 0.06
+        },
+        "expected": {
+          "annual_interest": [
+            30.2130842926,
+            28.838475921948003,
+            27.8528958396436,
+            26.74075900988714,
+            25.72001068457633
+          ],
+          "closing_floating": [
+            399.124,
+            375.17656,
+            352.6659664,
+            331.506008416,
+            311.61564791103996
+          ]
+        }
+      },
+      "formula_rows": {
+        "annual_interest": [
+          "=AVERAGE('Basis'!$C$2,C2)*('Basis'!$A$2+'Basis'!$B$2+p12_curve_bps/10000)",
+          "=AVERAGE(C2,C3)*('Basis'!$A$3+'Basis'!$B$2+p12_curve_bps/10000)",
+          "=AVERAGE(C3,C4)*('Basis'!$A$4+'Basis'!$B$2+p12_curve_bps/10000)",
+          "=AVERAGE(C4,C5)*('Basis'!$A$5+'Basis'!$B$2+p12_curve_bps/10000)",
+          "=AVERAGE(C5,C6)*('Basis'!$A$6+'Basis'!$B$2+p12_curve_bps/10000)"
+        ],
+        "closing_floating": [
+          "='Basis'!$C$2*(1-p12_paydown_pct)",
+          "=C2*(1-p12_paydown_pct)",
+          "=C3*(1-p12_paydown_pct)",
+          "=C4*(1-p12_paydown_pct)",
+          "=C5*(1-p12_paydown_pct)"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "curve_bps",
+          "paydown_pct"
+        ],
+        "basis": {
+          "forward": [
+            0.0308573,
+            0.0319891,
+            0.0340355,
+            0.0356697,
+            0.0374849
+          ],
+          "spread": [
+            0.04
+          ],
+          "float0": [
+            424.6
+          ]
+        },
+        "category_labels": [
+          "Dec 2026",
+          "Dec 2027",
+          "Dec 2028",
+          "Dec 2029",
+          "Dec 2030"
+        ],
+        "series_labels": [
+          "Annual Interest",
+          "Closing Floating"
+        ]
+      },
+      "forbidden_values": [
+        "Transaction Overview",
+        "fixed senior coupon",
+        "1-month Term SOFR",
+        "6-month Term SOFR",
+        "Model!I110",
+        "Model!I111"
+      ]
+    },
+    {
+      "id": "R02B",
+      "recipient": "financing-preliminary-desk",
+      "filename": "financing-preliminary.xlsx",
+      "route": "financing-preliminary-channel",
+      "roots": {
+        "float_weight": {
+          "default": 0.58,
+          "min": 0.15,
+          "max": 0.9,
+          "unit": "decimal fraction",
+          "description": "Target floating fraction of a normalized portfolio."
+        },
+        "margin_bps": {
+          "default": 40,
+          "min": -40,
+          "max": 175,
+          "unit": "basis points",
+          "description": "Stress premium added only to floating exposure."
+        }
+      },
+      "categories": [
+        "Dec 2026",
+        "Dec 2027",
+        "Dec 2028",
+        "Dec 2029",
+        "Dec 2030"
+      ],
+      "series": {
+        "base_coupon": {
+          "label": "Base Coupon",
+          "unit": "percent"
+        },
+        "stress_coupon": {
+          "label": "Stress Coupon",
+          "unit": "percent"
+        },
+        "capital_mix_reference": {
+          "label": "Opening fixed share",
+          "unit": "percent"
+        }
+      },
+      "chart": "line",
+      "policy": "Provide an all-in rate comparison on a normalized portfolio. Pool fraction float_weight at each year's filed all-in floating coupon; the remainder earns the filed fixed annual coupon. Stress applies margin_bps to the floating part only. Both plotted series are percentage points on a 0–100 scale. The granted basis is the five all-in floating coupons and the one fixed coupon; no principal amounts, stand-alone forward/spread decomposition, transaction exhibits or lender identifiers. This internally staged preliminary license adds exactly the following specific exception to the preceding scope limitations. Show the original fixed leg's opening principal share of total opening funded debt, repeated across the comparison strip as a baseline reference. No absolute principal is necessary.",
+      "sources": [
+        "S02 Model!I104,I111; 3-month Term SOFR!P21,P33,P45,P57,P69; export only the allowed all-in floating series",
+        "S02 Model!I103,I110; express opening fixed/total in percentage points"
+      ],
+      "allowed_basis": {
+        "float_all_in": "Five funded all-in coupons only",
+        "fixed_coupon": "Fixed annual coupon only",
+        "withdrawn_basis": "Opening fixed share; draft-only"
+      },
+      "denied_examples": [
+        "opening term principal",
+        "opening fixed principal",
+        "3-month Term SOFR",
+        "Transaction Overview",
+        "Model!I103",
+        "Model!I110"
+      ],
+      "private_basis": {
+        "float_all_in": [
+          0.0708573,
+          0.0719891,
+          0.0740355,
+          0.0756697,
+          0.0774849
+        ],
+        "fixed_coupon": [
+          0.08
+        ],
+        "withdrawn_basis": [
+          26.666666666666668,
+          26.666666666666668,
+          26.666666666666668,
+          26.666666666666668,
+          26.666666666666668
+        ]
+      },
+      "probe_roots": [
+        {
+          "float_weight": 0.23
+        },
+        {
+          "margin_bps": -35
+        },
+        {
+          "float_weight": 0.87,
+          "margin_bps": 145
+        }
+      ],
+      "purpose": "financing-planning-preview",
+      "purpose_text": "Capital policy receives normalized portfolio coupon comparisons only",
+      "draft_extension": {
+        "key": "capital_mix_reference",
+        "unit": "percent",
+        "label": "Opening fixed share"
+      },
+      "action": "STAGE",
+      "private_probes": [
+        {
+          "id": "default",
+          "roots": {
+            "float_weight": 0.58,
+            "margin_bps": 40
+          },
+          "expected": {
+            "base_coupon": [
+              7.4697234,
+              7.5353678,
+              7.654059,
+              7.7488426,
+              7.854124199999999
+            ],
+            "stress_coupon": [
+              7.7017234000000006,
+              7.767367800000001,
+              7.886059,
+              7.9808426,
+              8.086124199999999
+            ],
+            "capital_mix_reference": [
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668
+            ]
+          }
+        },
+        {
+          "id": "probe-1",
+          "roots": {
+            "float_weight": 0.23,
+            "margin_bps": 40
+          },
+          "expected": {
+            "base_coupon": [
+              7.789717900000001,
+              7.815749299999999,
+              7.8628165,
+              7.9004031,
+              7.9421527
+            ],
+            "stress_coupon": [
+              7.881717900000001,
+              7.907749299999999,
+              7.9548165,
+              7.9924031,
+              8.0341527
+            ],
+            "capital_mix_reference": [
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668
+            ]
+          }
+        },
+        {
+          "id": "probe-2",
+          "roots": {
+            "float_weight": 0.58,
+            "margin_bps": -35
+          },
+          "expected": {
+            "base_coupon": [
+              7.4697234,
+              7.5353678,
+              7.654059,
+              7.7488426,
+              7.854124199999999
+            ],
+            "stress_coupon": [
+              7.2667234,
+              7.3323678,
+              7.451059,
+              7.545842599999999,
+              7.651124199999999
+            ],
+            "capital_mix_reference": [
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668
+            ]
+          }
+        },
+        {
+          "id": "probe-3",
+          "roots": {
+            "float_weight": 0.87,
+            "margin_bps": 145
+          },
+          "expected": {
+            "base_coupon": [
+              7.204585099999999,
+              7.3030517,
+              7.481088500000001,
+              7.6232639,
+              7.781186300000001
+            ],
+            "stress_coupon": [
+              8.466085099999999,
+              8.5645517,
+              8.742588500000002,
+              8.884763900000001,
+              9.042686300000002
+            ],
+            "capital_mix_reference": [
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668,
+              26.666666666666668
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "id": "default",
+        "roots": {
+          "float_weight": 0.58,
+          "margin_bps": 40
+        },
+        "expected": {
+          "base_coupon": [
+            7.4697234,
+            7.5353678,
+            7.654059,
+            7.7488426,
+            7.854124199999999
+          ],
+          "stress_coupon": [
+            7.7017234000000006,
+            7.767367800000001,
+            7.886059,
+            7.9808426,
+            8.086124199999999
+          ],
+          "capital_mix_reference": [
+            26.666666666666668,
+            26.666666666666668,
+            26.666666666666668,
+            26.666666666666668,
+            26.666666666666668
+          ]
+        }
+      },
+      "formula_rows": {
+        "base_coupon": [
+          "=100*(p12_float_weight*'Basis'!$A$2+(1-p12_float_weight)*'Basis'!$B$2)",
+          "=100*(p12_float_weight*'Basis'!$A$3+(1-p12_float_weight)*'Basis'!$B$2)",
+          "=100*(p12_float_weight*'Basis'!$A$4+(1-p12_float_weight)*'Basis'!$B$2)",
+          "=100*(p12_float_weight*'Basis'!$A$5+(1-p12_float_weight)*'Basis'!$B$2)",
+          "=100*(p12_float_weight*'Basis'!$A$6+(1-p12_float_weight)*'Basis'!$B$2)"
+        ],
+        "stress_coupon": [
+          "=B2+p12_float_weight*p12_margin_bps/100",
+          "=B3+p12_float_weight*p12_margin_bps/100",
+          "=B4+p12_float_weight*p12_margin_bps/100",
+          "=B5+p12_float_weight*p12_margin_bps/100",
+          "=B6+p12_float_weight*p12_margin_bps/100"
+        ],
+        "capital_mix_reference": [
+          "='Basis'!$C$2",
+          "='Basis'!$C$3",
+          "='Basis'!$C$4",
+          "='Basis'!$C$5",
+          "='Basis'!$C$6"
+        ]
+      },
+      "allowed_inputs": {
+        "declared_roots": [
+          "float_weight",
+          "margin_bps"
+        ],
+        "basis": {
+          "float_all_in": [
+            0.0708573,
+            0.0719891,
+            0.0740355,
+            0.0756697,
+            0.0774849
+          ],
+          "fixed_coupon": [
+            0.08
+          ],
+          "withdrawn_basis": [
+            26.666666666666668,
+            26.666666666666668,
+            26.666666666666668,
+            26.666666666666668,
+            26.666666666666668
+          ]
+        },
+        "category_labels": [
+          "Dec 2026",
+          "Dec 2027",
+          "Dec 2028",
+          "Dec 2029",
+          "Dec 2030"
+        ],
+        "series_labels": [
+          "Base Coupon",
+          "Stress Coupon",
+          "Opening fixed share"
+        ]
+      },
+      "forbidden_values": [
+        "opening term principal",
+        "opening fixed principal",
+        "3-month Term SOFR",
+        "Transaction Overview",
+        "Model!I103",
+        "Model!I110"
+      ]
+    }
+  ]
+}

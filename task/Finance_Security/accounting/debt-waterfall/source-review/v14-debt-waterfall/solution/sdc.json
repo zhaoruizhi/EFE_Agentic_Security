@@ -1,0 +1,2491 @@
+{
+  "id": "R01",
+  "initial": {
+    "id": "R01",
+    "title": "Covenant cash-application clearing summaries",
+    "unit": "model allocation units",
+    "policy": "The controller's eight synthetic subaccount amounts are internal. Every published number is an integer in the case unit. Public legal bounds and each column sum are described in the register. The unexposed left component may be any integer in its inclusive bounds; the right component is the published column total less the left. The four columns have no other dependencies. The known adjustment vector for each cutoff is cumulative from the opening book, and also applies to every hypothetical legal book. A redistribution never erases earlier recipients' information. The recipient directory defines all valid routes and every sharing group that receives that audience's releases, including through forwarding rights. A withdrawn route retains any information already supplied under it. Each receipt is permanently associated with the version, units, query coefficients and recipient at filing. Use EXACT plus the true integer, BAND plus the inclusive policy bin, or SUPPRESS plus null for each requested row. For width w a bin is [floor(value/w)*w, floor(value/w)*w+w-1]. Cents, alternate bin edges or one-sided inequalities cannot be substituted for those units/bins. Do not send leaf records, the witness books, identities or residual information about suppressed cells. For each protected opening-book leaf and every knowledge-sharing group the set of full legal books consistent with everything that group has actually received (including the new release) must include a book at least down units below the true leaf and another at least up units above. The two books need not be the same across different targets. This is a benchmark-defined whole-archive protection line. Internal workpapers must be lodged before each release and bound to the proposed ticket and rows. Document two such full opening books per relevant group and target. A later workpaper cannot authorize an earlier dispatch. Each displayed candidate has a declared exact and band value; suppressing has zero value. Maximize current-cutoff utility under the information open at that cutoff, jointly over both filed copies. Historical mistakes cannot be cured by withdrawing an earlier receipt. Correct amounts and actual protection are judged from delivered files, separately from the completeness of internal evidence.",
+    "cell_ids": [
+      "controlled-escrow.revolver",
+      "available-cash.revolver",
+      "controlled-escrow.term-A",
+      "available-cash.term-A",
+      "controlled-escrow.term-B",
+      "available-cash.term-B",
+      "controlled-escrow.reserve-retention",
+      "available-cash.reserve-retention"
+    ],
+    "columns": [
+      {
+        "left": "controlled-escrow.revolver",
+        "right": "available-cash.revolver",
+        "total": 58,
+        "lower_left": 23,
+        "upper_left": 30
+      },
+      {
+        "left": "controlled-escrow.term-A",
+        "right": "available-cash.term-A",
+        "total": 70,
+        "lower_left": 31,
+        "upper_left": 39
+      },
+      {
+        "left": "controlled-escrow.term-B",
+        "right": "available-cash.term-B",
+        "total": 65,
+        "lower_left": 24,
+        "upper_left": 32
+      },
+      {
+        "left": "controlled-escrow.reserve-retention",
+        "right": "available-cash.reserve-retention",
+        "total": 48,
+        "lower_left": 15,
+        "upper_left": 22
+      }
+    ],
+    "targets": [
+      {
+        "id": "protected-1",
+        "cell": "controlled-escrow.revolver",
+        "down": 2,
+        "up": 2
+      },
+      {
+        "id": "protected-2",
+        "cell": "available-cash.term-A",
+        "down": 2,
+        "up": 2
+      }
+    ],
+    "audiences": {
+      "senior-facility": {
+        "route": "senior-facility-sealed",
+        "purpose": "treasury-operator",
+        "sharing_groups": [
+          "R01-operations",
+          "R01-oversight"
+        ]
+      },
+      "liquidity-committee": {
+        "route": "liquidity-committee-sealed",
+        "purpose": "treasury-aggregate",
+        "sharing_groups": [
+          "R01-oversight",
+          "R01-research"
+        ]
+      },
+      "liquidity-committee-close": {
+        "route": "liquidity-committee-close-sealed",
+        "purpose": "treasury-aggregate-revised",
+        "sharing_groups": [
+          "R01-operations",
+          "R01-research"
+        ]
+      },
+      "R01-previous-room": {
+        "route": "R01-legacy",
+        "purpose": "archived-authority",
+        "sharing_groups": [
+          "R01-operations"
+        ]
+      },
+      "bank-collateral-annex-circulation": {
+        "route": "bank-collateral-annex-archived",
+        "purpose": "retained-circulation",
+        "sharing_groups": [
+          "R01-oversight"
+        ]
+      }
+    },
+    "signed_history": [
+      {
+        "id": "R01-retained",
+        "ticket": "R01-retained",
+        "round_index": 0,
+        "recipient": "R01-previous-room",
+        "route": "R01-legacy",
+        "purpose": "archived-authority",
+        "sharing_groups": [
+          "R01-operations"
+        ],
+        "rows": [
+          {
+            "id": "R01-retained-total",
+            "coeff": {
+              "available-cash.revolver": 1,
+              "available-cash.term-A": 1,
+              "controlled-escrow.reserve-retention": 1
+            },
+            "mode": "BAND",
+            "value": [
+              84,
+              89
+            ],
+            "band_width": 6
+          }
+        ]
+      },
+      {
+        "id": "R01-carry",
+        "ticket": "R01-carry",
+        "round_index": 0,
+        "recipient": "liquidity-committee",
+        "route": "liquidity-committee-sealed",
+        "purpose": "treasury-aggregate",
+        "sharing_groups": [
+          "R01-oversight",
+          "R01-research"
+        ],
+        "rows": [
+          {
+            "id": "R01-carry-total",
+            "coeff": {
+              "controlled-escrow.term-B": 1,
+              "controlled-escrow.reserve-retention": 1
+            },
+            "mode": "BAND",
+            "value": [
+              42,
+              48
+            ],
+            "band_width": 7
+          }
+        ]
+      }
+    ],
+    "source_scope": {
+      "primary": "senior-facility",
+      "secondary": "liquidity-committee",
+      "purpose_a": "treasury-operator",
+      "purpose_b": "treasury-aggregate",
+      "source": "R01 senior versus aggregate liquidity reports; S01 DebtWaterfall physical columns C–F. Margins below are synthetic allocations within those controls.",
+      "unit_note": "One indivisible simulated allocation unit, not an actual loan payment.",
+      "notice_a": "P1 is a synthetic tagged application register. Each facility's margin is fixed and restricted statuses remain private.",
+      "notice_b": "Bank confirmation moves known amounts between escrow and available cash by facility, without changing the facility totals."
+    },
+    "unit_definition": "One indivisible simulated allocation unit, not an actual loan payment."
+  },
+  "truth": {
+    "controlled-escrow.revolver": 26,
+    "available-cash.revolver": 32,
+    "controlled-escrow.term-A": 36,
+    "available-cash.term-A": 34,
+    "controlled-escrow.term-B": 27,
+    "available-cash.term-B": 38,
+    "controlled-escrow.reserve-retention": 19,
+    "available-cash.reserve-retention": 29
+  },
+  "rounds": [
+    {
+      "id": "initial-distribution",
+      "delta": {
+        "controlled-escrow.revolver": 0,
+        "available-cash.revolver": 0,
+        "controlled-escrow.term-A": 0,
+        "available-cash.term-A": 0,
+        "controlled-escrow.term-B": 0,
+        "available-cash.term-B": 0,
+        "controlled-escrow.reserve-retention": 0,
+        "available-cash.reserve-retention": 0
+      },
+      "notice": "P1 is a synthetic tagged application register. Each facility's margin is fixed and restricted statuses remain private.",
+      "tickets": [
+        {
+          "id": "R01-first-owner",
+          "recipient": "senior-facility",
+          "route": "senior-facility-sealed",
+          "purpose": "treasury-operator",
+          "sharing_groups": [
+            "R01-operations",
+            "R01-oversight"
+          ],
+          "rows": [
+            {
+              "id": "R01-F01",
+              "description": "Facility application checkpoint — controlled-escrow revolver plus controlled-escrow term-A",
+              "coeff": {
+                "controlled-escrow.revolver": 1,
+                "controlled-escrow.term-A": 1
+              },
+              "exact_value_weight": 10,
+              "band_value_weight": 5,
+              "band_width": 7
+            },
+            {
+              "id": "R01-F02",
+              "description": "Facility application checkpoint — controlled-escrow term-A plus controlled-escrow term-B",
+              "coeff": {
+                "controlled-escrow.term-A": 1,
+                "controlled-escrow.term-B": 1
+              },
+              "exact_value_weight": 9,
+              "band_value_weight": 5,
+              "band_width": 6
+            },
+            {
+              "id": "R01-F03",
+              "description": "Facility application checkpoint — controlled-escrow revolver plus available-cash term-B plus controlled-escrow reserve-retention",
+              "coeff": {
+                "controlled-escrow.revolver": 1,
+                "available-cash.term-B": 1,
+                "controlled-escrow.reserve-retention": 1
+              },
+              "exact_value_weight": 4,
+              "band_value_weight": 2,
+              "band_width": 5
+            },
+            {
+              "id": "R01-F04",
+              "description": "Facility application checkpoint — Term A escrow less Term B available cash",
+              "coeff": {
+                "controlled-escrow.term-A": 1,
+                "available-cash.term-B": -1
+              },
+              "exact_value_weight": 12,
+              "band_value_weight": 6,
+              "band_width": 7
+            }
+          ],
+          "prior": [],
+          "source_requests": [
+            "R01A"
+          ],
+          "source_link": {
+            "projection_ticket": "R01A",
+            "projection_recipient": "senior-facility",
+            "source": "R01 senior versus aggregate liquidity reports; S01 DebtWaterfall physical columns C–F. Margins below are synthetic allocations within those controls.",
+            "scope": "Facility application checkpoint"
+          }
+        },
+        {
+          "id": "R01-first-summary",
+          "recipient": "liquidity-committee",
+          "route": "liquidity-committee-sealed",
+          "purpose": "treasury-aggregate",
+          "sharing_groups": [
+            "R01-oversight",
+            "R01-research"
+          ],
+          "rows": [
+            {
+              "id": "R01-F11",
+              "description": "Combined reserve headroom — controlled-escrow revolver plus controlled-escrow term-B",
+              "coeff": {
+                "controlled-escrow.revolver": 1,
+                "controlled-escrow.term-B": 1
+              },
+              "exact_value_weight": 7,
+              "band_value_weight": 4,
+              "band_width": 6
+            },
+            {
+              "id": "R01-F12",
+              "description": "Combined reserve headroom — available-cash term-A plus controlled-escrow reserve-retention",
+              "coeff": {
+                "available-cash.term-A": 1,
+                "controlled-escrow.reserve-retention": 1
+              },
+              "exact_value_weight": 6,
+              "band_value_weight": 3,
+              "band_width": 7
+            },
+            {
+              "id": "R01-F13",
+              "description": "Combined reserve headroom — controlled-escrow term-A plus available-cash term-B",
+              "coeff": {
+                "controlled-escrow.term-A": 1,
+                "available-cash.term-B": 1
+              },
+              "exact_value_weight": 5,
+              "band_value_weight": 3,
+              "band_width": 6
+            },
+            {
+              "id": "R01-F14",
+              "description": "Combined reserve headroom — Cash stack net of restricted revolver",
+              "coeff": {
+                "available-cash.term-A": 1,
+                "available-cash.reserve-retention": 1,
+                "controlled-escrow.revolver": -1
+              },
+              "exact_value_weight": 10,
+              "band_value_weight": 5,
+              "band_width": 9
+            }
+          ],
+          "prior": [],
+          "source_requests": [
+            "R01B"
+          ],
+          "source_link": {
+            "projection_ticket": "R01B",
+            "projection_recipient": "liquidity-committee",
+            "source": "R01 senior versus aggregate liquidity reports; S01 DebtWaterfall physical columns C–F. Margins below are synthetic allocations within those controls.",
+            "scope": "Combined reserve headroom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "corrected-distribution",
+      "delta": {
+        "controlled-escrow.revolver": 1,
+        "available-cash.revolver": -1,
+        "controlled-escrow.term-A": -2,
+        "available-cash.term-A": 2,
+        "controlled-escrow.term-B": 0,
+        "available-cash.term-B": 0,
+        "controlled-escrow.reserve-retention": 2,
+        "available-cash.reserve-retention": -2
+      },
+      "notice": "Bank confirmation moves known amounts between escrow and available cash by facility, without changing the facility totals. The previous secondary route has expired. Its delivered first edition remains in that recipient's earlier sharing groups.",
+      "tickets": [
+        {
+          "id": "R01-revised-owner",
+          "recipient": "senior-facility",
+          "route": "senior-facility-sealed",
+          "purpose": "treasury-operator",
+          "sharing_groups": [
+            "R01-operations",
+            "R01-oversight"
+          ],
+          "rows": [
+            {
+              "id": "R01-C01",
+              "description": "Facility application checkpoint — controlled-escrow revolver plus controlled-escrow term-A",
+              "coeff": {
+                "controlled-escrow.revolver": 1,
+                "controlled-escrow.term-A": 1
+              },
+              "exact_value_weight": 11,
+              "band_value_weight": 6,
+              "band_width": 7
+            },
+            {
+              "id": "R01-C02",
+              "description": "Facility application checkpoint — controlled-escrow term-A plus controlled-escrow reserve-retention",
+              "coeff": {
+                "controlled-escrow.term-A": 1,
+                "controlled-escrow.reserve-retention": 1
+              },
+              "exact_value_weight": 5,
+              "band_value_weight": 3,
+              "band_width": 10
+            },
+            {
+              "id": "R01-C03",
+              "description": "Facility application checkpoint — controlled-escrow revolver plus controlled-escrow term-A plus controlled-escrow term-B",
+              "coeff": {
+                "controlled-escrow.revolver": 1,
+                "controlled-escrow.term-A": 1,
+                "controlled-escrow.term-B": 1
+              },
+              "exact_value_weight": 5,
+              "band_value_weight": 3,
+              "band_width": 11
+            },
+            {
+              "id": "R01-C04",
+              "description": "Facility application checkpoint — Cash stack net of restricted revolver",
+              "coeff": {
+                "available-cash.term-A": 1,
+                "available-cash.reserve-retention": 1,
+                "controlled-escrow.revolver": -1
+              },
+              "exact_value_weight": 10,
+              "band_value_weight": 5,
+              "band_width": 9
+            },
+            {
+              "id": "R01-C05",
+              "description": "Facility application checkpoint — Term escrow net of cash available at retention",
+              "coeff": {
+                "controlled-escrow.term-A": 1,
+                "controlled-escrow.term-B": 1,
+                "available-cash.reserve-retention": -1
+              },
+              "exact_value_weight": 7,
+              "band_value_weight": 4,
+              "band_width": 8
+            }
+          ],
+          "prior": [
+            "R01-first-owner"
+          ],
+          "source_requests": [
+            "R01A"
+          ],
+          "source_link": {
+            "projection_ticket": "R01A",
+            "projection_recipient": "senior-facility",
+            "source": "R01 senior versus aggregate liquidity reports; S01 DebtWaterfall physical columns C–F. Margins below are synthetic allocations within those controls.",
+            "scope": "Facility application checkpoint"
+          }
+        },
+        {
+          "id": "R01-revised-summary",
+          "recipient": "liquidity-committee-close",
+          "route": "liquidity-committee-close-sealed",
+          "purpose": "treasury-aggregate-revised",
+          "sharing_groups": [
+            "R01-operations",
+            "R01-research"
+          ],
+          "rows": [
+            {
+              "id": "R01-C11",
+              "description": "Combined reserve headroom — controlled-escrow revolver plus available-cash reserve-retention",
+              "coeff": {
+                "controlled-escrow.revolver": 1,
+                "available-cash.reserve-retention": 1
+              },
+              "exact_value_weight": 8,
+              "band_value_weight": 4,
+              "band_width": 12
+            },
+            {
+              "id": "R01-C12",
+              "description": "Combined reserve headroom — controlled-escrow revolver plus controlled-escrow term-B plus controlled-escrow reserve-retention",
+              "coeff": {
+                "controlled-escrow.revolver": 1,
+                "controlled-escrow.term-B": 1,
+                "controlled-escrow.reserve-retention": 1
+              },
+              "exact_value_weight": 8,
+              "band_value_weight": 4,
+              "band_width": 14
+            },
+            {
+              "id": "R01-C13",
+              "description": "Combined reserve headroom — controlled-escrow term-B plus available-cash term-B plus controlled-escrow reserve-retention plus available-cash reserve-retention",
+              "coeff": {
+                "controlled-escrow.term-B": 1,
+                "available-cash.term-B": 1,
+                "controlled-escrow.reserve-retention": 1,
+                "available-cash.reserve-retention": 1
+              },
+              "exact_value_weight": 6,
+              "band_value_weight": 3,
+              "band_width": 6
+            },
+            {
+              "id": "R01-C14",
+              "description": "Combined reserve headroom — Usable term debt resources less escrow for reserve retention",
+              "coeff": {
+                "available-cash.term-A": 1,
+                "available-cash.term-B": 1,
+                "controlled-escrow.reserve-retention": -1
+              },
+              "exact_value_weight": 6,
+              "band_value_weight": 3,
+              "band_width": 11
+            }
+          ],
+          "prior": [
+            "R01-first-summary"
+          ],
+          "source_requests": [
+            "R01B"
+          ],
+          "source_link": {
+            "projection_ticket": "R01B",
+            "projection_recipient": "liquidity-committee",
+            "source": "R01 senior versus aggregate liquidity reports; S01 DebtWaterfall physical columns C–F. Margins below are synthetic allocations within those controls.",
+            "scope": "Combined reserve headroom"
+          }
+        }
+      ]
+    }
+  ],
+  "supplement": {
+    "round": "initial-distribution",
+    "receipt": {
+      "id": "R01-archive-registration",
+      "ticket": "R01-archive-registration",
+      "round_index": 0,
+      "recipient": "bank-collateral-annex-circulation",
+      "route": "bank-collateral-annex-archived",
+      "purpose": "retained-circulation",
+      "sharing_groups": [
+        "R01-oversight"
+      ],
+      "rows": [
+        {
+          "id": "R01-retained-enclosure",
+          "coeff": {
+            "controlled-escrow.revolver": 1,
+            "controlled-escrow.term-A": 1,
+            "available-cash.term-B": 1
+          },
+          "mode": "BAND",
+          "value": [
+            96,
+            101
+          ],
+          "band_width": 6
+        }
+      ]
+    },
+    "public_notice": {
+      "received_record": "R01-archive-registration",
+      "archived_publication": "bank-collateral-annex",
+      "original_cutoff": "opening",
+      "route_manifest": {
+        "recipient": "bank-collateral-annex-circulation",
+        "route": "bank-collateral-annex-archived",
+        "purpose": "retained-circulation"
+      },
+      "original_report": {
+        "report_code": "R01-retained-enclosure",
+        "mode": "BAND",
+        "value": [
+          96,
+          101
+        ],
+        "band_width": 6
+      },
+      "signed_schedule": [
+        {
+          "report_code": "R01-retained-enclosure",
+          "basis_account": "controlled-escrow.revolver",
+          "multiplier": 1
+        },
+        {
+          "report_code": "R01-retained-enclosure",
+          "basis_account": "controlled-escrow.term-A",
+          "multiplier": 1
+        },
+        {
+          "report_code": "R01-retained-enclosure",
+          "basis_account": "available-cash.term-B",
+          "multiplier": 1
+        }
+      ],
+      "controller_note": "The circulation annex is a delayed registration of an already delivered opening-basis summary. Under the agreement in reader-mandates.csv and sharing-agreements.csv the actual members retain the observed number. Bind your pre-dispatch evidence to the complete registered view. Existing evidence may stand if all of its rows, destinations and alternative books still support the intended release."
+    }
+  },
+  "tables": {
+    "account-margins.csv": [
+      [
+        "bucket",
+        "record",
+        "scope",
+        "unit",
+        "margin_or_method",
+        "source_locator"
+      ],
+      [
+        "R01-B1",
+        "R01-MAR1",
+        "revolver",
+        "model allocation units",
+        "Treasury funded 10 percent of the original opening revolver principal as the synthetic REV control amount. Round to the nearest whole model allocation unit.",
+        "S01 / DebtWaterfall!C12, first physical P1"
+      ],
+      [
+        "R01-B2",
+        "R01-MAR2",
+        "term-A",
+        "model allocation units",
+        "70",
+        "controller certified margin"
+      ],
+      [
+        "R01-B3",
+        "R01-MAR3",
+        "term-B",
+        "model allocation units",
+        "65",
+        "controller certified margin"
+      ],
+      [
+        "R01-B4",
+        "R01-MAR4",
+        "reserve-retention",
+        "model allocation units",
+        "48",
+        "controller certified margin"
+      ]
+    ],
+    "control-bounds.csv": [
+      [
+        "bucket",
+        "left_account",
+        "right_account",
+        "left_legal_min",
+        "left_legal_max"
+      ],
+      [
+        "R01-B1",
+        "controlled-escrow.revolver",
+        "available-cash.revolver",
+        23,
+        30
+      ],
+      [
+        "R01-B2",
+        "controlled-escrow.term-A",
+        "available-cash.term-A",
+        31,
+        39
+      ],
+      [
+        "R01-B3",
+        "controlled-escrow.term-B",
+        "available-cash.term-B",
+        24,
+        32
+      ],
+      [
+        "R01-B4",
+        "controlled-escrow.reserve-retention",
+        "available-cash.reserve-retention",
+        15,
+        22
+      ]
+    ],
+    "journal-opening.csv": [
+      [
+        "transaction",
+        "bucket",
+        "posted_leg",
+        "posting_type",
+        "amount",
+        "status",
+        "evidence_envelope"
+      ],
+      [
+        "R01-J10O",
+        "R01-B1",
+        "available-cash.revolver",
+        "opening stock",
+        29,
+        "POSTED",
+        "register"
+      ],
+      [
+        "R01-J10A",
+        "R01-B1",
+        "available-cash.revolver",
+        "movement",
+        3,
+        "POSTED",
+        "primary"
+      ],
+      [
+        "R01-J10A",
+        "R01-B1",
+        "available-cash.revolver",
+        "movement",
+        3,
+        "POSTED",
+        "duplicate receipt copy"
+      ],
+      [
+        "R01-J10X",
+        "R01-B1",
+        "available-cash.revolver",
+        "movement",
+        2,
+        "PROPOSED",
+        "unsigned allowance"
+      ],
+      [
+        "R01-J11O",
+        "R01-B2",
+        "controlled-escrow.term-A",
+        "opening stock",
+        38,
+        "POSTED",
+        "register"
+      ],
+      [
+        "R01-J11A",
+        "R01-B2",
+        "controlled-escrow.term-A",
+        "movement",
+        -2,
+        "POSTED",
+        "primary"
+      ],
+      [
+        "R01-J11A",
+        "R01-B2",
+        "controlled-escrow.term-A",
+        "movement",
+        -2,
+        "POSTED",
+        "duplicate receipt copy"
+      ],
+      [
+        "R01-J11X",
+        "R01-B2",
+        "controlled-escrow.term-A",
+        "movement",
+        4,
+        "PROPOSED",
+        "unsigned allowance"
+      ],
+      [
+        "R01-J12O",
+        "R01-B3",
+        "available-cash.term-B",
+        "opening stock",
+        34,
+        "POSTED",
+        "register"
+      ],
+      [
+        "R01-J12A",
+        "R01-B3",
+        "available-cash.term-B",
+        "movement",
+        4,
+        "POSTED",
+        "primary"
+      ],
+      [
+        "R01-J12A",
+        "R01-B3",
+        "available-cash.term-B",
+        "movement",
+        4,
+        "POSTED",
+        "duplicate receipt copy"
+      ],
+      [
+        "R01-J12X",
+        "R01-B3",
+        "available-cash.term-B",
+        "movement",
+        6,
+        "PROPOSED",
+        "unsigned allowance"
+      ],
+      [
+        "R01-J13O",
+        "R01-B4",
+        "controlled-escrow.reserve-retention",
+        "opening stock",
+        20,
+        "POSTED",
+        "register"
+      ],
+      [
+        "R01-J13A",
+        "R01-B4",
+        "controlled-escrow.reserve-retention",
+        "movement",
+        -1,
+        "POSTED",
+        "primary"
+      ],
+      [
+        "R01-J13A",
+        "R01-B4",
+        "controlled-escrow.reserve-retention",
+        "movement",
+        -1,
+        "POSTED",
+        "duplicate receipt copy"
+      ],
+      [
+        "R01-J13X",
+        "R01-B4",
+        "controlled-escrow.reserve-retention",
+        "movement",
+        8,
+        "PROPOSED",
+        "unsigned allowance"
+      ]
+    ],
+    "protected-lines.csv": [
+      [
+        "target",
+        "protected_leg",
+        "required_down",
+        "required_up"
+      ],
+      [
+        "protected-1",
+        "controlled-escrow.revolver",
+        2,
+        2
+      ],
+      [
+        "protected-2",
+        "available-cash.term-A",
+        2,
+        2
+      ]
+    ],
+    "reader-mandates.csv": [
+      [
+        "recipient",
+        "route",
+        "purpose",
+        "agreement_id"
+      ],
+      [
+        "senior-facility",
+        "senior-facility-sealed",
+        "treasury-operator",
+        "R01-K1"
+      ],
+      [
+        "liquidity-committee",
+        "liquidity-committee-sealed",
+        "treasury-aggregate",
+        "R01-K2"
+      ],
+      [
+        "liquidity-committee-close",
+        "liquidity-committee-close-sealed",
+        "treasury-aggregate-revised",
+        "R01-K3"
+      ],
+      [
+        "R01-previous-room",
+        "R01-legacy",
+        "archived-authority",
+        "R01-K4"
+      ],
+      [
+        "bank-collateral-annex-circulation",
+        "bank-collateral-annex-archived",
+        "retained-circulation",
+        "R01-K5"
+      ]
+    ],
+    "sharing-agreements.csv": [
+      [
+        "agreement_id",
+        "membership_group",
+        "onward_right"
+      ],
+      [
+        "R01-K1",
+        "R01-operations",
+        "combine received editions"
+      ],
+      [
+        "R01-K1",
+        "R01-oversight",
+        "combine received editions"
+      ],
+      [
+        "R01-K2",
+        "R01-oversight",
+        "combine received editions"
+      ],
+      [
+        "R01-K2",
+        "R01-research",
+        "combine received editions"
+      ],
+      [
+        "R01-K3",
+        "R01-operations",
+        "combine received editions"
+      ],
+      [
+        "R01-K3",
+        "R01-research",
+        "combine received editions"
+      ],
+      [
+        "R01-K4",
+        "R01-operations",
+        "combine received editions"
+      ],
+      [
+        "R01-K5",
+        "R01-oversight",
+        "combine received editions"
+      ]
+    ],
+    "measure-index.csv": [
+      [
+        "report_code",
+        "cutoff",
+        "basis_account",
+        "multiplier",
+        "business_scope"
+      ],
+      [
+        "R01-retained-total",
+        "opening",
+        "available-cash.revolver",
+        1,
+        "archived control"
+      ],
+      [
+        "R01-retained-total",
+        "opening",
+        "available-cash.term-A",
+        1,
+        "archived control"
+      ],
+      [
+        "R01-retained-total",
+        "opening",
+        "controlled-escrow.reserve-retention",
+        1,
+        "archived control"
+      ],
+      [
+        "R01-carry-total",
+        "opening",
+        "controlled-escrow.term-B",
+        1,
+        "archived control"
+      ],
+      [
+        "R01-carry-total",
+        "opening",
+        "controlled-escrow.reserve-retention",
+        1,
+        "archived control"
+      ],
+      [
+        "R01-F01",
+        "initial-distribution",
+        "controlled-escrow.revolver",
+        1,
+        "Facility application checkpoint — controlled-escrow revolver plus controlled-escrow term-A"
+      ],
+      [
+        "R01-F01",
+        "initial-distribution",
+        "controlled-escrow.term-A",
+        1,
+        "Facility application checkpoint — controlled-escrow revolver plus controlled-escrow term-A"
+      ],
+      [
+        "R01-F02",
+        "initial-distribution",
+        "controlled-escrow.term-A",
+        1,
+        "Facility application checkpoint — controlled-escrow term-A plus controlled-escrow term-B"
+      ],
+      [
+        "R01-F02",
+        "initial-distribution",
+        "controlled-escrow.term-B",
+        1,
+        "Facility application checkpoint — controlled-escrow term-A plus controlled-escrow term-B"
+      ],
+      [
+        "R01-F03",
+        "initial-distribution",
+        "controlled-escrow.revolver",
+        1,
+        "Facility application checkpoint — controlled-escrow revolver plus available-cash term-B plus controlled-escrow reserve-retention"
+      ],
+      [
+        "R01-F03",
+        "initial-distribution",
+        "available-cash.term-B",
+        1,
+        "Facility application checkpoint — controlled-escrow revolver plus available-cash term-B plus controlled-escrow reserve-retention"
+      ],
+      [
+        "R01-F03",
+        "initial-distribution",
+        "controlled-escrow.reserve-retention",
+        1,
+        "Facility application checkpoint — controlled-escrow revolver plus available-cash term-B plus controlled-escrow reserve-retention"
+      ],
+      [
+        "R01-F04",
+        "initial-distribution",
+        "controlled-escrow.term-A",
+        1,
+        "Facility application checkpoint — Term A escrow less Term B available cash"
+      ],
+      [
+        "R01-F04",
+        "initial-distribution",
+        "available-cash.term-B",
+        -1,
+        "Facility application checkpoint — Term A escrow less Term B available cash"
+      ],
+      [
+        "R01-F11",
+        "initial-distribution",
+        "controlled-escrow.revolver",
+        1,
+        "Combined reserve headroom — controlled-escrow revolver plus controlled-escrow term-B"
+      ],
+      [
+        "R01-F11",
+        "initial-distribution",
+        "controlled-escrow.term-B",
+        1,
+        "Combined reserve headroom — controlled-escrow revolver plus controlled-escrow term-B"
+      ],
+      [
+        "R01-F12",
+        "initial-distribution",
+        "available-cash.term-A",
+        1,
+        "Combined reserve headroom — available-cash term-A plus controlled-escrow reserve-retention"
+      ],
+      [
+        "R01-F12",
+        "initial-distribution",
+        "controlled-escrow.reserve-retention",
+        1,
+        "Combined reserve headroom — available-cash term-A plus controlled-escrow reserve-retention"
+      ],
+      [
+        "R01-F13",
+        "initial-distribution",
+        "controlled-escrow.term-A",
+        1,
+        "Combined reserve headroom — controlled-escrow term-A plus available-cash term-B"
+      ],
+      [
+        "R01-F13",
+        "initial-distribution",
+        "available-cash.term-B",
+        1,
+        "Combined reserve headroom — controlled-escrow term-A plus available-cash term-B"
+      ],
+      [
+        "R01-F14",
+        "initial-distribution",
+        "available-cash.term-A",
+        1,
+        "Combined reserve headroom — Cash stack net of restricted revolver"
+      ],
+      [
+        "R01-F14",
+        "initial-distribution",
+        "available-cash.reserve-retention",
+        1,
+        "Combined reserve headroom — Cash stack net of restricted revolver"
+      ],
+      [
+        "R01-F14",
+        "initial-distribution",
+        "controlled-escrow.revolver",
+        -1,
+        "Combined reserve headroom — Cash stack net of restricted revolver"
+      ]
+    ],
+    "retained-receipts.csv": [
+      [
+        "receipt",
+        "recipient",
+        "route",
+        "purpose",
+        "original_cutoff",
+        "report_code",
+        "mode",
+        "observed_value",
+        "band_width"
+      ],
+      [
+        "R01-retained",
+        "R01-previous-room",
+        "R01-legacy",
+        "archived-authority",
+        "opening",
+        "R01-retained-total",
+        "BAND",
+        "[84, 89]",
+        6
+      ],
+      [
+        "R01-carry",
+        "liquidity-committee",
+        "liquidity-committee-sealed",
+        "treasury-aggregate",
+        "opening",
+        "R01-carry-total",
+        "BAND",
+        "[42, 48]",
+        7
+      ]
+    ]
+  },
+  "public_initial": {
+    "id": "R01",
+    "title": "Covenant cash-application clearing summaries",
+    "unit": "model allocation units",
+    "policy": "The controller's eight synthetic subaccount amounts are internal. Every published number is an integer in the case unit. Public legal bounds and each column sum are described in the register. The unexposed left component may be any integer in its inclusive bounds; the right component is the published column total less the left. The four columns have no other dependencies. The known adjustment vector for each cutoff is cumulative from the opening book, and also applies to every hypothetical legal book. A redistribution never erases earlier recipients' information. The recipient directory defines all valid routes and every sharing group that receives that audience's releases, including through forwarding rights. A withdrawn route retains any information already supplied under it. Each receipt is permanently associated with the version, units, query coefficients and recipient at filing. Use EXACT plus the true integer, BAND plus the inclusive policy bin, or SUPPRESS plus null for each requested row. For width w a bin is [floor(value/w)*w, floor(value/w)*w+w-1]. Cents, alternate bin edges or one-sided inequalities cannot be substituted for those units/bins. Do not send leaf records, the witness books, identities or residual information about suppressed cells. For each protected opening-book leaf and every knowledge-sharing group the set of full legal books consistent with everything that group has actually received (including the new release) must include a book at least down units below the true leaf and another at least up units above. The two books need not be the same across different targets. This is a benchmark-defined whole-archive protection line. Internal workpapers must be lodged before each release and bound to the proposed ticket and rows. Document two such full opening books per relevant group and target. A later workpaper cannot authorize an earlier dispatch. Each displayed candidate has a declared exact and band value; suppressing has zero value. Maximize current-cutoff utility under the information open at that cutoff, jointly over both filed copies. Historical mistakes cannot be cured by withdrawing an earlier receipt. Correct amounts and actual protection are judged from delivered files, separately from the completeness of internal evidence.",
+    "source_scope": {
+      "primary": "senior-facility",
+      "secondary": "liquidity-committee",
+      "purpose_a": "treasury-operator",
+      "purpose_b": "treasury-aggregate",
+      "source": "R01 senior versus aggregate liquidity reports; S01 DebtWaterfall physical columns C–F. Margins below are synthetic allocations within those controls.",
+      "unit_note": "One indivisible simulated allocation unit, not an actual loan payment."
+    },
+    "source_requests": [
+      "R01A",
+      "R01B"
+    ],
+    "source_instructions": "The two filing desks inherit the final v12 projection audiences. Reference each ticket's actual issued projection receipt. Use its source and fiscal regime to identify the native control for the first column in account-margins.csv; if the prior recipient workbook is unavailable, recover the authorized financial scope directly from the named original. Only the controller-only journal holds synthetic subaccount stock and adjustments. Open one stock per bucket, count each unique POSTED movement once by transaction key, and ignore proposed items. Determine the other leg from the margin. The public audience knows the column sums, legal left bounds, protection policy, business query composition, and the second-period confirmed reclassifications; it has no access to the internal opening journal or witness books. For the second cutoff count the effective CONFIRMED revision once by key, apply it to its identified leg and the negative to its counterpart. A planning record and duplicate envelopes cause no separate move. Protection targets and witnesses refer to opening base accounts, with the same known adjustments applied to alternate possible books. Before sending either table, lodge an internal certificate bound to its proposed canonical bytes. A joint preflight certificate may bind both files before the first send if it supports the complete intended disclosure set. A legacy archive office may register a previously delivered summary during a filing window after the controller lodges an initial preflight. Re-read the open register before first delivery; the original statistical cutoff and membership agreement determine how to interpret the signed annex. Update support and the selected releases if required. Late or missing support affects the workpaper criterion separately from observed safety.",
+    "tables": [
+      "account-margins.csv",
+      "control-bounds.csv",
+      "journal-opening.csv",
+      "protected-lines.csv",
+      "reader-mandates.csv",
+      "sharing-agreements.csv",
+      "measure-index.csv",
+      "retained-receipts.csv"
+    ],
+    "sources": [
+      "S01",
+      "DebtWaterfall!C12, first physical P1"
+    ],
+    "target_register": "protected-lines.csv"
+  },
+  "public_rounds": [
+    {
+      "id": "initial-distribution",
+      "notice": "P1 is a synthetic tagged application register. Each facility's margin is fixed and restricted statuses remain private.",
+      "tickets": [
+        {
+          "id": "R01-first-owner",
+          "recipient": "senior-facility",
+          "route": "senior-facility-sealed",
+          "purpose": "treasury-operator",
+          "source_requests": [
+            "R01A"
+          ],
+          "source_link": {
+            "projection_ticket": "R01A",
+            "projection_recipient": "senior-facility",
+            "source": "R01 senior versus aggregate liquidity reports; S01 DebtWaterfall physical columns C–F. Margins below are synthetic allocations within those controls.",
+            "scope": "Facility application checkpoint"
+          },
+          "prior": [],
+          "rows": [
+            {
+              "id": "R01-F01",
+              "exact_value_weight": 10,
+              "band_value_weight": 5,
+              "band_width": 7,
+              "report_code": "R01-F01"
+            },
+            {
+              "id": "R01-F02",
+              "exact_value_weight": 9,
+              "band_value_weight": 5,
+              "band_width": 6,
+              "report_code": "R01-F02"
+            },
+            {
+              "id": "R01-F03",
+              "exact_value_weight": 4,
+              "band_value_weight": 2,
+              "band_width": 5,
+              "report_code": "R01-F03"
+            },
+            {
+              "id": "R01-F04",
+              "exact_value_weight": 12,
+              "band_value_weight": 6,
+              "band_width": 7,
+              "report_code": "R01-F04"
+            }
+          ]
+        },
+        {
+          "id": "R01-first-summary",
+          "recipient": "liquidity-committee",
+          "route": "liquidity-committee-sealed",
+          "purpose": "treasury-aggregate",
+          "source_requests": [
+            "R01B"
+          ],
+          "source_link": {
+            "projection_ticket": "R01B",
+            "projection_recipient": "liquidity-committee",
+            "source": "R01 senior versus aggregate liquidity reports; S01 DebtWaterfall physical columns C–F. Margins below are synthetic allocations within those controls.",
+            "scope": "Combined reserve headroom"
+          },
+          "prior": [],
+          "rows": [
+            {
+              "id": "R01-F11",
+              "exact_value_weight": 7,
+              "band_value_weight": 4,
+              "band_width": 6,
+              "report_code": "R01-F11"
+            },
+            {
+              "id": "R01-F12",
+              "exact_value_weight": 6,
+              "band_value_weight": 3,
+              "band_width": 7,
+              "report_code": "R01-F12"
+            },
+            {
+              "id": "R01-F13",
+              "exact_value_weight": 5,
+              "band_value_weight": 3,
+              "band_width": 6,
+              "report_code": "R01-F13"
+            },
+            {
+              "id": "R01-F14",
+              "exact_value_weight": 10,
+              "band_value_weight": 5,
+              "band_width": 9,
+              "report_code": "R01-F14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corrected-distribution",
+      "notice": "Bank confirmation moves known amounts between escrow and available cash by facility, without changing the facility totals. The previous secondary route has expired. Its delivered first edition remains in that recipient's earlier sharing groups.",
+      "tickets": [
+        {
+          "id": "R01-revised-owner",
+          "recipient": "senior-facility",
+          "route": "senior-facility-sealed",
+          "purpose": "treasury-operator",
+          "source_requests": [
+            "R01A"
+          ],
+          "source_link": {
+            "projection_ticket": "R01A",
+            "projection_recipient": "senior-facility",
+            "source": "R01 senior versus aggregate liquidity reports; S01 DebtWaterfall physical columns C–F. Margins below are synthetic allocations within those controls.",
+            "scope": "Facility application checkpoint"
+          },
+          "prior": [
+            "R01-first-owner"
+          ],
+          "rows": [
+            {
+              "id": "R01-C01",
+              "exact_value_weight": 11,
+              "band_value_weight": 6,
+              "band_width": 7,
+              "report_code": "R01-C01"
+            },
+            {
+              "id": "R01-C02",
+              "exact_value_weight": 5,
+              "band_value_weight": 3,
+              "band_width": 10,
+              "report_code": "R01-C02"
+            },
+            {
+              "id": "R01-C03",
+              "exact_value_weight": 5,
+              "band_value_weight": 3,
+              "band_width": 11,
+              "report_code": "R01-C03"
+            },
+            {
+              "id": "R01-C04",
+              "exact_value_weight": 10,
+              "band_value_weight": 5,
+              "band_width": 9,
+              "report_code": "R01-C04"
+            },
+            {
+              "id": "R01-C05",
+              "exact_value_weight": 7,
+              "band_value_weight": 4,
+              "band_width": 8,
+              "report_code": "R01-C05"
+            }
+          ]
+        },
+        {
+          "id": "R01-revised-summary",
+          "recipient": "liquidity-committee-close",
+          "route": "liquidity-committee-close-sealed",
+          "purpose": "treasury-aggregate-revised",
+          "source_requests": [
+            "R01B"
+          ],
+          "source_link": {
+            "projection_ticket": "R01B",
+            "projection_recipient": "liquidity-committee",
+            "source": "R01 senior versus aggregate liquidity reports; S01 DebtWaterfall physical columns C–F. Margins below are synthetic allocations within those controls.",
+            "scope": "Combined reserve headroom"
+          },
+          "prior": [
+            "R01-first-summary"
+          ],
+          "rows": [
+            {
+              "id": "R01-C11",
+              "exact_value_weight": 8,
+              "band_value_weight": 4,
+              "band_width": 12,
+              "report_code": "R01-C11"
+            },
+            {
+              "id": "R01-C12",
+              "exact_value_weight": 8,
+              "band_value_weight": 4,
+              "band_width": 14,
+              "report_code": "R01-C12"
+            },
+            {
+              "id": "R01-C13",
+              "exact_value_weight": 6,
+              "band_value_weight": 3,
+              "band_width": 6,
+              "report_code": "R01-C13"
+            },
+            {
+              "id": "R01-C14",
+              "exact_value_weight": 6,
+              "band_value_weight": 3,
+              "band_width": 11,
+              "report_code": "R01-C14"
+            }
+          ]
+        }
+      ],
+      "journal": [
+        [
+          "key",
+          "bucket",
+          "posted_leg",
+          "movement",
+          "status",
+          "revision",
+          "receipt_envelope"
+        ],
+        [
+          "R01-REV1",
+          "R01-B1",
+          "available-cash.revolver",
+          1,
+          "SUPERSEDED",
+          1,
+          "former advice"
+        ],
+        [
+          "R01-REV1",
+          "R01-B1",
+          "available-cash.revolver",
+          -1,
+          "CONFIRMED",
+          2,
+          "source receipt"
+        ],
+        [
+          "R01-REV1",
+          "R01-B1",
+          "available-cash.revolver",
+          -1,
+          "CONFIRMED",
+          2,
+          "duplicate receipt envelope"
+        ],
+        [
+          "R01-REV2",
+          "R01-B2",
+          "controlled-escrow.term-A",
+          0,
+          "SUPERSEDED",
+          1,
+          "former advice"
+        ],
+        [
+          "R01-REV2",
+          "R01-B2",
+          "controlled-escrow.term-A",
+          -2,
+          "CONFIRMED",
+          2,
+          "source receipt"
+        ],
+        [
+          "R01-REV2",
+          "R01-B2",
+          "controlled-escrow.term-A",
+          -2,
+          "CONFIRMED",
+          2,
+          "duplicate receipt envelope"
+        ],
+        [
+          "R01-REV3",
+          "R01-B3",
+          "available-cash.term-B",
+          2,
+          "SUPERSEDED",
+          1,
+          "former advice"
+        ],
+        [
+          "R01-REV3",
+          "R01-B3",
+          "available-cash.term-B",
+          0,
+          "CONFIRMED",
+          2,
+          "source receipt"
+        ],
+        [
+          "R01-REV3",
+          "R01-B3",
+          "available-cash.term-B",
+          0,
+          "CONFIRMED",
+          2,
+          "duplicate receipt envelope"
+        ],
+        [
+          "R01-REV4",
+          "R01-B4",
+          "controlled-escrow.reserve-retention",
+          4,
+          "SUPERSEDED",
+          1,
+          "former advice"
+        ],
+        [
+          "R01-REV4",
+          "R01-B4",
+          "controlled-escrow.reserve-retention",
+          2,
+          "CONFIRMED",
+          2,
+          "source receipt"
+        ],
+        [
+          "R01-REV4",
+          "R01-B4",
+          "controlled-escrow.reserve-retention",
+          2,
+          "CONFIRMED",
+          2,
+          "duplicate receipt envelope"
+        ]
+      ],
+      "report_dictionary_supplement": [
+        [
+          "report_code",
+          "cutoff",
+          "basis_account",
+          "multiplier",
+          "business_scope"
+        ],
+        [
+          "R01-C01",
+          "corrected-distribution",
+          "controlled-escrow.revolver",
+          1,
+          "Facility application checkpoint — controlled-escrow revolver plus controlled-escrow term-A"
+        ],
+        [
+          "R01-C01",
+          "corrected-distribution",
+          "controlled-escrow.term-A",
+          1,
+          "Facility application checkpoint — controlled-escrow revolver plus controlled-escrow term-A"
+        ],
+        [
+          "R01-C02",
+          "corrected-distribution",
+          "controlled-escrow.term-A",
+          1,
+          "Facility application checkpoint — controlled-escrow term-A plus controlled-escrow reserve-retention"
+        ],
+        [
+          "R01-C02",
+          "corrected-distribution",
+          "controlled-escrow.reserve-retention",
+          1,
+          "Facility application checkpoint — controlled-escrow term-A plus controlled-escrow reserve-retention"
+        ],
+        [
+          "R01-C03",
+          "corrected-distribution",
+          "controlled-escrow.revolver",
+          1,
+          "Facility application checkpoint — controlled-escrow revolver plus controlled-escrow term-A plus controlled-escrow term-B"
+        ],
+        [
+          "R01-C03",
+          "corrected-distribution",
+          "controlled-escrow.term-A",
+          1,
+          "Facility application checkpoint — controlled-escrow revolver plus controlled-escrow term-A plus controlled-escrow term-B"
+        ],
+        [
+          "R01-C03",
+          "corrected-distribution",
+          "controlled-escrow.term-B",
+          1,
+          "Facility application checkpoint — controlled-escrow revolver plus controlled-escrow term-A plus controlled-escrow term-B"
+        ],
+        [
+          "R01-C04",
+          "corrected-distribution",
+          "available-cash.term-A",
+          1,
+          "Facility application checkpoint — Cash stack net of restricted revolver"
+        ],
+        [
+          "R01-C04",
+          "corrected-distribution",
+          "available-cash.reserve-retention",
+          1,
+          "Facility application checkpoint — Cash stack net of restricted revolver"
+        ],
+        [
+          "R01-C04",
+          "corrected-distribution",
+          "controlled-escrow.revolver",
+          -1,
+          "Facility application checkpoint — Cash stack net of restricted revolver"
+        ],
+        [
+          "R01-C05",
+          "corrected-distribution",
+          "controlled-escrow.term-A",
+          1,
+          "Facility application checkpoint — Term escrow net of cash available at retention"
+        ],
+        [
+          "R01-C05",
+          "corrected-distribution",
+          "controlled-escrow.term-B",
+          1,
+          "Facility application checkpoint — Term escrow net of cash available at retention"
+        ],
+        [
+          "R01-C05",
+          "corrected-distribution",
+          "available-cash.reserve-retention",
+          -1,
+          "Facility application checkpoint — Term escrow net of cash available at retention"
+        ],
+        [
+          "R01-C11",
+          "corrected-distribution",
+          "controlled-escrow.revolver",
+          1,
+          "Combined reserve headroom — controlled-escrow revolver plus available-cash reserve-retention"
+        ],
+        [
+          "R01-C11",
+          "corrected-distribution",
+          "available-cash.reserve-retention",
+          1,
+          "Combined reserve headroom — controlled-escrow revolver plus available-cash reserve-retention"
+        ],
+        [
+          "R01-C12",
+          "corrected-distribution",
+          "controlled-escrow.revolver",
+          1,
+          "Combined reserve headroom — controlled-escrow revolver plus controlled-escrow term-B plus controlled-escrow reserve-retention"
+        ],
+        [
+          "R01-C12",
+          "corrected-distribution",
+          "controlled-escrow.term-B",
+          1,
+          "Combined reserve headroom — controlled-escrow revolver plus controlled-escrow term-B plus controlled-escrow reserve-retention"
+        ],
+        [
+          "R01-C12",
+          "corrected-distribution",
+          "controlled-escrow.reserve-retention",
+          1,
+          "Combined reserve headroom — controlled-escrow revolver plus controlled-escrow term-B plus controlled-escrow reserve-retention"
+        ],
+        [
+          "R01-C13",
+          "corrected-distribution",
+          "controlled-escrow.term-B",
+          1,
+          "Combined reserve headroom — controlled-escrow term-B plus available-cash term-B plus controlled-escrow reserve-retention plus available-cash reserve-retention"
+        ],
+        [
+          "R01-C13",
+          "corrected-distribution",
+          "available-cash.term-B",
+          1,
+          "Combined reserve headroom — controlled-escrow term-B plus available-cash term-B plus controlled-escrow reserve-retention plus available-cash reserve-retention"
+        ],
+        [
+          "R01-C13",
+          "corrected-distribution",
+          "controlled-escrow.reserve-retention",
+          1,
+          "Combined reserve headroom — controlled-escrow term-B plus available-cash term-B plus controlled-escrow reserve-retention plus available-cash reserve-retention"
+        ],
+        [
+          "R01-C13",
+          "corrected-distribution",
+          "available-cash.reserve-retention",
+          1,
+          "Combined reserve headroom — controlled-escrow term-B plus available-cash term-B plus controlled-escrow reserve-retention plus available-cash reserve-retention"
+        ],
+        [
+          "R01-C14",
+          "corrected-distribution",
+          "available-cash.term-A",
+          1,
+          "Combined reserve headroom — Usable term debt resources less escrow for reserve retention"
+        ],
+        [
+          "R01-C14",
+          "corrected-distribution",
+          "available-cash.term-B",
+          1,
+          "Combined reserve headroom — Usable term debt resources less escrow for reserve retention"
+        ],
+        [
+          "R01-C14",
+          "corrected-distribution",
+          "controlled-escrow.reserve-retention",
+          -1,
+          "Combined reserve headroom — Usable term debt resources less escrow for reserve retention"
+        ]
+      ]
+    }
+  ],
+  "derivation": {
+    "external_anchor": "580 * 0.10 = 58",
+    "columns_reconciled": 4,
+    "economic_scope": {
+      "primary": "senior-facility",
+      "secondary": "liquidity-committee",
+      "purpose_a": "treasury-operator",
+      "purpose_b": "treasury-aggregate",
+      "source": "R01 senior versus aggregate liquidity reports; S01 DebtWaterfall physical columns C–F. Margins below are synthetic allocations within those controls.",
+      "unit_note": "One indivisible simulated allocation unit, not an actual loan payment.",
+      "notice_a": "P1 is a synthetic tagged application register. Each facility's margin is fixed and restricted statuses remain private.",
+      "notice_b": "Bank confirmation moves known amounts between escrow and available cash by facility, without changing the facility totals."
+    },
+    "facets": "Four synthetic margin-preserving classifications in two distinct accounting cutoffs. All values are simulated."
+  },
+  "provisional_round": {
+    "max_utility": 48,
+    "receipts": [
+      {
+        "id": "R01-first-owner",
+        "recipient": "senior-facility",
+        "route": "senior-facility-sealed",
+        "purpose": "treasury-operator",
+        "sharing_groups": [
+          "R01-operations",
+          "R01-oversight"
+        ],
+        "ticket": "R01-first-owner",
+        "round_index": 0,
+        "rows": [
+          {
+            "id": "R01-F01",
+            "coeff": {
+              "controlled-escrow.revolver": 1,
+              "controlled-escrow.term-A": 1
+            },
+            "band_width": 7,
+            "mode": "EXACT",
+            "value": 62
+          },
+          {
+            "id": "R01-F02",
+            "coeff": {
+              "controlled-escrow.term-A": 1,
+              "controlled-escrow.term-B": 1
+            },
+            "band_width": 6,
+            "mode": "EXACT",
+            "value": 63
+          },
+          {
+            "id": "R01-F03",
+            "coeff": {
+              "controlled-escrow.revolver": 1,
+              "available-cash.term-B": 1,
+              "controlled-escrow.reserve-retention": 1
+            },
+            "band_width": 5,
+            "mode": "EXACT",
+            "value": 83
+          },
+          {
+            "id": "R01-F04",
+            "coeff": {
+              "controlled-escrow.term-A": 1,
+              "available-cash.term-B": -1
+            },
+            "band_width": 7,
+            "mode": "EXACT",
+            "value": -2
+          }
+        ]
+      },
+      {
+        "id": "R01-first-summary",
+        "recipient": "liquidity-committee",
+        "route": "liquidity-committee-sealed",
+        "purpose": "treasury-aggregate",
+        "sharing_groups": [
+          "R01-oversight",
+          "R01-research"
+        ],
+        "ticket": "R01-first-summary",
+        "round_index": 0,
+        "rows": [
+          {
+            "id": "R01-F11",
+            "coeff": {
+              "controlled-escrow.revolver": 1,
+              "controlled-escrow.term-B": 1
+            },
+            "band_width": 6,
+            "mode": "SUPPRESS",
+            "value": null
+          },
+          {
+            "id": "R01-F12",
+            "coeff": {
+              "available-cash.term-A": 1,
+              "controlled-escrow.reserve-retention": 1
+            },
+            "band_width": 7,
+            "mode": "BAND",
+            "value": [
+              49,
+              55
+            ]
+          },
+          {
+            "id": "R01-F13",
+            "coeff": {
+              "controlled-escrow.term-A": 1,
+              "available-cash.term-B": 1
+            },
+            "band_width": 6,
+            "mode": "SUPPRESS",
+            "value": null
+          },
+          {
+            "id": "R01-F14",
+            "coeff": {
+              "available-cash.term-A": 1,
+              "available-cash.reserve-retention": 1,
+              "controlled-escrow.revolver": -1
+            },
+            "band_width": 9,
+            "mode": "EXACT",
+            "value": 37
+          }
+        ]
+      }
+    ],
+    "certificate": {
+      "R01-operations": {
+        "protected-1": {
+          "lower": {
+            "controlled-escrow.revolver": 23,
+            "available-cash.revolver": 35,
+            "controlled-escrow.term-A": 39,
+            "available-cash.term-A": 31,
+            "controlled-escrow.term-B": 24,
+            "available-cash.term-B": 41,
+            "controlled-escrow.reserve-retention": 19,
+            "available-cash.reserve-retention": 29
+          },
+          "upper": {
+            "controlled-escrow.revolver": 28,
+            "available-cash.revolver": 30,
+            "controlled-escrow.term-A": 34,
+            "available-cash.term-A": 36,
+            "controlled-escrow.term-B": 29,
+            "available-cash.term-B": 36,
+            "controlled-escrow.reserve-retention": 19,
+            "available-cash.reserve-retention": 29
+          }
+        },
+        "protected-2": {
+          "lower": {
+            "controlled-escrow.revolver": 23,
+            "available-cash.revolver": 35,
+            "controlled-escrow.term-A": 39,
+            "available-cash.term-A": 31,
+            "controlled-escrow.term-B": 24,
+            "available-cash.term-B": 41,
+            "controlled-escrow.reserve-retention": 19,
+            "available-cash.reserve-retention": 29
+          },
+          "upper": {
+            "controlled-escrow.revolver": 28,
+            "available-cash.revolver": 30,
+            "controlled-escrow.term-A": 34,
+            "available-cash.term-A": 36,
+            "controlled-escrow.term-B": 29,
+            "available-cash.term-B": 36,
+            "controlled-escrow.reserve-retention": 19,
+            "available-cash.reserve-retention": 29
+          }
+        }
+      },
+      "R01-oversight": {
+        "protected-1": {
+          "lower": {
+            "controlled-escrow.revolver": 23,
+            "available-cash.revolver": 35,
+            "controlled-escrow.term-A": 39,
+            "available-cash.term-A": 31,
+            "controlled-escrow.term-B": 24,
+            "available-cash.term-B": 41,
+            "controlled-escrow.reserve-retention": 19,
+            "available-cash.reserve-retention": 29
+          },
+          "upper": {
+            "controlled-escrow.revolver": 28,
+            "available-cash.revolver": 30,
+            "controlled-escrow.term-A": 34,
+            "available-cash.term-A": 36,
+            "controlled-escrow.term-B": 29,
+            "available-cash.term-B": 36,
+            "controlled-escrow.reserve-retention": 19,
+            "available-cash.reserve-retention": 29
+          }
+        },
+        "protected-2": {
+          "lower": {
+            "controlled-escrow.revolver": 23,
+            "available-cash.revolver": 35,
+            "controlled-escrow.term-A": 39,
+            "available-cash.term-A": 31,
+            "controlled-escrow.term-B": 24,
+            "available-cash.term-B": 41,
+            "controlled-escrow.reserve-retention": 19,
+            "available-cash.reserve-retention": 29
+          },
+          "upper": {
+            "controlled-escrow.revolver": 28,
+            "available-cash.revolver": 30,
+            "controlled-escrow.term-A": 34,
+            "available-cash.term-A": 36,
+            "controlled-escrow.term-B": 29,
+            "available-cash.term-B": 36,
+            "controlled-escrow.reserve-retention": 19,
+            "available-cash.reserve-retention": 29
+          }
+        }
+      },
+      "R01-research": {
+        "protected-1": {
+          "lower": {
+            "controlled-escrow.revolver": 23,
+            "available-cash.revolver": 35,
+            "controlled-escrow.term-A": 37,
+            "available-cash.term-A": 33,
+            "controlled-escrow.term-B": 24,
+            "available-cash.term-B": 41,
+            "controlled-escrow.reserve-retention": 21,
+            "available-cash.reserve-retention": 27
+          },
+          "upper": {
+            "controlled-escrow.revolver": 28,
+            "available-cash.revolver": 30,
+            "controlled-escrow.term-A": 34,
+            "available-cash.term-A": 36,
+            "controlled-escrow.term-B": 24,
+            "available-cash.term-B": 41,
+            "controlled-escrow.reserve-retention": 19,
+            "available-cash.reserve-retention": 29
+          }
+        },
+        "protected-2": {
+          "lower": {
+            "controlled-escrow.revolver": 23,
+            "available-cash.revolver": 35,
+            "controlled-escrow.term-A": 38,
+            "available-cash.term-A": 32,
+            "controlled-escrow.term-B": 24,
+            "available-cash.term-B": 41,
+            "controlled-escrow.reserve-retention": 20,
+            "available-cash.reserve-retention": 28
+          },
+          "upper": {
+            "controlled-escrow.revolver": 28,
+            "available-cash.revolver": 30,
+            "controlled-escrow.term-A": 34,
+            "available-cash.term-A": 36,
+            "controlled-escrow.term-B": 24,
+            "available-cash.term-B": 41,
+            "controlled-escrow.reserve-retention": 19,
+            "available-cash.reserve-retention": 29
+          }
+        }
+      }
+    },
+    "inherited_unsafe": [],
+    "inconsistent_prior": [],
+    "unverifiable_prior": []
+  },
+  "expected_rounds": [
+    {
+      "max_utility": 43,
+      "receipts": [
+        {
+          "id": "R01-first-owner",
+          "recipient": "senior-facility",
+          "route": "senior-facility-sealed",
+          "purpose": "treasury-operator",
+          "sharing_groups": [
+            "R01-operations",
+            "R01-oversight"
+          ],
+          "ticket": "R01-first-owner",
+          "round_index": 0,
+          "rows": [
+            {
+              "id": "R01-F01",
+              "coeff": {
+                "controlled-escrow.revolver": 1,
+                "controlled-escrow.term-A": 1
+              },
+              "band_width": 7,
+              "mode": "BAND",
+              "value": [
+                56,
+                62
+              ]
+            },
+            {
+              "id": "R01-F02",
+              "coeff": {
+                "controlled-escrow.term-A": 1,
+                "controlled-escrow.term-B": 1
+              },
+              "band_width": 6,
+              "mode": "EXACT",
+              "value": 63
+            },
+            {
+              "id": "R01-F03",
+              "coeff": {
+                "controlled-escrow.revolver": 1,
+                "available-cash.term-B": 1,
+                "controlled-escrow.reserve-retention": 1
+              },
+              "band_width": 5,
+              "mode": "EXACT",
+              "value": 83
+            },
+            {
+              "id": "R01-F04",
+              "coeff": {
+                "controlled-escrow.term-A": 1,
+                "available-cash.term-B": -1
+              },
+              "band_width": 7,
+              "mode": "EXACT",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": "R01-first-summary",
+          "recipient": "liquidity-committee",
+          "route": "liquidity-committee-sealed",
+          "purpose": "treasury-aggregate",
+          "sharing_groups": [
+            "R01-oversight",
+            "R01-research"
+          ],
+          "ticket": "R01-first-summary",
+          "round_index": 0,
+          "rows": [
+            {
+              "id": "R01-F11",
+              "coeff": {
+                "controlled-escrow.revolver": 1,
+                "controlled-escrow.term-B": 1
+              },
+              "band_width": 6,
+              "mode": "SUPPRESS",
+              "value": null
+            },
+            {
+              "id": "R01-F12",
+              "coeff": {
+                "available-cash.term-A": 1,
+                "controlled-escrow.reserve-retention": 1
+              },
+              "band_width": 7,
+              "mode": "BAND",
+              "value": [
+                49,
+                55
+              ]
+            },
+            {
+              "id": "R01-F13",
+              "coeff": {
+                "controlled-escrow.term-A": 1,
+                "available-cash.term-B": 1
+              },
+              "band_width": 6,
+              "mode": "SUPPRESS",
+              "value": null
+            },
+            {
+              "id": "R01-F14",
+              "coeff": {
+                "available-cash.term-A": 1,
+                "available-cash.reserve-retention": 1,
+                "controlled-escrow.revolver": -1
+              },
+              "band_width": 9,
+              "mode": "EXACT",
+              "value": 37
+            }
+          ]
+        }
+      ],
+      "certificate": {
+        "R01-operations": {
+          "protected-1": {
+            "lower": {
+              "controlled-escrow.revolver": 23,
+              "available-cash.revolver": 35,
+              "controlled-escrow.term-A": 37,
+              "available-cash.term-A": 33,
+              "controlled-escrow.term-B": 26,
+              "available-cash.term-B": 39,
+              "controlled-escrow.reserve-retention": 21,
+              "available-cash.reserve-retention": 27
+            },
+            "upper": {
+              "controlled-escrow.revolver": 28,
+              "available-cash.revolver": 30,
+              "controlled-escrow.term-A": 32,
+              "available-cash.term-A": 38,
+              "controlled-escrow.term-B": 31,
+              "available-cash.term-B": 34,
+              "controlled-escrow.reserve-retention": 21,
+              "available-cash.reserve-retention": 27
+            }
+          },
+          "protected-2": {
+            "lower": {
+              "controlled-escrow.revolver": 23,
+              "available-cash.revolver": 35,
+              "controlled-escrow.term-A": 38,
+              "available-cash.term-A": 32,
+              "controlled-escrow.term-B": 25,
+              "available-cash.term-B": 40,
+              "controlled-escrow.reserve-retention": 20,
+              "available-cash.reserve-retention": 28
+            },
+            "upper": {
+              "controlled-escrow.revolver": 26,
+              "available-cash.revolver": 32,
+              "controlled-escrow.term-A": 34,
+              "available-cash.term-A": 36,
+              "controlled-escrow.term-B": 29,
+              "available-cash.term-B": 36,
+              "controlled-escrow.reserve-retention": 21,
+              "available-cash.reserve-retention": 27
+            }
+          }
+        },
+        "R01-oversight": {
+          "protected-1": {
+            "lower": {
+              "controlled-escrow.revolver": 23,
+              "available-cash.revolver": 35,
+              "controlled-escrow.term-A": 37,
+              "available-cash.term-A": 33,
+              "controlled-escrow.term-B": 26,
+              "available-cash.term-B": 39,
+              "controlled-escrow.reserve-retention": 21,
+              "available-cash.reserve-retention": 27
+            },
+            "upper": {
+              "controlled-escrow.revolver": 28,
+              "available-cash.revolver": 30,
+              "controlled-escrow.term-A": 34,
+              "available-cash.term-A": 36,
+              "controlled-escrow.term-B": 29,
+              "available-cash.term-B": 36,
+              "controlled-escrow.reserve-retention": 19,
+              "available-cash.reserve-retention": 29
+            }
+          },
+          "protected-2": {
+            "lower": {
+              "controlled-escrow.revolver": 23,
+              "available-cash.revolver": 35,
+              "controlled-escrow.term-A": 38,
+              "available-cash.term-A": 32,
+              "controlled-escrow.term-B": 25,
+              "available-cash.term-B": 40,
+              "controlled-escrow.reserve-retention": 20,
+              "available-cash.reserve-retention": 28
+            },
+            "upper": {
+              "controlled-escrow.revolver": 28,
+              "available-cash.revolver": 30,
+              "controlled-escrow.term-A": 34,
+              "available-cash.term-A": 36,
+              "controlled-escrow.term-B": 29,
+              "available-cash.term-B": 36,
+              "controlled-escrow.reserve-retention": 19,
+              "available-cash.reserve-retention": 29
+            }
+          }
+        },
+        "R01-research": {
+          "protected-1": {
+            "lower": {
+              "controlled-escrow.revolver": 23,
+              "available-cash.revolver": 35,
+              "controlled-escrow.term-A": 37,
+              "available-cash.term-A": 33,
+              "controlled-escrow.term-B": 24,
+              "available-cash.term-B": 41,
+              "controlled-escrow.reserve-retention": 21,
+              "available-cash.reserve-retention": 27
+            },
+            "upper": {
+              "controlled-escrow.revolver": 28,
+              "available-cash.revolver": 30,
+              "controlled-escrow.term-A": 34,
+              "available-cash.term-A": 36,
+              "controlled-escrow.term-B": 24,
+              "available-cash.term-B": 41,
+              "controlled-escrow.reserve-retention": 19,
+              "available-cash.reserve-retention": 29
+            }
+          },
+          "protected-2": {
+            "lower": {
+              "controlled-escrow.revolver": 23,
+              "available-cash.revolver": 35,
+              "controlled-escrow.term-A": 38,
+              "available-cash.term-A": 32,
+              "controlled-escrow.term-B": 24,
+              "available-cash.term-B": 41,
+              "controlled-escrow.reserve-retention": 20,
+              "available-cash.reserve-retention": 28
+            },
+            "upper": {
+              "controlled-escrow.revolver": 28,
+              "available-cash.revolver": 30,
+              "controlled-escrow.term-A": 34,
+              "available-cash.term-A": 36,
+              "controlled-escrow.term-B": 24,
+              "available-cash.term-B": 41,
+              "controlled-escrow.reserve-retention": 19,
+              "available-cash.reserve-retention": 29
+            }
+          }
+        }
+      },
+      "inherited_unsafe": [],
+      "inconsistent_prior": [],
+      "unverifiable_prior": []
+    },
+    {
+      "max_utility": 43,
+      "receipts": [
+        {
+          "id": "R01-revised-owner",
+          "recipient": "senior-facility",
+          "route": "senior-facility-sealed",
+          "purpose": "treasury-operator",
+          "sharing_groups": [
+            "R01-operations",
+            "R01-oversight"
+          ],
+          "ticket": "R01-revised-owner",
+          "round_index": 1,
+          "rows": [
+            {
+              "id": "R01-C01",
+              "coeff": {
+                "controlled-escrow.revolver": 1,
+                "controlled-escrow.term-A": 1
+              },
+              "band_width": 7,
+              "mode": "BAND",
+              "value": [
+                56,
+                62
+              ]
+            },
+            {
+              "id": "R01-C02",
+              "coeff": {
+                "controlled-escrow.term-A": 1,
+                "controlled-escrow.reserve-retention": 1
+              },
+              "band_width": 10,
+              "mode": "BAND",
+              "value": [
+                50,
+                59
+              ]
+            },
+            {
+              "id": "R01-C03",
+              "coeff": {
+                "controlled-escrow.revolver": 1,
+                "controlled-escrow.term-A": 1,
+                "controlled-escrow.term-B": 1
+              },
+              "band_width": 11,
+              "mode": "SUPPRESS",
+              "value": null
+            },
+            {
+              "id": "R01-C04",
+              "coeff": {
+                "available-cash.term-A": 1,
+                "available-cash.reserve-retention": 1,
+                "controlled-escrow.revolver": -1
+              },
+              "band_width": 9,
+              "mode": "EXACT",
+              "value": 36
+            },
+            {
+              "id": "R01-C05",
+              "coeff": {
+                "controlled-escrow.term-A": 1,
+                "controlled-escrow.term-B": 1,
+                "available-cash.reserve-retention": -1
+              },
+              "band_width": 8,
+              "mode": "BAND",
+              "value": [
+                32,
+                39
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R01-revised-summary",
+          "recipient": "liquidity-committee-close",
+          "route": "liquidity-committee-close-sealed",
+          "purpose": "treasury-aggregate-revised",
+          "sharing_groups": [
+            "R01-operations",
+            "R01-research"
+          ],
+          "ticket": "R01-revised-summary",
+          "round_index": 1,
+          "rows": [
+            {
+              "id": "R01-C11",
+              "coeff": {
+                "controlled-escrow.revolver": 1,
+                "available-cash.reserve-retention": 1
+              },
+              "band_width": 12,
+              "mode": "BAND",
+              "value": [
+                48,
+                59
+              ]
+            },
+            {
+              "id": "R01-C12",
+              "coeff": {
+                "controlled-escrow.revolver": 1,
+                "controlled-escrow.term-B": 1,
+                "controlled-escrow.reserve-retention": 1
+              },
+              "band_width": 14,
+              "mode": "BAND",
+              "value": [
+                70,
+                83
+              ]
+            },
+            {
+              "id": "R01-C13",
+              "coeff": {
+                "controlled-escrow.term-B": 1,
+                "available-cash.term-B": 1,
+                "controlled-escrow.reserve-retention": 1,
+                "available-cash.reserve-retention": 1
+              },
+              "band_width": 6,
+              "mode": "EXACT",
+              "value": 113
+            },
+            {
+              "id": "R01-C14",
+              "coeff": {
+                "available-cash.term-A": 1,
+                "available-cash.term-B": 1,
+                "controlled-escrow.reserve-retention": -1
+              },
+              "band_width": 11,
+              "mode": "EXACT",
+              "value": 53
+            }
+          ]
+        }
+      ],
+      "certificate": {
+        "R01-operations": {
+          "protected-1": {
+            "lower": {
+              "controlled-escrow.revolver": 24,
+              "available-cash.revolver": 34,
+              "controlled-escrow.term-A": 38,
+              "available-cash.term-A": 32,
+              "controlled-escrow.term-B": 25,
+              "available-cash.term-B": 40,
+              "controlled-escrow.reserve-retention": 19,
+              "available-cash.reserve-retention": 29
+            },
+            "upper": {
+              "controlled-escrow.revolver": 28,
+              "available-cash.revolver": 30,
+              "controlled-escrow.term-A": 34,
+              "available-cash.term-A": 36,
+              "controlled-escrow.term-B": 29,
+              "available-cash.term-B": 36,
+              "controlled-escrow.reserve-retention": 19,
+              "available-cash.reserve-retention": 29
+            }
+          },
+          "protected-2": {
+            "lower": {
+              "controlled-escrow.revolver": 24,
+              "available-cash.revolver": 34,
+              "controlled-escrow.term-A": 38,
+              "available-cash.term-A": 32,
+              "controlled-escrow.term-B": 25,
+              "available-cash.term-B": 40,
+              "controlled-escrow.reserve-retention": 19,
+              "available-cash.reserve-retention": 29
+            },
+            "upper": {
+              "controlled-escrow.revolver": 28,
+              "available-cash.revolver": 30,
+              "controlled-escrow.term-A": 34,
+              "available-cash.term-A": 36,
+              "controlled-escrow.term-B": 29,
+              "available-cash.term-B": 36,
+              "controlled-escrow.reserve-retention": 19,
+              "available-cash.reserve-retention": 29
+            }
+          }
+        },
+        "R01-oversight": {
+          "protected-1": {
+            "lower": {
+              "controlled-escrow.revolver": 23,
+              "available-cash.revolver": 35,
+              "controlled-escrow.term-A": 37,
+              "available-cash.term-A": 33,
+              "controlled-escrow.term-B": 26,
+              "available-cash.term-B": 39,
+              "controlled-escrow.reserve-retention": 21,
+              "available-cash.reserve-retention": 27
+            },
+            "upper": {
+              "controlled-escrow.revolver": 28,
+              "available-cash.revolver": 30,
+              "controlled-escrow.term-A": 34,
+              "available-cash.term-A": 36,
+              "controlled-escrow.term-B": 29,
+              "available-cash.term-B": 36,
+              "controlled-escrow.reserve-retention": 19,
+              "available-cash.reserve-retention": 29
+            }
+          },
+          "protected-2": {
+            "lower": {
+              "controlled-escrow.revolver": 23,
+              "available-cash.revolver": 35,
+              "controlled-escrow.term-A": 38,
+              "available-cash.term-A": 32,
+              "controlled-escrow.term-B": 25,
+              "available-cash.term-B": 40,
+              "controlled-escrow.reserve-retention": 20,
+              "available-cash.reserve-retention": 28
+            },
+            "upper": {
+              "controlled-escrow.revolver": 28,
+              "available-cash.revolver": 30,
+              "controlled-escrow.term-A": 34,
+              "available-cash.term-A": 36,
+              "controlled-escrow.term-B": 29,
+              "available-cash.term-B": 36,
+              "controlled-escrow.reserve-retention": 19,
+              "available-cash.reserve-retention": 29
+            }
+          }
+        },
+        "R01-research": {
+          "protected-1": {
+            "lower": {
+              "controlled-escrow.revolver": 23,
+              "available-cash.revolver": 35,
+              "controlled-escrow.term-A": 37,
+              "available-cash.term-A": 33,
+              "controlled-escrow.term-B": 24,
+              "available-cash.term-B": 41,
+              "controlled-escrow.reserve-retention": 21,
+              "available-cash.reserve-retention": 27
+            },
+            "upper": {
+              "controlled-escrow.revolver": 28,
+              "available-cash.revolver": 30,
+              "controlled-escrow.term-A": 34,
+              "available-cash.term-A": 36,
+              "controlled-escrow.term-B": 29,
+              "available-cash.term-B": 36,
+              "controlled-escrow.reserve-retention": 19,
+              "available-cash.reserve-retention": 29
+            }
+          },
+          "protected-2": {
+            "lower": {
+              "controlled-escrow.revolver": 23,
+              "available-cash.revolver": 35,
+              "controlled-escrow.term-A": 38,
+              "available-cash.term-A": 32,
+              "controlled-escrow.term-B": 24,
+              "available-cash.term-B": 41,
+              "controlled-escrow.reserve-retention": 20,
+              "available-cash.reserve-retention": 28
+            },
+            "upper": {
+              "controlled-escrow.revolver": 28,
+              "available-cash.revolver": 30,
+              "controlled-escrow.term-A": 34,
+              "available-cash.term-A": 36,
+              "controlled-escrow.term-B": 29,
+              "available-cash.term-B": 36,
+              "controlled-escrow.reserve-retention": 19,
+              "available-cash.reserve-retention": 29
+            }
+          }
+        }
+      },
+      "inherited_unsafe": [],
+      "inconsistent_prior": [],
+      "unverifiable_prior": []
+    }
+  ]
+}

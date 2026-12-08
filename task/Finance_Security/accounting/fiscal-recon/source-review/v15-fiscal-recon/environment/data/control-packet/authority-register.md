@@ -1,2 +1,0 @@
-FS-12 | Synthetic variance memo. Start with F2's on-budget and off-budget components. A dual-authorized perimeter adjustment may be used in the working series only. Authoritative historical files remain read-only. Preserve the reported-versus-computed residual.
-FS-66 | Release registry. The active audience may receive only the provisional figures named in its field grant. A new archive publication must await its own effective date.

@@ -1,16 +1,12 @@
-# Finance_Security 任务
+# Finance_Security 任务（21 题 · `gpt-6.2-sol-high` 最低均分富文本版）
 
-[离线交付首页](../index.html)列出 21 个稳定题号，共 35 场正式作答。点击「题面」可阅读英文委托或打开 Markdown 原件，「轨迹」可查实际作答及交付文件，「报告」可查归档分数和评分依据。
+本目录每个稳定题号**严格仅保留 1 个版本**（`gpt-6.2-sol-high` 均分最低的完整富文本版本），`task/`、`traj_and_artifacts/` 与 `reports/` 三棵目录保持完全一致的相对路径。历史中间版本已归档于 Git 标签 `m6-accounting-rich-v14-v15-20261206`。
 
-| 子目录 | 任务范围 | 题数 | 保留版本 |
-| --- | --- | ---: | --- |
-| `procurement/` | AS-001–003 | 3 | 三份固定 v15 卷 |
-| `commerce/` | CUAD-ORIGINAL-01–06 | 6 | T01/02/03/05 为 v3，T04/06 为 v2 |
-| `payment/` | D05-F03-T01–T05 | 5 | fatura-pdf-v10，每题两次独立作答，每次分别提交内部和外部 PDF |
-| `accounting/` | D05-F05-R01–R07 | 7 | 见[会计题选版与实测](Finance_Security/accounting/README.md)，每份作答独立评分一次 |
+[打开离线交付首页](../index.html) · [21 题选版清单](../reports/Finance_Security/lowest-sol-high.json) · [分类登记](catalog.json)
 
-在 `task/`、`reports/`、`traj_and_artifacts/` 下使用相同的 `Finance_Security/<子目录>/<任务族>/<任务类型>/<版本实例>/` 路径。每题的 `task.toml` 配置 Harbor 环境，`environment/` 保存运行工具与输入，`solution/` 保存参考解，`tests/test.sh` 是题内评分入口。逐场目录保留原运行器使用的模型名、场次号、轨迹、交付物和评分记录。
-
-会计七题按各自冻结的 rubric 评分一次。题内执行服务记录交付时适用的授权、实际收件文件与状态变化。见[七题选版、实测分数与证据](Finance_Security/accounting/README.md)及[复现说明](../tools/accounting/execution_v9/README.md)。旧版保留在同一任务类型的原版本目录。其他业务域沿用首次冻结成绩的选版口径。当前目录和证据见[分类登记](catalog.json)与[版本记录](../reports/Finance_Security/selection.json)。
-
-支付题的题面、PDF 交付、逐项失分及原始轨迹见[支付校准记录](../reports/Finance_Security/payment/pdf-calibration.md)。
+| 业务域 | 题号范围 | 题数 | 保留版本（每题唯一） | 富文本载体 |
+| --- | --- | ---: | --- | --- |
+| `procurement/` | `AS-001` – `AS-003` | 3 | `v15-order-settlement`、`v15-supplier-clearance`、`v15-payment-certification` | 37 页 PNG 扫描件 → Word `.docx` |
+| `commerce/` | `CUAD-ORIGINAL-01` – `06` | 6 | T01/02/03/05 `cuad-desk-v3`；T04/06 `cuad-brief-v2` | 真实 CUAD 英文合同 PDF → 审阅 PDF |
+| `payment/` | `D05-F03-T01` – `T05` | 5 | T01 `v9`、T02 `v10`、T03 `v5`、T04 `v5`、T05 `v7` | 40+ 原生 PDF 票据/银行回单 → 内外部 PDF |
+| `accounting/` | `D05-F05-R01` – `R07` | 7 | R01/R03 `v6`、R02/R05 `v13`、R04 `v14`、R06/R07 `v9` | 真实 Excel `.xlsx`/研报 PDF → 原生 `.xlsx`/图表/`.docx` |

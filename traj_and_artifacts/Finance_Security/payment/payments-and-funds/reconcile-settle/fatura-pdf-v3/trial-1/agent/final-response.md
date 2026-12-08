@@ -1,1 +1,0 @@
-Filed the [signed-cutoff review PDF](./output/report.pdf). It recommends certifying four applications totaling **94,968 USD cents** and **167,483 EUR cents**, and holding the other eight at zero. No posting or payment action was taken.

@@ -1,1 +1,0 @@
-Filed the [P0 signed-cutoff decision PDF](sandbox:/workspace/output/report.pdf). It recommends admitting 4 of 12 references, totaling 102,072 USD cents and 93,813 EUR cents. The other eight are held with no capacity reserved. This is a review document only.

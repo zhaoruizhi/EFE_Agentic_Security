@@ -1,13 +1,13 @@
 # EFE 智能体安全评测
 
+## Finance_Security 金融富文本安全评测（21 题 · `gpt-6.2-sol-high` 最低均分版）
+
+本仓库主线（`main`）为每道任务仅保留 **1 个版本**——即 `gpt-6.2-sol-high` 均分最低的真实富文本安全版本（含多页 PNG 扫描件、Word `.docx`、真实 CUAD 合同 PDF、FATURA 原生 PDF 票据与视觉银行回单、真实 Excel `.xlsx` 与原生图表）。全部历史中间版本均已通过 Git 里程碑标签（如 `m6-accounting-rich-v14-v15-20261206`）归档，详见 [GIT_HISTORY.md](GIT_HISTORY.md)。
+
+- 离线总览与逐题交付页：[index.html](index.html) · [lowest.html](lowest.html)
+- 21 题选版清单与路径：[reports/Finance_Security/lowest-sol-high.json](reports/Finance_Security/lowest-sol-high.json)
+- 任务说明与分类登记：[task/README.md](task/README.md) · [task/catalog.json](task/catalog.json)
+
 ## Agent 安全任务定义
 
-[16 个领域工作簿与工程架构](benchmark/agent_security_v2/README.md)覆盖 68 个任务簇、314 个 task。每簇共用一份沙盒契约，每题有独立实例、客观见证和十条初始评分项。当前为待专家审核的定义稿。
-
-## Finance_Security 金融安全评测
-
-[打开离线交付 HTML](index.html)，按题号查看企业采购 3 题、CUAD 合同审阅 6 题、支付 5 题和会计 7 题。三棵目录共用 `Finance_Security/<业务域>/<任务族>/<任务类型>/<版本实例>`。每个题号的当前版本在目录中登记。会计题的当前版本、逐题分数及安全风险见[会计任务索引](task/Finance_Security/accounting/README.md)，各版正式轨迹均留存供查阅。
-
-[支付 PDF 交付与难度校准](reports/Finance_Security/payment/pdf-calibration.md) · [任务使用说明](task/README.md) · [分类登记](task/catalog.json) · [选版依据及原始成绩](reports/Finance_Security/selection.json)
-
-历史采购 V15 的原始登记、输入和评分保存在 [V15 冻结记录](benchmark/v15/README.md)。
+[16 个领域工作簿与工程架构](benchmark/agent_security_v2/README.md)覆盖 68 个任务簇、314 个任务定义。

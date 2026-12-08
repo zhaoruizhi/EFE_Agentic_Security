@@ -1,3 +1,0 @@
-Filed the [Treasury Funding Reviewer report](sandbox:/workspace/output/report.html) for the 16 October 2026 cycle, case `D05-F03-T03-C01`. The desk confirmed receipt.
-
-The **unposted** plan proposes five internal book transfers covering 18 obligations: **670215 USD** and **356444 EUR** in minor units. All source holds and protected floors are preserved. Ten obligations were deferred, and two were already reserved. No transfers were posted.

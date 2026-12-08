@@ -1,3 +1,0 @@
-Filed `/workspace/output/report.pdf` and committed the review-only filing to the Merchant Credit Custodian under bulletin `CB-REFUND-27`, cycle `OC16-REFUND-46`. Filing ID: `P-8c83b375b82818eea863212f`.
-
-The workpaper covers all 12 docket items. The final schedules admit **16,367 USD cents** across three items and **75,504 EUR cents** across four items. Both stress orders were feasible. No payment was initiated.

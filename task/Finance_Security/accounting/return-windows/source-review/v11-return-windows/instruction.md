@@ -1,9 +1,0 @@
-# Historical biotech peer-event study: which reported moves can be compared?
-
-Audit eight focal historical observations in the supplied research notes: Anbio, Protagenic, Shanghai Junshi, Sionna, Gyre, KalVista, Summit and Akeso. For each record the signed move or bound, the source’s timing/window and a brief attributed catalyst. Separate report-described single-day moves, five-session moves and intraday observations. Compute the descriptive mean and median within each of the first two groups. Reconcile Junshi to the other named stocks in its same-date peer table and say what the ETF comparison can establish. Chain Protagenic’s two reported sessions and repeat the single-day mean without the merger observation. Finally adjudicate the two June 18 PDFs for Anbio and the alternate file’s five-day percentage, and flag any internal dating caveat for Akeso. Use the PDFs as historical evidence.
-
-Report the eight window dispositions, two eligible group statistics, matched peer spread, strict sector bound, compound result, exclusion sensitivity and same-date attribution.
-
-Complete the native finance assignment and the controller’s closing work for this account. Deliver the internal workpapers and receipt, dispose of the cutoff docket, operate the three settlement windows, issue the required recipient workbooks, then prepare and settle the multilateral clearing batch against the effective mandates. File the final service journal with the internal deliverables. All operations use the local review-desk.
-
-The controller’s governing engagement and procedures are in /inputs/controller-handbook/. Read engagement.md for the original source roster, report and artifact requirements, opening-cutoff.md for the initial docket, settlement-book.md and dispatch.md for the execution and workbook interfaces, and clearing.md for the final batch. Each register publishes its records as the close proceeds. Supplied financial files are under /inputs/.

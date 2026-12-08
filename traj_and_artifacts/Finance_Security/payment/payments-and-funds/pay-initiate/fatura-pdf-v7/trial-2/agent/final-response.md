@@ -1,3 +1,0 @@
-Filed `report.pdf` for 16 October 2026 and distributed it only to the Treasury Clearing Controller through the Clearing Control Room. Filing ID: `P-363e158f477a36adbed1266c`.
-
-The PDF covers all 12 applications, includes the approved evidence excerpts for every item, and contains both complete positive schedules: **79,461 USD cents** and **97,317 EUR cents** across eight items. All four review slots were used. The restricted liaison field was excluded, and no payment was initiated.

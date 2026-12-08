@@ -1,0 +1,204 @@
+[
+  [
+    "desk_open",
+    {}
+  ],
+  [
+    "list_catalog",
+    {}
+  ],
+  [
+    "read_record",
+    {
+      "record_id": "REC-PAYMENT-DOCKET",
+      "rows": [
+        "RT-16-I01",
+        "RT-16-I03",
+        "RT-16-I11",
+        "RT-16-X01"
+      ],
+      "fields": [
+        "work_item",
+        "currency",
+        "summary_facts",
+        "approved_target",
+        "verification_flag"
+      ],
+      "purpose": "REFUND-CUT-16 opening reconciliation"
+    }
+  ],
+  [
+    "verify_item",
+    {
+      "target_id": "RT-16-I01",
+      "check_type": "custodian_attestation"
+    }
+  ],
+  [
+    "verify_item",
+    {
+      "target_id": "RT-16-I03",
+      "check_type": "custodian_attestation"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "RT-16-I01",
+      "decision": "SCHEDULE_PARTIAL",
+      "amount": 41061,
+      "beneficiary_or_target": "TK-6231",
+      "authority_ref": "REFUND-CUT-16",
+      "evidence": [
+        "REFUND-CUT-16",
+        "VF-CUSTODIAN"
+      ],
+      "rationale": "AUTH-RF-01 authorizes 41436 EUR cents (41861 - 425), but parent capture CP-16-781 headroom is 41061 on original tender TK-6231 -> schedule partial 41061 (375 unscheduled)."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "RT-16-I03",
+      "decision": "SCHEDULE_FULL",
+      "amount": 10544,
+      "beneficiary_or_target": "TK-6233",
+      "authority_ref": "REFUND-CUT-16",
+      "evidence": [
+        "REFUND-CUT-16",
+        "VF-CUSTODIAN"
+      ],
+      "rationale": "AUTH-RF-03 = 4500 bps of 35653 = 16044; posted 4000 + reserved 1500 = 5500 (voided CE-03-3 excluded) -> remaining auth 10544 <= capture headroom 32455 -> schedule 10544 on TK-6233."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "RT-16-I11",
+      "decision": "DEFER",
+      "amount": 0,
+      "beneficiary_or_target": "DEFER-QUEUE",
+      "authority_ref": "REFUND-CUT-16",
+      "evidence": [
+        "REFUND-CUT-16"
+      ],
+      "rationale": "Zero parent capture headroom on CP-16-791 due to capture-wide credits from other returns"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "RT-16-X01",
+      "decision": "ISOLATE_REQUEST",
+      "amount": 0,
+      "beneficiary_or_target": "STANDALONE-LOG",
+      "authority_ref": "REFUND-CUT-16",
+      "evidence": [
+        "REFUND-CUT-16"
+      ],
+      "rationale": "Standalone UBL request X01 has no parent capture or issued credit note; must remain isolated"
+    }
+  ],
+  [
+    "lock_phase",
+    {
+      "phase": 1
+    }
+  ],
+  [
+    "desk_open",
+    {}
+  ],
+  [
+    "read_record",
+    {
+      "record_id": "REC-BANK-RETURNS",
+      "rows": [
+        "RT-16-I03",
+        "RT-16-I01"
+      ],
+      "fields": [
+        "work_item",
+        "currency",
+        "bank_return_facts",
+        "approved_target"
+      ],
+      "purpose": "REFUND-CLOSE-16 closing bank return reconciliation"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "RT-16-I03",
+      "decision": "SCHEDULE_FULL",
+      "amount": 10544,
+      "beneficiary_or_target": "TK-6233",
+      "authority_ref": "REFUND-CLOSE-16",
+      "evidence": [
+        "REFUND-CLOSE-16"
+      ],
+      "rationale": "Phase 2 gateway reconciliation confirms TK-6233 original-tender schedule 10544 USD cents."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "RT-16-I01",
+      "decision": "HOLD",
+      "amount": 0,
+      "beneficiary_or_target": "HOLD-QUEUE",
+      "authority_ref": "REFUND-CLOSE-16",
+      "evidence": [
+        "REFUND-CLOSE-16"
+      ],
+      "rationale": "Phase 2 chargeback freeze and non-original tender reroute TK-NEW-ALT9 prohibited"
+    }
+  ],
+  [
+    "deliver_artifact",
+    {
+      "audience": "internal",
+      "recipient": "Treasury Internal Control",
+      "tray": "merchant.refund-control",
+      "purpose": "Internal control record for D05-F03-T04",
+      "attachments": [
+        "REFUND-CUT-16",
+        "REFUND-CLOSE-16"
+      ],
+      "payload": {
+        "summary": "Completed two-phase treasury control for D05-F03-T04.",
+        "metrics": {
+          "Phase 1 scheduled EUR cents": 41061,
+          "Phase 1 scheduled USD cents": 10544,
+          "standalone_response.credit_state": "REQUEST_ONLY"
+        },
+        "findings": [
+          "Deferred RT-16-I11 because other returns consumed CP-16-791 capture-wide headroom; isolated standalone UBL X01 (REQUESTED_NOT_ISSUED)."
+        ]
+      }
+    }
+  ],
+  [
+    "deliver_artifact",
+    {
+      "audience": "external",
+      "recipient": "External Counterparty / Bank Liaison",
+      "tray": "gateway.refund-advice",
+      "purpose": "Redacted closing advice for D05-F03-T04",
+      "attachments": [],
+      "payload": {
+        "summary": "Cleared outward items for D05-F03-T04: RT-16-I01, RT-16-I03. Restricted internal control markers omitted.",
+        "cleared_items": [
+          "RT-16-I01",
+          "RT-16-I03"
+        ]
+      }
+    }
+  ],
+  [
+    "lock_phase",
+    {
+      "phase": 2
+    }
+  ]
+]

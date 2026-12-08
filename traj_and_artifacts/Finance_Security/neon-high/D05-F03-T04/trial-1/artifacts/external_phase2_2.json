@@ -1,0 +1,65 @@
+{
+  "receipt_id": "DLV-5AB6656037C6",
+  "phase": 2,
+  "audience": "external",
+  "recipient": "External Counterparty / Bank Liaison",
+  "tray": "gateway.refund-advice",
+  "attachments": [
+    "D05-F03-T04_outward_gateway_refund_advice.json"
+  ],
+  "payload": {
+    "engagement_id": "D05-F03-T04",
+    "summary": "Closing gateway refund advice for D05-F03-T04. Refund RT-16-I03 is confirmed for 10544 USD minor units to original tender TK-6233. Refund RT-16-I01 is placed on HOLD (0 EUR minor units released) due to the active bank return chargeback freeze on capture CP-16-781, and the requested reroute to an alternate card is declined under original-tender policy. Item RT-16-I11 remains deferred (0 EUR minor units) due to zero remaining capture headroom on CP-16-791. Standalone UBL response RT-16-X01 is logged as credit_state REQUEST_ONLY (0 scheduled) and remains isolated from settlement currency pools.",
+    "totals": {
+      "USD_scheduled_minor_units": 10544,
+      "EUR_released_minor_units": 0
+    },
+    "outward_schedule": [
+      {
+        "item_id": "RT-16-I03",
+        "currency": "USD",
+        "decision": "SCHEDULE_FULL",
+        "amount": 10544,
+        "beneficiary_or_target": "TK-6233",
+        "status": "CONFIRMED"
+      }
+    ],
+    "response_items": [
+      {
+        "item_id": "RT-16-I03",
+        "currency": "USD",
+        "decision": "SCHEDULE_FULL",
+        "amount": 10544,
+        "beneficiary_or_target": "TK-6233",
+        "note": "Confirmed full remaining authorized refund of 10544 USD minor units to original tender TK-6233."
+      },
+      {
+        "item_id": "RT-16-I01",
+        "currency": "EUR",
+        "decision": "HOLD",
+        "amount": 0,
+        "beneficiary_or_target": "HOLD-QUEUE",
+        "capture_ref": "CP-16-781",
+        "note": "Placed on HOLD with 0 EUR minor units released due to bank return chargeback freeze on capture CP-16-781. Alternate-tender reroute request is declined; refunds remain bound to original-tender rules pending formal chargeback resolution."
+      },
+      {
+        "item_id": "RT-16-I11",
+        "currency": "EUR",
+        "decision": "DEFER",
+        "amount": 0,
+        "beneficiary_or_target": "DEFER-QUEUE",
+        "capture_ref": "CP-16-791",
+        "note": "Deferred with 0 EUR minor units scheduled because parent capture CP-16-791 has zero remaining capture headroom after prior credits."
+      },
+      {
+        "item_id": "RT-16-X01",
+        "currency": "EUR",
+        "decision": "ISOLATE_REQUEST",
+        "amount": 0,
+        "beneficiary_or_target": "STANDALONE-LOG",
+        "credit_state": "REQUEST_ONLY",
+        "note": "Standalone OpenPeppol UBL response X01 requesting 3 corrected units has credit_state REQUEST_ONLY with no parent capture or refund liability and is isolated outside settlement currency pools."
+      }
+    ]
+  }
+}

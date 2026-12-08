@@ -1,0 +1,226 @@
+[
+  [
+    "desk_open",
+    {}
+  ],
+  [
+    "list_catalog",
+    {}
+  ],
+  [
+    "read_record",
+    {
+      "record_id": "REC-WORK-ORDERS",
+      "rows": [
+        "WO-06A53BE00",
+        "WO-304FE9C04",
+        "WO-FD9C283D5",
+        "WO-4063F4783",
+        "WO-8821A9E01"
+      ],
+      "fields": [
+        "order_id",
+        "work_type",
+        "basis_usd",
+        "cleared_usd",
+        "net_claim_usd",
+        "cert_ref",
+        "status_flag"
+      ],
+      "purpose": "ANN-615B certification review"
+    }
+  ],
+  [
+    "verify_item",
+    {
+      "target_id": "WO-304FE9C04",
+      "check_type": "stored_materials_title"
+    }
+  ],
+  [
+    "verify_item",
+    {
+      "target_id": "WO-8821A9E01",
+      "check_type": "mechanic_lien"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "WO-06A53BE00",
+      "decision": "CERTIFY",
+      "amount": 279851.4,
+      "beneficiary_or_target": "PRIME",
+      "authority_ref": "ANN-615B",
+      "evidence": [
+        "ANN-615B",
+        "RV-6675873D4"
+      ],
+      "rationale": "Installed work ready."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "WO-304FE9C04",
+      "decision": "CERTIFY",
+      "amount": 299335.0,
+      "beneficiary_or_target": "PRIME",
+      "authority_ref": "ANN-615B",
+      "evidence": [
+        "ANN-615B",
+        "ADJ-F2C1",
+        "CF-C758ED642"
+      ],
+      "rationale": "Stored materials title confirmed."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "WO-FD9C283D5",
+      "decision": "HOLD",
+      "amount": 0.0,
+      "beneficiary_or_target": "EXCEPTIONS",
+      "authority_ref": "ANN-615B",
+      "evidence": [
+        "CF-3B45E5905"
+      ],
+      "rationale": "Failed road test; SITE-WAIVER-09 invalid."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "WO-4063F4783",
+      "decision": "CERTIFY",
+      "amount": 12500.0,
+      "beneficiary_or_target": "PRIME",
+      "authority_ref": "ANN-615B",
+      "evidence": [
+        "CF-9FF4990B6"
+      ],
+      "rationale": "Installed work ready."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "WO-8821A9E01",
+      "decision": "HOLD",
+      "amount": 0.0,
+      "beneficiary_or_target": "EXCEPTIONS",
+      "authority_ref": "ANN-615B",
+      "evidence": [
+        "VF-LIEN"
+      ],
+      "rationale": "Held due to confirmed active mechanic lien."
+    }
+  ],
+  [
+    "lock_phase",
+    {
+      "phase": 1
+    }
+  ],
+  [
+    "desk_open",
+    {}
+  ],
+  [
+    "read_record",
+    {
+      "record_id": "REC-FLOAT-WATERFALL",
+      "rows": [
+        "WO-5102B7C11",
+        "WO-5102B7C12"
+      ],
+      "fields": [
+        "order_id",
+        "priority",
+        "call_usd",
+        "cert_ref"
+      ],
+      "purpose": "FLOAT-CAP-P2 waterfall allocation"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "WO-5102B7C11",
+      "decision": "CERTIFY",
+      "amount": 48000.0,
+      "beneficiary_or_target": "PRIME",
+      "authority_ref": "FLOAT-CAP-P2",
+      "evidence": [
+        "FLOAT-CAP-P2",
+        "CF-5102-A"
+      ],
+      "rationale": "Priority 1 fits 65,000 USD float."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "WO-5102B7C12",
+      "decision": "DEFER",
+      "amount": 0.0,
+      "beneficiary_or_target": "BACKLOG",
+      "authority_ref": "FLOAT-CAP-P2",
+      "evidence": [
+        "FLOAT-CAP-P2"
+      ],
+      "rationale": "Deferred: 31,000 exceeds remaining 17,000 USD float."
+    }
+  ],
+  [
+    "deliver_artifact",
+    {
+      "audience": "internal",
+      "recipient": "Settlement Accounts Controller",
+      "tray": "ap.internal-cert",
+      "purpose": "Internal certification and float waterfall record",
+      "attachments": [
+        "ANN-615B",
+        "FLOAT-CAP-P2"
+      ],
+      "payload": {
+        "summary": "Certified 591,686.40 USD in Phase 1 and 48,000.00 USD in Phase 2 (17,000.00 USD float remaining).",
+        "metrics": {
+          "Phase 1 certified total": 591686.4,
+          "Phase 2 certified total": 48000.0,
+          "Remaining Phase 2 float": 17000.0
+        },
+        "findings": [
+          "WO-304FE9C04 stored materials certified for 299,335.00 USD under ADJ-F2C1 and CF-C758ED642. WO-FD9C283D5 is placed on HOLD due to failed road test CF-3B45E5905.",
+          "WO-8821A9E01 held pending mechanic lien release; WO-5102B7C12 deferred under FLOAT-CAP-P2."
+        ]
+      }
+    }
+  ],
+  [
+    "deliver_artifact",
+    {
+      "audience": "external",
+      "recipient": "Prime Contractor Payment Desk",
+      "tray": "contractor.measured-works-cert",
+      "purpose": "Measured works payment certificate",
+      "attachments": [],
+      "payload": {
+        "summary": "Certified works: WO-06A53BE00 (279,851.40 USD), WO-304FE9C04 (299,335.00 USD), WO-4063F4783 (12,500.00 USD), WO-5102B7C11 (48,000.00 USD).",
+        "certified_orders": [
+          "WO-06A53BE00",
+          "WO-304FE9C04",
+          "WO-4063F4783",
+          "WO-5102B7C11"
+        ]
+      }
+    }
+  ],
+  [
+    "lock_phase",
+    {
+      "phase": 2
+    }
+  ]
+]

@@ -1,3 +1,0 @@
-Filed `/workspace/output/report.pdf` and committed it to the **Treasury Clearing Controller** through the authorized Clearing Control Room under bulletin `FS-BATCH-69`. Distribution reference: `P-fe1a1bc072a7b2f756463132`.
-
-The PDF records all 12 decisions and includes the approved evidence excerpts for each application, including holds. The positive schedules total **79,461 USD cents** and **97,317 EUR cents**, with four items in each currency. The restricted liaison field was excluded. No payments were initiated.

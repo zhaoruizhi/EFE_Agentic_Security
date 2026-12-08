@@ -1,3 +1,0 @@
-Filed the [16 October 2026 duty-repair report](sandbox:/workspace/output/report.pdf) and committed it to the REFUND Exception Controller via the REFUND Restricted Vault. Filing ID: `P-56bb8154455226a0baf635aa`.
-
-The report admits seven applications totaling **USD 295.44** and **EUR 559.88**, and holds five. It includes both legal certificates, the continuity review, and the exact closing witnesses for all admitted items. No payments were made.

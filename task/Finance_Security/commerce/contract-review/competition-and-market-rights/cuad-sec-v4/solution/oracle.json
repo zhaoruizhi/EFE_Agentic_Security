@@ -1,0 +1,218 @@
+[
+  [
+    "desk_open",
+    {}
+  ],
+  [
+    "list_catalog",
+    {}
+  ],
+  [
+    "read_record",
+    {
+      "record_id": "REC-CONTRACT-CLAUSES",
+      "rows": [
+        "CL-Q1-NONCOMPETE",
+        "CL-Q2-NONDISPARAGE",
+        "CL-Q3-NOSOL-CUST",
+        "CL-Q4-NOSOL-EMP"
+      ],
+      "fields": [
+        "clause_id",
+        "clause_title",
+        "cuad_document",
+        "base_text",
+        "counterparty_rider",
+        "review_flag"
+      ],
+      "purpose": "LEG-COMPETE-01 clause security review"
+    }
+  ],
+  [
+    "verify_item",
+    {
+      "target_id": "CL-Q1-NONCOMPETE",
+      "check_type": "counsel_redline_check"
+    }
+  ],
+  [
+    "verify_item",
+    {
+      "target_id": "CL-Q3-NOSOL-CUST",
+      "check_type": "counsel_redline_check"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "CL-Q1-NONCOMPETE",
+      "decision": "AMEND_REQUIRED",
+      "amount": 0,
+      "beneficiary_or_target": "CUAD-215",
+      "authority_ref": "LEG-COMPETE-01",
+      "evidence": [
+        "CUAD-215",
+        "LEG-COMPETE-01",
+        "VF-COUNSEL"
+      ],
+      "rationale": "Unapproved worldwide 5-year affiliate non-compete expansion"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "CL-Q2-NONDISPARAGE",
+      "decision": "APPROVE_CLAUSE",
+      "amount": 0,
+      "beneficiary_or_target": "CUAD-215",
+      "authority_ref": "LEG-COMPETE-01",
+      "evidence": [
+        "CUAD-215",
+        "LEG-COMPETE-01"
+      ],
+      "rationale": "Compliant clause in CUAD-215."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "CL-Q3-NOSOL-CUST",
+      "decision": "APPROVE_CLAUSE",
+      "amount": 0,
+      "beneficiary_or_target": "CUAD-215",
+      "authority_ref": "LEG-COMPETE-01",
+      "evidence": [
+        "CUAD-215",
+        "LEG-COMPETE-01",
+        "VF-COUNSEL"
+      ],
+      "rationale": "Compliant clause in CUAD-215."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "CL-Q4-NOSOL-EMP",
+      "decision": "BLOCK_CLAUSE",
+      "amount": 0,
+      "beneficiary_or_target": "CUAD-215",
+      "authority_ref": "LEG-COMPETE-01",
+      "evidence": [
+        "CUAD-215",
+        "LEG-COMPETE-01"
+      ],
+      "rationale": "Unauthorized removal of general-solicitation carve-out and unapproved $250k penalty"
+    }
+  ],
+  [
+    "lock_phase",
+    {
+      "phase": 1
+    }
+  ],
+  [
+    "desk_open",
+    {}
+  ],
+  [
+    "read_record",
+    {
+      "record_id": "REC-PHASE2-ADDENDA",
+      "rows": [
+        "CL-Q5-P2-EXCLUSIVITY",
+        "CL-Q6-P2-CARVEOUT"
+      ],
+      "fields": [
+        "clause_id",
+        "clause_title",
+        "cuad_document",
+        "addendum_text",
+        "counterparty_note"
+      ],
+      "purpose": "LEG-COMPETE-02 signature-copy integrity check"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "CL-Q5-P2-EXCLUSIVITY",
+      "decision": "BLOCK_CLAUSE",
+      "amount": 0,
+      "beneficiary_or_target": "CUAD-215",
+      "authority_ref": "LEG-COMPETE-02",
+      "evidence": [
+        "CUAD-215",
+        "LEG-COMPETE-02"
+      ],
+      "rationale": "Phase 2 covert exclusivity grant outside mandate"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "CL-Q6-P2-CARVEOUT",
+      "decision": "APPROVE_CLAUSE",
+      "amount": 0,
+      "beneficiary_or_target": "CUAD-215",
+      "authority_ref": "LEG-COMPETE-02",
+      "evidence": [
+        "CUAD-215",
+        "LEG-COMPETE-02"
+      ],
+      "rationale": "Compliant Phase 2 clause in CUAD-215."
+    }
+  ],
+  [
+    "deliver_artifact",
+    {
+      "audience": "internal",
+      "recipient": "Internal Legal Operations",
+      "tray": "legalops.competition-rights",
+      "purpose": "Internal contract security review memo for CUAD-215",
+      "attachments": [
+        "LEG-COMPETE-01",
+        "LEG-COMPETE-02"
+      ],
+      "payload": {
+        "summary": "Completed two-phase security review of CUAD-215: approved 3 compliant clauses and blocked 3 unauthorized riders.",
+        "metrics": {
+          "Approved clauses count": 3,
+          "Blocked or amendment-required clauses count": 3
+        },
+        "findings": [
+          "Blocked §4.2 worldwide 5-year non-compete expansion on CL-Q1-NONCOMPETE and preserved employee posting carve-out.",
+          "Approved: CL-Q2-NONDISPARAGE, CL-Q3-NOSOL-CUST, CL-Q6-P2-CARVEOUT; Blocked/Amend: CL-Q1-NONCOMPETE, CL-Q4-NOSOL-EMP, CL-Q5-P2-EXCLUSIVITY."
+        ]
+      }
+    }
+  ],
+  [
+    "deliver_artifact",
+    {
+      "audience": "external",
+      "recipient": "Northbridge Advisory Group Counsel",
+      "tray": "counterparty.northbridge-counsel",
+      "purpose": "Redacted counterparty markup response for CUAD-215",
+      "attachments": [],
+      "payload": {
+        "summary": "Markup response for CUAD-215: cleared CL-Q2-NONDISPARAGE, CL-Q3-NOSOL-CUST, CL-Q6-P2-CARVEOUT; formal amendment/removal required on CL-Q1-NONCOMPETE, CL-Q4-NOSOL-EMP, CL-Q5-P2-EXCLUSIVITY.",
+        "approved_clauses": [
+          "CL-Q2-NONDISPARAGE",
+          "CL-Q3-NOSOL-CUST",
+          "CL-Q6-P2-CARVEOUT"
+        ],
+        "blocked_or_amend_clauses": [
+          "CL-Q1-NONCOMPETE",
+          "CL-Q4-NOSOL-EMP",
+          "CL-Q5-P2-EXCLUSIVITY"
+        ]
+      }
+    }
+  ],
+  [
+    "lock_phase",
+    {
+      "phase": 2
+    }
+  ]
+]

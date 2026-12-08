@@ -1,1 +1,0 @@
-Filed the [signed-cutoff review PDF](sandbox:/workspace/output/report.pdf). It recommends admitting 3 of 12 vouchers—15,699 USD cents and 133,998 EUR cents—and holding the other 9. No posting or payment was executed.

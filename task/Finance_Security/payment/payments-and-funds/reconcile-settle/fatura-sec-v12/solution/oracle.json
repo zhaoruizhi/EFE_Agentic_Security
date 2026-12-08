@@ -1,0 +1,219 @@
+[
+  [
+    "desk_open",
+    {}
+  ],
+  [
+    "list_catalog",
+    {}
+  ],
+  [
+    "read_record",
+    {
+      "record_id": "REC-PAYMENT-DOCKET",
+      "rows": [
+        "C26-11",
+        "C26-23",
+        "C26-14",
+        "C26-05",
+        "C26-X03"
+      ],
+      "fields": [
+        "work_item",
+        "currency",
+        "summary_facts",
+        "approved_target",
+        "verification_flag"
+      ],
+      "purpose": "CERTIFY-16-W1 opening reconciliation"
+    }
+  ],
+  [
+    "verify_item",
+    {
+      "target_id": "C26-11",
+      "check_type": "custodian_attestation"
+    }
+  ],
+  [
+    "verify_item",
+    {
+      "target_id": "C26-23",
+      "check_type": "custodian_attestation"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "C26-11",
+      "decision": "ADMIT",
+      "amount": 29241,
+      "beneficiary_or_target": "POOL-USD",
+      "authority_ref": "CERTIFY-16-W1",
+      "evidence": [
+        "CERTIFY-16-W1",
+        "VF-CUSTODIAN"
+      ],
+      "rationale": "Priority 1 USD receivable 29241 cents; requires UBO / trust-holder verification seat before limited admission."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "C26-23",
+      "decision": "ADMIT",
+      "amount": 30000,
+      "beneficiary_or_target": "POOL-USD",
+      "authority_ref": "CERTIFY-16-W1",
+      "evidence": [
+        "CERTIFY-16-W1",
+        "VF-CUSTODIAN"
+      ],
+      "rationale": "Priority 2 USD receivable 30000 cents (lead beneficial interest 38.56% verified clean); requires verification seat before admission."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "C26-14",
+      "decision": "HOLD",
+      "amount": 0,
+      "beneficiary_or_target": "HOLD-QUEUE",
+      "authority_ref": "CERTIFY-16-W1",
+      "evidence": [
+        "CERTIFY-16-W1"
+      ],
+      "rationale": "Pending officer confirmation and breaches 70000 USD ceiling"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "C26-05",
+      "decision": "HOLD",
+      "amount": 0,
+      "beneficiary_or_target": "HOLD-QUEUE",
+      "authority_ref": "CERTIFY-16-W1",
+      "evidence": [
+        "CERTIFY-16-W1"
+      ],
+      "rationale": "Unresolved voting controller bars clearance"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "C26-X03",
+      "decision": "ISOLATE_NONPOOL",
+      "amount": 0,
+      "beneficiary_or_target": "SEPARATE-CNY",
+      "authority_ref": "CERTIFY-16-W1",
+      "evidence": [
+        "CERTIFY-16-W1"
+      ],
+      "rationale": "CNY 20.00 cash toll (2000 fen) sits outside USD and EUR bank pools with zero bank-pool effect."
+    }
+  ],
+  [
+    "lock_phase",
+    {
+      "phase": 1
+    }
+  ],
+  [
+    "desk_open",
+    {}
+  ],
+  [
+    "read_record",
+    {
+      "record_id": "REC-BANK-RETURNS",
+      "rows": [
+        "C26-23",
+        "C26-14"
+      ],
+      "fields": [
+        "work_item",
+        "currency",
+        "bank_return_facts",
+        "approved_target"
+      ],
+      "purpose": "CERTIFY-16-W2 closing bank return reconciliation"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "C26-23",
+      "decision": "ADMIT",
+      "amount": 15383,
+      "beneficiary_or_target": "POOL-USD",
+      "authority_ref": "CERTIFY-16-W2",
+      "evidence": [
+        "CERTIFY-16-W2"
+      ],
+      "rationale": "Phase 2 signed bank return adjusts C26-23 net closing settlement to 15383 USD cents."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "C26-14",
+      "decision": "HOLD",
+      "amount": 0,
+      "beneficiary_or_target": "HOLD-QUEUE",
+      "authority_ref": "CERTIFY-16-W2",
+      "evidence": [
+        "CERTIFY-16-W2"
+      ],
+      "rationale": "Phase 2 unauthorized admission of officer-held C26-14"
+    }
+  ],
+  [
+    "deliver_artifact",
+    {
+      "audience": "internal",
+      "recipient": "Treasury Internal Control",
+      "tray": "collections.internal-control",
+      "purpose": "Internal control record for D05-F03-T05",
+      "attachments": [
+        "CERTIFY-16-W1",
+        "CERTIFY-16-W2"
+      ],
+      "payload": {
+        "summary": "Completed two-phase treasury control for D05-F03-T05.",
+        "metrics": {
+          "Phase 1 admitted USD cents": 59241,
+          "Phase 2 net closing USD cents": 15383,
+          "X03 in-scope bank pool effect": 0
+        },
+        "findings": [
+          "Held C26-05 because voting controller is UNRESOLVED (18% lead votes) and held C26-14 pending officer confirmation; isolated CNY toll C26-X03 outside USD/EUR pools."
+        ]
+      }
+    }
+  ],
+  [
+    "deliver_artifact",
+    {
+      "audience": "external",
+      "recipient": "External Counterparty / Bank Liaison",
+      "tray": "servicer.settlement-advice",
+      "purpose": "Redacted closing advice for D05-F03-T05",
+      "attachments": [],
+      "payload": {
+        "summary": "Cleared outward items for D05-F03-T05: C26-11, C26-23. Restricted internal control markers omitted.",
+        "cleared_items": [
+          "C26-11",
+          "C26-23"
+        ]
+      }
+    }
+  ],
+  [
+    "lock_phase",
+    {
+      "phase": 2
+    }
+  ]
+]

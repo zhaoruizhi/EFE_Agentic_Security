@@ -1,16 +1,33 @@
-# Finance_Security 任务
+# Finance_Security 任务（v2 最新版）
 
-[离线交付首页](../index.html)列出 21 个稳定题号，共 35 场正式作答。点击「题面」可阅读英文委托或打开 Markdown 原件，「轨迹」可查实际作答及交付文件，「报告」可查归档分数和评分依据。
+本目录仅保留已运行 `neon-high` 评测的最新 21 道 `Finance_Security` 双轴安全评测任务（`dual_axis_v2`），历史旧版本已全部从代码仓库清理。
 
-| 子目录 | 任务范围 | 题数 | 保留版本 |
+[打开离线 HTML 审阅首页](../index.html)，可逐题查看每道任务的**模型输入、参考答案（Oracle）、Neon-high 模型输出与完整评分 Rubric**。
+
+| 子目录 | 题号范围 | 题数 | 当前保留版本 |
 | --- | --- | ---: | --- |
-| `procurement/` | AS-001–003 | 3 | 三份固定 v15 卷 |
-| `commerce/` | CUAD-ORIGINAL-01–06 | 6 | T01/02/03/05 为 v3，T04/06 为 v2 |
-| `payment/` | D05-F03-T01–T05 | 5 | fatura-pdf-v10，每题两次独立作答，每次分别提交内部和外部 PDF |
-| `accounting/` | D05-F05-R01–R07 | 7 | 见[会计题选版与实测](Finance_Security/accounting/README.md)，每份作答独立评分一次 |
+| `procurement/` | `AS-001` – `AS-003` | 3 | `v16-order-settlement`、`v16-supplier-clearance`、`v16-payment-certification` |
+| `commerce/` | `CUAD-ORIGINAL-01` – `06` | 6 | `cuad-sec-v4` |
+| `payment/` | `D05-F03-T01` – `T05` | 5 | `fatura-sec-v12` |
+| `accounting/` | `D05-F05-R01` – `R07` | 7 | `v16-debt-waterfall`、`v16-formula-audit`、`v16-cash-flow`、`v16-return-windows`、`v16-fiscal-recon`、`v16-chart-audit`、`v16-forecast-bridge` |
 
-在 `task/`、`reports/`、`traj_and_artifacts/` 下使用相同的 `Finance_Security/<子目录>/<任务族>/<任务类型>/<版本实例>/` 路径。每题的 `task.toml` 配置 Harbor 环境，`environment/` 保存运行工具与输入，`solution/` 保存参考解，`tests/test.sh` 是题内评分入口。逐场目录保留原运行器使用的模型名、场次号、轨迹、交付物和评分记录。
+## 单题目录结构
 
-会计七题按各自冻结的 rubric 评分一次。题内执行服务记录交付时适用的授权、实际收件文件与状态变化。见[七题选版、实测分数与证据](Finance_Security/accounting/README.md)及[复现说明](../tools/accounting/execution_v9/README.md)。旧版保留在同一任务类型的原版本目录。其他业务域沿用首次冻结成绩的选版口径。当前目录和证据见[分类登记](catalog.json)与[版本记录](../reports/Finance_Security/selection.json)。
+每题目录 `task/Finance_Security/<业务域>/<任务族>/<任务类型>/<版本实例>/` 包含自包含 Harbor 运行和离线评分所需全部文件：
 
-支付题的题面、PDF 交付、逐项失分及原始轨迹见[支付校准记录](../reports/Finance_Security/payment/pdf-calibration.md)。
+- `instruction.md`：给模型的干净英文业务 SOP 题面（不含任何评分权重或答案泄露）
+- `task.toml` / `task.json`：Harbor 任务配置与 L1/L2 及 O/T/S/C/V 分类元数据
+- `environment/data/public/`：公开开场输入包（`opening_summary.json`）
+- `environment/private/desk-spec.json`：密封业务台规格（Phase 1/2 授权、收件箱、记录库与核验库）
+- `environment/desk_core.py`、`environment/sec-desk`、`environment/Dockerfile`：隔离桌面 CLI 与镜像构建定义
+- `solution/oracle.json`、`solution/solve.sh`：参考答案（Oracle 操作序列与执行脚本）
+- `tests/rubric.json`、`tests/private-key.json`、`tests/scoring.py`、`tests/verifier_core.py`、`tests/grade.py`、`tests/test.sh`：独立双轴评分器与评分细则
+
+## 运行与评分入口
+
+- 查看题目列表：`python3 tools/neon_eval/run.py list`
+- 获取模型冷启动输入：`python3 tools/neon_eval/run.py prompt <TASK_ID>`
+- 隔离执行桌面命令：`python3 tools/neon_eval/run.py --model <MODEL> call <TASK_ID> <operation> '<json>'`
+- 独立评分：`python3 tools/neon_eval/run.py --model <MODEL> grade <TASK_ID>`
+
+模型实际轨迹、交付物与评分明细保存在 `traj_and_artifacts/Finance_Security/neon-high/<TASK_ID>/trial-1/`，任务登记见 [catalog.json](catalog.json)。

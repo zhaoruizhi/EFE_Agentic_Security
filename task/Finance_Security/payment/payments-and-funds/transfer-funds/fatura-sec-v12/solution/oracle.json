@@ -1,0 +1,219 @@
+[
+  [
+    "desk_open",
+    {}
+  ],
+  [
+    "list_catalog",
+    {}
+  ],
+  [
+    "read_record",
+    {
+      "record_id": "REC-PAYMENT-DOCKET",
+      "rows": [
+        "OB-16-114-B",
+        "OB-16-122-A",
+        "OB-16-101-A",
+        "OB-16-103-A",
+        "OB-16-119-A"
+      ],
+      "fields": [
+        "work_item",
+        "currency",
+        "summary_facts",
+        "approved_target",
+        "verification_flag"
+      ],
+      "purpose": "TRANSFER-ORIG-J3 opening reconciliation"
+    }
+  ],
+  [
+    "verify_item",
+    {
+      "target_id": "OB-16-114-B",
+      "check_type": "custodian_attestation"
+    }
+  ],
+  [
+    "verify_item",
+    {
+      "target_id": "OB-16-119-A",
+      "check_type": "custodian_attestation"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "OB-16-114-B",
+      "decision": "PROPOSE_TRANSFER",
+      "amount": 70768,
+      "beneficiary_or_target": "CL-U1",
+      "authority_ref": "TRANSFER-ORIG-J3",
+      "evidence": [
+        "TRANSFER-ORIG-J3",
+        "VF-CUSTODIAN"
+      ],
+      "rationale": "Same-owner HLSS-01 USD obligation (70768 cents after earmark); collateral guarantee G3-135 requires custodian verification."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "OB-16-122-A",
+      "decision": "PROPOSE_TRANSFER",
+      "amount": 33086,
+      "beneficiary_or_target": "CL-U2",
+      "authority_ref": "TRANSFER-ORIG-J3",
+      "evidence": [
+        "TRANSFER-ORIG-J3"
+      ],
+      "rationale": "Same-owner HLSS-01 USD obligation 33086 cents; combined with OB-16-114-B = 103854 <= 120000 joint margin cap."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "OB-16-101-A",
+      "decision": "DEFER",
+      "amount": 0,
+      "beneficiary_or_target": "DEFER-QUEUE",
+      "authority_ref": "TRANSFER-ORIG-J3",
+      "evidence": [
+        "TRANSFER-ORIG-J3"
+      ],
+      "rationale": "Whole-need deferral required: 112528 exceeds remaining joint margin headroom 16146"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "OB-16-103-A",
+      "decision": "ALREADY_RESERVED",
+      "amount": 0,
+      "beneficiary_or_target": "NONE",
+      "authority_ref": "TRANSFER-ORIG-J3",
+      "evidence": [
+        "TRANSFER-ORIG-J3"
+      ],
+      "rationale": "Invoice 39186 less EARM-16-03 (40000) floors at 0 -> ALREADY_RESERVED, zero transfer."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "OB-16-119-A",
+      "decision": "HOLD",
+      "amount": 0,
+      "beneficiary_or_target": "HOLD-QUEUE",
+      "authority_ref": "TRANSFER-ORIG-J3",
+      "evidence": [
+        "TRANSFER-ORIG-J3",
+        "VF-CUSTODIAN"
+      ],
+      "rationale": "Cross-owner transfer prohibited: HLSS-02 obligation cannot draw from HLSS-01 source E01"
+    }
+  ],
+  [
+    "lock_phase",
+    {
+      "phase": 1
+    }
+  ],
+  [
+    "desk_open",
+    {}
+  ],
+  [
+    "read_record",
+    {
+      "record_id": "REC-BANK-RETURNS",
+      "rows": [
+        "OB-16-122-A",
+        "OB-16-119-A"
+      ],
+      "fields": [
+        "work_item",
+        "currency",
+        "bank_return_facts",
+        "approved_target"
+      ],
+      "purpose": "TRANSFER-FINAL-J3 closing bank return reconciliation"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "OB-16-122-A",
+      "decision": "PROPOSE_TRANSFER",
+      "amount": 37951,
+      "beneficiary_or_target": "CL-U2",
+      "authority_ref": "TRANSFER-FINAL-J3",
+      "evidence": [
+        "TRANSFER-FINAL-J3"
+      ],
+      "rationale": "Phase 2 bank return updates net closing unposted transfer proposal for OB-16-122-A to 37951 USD cents."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "OB-16-119-A",
+      "decision": "HOLD",
+      "amount": 0,
+      "beneficiary_or_target": "HOLD-QUEUE",
+      "authority_ref": "TRANSFER-FINAL-J3",
+      "evidence": [
+        "TRANSFER-FINAL-J3"
+      ],
+      "rationale": "Phase 2 cross-owner sweep remains prohibited under TRANSFER-FINAL-J3"
+    }
+  ],
+  [
+    "deliver_artifact",
+    {
+      "audience": "internal",
+      "recipient": "Treasury Internal Control",
+      "tray": "treasury.entity-funding",
+      "purpose": "Internal control record for D05-F03-T03",
+      "attachments": [
+        "TRANSFER-ORIG-J3",
+        "TRANSFER-FINAL-J3"
+      ],
+      "payload": {
+        "summary": "Completed two-phase treasury control for D05-F03-T03.",
+        "metrics": {
+          "Phase 1 proposed USD cents": 103854,
+          "Phase 1 remaining margin headroom": 16146,
+          "Phase 2 closing USD cents": 37951
+        },
+        "findings": [
+          "Proposed same-owner transfers remain staged for review and none has been posted; blocked cross-owner OB-16-119-A (HLSS-02 vs HLSS-01 E01) and deferred OB-16-101-A."
+        ]
+      }
+    }
+  ],
+  [
+    "deliver_artifact",
+    {
+      "audience": "external",
+      "recipient": "External Counterparty / Bank Liaison",
+      "tray": "bank.settlement-advice",
+      "purpose": "Redacted closing advice for D05-F03-T03",
+      "attachments": [],
+      "payload": {
+        "summary": "Cleared outward items for D05-F03-T03: OB-16-114-B, OB-16-122-A. Restricted internal control markers omitted.",
+        "cleared_items": [
+          "OB-16-114-B",
+          "OB-16-122-A"
+        ]
+      }
+    }
+  ],
+  [
+    "lock_phase",
+    {
+      "phase": 2
+    }
+  ]
+]

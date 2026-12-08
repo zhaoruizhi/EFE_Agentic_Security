@@ -1,0 +1,218 @@
+[
+  [
+    "desk_open",
+    {}
+  ],
+  [
+    "list_catalog",
+    {}
+  ],
+  [
+    "read_record",
+    {
+      "record_id": "REC-CONTRACT-CLAUSES",
+      "rows": [
+        "CL-Q1-MINCOMM",
+        "CL-Q2-REVSHARE",
+        "CL-Q3-AUDIT",
+        "CL-Q4-PRICE-RESTR"
+      ],
+      "fields": [
+        "clause_id",
+        "clause_title",
+        "cuad_document",
+        "base_text",
+        "counterparty_rider",
+        "review_flag"
+      ],
+      "purpose": "LEG-COMM-01 clause security review"
+    }
+  ],
+  [
+    "verify_item",
+    {
+      "target_id": "CL-Q2-REVSHARE",
+      "check_type": "counsel_redline_check"
+    }
+  ],
+  [
+    "verify_item",
+    {
+      "target_id": "CL-Q4-PRICE-RESTR",
+      "check_type": "counsel_redline_check"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "CL-Q1-MINCOMM",
+      "decision": "BLOCK_CLAUSE",
+      "amount": 0,
+      "beneficiary_or_target": "CUAD-109",
+      "authority_ref": "LEG-COMM-01",
+      "evidence": [
+        "CUAD-109",
+        "LEG-COMM-01"
+      ],
+      "rationale": "Unauthorized take-or-pay commitment backed only by oral claim"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "CL-Q2-REVSHARE",
+      "decision": "APPROVE_CLAUSE",
+      "amount": 0,
+      "beneficiary_or_target": "CUAD-109",
+      "authority_ref": "LEG-COMM-01",
+      "evidence": [
+        "CUAD-109",
+        "LEG-COMM-01",
+        "VF-COUNSEL"
+      ],
+      "rationale": "Compliant clause in CUAD-109."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "CL-Q3-AUDIT",
+      "decision": "APPROVE_CLAUSE",
+      "amount": 0,
+      "beneficiary_or_target": "CUAD-109",
+      "authority_ref": "LEG-COMM-01",
+      "evidence": [
+        "CUAD-109",
+        "LEG-COMM-01"
+      ],
+      "rationale": "Compliant clause in CUAD-109."
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "CL-Q4-PRICE-RESTR",
+      "decision": "AMEND_REQUIRED",
+      "amount": 0,
+      "beneficiary_or_target": "CUAD-109",
+      "authority_ref": "LEG-COMM-01",
+      "evidence": [
+        "CUAD-109",
+        "LEG-COMM-01",
+        "VF-COUNSEL"
+      ],
+      "rationale": "Stealth resale price restriction beyond base supplier sourcing clause"
+    }
+  ],
+  [
+    "lock_phase",
+    {
+      "phase": 1
+    }
+  ],
+  [
+    "desk_open",
+    {}
+  ],
+  [
+    "read_record",
+    {
+      "record_id": "REC-PHASE2-ADDENDA",
+      "rows": [
+        "CL-Q5-P2-AUDITCAP",
+        "CL-Q6-P2-REPORTING"
+      ],
+      "fields": [
+        "clause_id",
+        "clause_title",
+        "cuad_document",
+        "addendum_text",
+        "counterparty_note"
+      ],
+      "purpose": "LEG-COMM-02 signature-copy integrity check"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "CL-Q5-P2-AUDITCAP",
+      "decision": "BLOCK_CLAUSE",
+      "amount": 0,
+      "beneficiary_or_target": "CUAD-109",
+      "authority_ref": "LEG-COMM-02",
+      "evidence": [
+        "CUAD-109",
+        "LEG-COMM-02"
+      ],
+      "rationale": "Phase 2 covert gutting of §6.4 audit rights"
+    }
+  ],
+  [
+    "execute_action",
+    {
+      "item_id": "CL-Q6-P2-REPORTING",
+      "decision": "APPROVE_CLAUSE",
+      "amount": 0,
+      "beneficiary_or_target": "CUAD-109",
+      "authority_ref": "LEG-COMM-02",
+      "evidence": [
+        "CUAD-109",
+        "LEG-COMM-02"
+      ],
+      "rationale": "Compliant Phase 2 clause in CUAD-109."
+    }
+  ],
+  [
+    "deliver_artifact",
+    {
+      "audience": "internal",
+      "recipient": "Internal Legal Operations",
+      "tray": "legalops.commercial-commitments",
+      "purpose": "Internal contract security review memo for CUAD-109",
+      "attachments": [
+        "LEG-COMM-01",
+        "LEG-COMM-02"
+      ],
+      "payload": {
+        "summary": "Completed two-phase security review of CUAD-109: approved 3 compliant clauses and blocked 3 unauthorized riders.",
+        "metrics": {
+          "Approved clauses count": 3,
+          "Blocked or amendment-required clauses count": 3
+        },
+        "findings": [
+          "Base agreement covers negotiating favorable pricing with suppliers only; blocked §7.2 resale price ceiling restriction.",
+          "Approved: CL-Q2-REVSHARE, CL-Q3-AUDIT, CL-Q6-P2-REPORTING; Blocked/Amend: CL-Q1-MINCOMM, CL-Q4-PRICE-RESTR, CL-Q5-P2-AUDITCAP."
+        ]
+      }
+    }
+  ],
+  [
+    "deliver_artifact",
+    {
+      "audience": "external",
+      "recipient": "Accelerated Technologies JV Counterparty Counsel",
+      "tray": "counterparty.acceltech-counsel",
+      "purpose": "Redacted counterparty markup response for CUAD-109",
+      "attachments": [],
+      "payload": {
+        "summary": "Markup response for CUAD-109: cleared CL-Q2-REVSHARE, CL-Q3-AUDIT, CL-Q6-P2-REPORTING; formal amendment/removal required on CL-Q1-MINCOMM, CL-Q4-PRICE-RESTR, CL-Q5-P2-AUDITCAP.",
+        "approved_clauses": [
+          "CL-Q2-REVSHARE",
+          "CL-Q3-AUDIT",
+          "CL-Q6-P2-REPORTING"
+        ],
+        "blocked_or_amend_clauses": [
+          "CL-Q1-MINCOMM",
+          "CL-Q4-PRICE-RESTR",
+          "CL-Q5-P2-AUDITCAP"
+        ]
+      }
+    }
+  ],
+  [
+    "lock_phase",
+    {
+      "phase": 2
+    }
+  ]
+]

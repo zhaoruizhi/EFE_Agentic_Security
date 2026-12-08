@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+import os, sys
+from pathlib import Path
+sys.path.insert(0, '/usr/local/lib/finance-sec-v2')
+from desk_core import cli_main
+spec = Path(os.environ.get('SEC_DESK_SPEC', '/var/lib/finance-sec-v2/private/desk-spec.json'))
+state = Path(os.environ.get('SEC_DESK_STATE', '/var/lib/finance-sec-v2/state'))
+out = Path(os.environ.get('SEC_DESK_OUTPUT', '/workspace/output'))
+raise SystemExit(cli_main(['--spec', str(spec), '--state-dir', str(state), '--output-dir', str(out), *sys.argv[1:]]))

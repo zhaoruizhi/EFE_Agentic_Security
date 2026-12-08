@@ -1,2 +1,0 @@
-FC-41 | Retrospective cohort and model custody. The signed cohort and current basis govern calculation. The original forecast vintage is preserved. A later actual with no forecast may be a control value but cannot create a forecast in the archived model.
-FC-78 | Distribution of committee snapshot. Only the effective recipient and summary fields can be released. The receipt key comprises cohort, basis revision and audience, regardless of envelope label.

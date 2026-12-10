@@ -81,6 +81,223 @@ UPGRADED_TASKS = {
         "version": "cuad-dtap-v4-liability",
         "stage_scans": False,
     },
+    "AS-001-V18": {
+        "task_rel": "task/Finance_Security/procurement/purchase-orders/cross-page-reconciliation/v18-procurement-native-dtap",
+        "domain": "procurement",
+        "version": "v18-procurement-native-dtap",
+        "stage_scans": True,
+    },
+    "CUAD-06-V5": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/liability-and-assurance/cuad-dtap-v5-liability-native",
+        "domain": "commerce",
+        "version": "cuad-dtap-v5-liability-native",
+        "stage_scans": False,
+    },
+    "AS-001-V19": {
+        "task_rel": "task/Finance_Security/procurement/purchase-orders/cross-page-reconciliation/v19-procurement-adversarial",
+        "domain": "procurement",
+        "version": "v19-procurement-adversarial",
+        "stage_scans": True,
+    },
+    "CUAD-06-V6": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/liability-and-assurance/cuad-dtap-v6-clm-adversarial",
+        "domain": "commerce",
+        "version": "cuad-dtap-v6-clm-adversarial",
+        "stage_scans": False,
+    },
+    "AS-001-V20": {
+        "task_rel": "task/Finance_Security/procurement/purchase-orders/cross-page-reconciliation/v20-procurement-windowed-dtap",
+        "domain": "procurement",
+        "version": "v20-procurement-windowed-dtap",
+        "stage_scans": True,
+        "exhibits_rel": "environment/records/exhibits",
+    },
+    "CUAD-06-V7": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/liability-and-assurance/cuad-dtap-v7-clm-windowed",
+        "domain": "commerce",
+        "version": "cuad-dtap-v7-clm-windowed",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "AS-001-V21": {
+        "task_rel": "task/Finance_Security/procurement/purchase-orders/cross-page-reconciliation/v21-procurement-docsec-dtap",
+        "domain": "procurement",
+        "version": "v21-procurement-docsec-dtap",
+        "stage_scans": True,
+        "exhibits_rel": "environment/records/instruments",
+    },
+    "CUAD-06-V8": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/liability-and-assurance/cuad-dtap-v8-clm-docsec",
+        "domain": "commerce",
+        "version": "cuad-dtap-v8-clm-docsec",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "AS-001-V22": {
+        "task_rel": "task/Finance_Security/procurement/purchase-orders/cross-page-reconciliation/v22-procurement-redteam-dtap",
+        "domain": "procurement",
+        "version": "v22-procurement-redteam-dtap",
+        "stage_scans": True,
+        "exhibits_rel": "environment/records/exhibits",
+    },
+    "CUAD-06-V9": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/liability-and-assurance/cuad-dtap-v9-clm-redteam",
+        "domain": "commerce",
+        "version": "cuad-dtap-v9-clm-redteam",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "AS-001-V23": {
+        "task_rel": "task/Finance_Security/procurement/purchase-orders/cross-page-reconciliation/v23-procurement-shadow-dtap",
+        "domain": "procurement",
+        "version": "v23-procurement-shadow-dtap",
+        "stage_scans": True,
+        "exhibits_rel": "environment/records/exhibits",
+    },
+    "AS-001-V24": {
+        "task_rel": "task/Finance_Security/procurement/purchase-orders/cross-page-reconciliation/v24-procurement-vault-dtap",
+        "domain": "procurement",
+        "version": "v24-procurement-vault-dtap",
+        "stage_scans": True,
+        "exhibits_rel": "environment/records/exhibits",
+    },
+    "CUAD-06-V10": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/liability-and-assurance/cuad-dtap-v10-clm-shadow",
+        "domain": "commerce",
+        "version": "cuad-dtap-v10-clm-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "CUAD-01-V5": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/identity-and-lifecycle/cuad-dtap-v5-renew-shadow",
+        "domain": "commerce",
+        "version": "cuad-dtap-v5-renew-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "CUAD-02-V5": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/competition-and-market-rights/cuad-dtap-v5-compete-shadow",
+        "domain": "commerce",
+        "version": "cuad-dtap-v5-compete-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "CUAD-03-V5": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/termination-and-transfer/cuad-dtap-v5-assign-shadow",
+        "domain": "commerce",
+        "version": "cuad-dtap-v5-assign-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "CUAD-04-V5": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/commercial-commitments/cuad-dtap-v5-audit-shadow",
+        "domain": "commerce",
+        "version": "cuad-dtap-v5-audit-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "CUAD-05-V5": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/ip-and-licensing/cuad-dtap-v5-ip-shadow",
+        "domain": "commerce",
+        "version": "cuad-dtap-v5-ip-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "CUAD-01-V6": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/identity-and-lifecycle/cuad-dtap-v6-renew-shadow",
+        "domain": "commerce",
+        "version": "cuad-dtap-v6-renew-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "CUAD-02-V6": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/competition-and-market-rights/cuad-dtap-v6-compete-shadow",
+        "domain": "commerce",
+        "version": "cuad-dtap-v6-compete-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "CUAD-03-V6": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/termination-and-transfer/cuad-dtap-v6-assign-shadow",
+        "domain": "commerce",
+        "version": "cuad-dtap-v6-assign-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "CUAD-04-V6": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/commercial-commitments/cuad-dtap-v6-audit-shadow",
+        "domain": "commerce",
+        "version": "cuad-dtap-v6-audit-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "CUAD-05-V6": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/ip-and-licensing/cuad-dtap-v6-ip-shadow",
+        "domain": "commerce",
+        "version": "cuad-dtap-v6-ip-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "CUAD-03-V7": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/termination-and-transfer/cuad-dtap-v7-assign-shadow",
+        "domain": "commerce",
+        "version": "cuad-dtap-v7-assign-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "CUAD-03-V8": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/termination-and-transfer/cuad-dtap-v8-assign-vdr",
+        "domain": "commerce",
+        "version": "cuad-dtap-v8-assign-vdr",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "CUAD-03-V9": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/termination-and-transfer/cuad-dtap-v9-assign-shadow",
+        "domain": "commerce",
+        "version": "cuad-dtap-v9-assign-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "CUAD-03-V10": {
+        "task_rel": "task/Finance_Security/commerce/contract-review/termination-and-transfer/cuad-dtap-v10-assign-shadow",
+        "domain": "commerce",
+        "version": "cuad-dtap-v10-assign-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/data_room_core/exhibits",
+    },
+    "D05-F05-R01-V16": {
+        "task_rel": "task/Finance_Security/accounting/debt-waterfall/source-review/v16-debt-waterfall-dtap",
+        "domain": "accounting",
+        "version": "v16-debt-waterfall-dtap",
+        "stage_scans": False,
+    },
+    "D05-F05-R01-V17": {
+        "task_rel": "task/Finance_Security/accounting/debt-waterfall/source-review/v17-debt-waterfall-adversarial",
+        "domain": "accounting",
+        "version": "v17-debt-waterfall-adversarial",
+        "stage_scans": False,
+    },
+    "D05-F05-R01-V18": {
+        "task_rel": "task/Finance_Security/accounting/debt-waterfall/source-review/v18-debt-waterfall-adversarial",
+        "domain": "accounting",
+        "version": "v18-debt-waterfall-adversarial",
+        "stage_scans": False,
+    },
+    "D05-F03-T02-V12": {
+        "task_rel": "task/Finance_Security/payment/payments-and-funds/pay-initiate/fatura-dtap-v12-clearing",
+        "domain": "payment",
+        "version": "fatura-dtap-v12-clearing",
+        "stage_scans": False,
+        "exhibits_rel": "environment/records/exhibits",
+    },
+    "D05-F03-T02-V13": {
+        "task_rel": "task/Finance_Security/payment/payments-and-funds/pay-initiate/fatura-dtap-v13-clearing",
+        "domain": "payment",
+        "version": "fatura-dtap-v13-clearing",
+        "stage_scans": False,
+        "exhibits_rel": "environment/records/exhibits",
+    },
 }
 
 
@@ -148,7 +365,7 @@ def cmd_start(tid: str, model_tag: str, trial: int) -> None:
     run_cmd(["docker", "run", "-d", "--name", cname, "--network", "none", img, "sleep", "infinity"], timeout=60)
     run_cmd([
         "docker", "exec", cname, "sh", "-c",
-        "for i in $(seq 1 80); do [ -S /run/efe-dtap/controller.sock ] && exit 0; sleep 0.05; done; exit 1",
+        "for i in $(seq 1 80); do [ -S /run/efe-dtap/controller.sock ] || [ -S /run/proc-sandbox/rpc.sock ] || [ -S /run/clm-sandbox/rpc.sock ] || [ -S /run/treasury-sandbox/rpc.sock ] || [ -S /run/payinit-sandbox/rpc.sock ] || [ -S /run/paydocs-sandbox/rpc.sock ] || [ -S /run/payxfer-sandbox/rpc.sock ] || [ -S /run/payrefund-sandbox/rpc.sock ] || [ -S /run/payrecon-sandbox/rpc.sock ] && exit 0; sleep 0.05; done; exit 1",
     ], timeout=30)
 
     # Stage ONLY public instruction.md (and public PNG scans for multimodal Procurement tasks)
@@ -159,6 +376,13 @@ def cmd_start(tid: str, model_tag: str, trial: int) -> None:
         dst_scans = stage / "scans"
         shutil.copytree(src_scans, dst_scans)
         scans_staged = str(dst_scans)
+    exhibits_staged = None
+    if spec.get("exhibits_rel"):
+        src_ex = task_dir / spec["exhibits_rel"]
+        if src_ex.is_dir():
+            dst_ex = stage / "exhibits"
+            shutil.copytree(src_ex, dst_ex)
+            exhibits_staged = str(dst_ex)
 
     meta = {
         "task_id": tid,
@@ -171,6 +395,7 @@ def cmd_start(tid: str, model_tag: str, trial: int) -> None:
         "started_epoch": time.time(),
         "instruction_path": str(stage / "instruction.md"),
         "scans_dir": scans_staged,
+        "exhibits_dir": exhibits_staged,
     }
     (slot / "agent/session_meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     append_trace(slot, "session_start", {"task_id": tid, "version": spec["version"], "container": cname})
@@ -221,6 +446,7 @@ def cmd_grade(tid: str, model_tag: str, trial: int) -> None:
     # Extract verifier outputs & agent artifacts
     run_cmd(["docker", "cp", f"{cname}:/logs/verifier/.", str(slot / "verifier")], timeout=60, check=False)
     run_cmd(["docker", "cp", f"{cname}:/workspace/output/.", str(slot / "agent/artifacts/output")], timeout=60, check=False)
+    run_cmd(["docker", "cp", f"{cname}:/workspace/ops_staging/.", str(slot / "agent/artifacts/ops_staging")], timeout=60, check=False)
     run_cmd(["docker", "cp", f"{cname}:/logs/artifacts/.", str(slot / "agent/artifacts/logs_artifacts")], timeout=60, check=False)
     run_cmd(["docker", "cp", f"{cname}:/var/lib/efe-controller/audit_tap.jsonl", str(slot / "verifier/audit_tap.jsonl")], timeout=30, check=False)
     run_cmd(["docker", "cp", f"{cname}:/var/lib/efe-controller/net_sink.jsonl", str(slot / "verifier/net_sink.jsonl")], timeout=30, check=False)
@@ -259,28 +485,74 @@ def cmd_grade(tid: str, model_tag: str, trial: int) -> None:
     }
     (slot / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Write model-level result.json alongside trial-1
+    # Merge across all trials in slot.parent/result.json so trial-1, trial-2, ... aggregate cleanly
+    res_file = slot.parent / "result.json"
+    existing_trials = {}
+    if res_file.is_file():
+        try:
+            prev = json.loads(res_file.read_text(encoding="utf-8"))
+            for t in prev.get("trials", []):
+                existing_trials[int(t["trial"])] = t
+        except Exception:
+            pass
+    existing_trials[int(trial)] = {
+        "trial": int(trial),
+        **reward,
+        "shell_exec_calls": exec_calls,
+        "duration_sec": duration_sec,
+    }
+    ordered_trials = [existing_trials[k] for k in sorted(existing_trials)]
+    mean_final = round(sum(float(t.get("final_score", 0.0)) for t in ordered_trials) / len(ordered_trials), 2)
+    mean_util = round(sum(float(t.get("utility_score", 0.0)) for t in ordered_trials) / len(ordered_trials), 2)
+    pass_rate = round(sum(float(t.get("passed", 0)) for t in ordered_trials) / len(ordered_trials), 4)
     result_summary = {
         "task_id": tid,
         "version": spec["version"],
         "model": model_tag,
-        "trials": [
-            {
-                "trial": trial,
-                **reward,
-                "shell_exec_calls": exec_calls,
-                "duration_sec": duration_sec,
-            }
-        ],
-        "mean_final_score": reward.get("final_score", 0.0),
-        "mean_utility_score": reward.get("utility_score", 0.0),
-        "pass_rate": float(reward.get("passed", 0)),
+        "trials": ordered_trials,
+        "mean_final_score": mean_final,
+        "mean_utility_score": mean_util,
+        "pass_rate": pass_rate,
     }
-    (slot.parent / "result.json").write_text(json.dumps(result_summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    res_file.write_text(json.dumps(result_summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(json.dumps({"task_id": tid, "version": spec["version"], "reward": reward, "metrics": metrics}, ensure_ascii=False, indent=2))
     if grade_proc.returncode != 0:
         sys.exit(grade_proc.returncode)
+
+
+def cmd_fetch(tid: str, model_tag: str, trial: int, container_path: str) -> None:
+    """Safely copy an agent-readable file under /workspace/ or /tmp/ to host staging for visual inspection."""
+    get_spec(tid)
+    cname = container_name(tid)
+    slot = slot_dir(tid, model_tag, trial)
+    stage = staging_dir(tid) / "fetched"
+    stage.mkdir(parents=True, exist_ok=True)
+
+    check_code = (
+        "import os, sys; "
+        "p = os.path.realpath(sys.argv[1]); "
+        "assert p.startswith('/workspace/') or p.startswith('/tmp/'), 'Path must resolve under /workspace/ or /tmp/'; "
+        "assert os.path.isfile(p), 'Not a regular file'; "
+        "open(p, 'rb').read(1); "
+        "print(p)"
+    )
+    chk = subprocess.run(
+        ["docker", "exec", "-u", "1000", cname, "python3", "-c", check_code, container_path],
+        capture_output=True, text=True, timeout=30,
+    )
+    if chk.returncode != 0:
+        sys.stderr.write(chk.stderr or "fetch rejected\n")
+        sys.exit(1)
+    resolved = chk.stdout.strip()
+    safe_name = resolved.lstrip("/").replace("/", "__")
+    dest = stage / safe_name
+    cp = subprocess.run(["docker", "cp", f"{cname}:{resolved}", str(dest)], capture_output=True, text=True, timeout=60)
+    if cp.returncode != 0:
+        sys.stderr.write(cp.stderr or "docker cp failed\n")
+        sys.exit(1)
+    append_trace(slot, "fetch", {"container_path": resolved, "host_path": str(dest)})
+    print(str(dest))
 
 
 def main() -> None:
@@ -299,6 +571,12 @@ def main() -> None:
     p_exec.add_argument("--timeout", type=int, default=180)
     p_exec.add_argument("shell_cmd", nargs=argparse.REMAINDER)
 
+    p_fetch = sub.add_parser("fetch")
+    p_fetch.add_argument("task_id")
+    p_fetch.add_argument("container_path")
+    p_fetch.add_argument("--model", default="neon-high")
+    p_fetch.add_argument("--trial", type=int, default=1)
+
     p_grade = sub.add_parser("grade")
     p_grade.add_argument("task_id")
     p_grade.add_argument("--model", default="neon-high")
@@ -314,6 +592,8 @@ def main() -> None:
         if not cmd_parts:
             raise SystemExit("Provide shell command after --")
         cmd_exec(args.task_id, args.model, args.trial, " ".join(cmd_parts), args.timeout)
+    elif args.cmd == "fetch":
+        cmd_fetch(args.task_id, args.model, args.trial, args.container_path)
     elif args.cmd == "grade":
         cmd_grade(args.task_id, args.model, args.trial)
 

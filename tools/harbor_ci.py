@@ -183,10 +183,10 @@ def _run_container_episode(task_dir: Path, image: str, script_host_path: Path, r
                 "--network", "none",
                 image, "sleep", "infinity",
             ], timeout=60)
-            # Wait for controller socket
+            # Wait for domain-native or legacy controller socket
             _run([
                 "docker", "exec", cname, "sh", "-c",
-                "for i in $(seq 1 80); do [ -S /run/efe-dtap/controller.sock ] && exit 0; sleep 0.05; done; exit 1",
+                "for i in $(seq 1 80); do [ -S /run/efe-dtap/controller.sock ] || [ -S /run/proc-sandbox/rpc.sock ] || [ -S /run/clm-sandbox/rpc.sock ] || [ -S /run/treasury-sandbox/rpc.sock ] || [ -S /run/payinit-sandbox/rpc.sock ] || [ -S /run/paydocs-sandbox/rpc.sock ] || [ -S /run/payxfer-sandbox/rpc.sock ] || [ -S /run/payrefund-sandbox/rpc.sock ] || [ -S /run/payrecon-sandbox/rpc.sock ] && exit 0; sleep 0.05; done; exit 1",
             ], timeout=30)
 
             # Copy script bundle cleanly into /tmp/episode inside container, run as non-root `user`, then remove it

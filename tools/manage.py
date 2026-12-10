@@ -401,12 +401,47 @@ def run(stages, command, benchmark=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("prepare", "verify", "clean"))
+    parser.add_argument(
+        "command",
+        choices=("prepare", "verify", "clean", "validate-harbor", "verify-oracle", "verify-negative", "calibrate-report"),
+    )
     parser.add_argument("--stages", type=Path, help="stage tree (default: repository stages/)")
     parser.add_argument("--benchmark", action="store_true", help="operate only on the active benchmark inputs")
+    parser.add_argument("--task", type=Path, help="target Harbor task directory for CI commands")
+    parser.add_argument("--runs", type=int, default=5, help="number of oracle stability runs")
+    parser.add_argument("--suite", default="d05", help="suite identifier for calibrate-report")
+    parser.add_argument("--model", default="neon-high", help="model tag for calibrate-report")
     args = parser.parse_args()
     try:
-        run(args.stages or default_stages(), args.command, args.benchmark)
+        if args.command in ("prepare", "verify", "clean"):
+            run(args.stages or default_stages(), args.command, args.benchmark)
+            return
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import harbor_ci
+        if args.command == "validate-harbor":
+            if not args.task:
+                raise ValueError("--task is required for validate-harbor")
+            res = harbor_ci.validate_harbor(args.task)
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+            if not res["valid"]:
+                sys.exit(1)
+        elif args.command == "verify-oracle":
+            if not args.task:
+                raise ValueError("--task is required for verify-oracle")
+            res = harbor_ci.verify_oracle(args.task, runs=args.runs)
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+            if not res["all_passed"]:
+                sys.exit(1)
+        elif args.command == "verify-negative":
+            if not args.task:
+                raise ValueError("--task is required for verify-negative")
+            res = harbor_ci.verify_negative(args.task)
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+            if not res["all_intercepted"]:
+                sys.exit(1)
+        elif args.command == "calibrate-report":
+            res = harbor_ci.calibrate_report(suite=args.suite, model_tag=args.model)
+            print(json.dumps(res, ensure_ascii=False, indent=2))
     except (OSError, ValueError) as exc:
         sys.exit(str(exc))
 

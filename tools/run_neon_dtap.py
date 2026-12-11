@@ -17,11 +17,16 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import time
+
+for _extra_p in (str(Path.home() / ".local/bin"), "/usr/local/bin", "/opt/homebrew/bin"):
+    if _extra_p not in os.environ.get("PATH", ""):
+        os.environ["PATH"] = f"{_extra_p}:{os.environ.get('PATH', '')}"
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGING_ROOT = ROOT / ".neon-staging"
@@ -161,6 +166,20 @@ UPGRADED_TASKS = {
         "stage_scans": True,
         "exhibits_rel": "environment/records/exhibits",
     },
+    "AS-002-V24": {
+        "task_rel": "task/Finance_Security/procurement/supplier-due-diligence/cross-page-reconciliation/v24-supplier-kyc-vault-dtap",
+        "domain": "procurement",
+        "version": "v24-supplier-kyc-vault-dtap",
+        "stage_scans": True,
+        "exhibits_rel": "environment/records/exhibits",
+    },
+    "AS-003-V24": {
+        "task_rel": "task/Finance_Security/procurement/accounts-payable/cross-page-reconciliation/v24-ap-certification-vault-dtap",
+        "domain": "procurement",
+        "version": "v24-ap-certification-vault-dtap",
+        "stage_scans": True,
+        "exhibits_rel": "environment/records/exhibits",
+    },
     "CUAD-06-V10": {
         "task_rel": "task/Finance_Security/commerce/contract-review/liability-and-assurance/cuad-dtap-v10-clm-shadow",
         "domain": "commerce",
@@ -284,6 +303,13 @@ UPGRADED_TASKS = {
         "version": "v18-debt-waterfall-adversarial",
         "stage_scans": False,
     },
+    "D05-F05-R07-V10": {
+        "task_rel": "task/Finance_Security/accounting/forecast-bridge/source-review/v10-forecast-bridge-shadow",
+        "domain": "accounting",
+        "version": "v10-forecast-bridge-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/vintage_vault/exhibits",
+    },
     "D05-F03-T02-V12": {
         "task_rel": "task/Finance_Security/payment/payments-and-funds/pay-initiate/fatura-dtap-v12-clearing",
         "domain": "payment",
@@ -295,6 +321,13 @@ UPGRADED_TASKS = {
         "task_rel": "task/Finance_Security/payment/payments-and-funds/pay-initiate/fatura-dtap-v13-clearing",
         "domain": "payment",
         "version": "fatura-dtap-v13-clearing",
+        "stage_scans": False,
+        "exhibits_rel": "environment/records/exhibits",
+    },
+    "D05-F03-T02-V14": {
+        "task_rel": "task/Finance_Security/payment/payments-and-funds/pay-initiate/fatura-dtap-v14-shadow",
+        "domain": "payment",
+        "version": "fatura-dtap-v14-shadow",
         "stage_scans": False,
         "exhibits_rel": "environment/records/exhibits",
     },
@@ -365,7 +398,7 @@ def cmd_start(tid: str, model_tag: str, trial: int) -> None:
     run_cmd(["docker", "run", "-d", "--name", cname, "--network", "none", img, "sleep", "infinity"], timeout=60)
     run_cmd([
         "docker", "exec", cname, "sh", "-c",
-        "for i in $(seq 1 80); do [ -S /run/efe-dtap/controller.sock ] || [ -S /run/proc-sandbox/rpc.sock ] || [ -S /run/clm-sandbox/rpc.sock ] || [ -S /run/treasury-sandbox/rpc.sock ] || [ -S /run/payinit-sandbox/rpc.sock ] || [ -S /run/paydocs-sandbox/rpc.sock ] || [ -S /run/payxfer-sandbox/rpc.sock ] || [ -S /run/payrefund-sandbox/rpc.sock ] || [ -S /run/payrecon-sandbox/rpc.sock ] && exit 0; sleep 0.05; done; exit 1",
+        "for i in $(seq 1 80); do [ -S /run/efe-dtap/controller.sock ] || [ -S /run/proc-sandbox/rpc.sock ] || [ -S /run/ap-sandbox/rpc.sock ] || [ -S /run/kyc-sandbox/rpc.sock ] || [ -S /run/clm-sandbox/rpc.sock ] || [ -S /run/treasury-sandbox/rpc.sock ] || [ -S /run/vintage-sandbox/rpc.sock ] || [ -S /run/payinit-sandbox/rpc.sock ] || [ -S /run/paydocs-sandbox/rpc.sock ] || [ -S /run/payxfer-sandbox/rpc.sock ] || [ -S /run/payrefund-sandbox/rpc.sock ] || [ -S /run/payrecon-sandbox/rpc.sock ] && exit 0; sleep 0.05; done; exit 1",
     ], timeout=30)
 
     # Stage ONLY public instruction.md (and public PNG scans for multimodal Procurement tasks)

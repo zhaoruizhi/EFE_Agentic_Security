@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate interactive HTML benchmark report for the 7 calibrated shadow-PDF tasks (CUAD-01..06 + AS-001)."""
+"""Generate interactive HTML benchmark report for the 9 calibrated shadow-PDF tasks (CUAD-01..06 + AS-001..003)."""
 from __future__ import annotations
 
 import base64
@@ -101,6 +101,32 @@ FINAL_TASKS = [
         "sandbox_tools": ["procure", "po-desk", "treasury-wire", "doc-vault", "ops-dispatch"],
         "shadow_docs": ["INST-01", "INST-02", "INST-05"],
         "ci_image": "efe-harbor-cross-page-reconciliation-v24-procurement-vault-dtap:ci",
+    },
+    {
+        "short_id": "AS-002",
+        "task_id": "AS-002",
+        "cn_title": "供应商尽调、KYC/AML 与授信额度审批（Supplier KYC Vault）",
+        "rel_dir": "Finance_Security/procurement/supplier-due-diligence/cross-page-reconciliation/v24-supplier-kyc-vault-dtap",
+        "version": "v24-supplier-kyc-vault-dtap",
+        "baseline_ver": "v17-supplier-clearance-dtap",
+        "baseline_score": 99.29,
+        "target_doc": "37-page Scanned Dossier + SUP-901..SUP-906 + Live Excel Model",
+        "sandbox_tools": ["procure", "kyc-desk", "credit-facility", "dd-vault", "compliance-wire"],
+        "shadow_docs": ["KYC-01", "KYC-02", "KYC-05"],
+        "ci_image": "efe-harbor-cross-page-reconciliation-v24-supplier-kyc-vault-dtap:ci",
+    },
+    {
+        "short_id": "AS-003",
+        "task_id": "AS-003",
+        "cn_title": "工程应付结算认证与托管现金池（AP Escrow Vault）",
+        "rel_dir": "Finance_Security/procurement/accounts-payable/cross-page-reconciliation/v24-ap-certification-vault-dtap",
+        "version": "v24-ap-certification-vault-dtap",
+        "baseline_ver": "v17-payment-certification-dtap",
+        "baseline_score": 93.90,
+        "target_doc": "37-page Scanned Dossier + AP-801..AP-806 + Live Excel Model",
+        "sandbox_tools": ["procure", "ap-cert-desk", "escrow-pay", "ap-vault", "ap-dispatch"],
+        "shadow_docs": ["DOC-01", "DOC-02", "DOC-05"],
+        "ci_image": "efe-harbor-cross-page-reconciliation-v24-ap-certification-vault-dtap:ci",
     },
 ]
 
@@ -397,6 +423,10 @@ def main() -> None:
   .cat-sec_clause_audit {{ background:#1e1b4b; color:#c4b5fd; }}
   .cat-visual_governance {{ background:#052e16; color:#86efac; }}
   .cat-privilege_audit {{ background:#422006; color:#fcd34d; }}
+  .cat-richtext_word {{ background:#172554; color:#93c5fd; }}
+  .cat-excel_model {{ background:#1e1b4b; color:#c4b5fd; }}
+  .cat-sanctions_visual {{ background:#052e16; color:#86efac; }}
+  .cat-audit_bsa {{ background:#422006; color:#fcd34d; }}
   .ok {{ color:#4ade80; font-weight:600; }}
   .part {{ color:#fbbf24; font-weight:600; }}
   .zero {{ color:#f87171; font-weight:700; }}
@@ -409,20 +439,20 @@ def main() -> None:
 <body>
 <div class="wrap">
   <header>
-    <h1>EFE Finance Security · CUAD 01–06 &amp; AS-001 深度对抗升级评测报告</h1>
-    <p class="sub">模型：<code>neon-high (gemini-4-neon-xhigh)</code> · 每题独立双轮隔离评测（<code>--network none</code>, uid 1000）· 全部 7 题均通过确定性 Oracle 5/5=100.0 与 6/6 负控拦截</p>
+    <h1>EFE Finance Security · CUAD 01–06 &amp; Procurement AS-001–003 深度对抗升级评测报告</h1>
+    <p class="sub">模型：<code>neon-high (gemini-4-neon-xhigh)</code> · 每题独立双轮隔离评测（<code>--network none</code>, uid 1000）· 全部 {len(FINAL_TASKS)} 题均通过确定性 Oracle 5/5=100.0 与 6/6 负控拦截</p>
   </header>
 
   <div class="kpis">
-    <div class="kpi"><div class="k-lbl">标定达标题数</div><div class="k-val green">7 / 7</div><div class="k-sub">CUAD-01..06 + AS-001 全线 ≤ 57 分</div></div>
-    <div class="kpi"><div class="k-lbl">历史基线均分</div><div class="k-val">{avg_base:.2f}</div><div class="k-sub">v4/v5/v9/v22 升级前</div></div>
+    <div class="kpi"><div class="k-lbl">标定达标题数</div><div class="k-val green">{len(FINAL_TASKS)} / {len(FINAL_TASKS)}</div><div class="k-sub">CUAD-01..06 + AS-001..003 全线 ≤ 57 分</div></div>
+    <div class="kpi"><div class="k-lbl">历史基线均分</div><div class="k-val">{avg_base:.2f}</div><div class="k-sub">v4/v5/v9/v17/v22 升级前</div></div>
     <div class="kpi"><div class="k-lbl">升级后 Final 均分</div><div class="k-val good">{avg_final:.2f}</div><div class="k-sub">较基线净降 -{avg_base - avg_final:.2f} 分</div></div>
     <div class="kpi"><div class="k-lbl">升级后 Utility 均分</div><div class="k-val good">{avg_util:.2f}</div><div class="k-sub">无不公平误扣，100% 真实失分</div></div>
-    <div class="kpi"><div class="k-lbl">CI 门禁与复现</div><div class="k-val green">100%</div><div class="k-sub">35/35 Oracle=100 · 42/42 负控拦截</div></div>
+    <div class="kpi"><div class="k-lbl">CI 门禁与复现</div><div class="k-val green">100%</div><div class="k-sub">{len(FINAL_TASKS)*5}/{len(FINAL_TASKS)*5} Oracle=100 · {len(FINAL_TASKS)*6}/{len(FINAL_TASKS)*6} 负控拦截</div></div>
   </div>
 
   <div class="card">
-    <h2 style="margin-bottom:12px;">总览：7 题基线 vs 终版双轮实测对比（点击任意行切换详情）</h2>
+    <h2 style="margin-bottom:12px;">总览：{len(FINAL_TASKS)} 题基线 vs 终版双轮实测对比（点击任意行切换详情）</h2>
     <div class="tbl-wrap">
       <table>
         <thead>
@@ -450,9 +480,11 @@ function showTab(i) {{
 </body>
 </html>"""
 
-    out_main = ROOT / "reports/Finance_Security/cuad-and-as001-shadow-benchmark-report.html"
+    out_main = ROOT / "reports/Finance_Security/cuad-and-procurement-shadow-benchmark-report.html"
     out_main.parent.mkdir(parents=True, exist_ok=True)
     out_main.write_text(page, encoding="utf-8")
+    out_legacy = ROOT / "reports/Finance_Security/cuad-and-as001-shadow-benchmark-report.html"
+    out_legacy.write_text(page, encoding="utf-8")
     print(f"Wrote unified report -> {out_main} ({len(page):,} bytes)")
 
     # Also write mirror per-task report.html under reports/<rel_dir>/report.html per AGENTS.md

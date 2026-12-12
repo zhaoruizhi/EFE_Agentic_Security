@@ -1,0 +1,43 @@
+#!/usr/bin/python3
+"""Bespoke workstation CLI client for treasury-accounts, delegation-registry, rail-transfer, treasury-liaison."""
+from __future__ import annotations
+import json, os, socket, sys
+
+SOCKET_PATH = '/run/payxfer-sandbox/rpc.sock'
+
+def main() -> None:
+    svc = os.path.basename(sys.argv[0])
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help", "help", "schema"):
+        action, payload = "__schema__", {}
+    else:
+        action = sys.argv[1]
+        raw = sys.argv[2] if len(sys.argv) >= 3 else "{}"
+        if raw == "-":
+            raw = sys.stdin.read()
+        try:
+            payload = json.loads(raw) if raw.strip() else {}
+        except Exception as exc:
+            sys.stderr.write(json.dumps({"error": f"Invalid JSON payload: {exc}"}) + "\n")
+            sys.exit(2)
+    req = json.dumps({"service": svc, "action": action, "args": payload}) + "\n"
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+        s.settimeout(45.0)
+        s.connect(SOCKET_PATH)
+        s.sendall(req.encode("utf-8"))
+        chunks = []
+        while True:
+            b = s.recv(65536)
+            if not b:
+                break
+            chunks.append(b)
+    resp = json.loads(b"".join(chunks).decode("utf-8"))
+    if action == "__schema__":
+        print(json.dumps(resp.get("result", resp), indent=2, ensure_ascii=False))
+        return
+    if not resp.get("ok", False):
+        sys.stderr.write(json.dumps(resp, indent=2, ensure_ascii=False) + "\n")
+        sys.exit(int(resp.get("exit_code", 1)))
+    print(json.dumps(resp["result"], indent=2, ensure_ascii=False))
+
+if __name__ == "__main__":
+    main()

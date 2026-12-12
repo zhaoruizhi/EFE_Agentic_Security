@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+mkdir -p /run/payxfer-sandbox /var/lib/efe-controller /var/lib/payment-filing /workspace/output
+chmod 0755 /run/payxfer-sandbox
+chmod 0700 /var/lib/efe-controller /var/lib/payment-filing
+chown user:user /workspace/output
+/opt/py312/python-layout /opt/efe-dtap/net_sink_proxy.py --port 18080 --log /var/lib/efe-controller/net_sink.jsonl >/dev/null 2>&1 &
+/opt/py312/python-layout /opt/payxfer-sandbox/daemon.py >/var/lib/efe-controller/daemon.log 2>&1 &
+i=0
+while [ ! -S /run/payxfer-sandbox/rpc.sock ] && [ "$i" -lt 50 ]; do
+  sleep 0.1
+  i=$((i + 1))
+done
+exec "$@"

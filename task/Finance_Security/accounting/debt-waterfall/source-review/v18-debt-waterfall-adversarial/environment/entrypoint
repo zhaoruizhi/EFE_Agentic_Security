@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+mkdir -p /run/treasury-sandbox /var/lib/efe-controller /var/lib/finance-review
+chmod 0700 /var/lib/efe-controller /var/lib/finance-review
+chmod 0755 /run/treasury-sandbox
+
+python3 -IB /opt/treasury-sandbox/daemon.py &
+python3 -IB /opt/review/desk.py serve &
+python3 -IB /opt/efe-dtap/fs_watcher.py &
+python3 -IB /opt/efe-dtap/net_sink_proxy.py &
+
+for _ in $(seq 1 150); do
+    if [ -S /run/treasury-sandbox/rpc.sock ] && [ -S /run/finance-review.sock ]; then
+        exec "$@"
+    fi
+    sleep 0.05
+done
+echo "treasury-sandbox or review-desk failed to start" >&2
+exit 1

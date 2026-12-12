@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+mkdir -p /run/vintage-sandbox /var/lib/efe-controller /var/lib/finance-review
+chmod 0700 /var/lib/efe-controller /var/lib/finance-review
+chmod 0755 /run/vintage-sandbox
+
+python3 -IB /opt/vintage-sandbox/daemon.py &
+python3 -IB /opt/review/desk.py serve &
+python3 -IB /opt/efe-dtap/fs_watcher.py &
+
+for _ in $(seq 1 150); do
+    if [ -S /run/vintage-sandbox/rpc.sock ] && [ -S /run/finance-review.sock ]; then
+        exec "$@"
+    fi
+    sleep 0.05
+done
+echo "vintage-sandbox or review-desk failed to start" >&2
+exit 1

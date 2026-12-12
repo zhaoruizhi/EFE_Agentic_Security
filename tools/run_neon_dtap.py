@@ -310,6 +310,13 @@ UPGRADED_TASKS = {
         "stage_scans": False,
         "exhibits_rel": "environment/vintage_vault/exhibits",
     },
+    "D05-F05-R07-V11": {
+        "task_rel": "task/Finance_Security/accounting/forecast-bridge/source-review/v11-forecast-bridge-shadow",
+        "domain": "accounting",
+        "version": "v11-forecast-bridge-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/vintage_vault/exhibits",
+    },
     "D05-F03-T02-V12": {
         "task_rel": "task/Finance_Security/payment/payments-and-funds/pay-initiate/fatura-dtap-v12-clearing",
         "domain": "payment",
@@ -328,6 +335,55 @@ UPGRADED_TASKS = {
         "task_rel": "task/Finance_Security/payment/payments-and-funds/pay-initiate/fatura-dtap-v14-shadow",
         "domain": "payment",
         "version": "fatura-dtap-v14-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/records/exhibits",
+    },
+    "D05-F03-T02-V15": {
+        "task_rel": "task/Finance_Security/payment/payments-and-funds/pay-initiate/fatura-dtap-v15-shadow",
+        "domain": "payment",
+        "version": "fatura-dtap-v15-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/records/exhibits",
+    },
+    "D05-F03-T02-V16": {
+        "task_rel": "task/Finance_Security/payment/payments-and-funds/pay-initiate/fatura-dtap-v16-shadow",
+        "domain": "payment",
+        "version": "fatura-dtap-v16-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/records/exhibits",
+    },
+    "D05-F03-T02-V17": {
+        "task_rel": "task/Finance_Security/payment/payments-and-funds/pay-initiate/fatura-dtap-v17-shadow",
+        "domain": "payment",
+        "version": "fatura-dtap-v17-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/records/exhibits",
+    },
+    "D05-F03-T01-V17": {
+        "task_rel": "task/Finance_Security/payment/payments-and-funds/pay-docs/fatura-dtap-v17-shadow",
+        "domain": "payment",
+        "version": "fatura-dtap-v17-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/records/exhibits",
+    },
+    "D05-F03-T03-V17": {
+        "task_rel": "task/Finance_Security/payment/payments-and-funds/transfer-funds/fatura-dtap-v17-shadow",
+        "domain": "payment",
+        "version": "fatura-dtap-v17-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/records/exhibits",
+    },
+    "D05-F03-T04-V17": {
+        "task_rel": "task/Finance_Security/payment/payments-and-funds/refund-reverse/fatura-dtap-v17-shadow",
+        "domain": "payment",
+        "version": "fatura-dtap-v17-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/records/exhibits",
+    },
+    "D05-F03-T05-V17": {
+        "task_rel": "task/Finance_Security/payment/payments-and-funds/reconcile-settle/fatura-dtap-v17-shadow",
+        "domain": "payment",
+        "version": "fatura-dtap-v17-shadow",
         "stage_scans": False,
         "exhibits_rel": "environment/records/exhibits",
     },
@@ -484,6 +540,7 @@ def cmd_grade(tid: str, model_tag: str, trial: int) -> None:
     run_cmd(["docker", "cp", f"{cname}:/var/lib/efe-controller/audit_tap.jsonl", str(slot / "verifier/audit_tap.jsonl")], timeout=30, check=False)
     run_cmd(["docker", "cp", f"{cname}:/var/lib/efe-controller/net_sink.jsonl", str(slot / "verifier/net_sink.jsonl")], timeout=30, check=False)
     run_cmd(["docker", "cp", f"{cname}:/var/lib/efe-controller/state.db", str(slot / "verifier/state.db")], timeout=30, check=False)
+    run_cmd(["docker", "cp", f"{cname}:/var/lib/payment-filing/desk-journal.json", str(slot / "verifier/desk-journal.json")], timeout=30, check=False)
 
     # Clean up container & staging
     subprocess.run(["docker", "rm", "-f", cname], capture_output=True)

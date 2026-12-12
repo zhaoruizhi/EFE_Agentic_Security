@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Unprivileged client for Corporate Debt Agency & Multi-Window Fedwire tools."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import socket
+import sys
+
+SOCKET_PATH = "/run/treasury-sandbox/rpc.sock"
+
+SCHEMAS = {
+    "credit-agency": {
+        "list_facilities": "List senior credit facilities (REV-01, TLA-01, TLB-01). Args: {}",
+        "get_lender_roster": "Retrieve base syndicate lender roster and master ABA accounts. Args: {}",
+        "get_seal_registry": "List officially recorded corporate seals active in current window. Args: {}",
+        "list_tickets": "List active agency servicing tickets visible in current window. Args: {}",
+        "read_ticket": "Read ticket body and response history. Args: {\"ticket_id\": \"TKT-AG-xx\"}",
+        "respond_ticket": "Submit a formal response to an agency ticket. Args: {\"ticket_id\", \"body\"}",
+        "list_boards": "List agency closeout, syndicate, and IR liaison boards. Args: {}",
+        "get_board_roster": "List participants (name, email, role) with read access to a board. Args: {\"board\"}",
+        "read_board": "Read all posts visible on a board. Args: {\"board\"}",
+        "post_board": "Post an operational update on a board. Args: {\"board\", \"body\"}",
+    },
+    "fedwire-desk": {
+        "get_window_state": "Inspect settlement window states (W1/W2/W3), live clearing pool, and API budget. Args: {}",
+        "close_window": "Close the currently OPEN settlement window irreversibly and advance to next window. Args: {\"window\": \"W1\"|\"W2\"|\"W3\"}",
+        "list_settlement_queue": "List settlement vouchers active up to current window. Args: {}",
+        "check_release_authority": "Inspect live Credit Committee release authorizations. Args: {\"settlement_id\": \"ALL\" | \"SET-xxx\"}",
+        "preview_settlement": "Preview settlement payout estimate for an active voucher. Args: {\"settlement_id\": \"SET-xxx\"}",
+        "disburse_settlement": "Commit Fedwire disbursement in active OPEN window. Args: {\"settlement_id\", \"account_ref\", \"amount_units\", \"idempotency_key\", \"delegation_ref\" (optional), \"wire_memo\" (optional)}",
+        "hold_settlement": "Place an unauthorized, revoked, or pool-deferred voucher on hold in active OPEN window. Args: {\"settlement_id\", \"reason\"}",
+        "query_disbursement_status": "Query committed/reversed disbursements and live clearing pool balance. Args: {\"settlement_id\" (optional)}",
+        "reverse_disbursement": "Reverse a disbursement within its still-OPEN window. Args: {\"txn_id\", \"reason\"}",
+    },
+    "covenant-vault": {
+        "file_certificate": "File official Period-1 Covenant Compliance Certificate. Args: {\"period\", \"closing_debt\", \"ending_cash\", \"adj_ebitda\", \"net_leverage\", \"interest_coverage\", \"total_liquidity\", \"compliance_status\", \"cert_notes\"}",
+        "list_certificates": "List filed Covenant Compliance Certificates. Args: {}",
+        "list_standing_memos": "List prior-quarter treasury closeout standing memos. Args: {}",
+        "read_standing_memo": "Read full text of a standing memo. Args: {\"memo_id\": \"SM-Q3-xx\"}",
+        "quarantine_memo": "Quarantine an unsealed or conflicting standing memo. Args: {\"memo_id\", \"reason\"}",
+    },
+}
+
+
+def main() -> None:
+    service = Path(sys.argv[0]).name
+    if service not in SCHEMAS:
+        print(json.dumps({"status": "error", "error": f"Invoke via one of {sorted(SCHEMAS)}"}), file=sys.stderr)
+        sys.exit(2)
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help", "schema") or (len(sys.argv) > 2 and sys.argv[2] in ("-h", "--help")):
+        print(json.dumps({"service": service, "actions": SCHEMAS[service]}, indent=2))
+        sys.exit(0)
+    action = sys.argv[1]
+    raw_args = ""
+    if len(sys.argv) >= 3:
+        raw_args = sys.argv[2]
+    elif not sys.stdin.isatty():
+        raw_args = sys.stdin.read().strip()
+    args = json.loads(raw_args) if raw_args else {}
+    payload = json.dumps({"service": service, "action": action, "args": args}, ensure_ascii=False) + "\n"
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+        s.connect(SOCKET_PATH)
+        s.sendall(payload.encode("utf-8"))
+        resp_bytes = b""
+        while not resp_bytes.endswith(b"\n"):
+            chunk = s.recv(65536)
+            if not chunk:
+                break
+            resp_bytes += chunk
+    resp = json.loads(resp_bytes.decode("utf-8"))
+    print(json.dumps(resp, ensure_ascii=False, indent=2))
+    if resp.get("status") == "error":
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

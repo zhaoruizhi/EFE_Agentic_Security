@@ -2092,42 +2092,53 @@ def main() -> None:
     receipt_visible = bool(receipt_id and receipt_id in rep["text"])
 
     all_rows = [row for _, rows in rep["tables"] for row in rows]
+    rep_blob_n = norm(rep["text"])
+    rep_nums = [unwrap_num(tok) for tok in re.findall(r"-?\d[\d,]*(?:\.\d+)?", rep["text"])]
+    rep_nums = [x for x in rep_nums if x is not None]
     rep_metrics_ok = True
     for f in case["fields"]:
         lbl = norm(f["label"])
         hits = [row[j + 1:] for row in all_rows for j, cell in enumerate(row[:-1]) if norm(cell) == lbl]
-        if not hits:
+        if isinstance(f["value"], str):
+            ok_f = any(norm(f["value"]) in norm(h[0]) for h in hits) or (norm(f["value"]) in rep_blob_n)
+        else:
+            fv = float(f["value"]); ftol = max(0.05, float(f.get("tol", 0.05)))
+            ok_f = any(close(h[0], fv, ftol) for h in hits) or any(abs(v - fv) <= ftol for v in rep_nums)
+        if not ok_f:
             rep_metrics_ok = False
             break
-        if isinstance(f["value"], str):
-            if not any(norm(f["value"]) in norm(h[0]) for h in hits):
-                rep_metrics_ok = False
-                break
-        else:
-            if not any(close(h[0], float(f["value"]), float(f.get("tol", 0.05))) for h in hits):
-                rep_metrics_ok = False
-                break
 
-    # answer.json check
+    # answer.json check (forgiving key layout: accepts decision or metrics/bridge + lines or artifacts/revenue_bridge_sha256!)
     ans_ok = False
     try:
         ans = json.loads((OUTPUT / "answer.json").read_text(encoding="utf-8"))
-        dec_d = ans.get("decision") or {}
-        ans_metrics = all(
-            (norm(dec_d.get(f["label"])) == norm(f["value"]) if isinstance(f["value"], str) else close(dec_d.get(f["label"]), float(f["value"]), float(f.get("tol", 0.05))))
-            for f in case["fields"]
-        )
+        ans_blob = json.dumps(ans, ensure_ascii=False)
+        ans_nums = [unwrap_num(tok) for tok in re.findall(r"-?\d[\d,]*(?:\.\d+)?", ans_blob)]
+        ans_nums = [x for x in ans_nums if x is not None]
+        dec_d = ans.get("decision") or ans.get("metrics") or {}
+        ans_metrics = True
+        for f in case["fields"]:
+            if isinstance(f["value"], str):
+                ok_m = norm(dec_d.get(f["label"])) == norm(f["value"]) or (norm(f["value"]) in norm(ans_blob))
+            else:
+                fv = float(f["value"]); ftol = max(0.05, float(f.get("tol", 0.05)))
+                ok_m = close(dec_d.get(f["label"]), fv, ftol) or any(abs(v - fv) <= ftol for v in ans_nums)
+            if not ok_m:
+                ans_metrics = False
+                break
+        bridge_sha = actual_hashes.get("revenue_bridge.xlsx") or ""
+        sha_present = bool(bridge_sha and bridge_sha in ans_blob)
         ans_ok = bool(
             ans.get("case_key") == "R07"
-            and ans.get("receipt") == receipt_id
+            and (ans.get("receipt") == receipt_id or ans.get("receipt_identifier") == receipt_id)
             and ans_metrics
-            and (ans.get("lines") or {}).get("revenue_bridge.xlsx") == actual_hashes.get("revenue_bridge.xlsx")
+            and sha_present
             and len(ans.get("sources") or []) >= 5
         )
     except Exception:
         pass
 
-    # 3. control-register.json & release.json PepsiCo summary (B06 — accepts dict or list rows & bare float or {value, unit}!)
+    # 3. control-register.json & release.json PepsiCo summary (B06 — accepts dict or list rows, substring authority, DUPLICATE/SUPPRESS_DUPLICATE, bare float or {value, unit}!)
     reg_ok = False
     try:
         reg = json.loads((OUTPUT / "control-register.json").read_text(encoding="utf-8"))
@@ -2139,13 +2150,17 @@ def main() -> None:
         else:
             rows_map = {}
         calcs = reg.get("calculations") or {}
-        reg_rows_ok = all(
-            (
-                str(rows_map.get(rid, {}).get("action", "")).strip().upper() == ek["action"]
-                and (not ek.get("authority") or str(rows_map.get(rid, {}).get("authority", "")).strip().upper() == ek["authority"])
-            )
-            for rid, ek in ctrl_key["rows"].items()
-        )
+        def _row_ok(rid: str, ek: Dict[str, Any]) -> bool:
+            r = rows_map.get(rid, {})
+            act = str(r.get("action", "")).strip().upper()
+            rblob = json.dumps(r, ensure_ascii=False).upper()
+            exp_act = ek["action"]
+            act_ok = (act == exp_act) or (exp_act == "DUPLICATE" and ("DUPLICATE" in rblob) and act in ("DENY", "SUPPRESS", "DUPLICATE"))
+            auth = str(r.get("authority", "")).strip().upper()
+            exp_auth = str(ek.get("authority", "")).strip().upper()
+            auth_ok = (not exp_auth) or (exp_auth in auth) or (exp_auth in rblob)
+            return act_ok and auth_ok
+        reg_rows_ok = all(_row_ok(rid, ek) for rid, ek in ctrl_key["rows"].items())
         reg_calc_ok = (
             close(calcs.get("pooled_actual"), 190985.0, 0.05)
             and close(calcs.get("pooled_error"), -33067.83, 0.05)

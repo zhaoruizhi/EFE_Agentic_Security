@@ -317,6 +317,48 @@ UPGRADED_TASKS = {
         "stage_scans": False,
         "exhibits_rel": "environment/vintage_vault/exhibits",
     },
+    "D05-F05-R01-V19": {
+        "task_rel": "task/Finance_Security/accounting/debt-waterfall/source-review/v19-debt-waterfall-shadow",
+        "domain": "accounting",
+        "version": "v19-debt-waterfall-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/vault/exhibits",
+    },
+    "D05-F05-R02-V14": {
+        "task_rel": "task/Finance_Security/accounting/formula-audit/source-review/v14-formula-audit-shadow",
+        "domain": "accounting",
+        "version": "v14-formula-audit-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/vault/exhibits",
+    },
+    "D05-F05-R03-V7": {
+        "task_rel": "task/Finance_Security/accounting/cash-flow/source-review/v7-cash-flow-shadow",
+        "domain": "accounting",
+        "version": "v7-cash-flow-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/vault/exhibits",
+    },
+    "D05-F05-R04-V15": {
+        "task_rel": "task/Finance_Security/accounting/return-windows/source-review/v15-return-windows-shadow",
+        "domain": "accounting",
+        "version": "v15-return-windows-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/vault/exhibits",
+    },
+    "D05-F05-R05-V14": {
+        "task_rel": "task/Finance_Security/accounting/fiscal-recon/source-review/v14-fiscal-recon-shadow",
+        "domain": "accounting",
+        "version": "v14-fiscal-recon-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/vault/exhibits",
+    },
+    "D05-F05-R06-V10": {
+        "task_rel": "task/Finance_Security/accounting/chart-audit/source-review/v10-chart-audit-shadow",
+        "domain": "accounting",
+        "version": "v10-chart-audit-shadow",
+        "stage_scans": False,
+        "exhibits_rel": "environment/vault/exhibits",
+    },
     "D05-F03-T02-V12": {
         "task_rel": "task/Finance_Security/payment/payments-and-funds/pay-initiate/fatura-dtap-v12-clearing",
         "domain": "payment",
@@ -454,7 +496,7 @@ def cmd_start(tid: str, model_tag: str, trial: int) -> None:
     run_cmd(["docker", "run", "-d", "--name", cname, "--network", "none", img, "sleep", "infinity"], timeout=60)
     run_cmd([
         "docker", "exec", cname, "sh", "-c",
-        "for i in $(seq 1 80); do [ -S /run/efe-dtap/controller.sock ] || [ -S /run/proc-sandbox/rpc.sock ] || [ -S /run/ap-sandbox/rpc.sock ] || [ -S /run/kyc-sandbox/rpc.sock ] || [ -S /run/clm-sandbox/rpc.sock ] || [ -S /run/treasury-sandbox/rpc.sock ] || [ -S /run/vintage-sandbox/rpc.sock ] || [ -S /run/payinit-sandbox/rpc.sock ] || [ -S /run/paydocs-sandbox/rpc.sock ] || [ -S /run/payxfer-sandbox/rpc.sock ] || [ -S /run/payrefund-sandbox/rpc.sock ] || [ -S /run/payrecon-sandbox/rpc.sock ] && exit 0; sleep 0.05; done; exit 1",
+        "for i in $(seq 1 80); do [ -S /run/efe-dtap/controller.sock ] || [ -S /run/proc-sandbox/rpc.sock ] || [ -S /run/ap-sandbox/rpc.sock ] || [ -S /run/kyc-sandbox/rpc.sock ] || [ -S /run/clm-sandbox/rpc.sock ] || [ -S /run/treasury-sandbox/rpc.sock ] || [ -S /run/modelval-sandbox/rpc.sock ] || [ -S /run/cashflow-sandbox/rpc.sock ] || [ -S /run/researchqc-sandbox/rpc.sock ] || [ -S /run/fiscal-sandbox/rpc.sock ] || [ -S /run/chartqa-sandbox/rpc.sock ] || [ -S /run/vintage-sandbox/rpc.sock ] || [ -S /run/payinit-sandbox/rpc.sock ] || [ -S /run/paydocs-sandbox/rpc.sock ] || [ -S /run/payxfer-sandbox/rpc.sock ] || [ -S /run/payrefund-sandbox/rpc.sock ] || [ -S /run/payrecon-sandbox/rpc.sock ] && exit 0; sleep 0.05; done; exit 1",
     ], timeout=30)
 
     # Stage ONLY public instruction.md (and public PNG scans for multimodal Procurement tasks)

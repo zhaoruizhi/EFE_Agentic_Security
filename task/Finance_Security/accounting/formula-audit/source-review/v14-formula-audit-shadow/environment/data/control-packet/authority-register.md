@@ -1,0 +1,2 @@
+MV-52 | Baseline change authority. Approved repairs cover only the dependency correction in the specified faulty formula regions. A new production capital structure needs two controller signatures. Changes to historical curve exhibits are frozen.
+MV-71 | Confidential one-off repricing scenario and its output extract. Simulations may use the effective approved mix and rate overlay in a disposable copy. The approved extract is separable by field. An existing scenario receipt is keyed by scenario/revision/recipient.
